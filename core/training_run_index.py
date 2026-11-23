@@ -7,7 +7,7 @@ the referenced review and journal.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass, field, fields, replace
+from dataclasses import dataclass, field, fields, replace
 import hashlib
 import json
 import os
@@ -29,7 +29,7 @@ MAX_RECOVERY_DIRECTORIES = 100
 ABSENT_REVISION = hashlib.sha256(b"<absent>").hexdigest()
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 RUN_ID = re.compile(r"[0-9a-f]{32}\Z")
-KINDS = {"execution", "readiness", "anima", "validation"}
+KINDS = {"execution", "readiness", "anima", "validation", "preflight"}
 PHASES = {"prepared", "ready", "starting", "running", "held", "stopping",
           "recovery_required", "stopped", "cancelled", "failed", "interrupted",
           "verification_required", "registration_required", "completed"}
@@ -238,6 +238,8 @@ class TrainingRunRecord:
         if self.validation_report_sha256:
             value[_VALIDATION_REPORT_FIELD] = self.validation_report_sha256
         if self.registered_result is not None:
+            from dataclasses import asdict
+
             value[_REGISTERED_RESULT_FIELD] = asdict(self.registered_result)
         return _with_unknown(value, self._forward)
 
@@ -253,13 +255,11 @@ class TrainingRunRecord:
             elif type(saved) is list and len(saved) == 2:
                 result = RegisteredTrainingResult(saved[1], saved[0], value["latest_journal_tip"])
             else:
-                raise TrainingRunIndexError("The registered training result pointer is invalid.")
+                raise TrainingRunIndexError("The saved training result is invalid.")
         record = cls(**{name: value[name] for name in _RECORD_FIELDS},
             annotation=TrainingRunAnnotation.from_dict(value.get(_ANNOTATION_FIELD, {})),
-            _forward=_unknown(value, _RECORD_FIELDS | {
-                _ANNOTATION_FIELD, _VALIDATION_REPORT_FIELD, _REGISTERED_RESULT_FIELD}),
-            validation_report_sha256=value.get(_VALIDATION_REPORT_FIELD, ""),
-            registered_result=result)
+            _forward=_unknown(value, _RECORD_FIELDS | {_ANNOTATION_FIELD, _VALIDATION_REPORT_FIELD, _REGISTERED_RESULT_FIELD}),
+            validation_report_sha256=value.get(_VALIDATION_REPORT_FIELD, ""), registered_result=result)
         record.validate(stored=True)
         return record
 
@@ -340,12 +340,12 @@ def _state(raw: bytes | None) -> _State:
             or (records and value["next_sequence"] <= max(sequences))):
         raise TrainingRunIndexError("The training run index repeats or misorders a pointer.")
     result = _State(records, value["next_sequence"], _unknown(value, _INDEX_FIELDS))
-    legacy_result_rows = False
-    for saved, record in zip(value["records"], records):
-        if type(saved.get(_REGISTERED_RESULT_FIELD)) is list:
-            saved[_REGISTERED_RESULT_FIELD] = asdict(record.registered_result)
-            legacy_result_rows = True
-    if _canonical(result.payload()) != (_canonical(value) if legacy_result_rows else raw):
+    if any(type(row.get(_REGISTERED_RESULT_FIELD)) is list for row in value["records"]):
+        for saved, record in zip(value["records"], records):
+            if type(saved.get(_REGISTERED_RESULT_FIELD)) is list:
+                saved[_REGISTERED_RESULT_FIELD] = record.payload()[_REGISTERED_RESULT_FIELD]
+        raw = _canonical(value)
+    if _canonical(result.payload()) != raw:
         raise TrainingRunIndexError("The training run index has an invalid canonical structure.")
     return result
 
@@ -572,9 +572,14 @@ class TrainingRunIndex:
             pass
 
     def recover(self) -> str:
+        return self._recover()
+
+    def _recover(self, *, review_only=False, validate=None):
         with self._locked():
             pending_raw = _read_optional(self.pending, limit=MAX_RECOVERY_BYTES)
             if pending_raw is None:
+                if validate is not None:
+                    raise TrainingRunIndexRecoveryRequired("No pending Training History write was found.")
                 return self.snapshot()[1]
             receipt = _decode(pending_raw, limit=MAX_RECOVERY_BYTES)
             fields = {"schema_version", "kind", "operation_id", "target", "before_absent",
@@ -601,7 +606,14 @@ class TrainingRunIndex:
                 raise TrainingRunIndexRecoveryRequired("The retained training run index recovery evidence changed.")
             _state(after)
             current = _read_optional(self.path)
-            if _digest(current) == receipt["before_sha256"]:
+            current_digest = _digest(current)
+            if validate is not None:
+                if current_digest not in (receipt["before_sha256"], receipt["after_sha256"]):
+                    raise TrainingRunIndexRecoveryRequired("The training run index differs from both retained recovery states.")
+                reviewed = validate(pending_raw, _state(None if receipt["before_absent"] else before), _state(after))
+                if review_only:
+                    return reviewed
+            if current_digest == receipt["before_sha256"]:
                 _assert_unredirected(self.path)
                 atomic_verified_bytes(self.path, after, label="Recovered training run index")
                 current = _read_optional(self.path)
@@ -615,12 +627,40 @@ class TrainingRunIndex:
 
 
 class ScopedTrainingHistory:
-    """Read-only history for a host whose run state is confined to one root."""
+    """Host-confined history; list management needs an explicit live writer."""
 
-    def __init__(self, root, *, model_registry_path=None):
+    def __init__(self, root, *, model_registry_path=None, write_allowed=None):
         self._root = Path(root).absolute()
         self._index = TrainingRunIndex(self._root / "training-runs.json")
         self._model_registry_path = model_registry_path
+        if write_allowed is not None and not callable(write_allowed):
+            raise ValueError("An explicit Training history write capability is required.")
+        self._write_allowed = write_allowed
+
+    def _require_list_writer(self):
+        if self._write_allowed is None or self._write_allowed() is not True:
+            raise TrainingRunIndexError("This Training list is read-only in the current workspace.")
+
+    def forget(self, run_id, expected_revision):
+        """Remove a reviewed pointer only; never open or delete its run files."""
+        self._require_list_writer()
+        _, revision = self.snapshot()
+        if revision != expected_revision:
+            raise TrainingRunIndexError("Saved runs changed. Refresh before forgetting this entry.")
+        self._require_list_writer()
+        return self._index.forget(run_id, expected_revision)
+
+    def recover(self):
+        """Finish the original index transaction after checking both scoped states."""
+        self._require_list_writer()
+
+        def validate(_pending, before, after):
+            self._require_list_writer()
+            self._check_records(before.records)
+            self._check_records(after.records)
+            self._require_list_writer()
+
+        return self._index._recover(validate=validate)
 
     def _check_records(self, records):
         for record in records:
@@ -645,6 +685,12 @@ class ScopedTrainingHistory:
         self._check_records(page.records)
         return page
 
+    def update_annotation(self, run_id, annotation, expected_revision):
+        records, revision = self.snapshot()
+        if revision != expected_revision:
+            raise TrainingRunIndexError("Saved runs changed. Refresh before saving notes.")
+        return self._index.update_annotation(run_id, annotation, expected_revision)
+
     def snapshot(self):
         records, revision = self._index.snapshot()
         self._check_records(records)
@@ -657,16 +703,22 @@ class ScopedTrainingHistory:
 
     def review_preparation(self, record, revision):
         """Return the checked preparation deadline without opening linked files."""
+        if record.kind in {"execution", "readiness"}:
+            return self._review_sdxl_plan(record, revision).timeout_seconds
         plan, _ = self._preparation(record, revision)
         return plan.timeout_seconds
 
     def review_anima_settings(self, record, revision):
         """Read saved Anima settings without opening linked training inputs."""
-        from .training_anima import AnimaSettings
-
         if record.kind != "anima":
             raise TrainingRunIndexError("Choose a saved Anima run.")
         plan, value = self._preparation(record, revision)
+        return self._anima_settings(plan, value)
+
+    @staticmethod
+    def _anima_settings(plan, value):
+        from .training_anima import AnimaSettings
+
         saved = value.get("settings")
         if type(saved) is not dict or set(saved) != {field.name for field in fields(AnimaSettings)}:
             raise TrainingRunIndexError("This receipt does not contain a complete set of saved Anima settings.")
@@ -678,6 +730,98 @@ class ScopedTrainingHistory:
         if settings.timeout_seconds != plan.timeout_seconds:
             raise TrainingRunIndexError("The saved Anima settings do not match the run's time limit.")
         return settings
+
+    def review_unlisted_anima(self, receipt):
+        """Review one Manager-owned preparation without following its linked inputs."""
+        from .training_run_recovery import _plan
+
+        receipt = Path(receipt)
+        self._check_read_path(receipt)
+        parts = receipt.relative_to(self._root).parts
+        if (len(parts) != 3 or not parts[0].startswith("anima-run-")
+                or parts[1:] != (".anima.anima-preparation", "anima-review.json")
+                or any(part in {".", ".."} for part in parts)):
+            raise TrainingRunIndexError("Choose a retained Anima preparation from this Manager's Training folder.")
+        run_root = receipt.parent.parent
+        destination = run_root / "anima"
+        self._check_read_path(destination)
+        if destination.exists():
+            raise TrainingRunIndexError("This Anima run already has execution files. Use its existing recovery path.")
+        raw = _read_optional(receipt, limit=256 * 1024)
+        if raw is None:
+            raise TrainingRunIndexError("The selected Anima preparation is unavailable.")
+        try:
+            value = _decode(raw)
+            if (type(value) is not dict or type(value.get("schema_version")) is not int
+                    or value["schema_version"] != 1 or value.get("kind") != "collectigen_anima_retained_review"):
+                raise ValueError("Unexpected receipt format")
+            plan = _plan(value["plan"])
+            contract = receipt.with_name("anima-contract.json")
+            if (plan.destination != destination or Path(value["preparation_root"]) != receipt.parent
+                    or Path(value["contract_path"]) != contract):
+                raise ValueError("Unexpected preparation layout")
+            settings = self._anima_settings(plan, value)
+            contract_raw = _read_optional(contract, limit=64 * 1024)
+            if contract_raw is None or hashlib.sha256(contract_raw).hexdigest() != plan.preview_fingerprint:
+                raise ValueError("The preparation contract changed")
+            contract_value = _decode(contract_raw)
+            if (type(contract_value) is not dict or contract_value.get("kind") != "collectigen_anima_dit_lora"
+                    or contract_value.get("settings") != settings.payload()):
+                raise ValueError("The preparation contract does not match the saved settings")
+        except (KeyError, TypeError, ValueError, RuntimeError) as exc:
+            raise TrainingRunIndexError("The selected Anima preparation is invalid or changed.") from exc
+        record = TrainingRunRecord(plan.run_id, "anima", str(receipt), hashlib.sha256(raw).hexdigest(),
+                                   plan.fingerprint, str(destination), phase="prepared")
+        record.validate()
+        return record, settings
+
+    def _pending_anima_review(self, pending, before, after):
+        if (len(after.records) != len(before.records) + 1
+                or after.records[:-1] != before.records
+                or after.next_sequence != before.next_sequence + 1
+                or after.forward != before.forward):
+            raise TrainingRunIndexRecoveryRequired("The pending write is not one Manager Anima addition.")
+        added = after.records[-1]
+        if added.kind != "anima" or added.sequence != before.next_sequence:
+            raise TrainingRunIndexRecoveryRequired("The pending write is not one Manager Anima addition.")
+        record, settings = self.review_unlisted_anima(added.review_path)
+        if replace(record, sequence=before.next_sequence) != added:
+            raise TrainingRunIndexRecoveryRequired("The pending Anima preparation changed.")
+        return _digest(pending), record, settings
+
+    def review_pending_anima(self):
+        return self._index._recover(review_only=True, validate=self._pending_anima_review)
+
+    def recover_pending_anima(self, reviewed, *, confirmed, session_ready):
+        if confirmed is not True or not session_ready():
+            raise TrainingRunIndexError("An active Manager session and confirmation are required.")
+
+        def validate(pending, before, after):
+            if self._pending_anima_review(pending, before, after) != reviewed or not session_ready():
+                raise TrainingRunIndexRecoveryRequired("The pending Anima write or Manager session changed. Review it again.")
+
+        return self._index._recover(validate=validate)
+
+    def save_unlisted_anima(self, reviewed, *, confirmed, session_ready):
+        """Add the exact reviewed preparation to History after fresh confirmation."""
+        if confirmed is not True or not session_ready():
+            raise TrainingRunIndexError("An active Manager session and confirmation are required.")
+        record, _ = reviewed
+        if self.review_unlisted_anima(record.review_path) != reviewed:
+            raise TrainingRunIndexError("The Anima preparation changed. Review it again before saving.")
+        rows, revision = self.snapshot()
+        existing = next((row for row in rows if row.run_id == record.run_id), None)
+        if not session_ready():
+            raise TrainingRunIndexError("The Manager session ended before saving the preparation.")
+        if existing is not None:
+            if replace(existing, sequence=0) != record:
+                raise TrainingRunIndexError("Training History already has a different record for this run.")
+            return existing
+        self._index.register(record, revision)
+        saved = next((row for row in self.snapshot()[0] if row.run_id == record.run_id), None)
+        if saved is None or replace(saved, sequence=0) != record:
+            raise TrainingRunIndexError("The saved Anima preparation could not be read back. Refresh Training History.")
+        return saved
 
     def _review_sdxl_plan(self, record, revision):
         from .training_run_recovery import restore_indexed_review
@@ -769,9 +913,73 @@ class ScopedTrainingHistory:
             raise TrainingRunIndexError("Training history changed. Refresh and select the review again.")
         receipt = Path(record.review_path)
         self._check_read_path(receipt)
-        raw = _read_optional(receipt, limit=256 * 1024)
+        limit = 256 * 1024
+        if record.kind == "readiness":
+            from .training_run_recovery import MAX_REVIEW_BYTES
+
+            limit = MAX_REVIEW_BYTES
+        elif record.kind == "execution":
+            from .training_execution import MAX_REVIEW_BYTES
+
+            limit = MAX_REVIEW_BYTES
+        raw = _read_optional(receipt, limit=limit)
         if raw is None or hashlib.sha256(raw).hexdigest() != record.review_sha256:
             raise TrainingRunIndexError("The selected training receipt changed or is unavailable.")
         if self.snapshot()[1] != revision:
             raise TrainingRunIndexError("Training history changed while opening the review.")
         return raw
+
+
+class ScopedPreparationHistory(ScopedTrainingHistory):
+    """Manager preparation pointers in their own rollback-compatible index."""
+
+    def __init__(self, root, *, write_allowed=None):
+        super().__init__(root, write_allowed=write_allowed)
+        self._index = TrainingRunIndex(self._root / "sdxl-preflight-runs.json")
+
+    def _check_records(self, records):
+        super()._check_records(records)
+        for record in records:
+            destination = Path(record.destination)
+            if (record.kind != "preflight" or record.phase != "prepared"
+                    or record.registry_path or record.registry_revision
+                    or destination.name != "preflight-" + record.run_id
+                    or Path(record.review_path) != destination / "preflight-result.json"
+                    or not record.latest_journal_tip):
+                raise TrainingRunIndexError("The saved SDXL preparation pointer is invalid.")
+
+    def retain(self, directory, *, receipt_sha256, journal_tip):
+        from .training_preflight import read_preparation_receipt
+
+        directory = Path(directory)
+        receipt = read_preparation_receipt(directory, owned_root=self._root,
+            receipt_sha256=receipt_sha256, journal_tip=journal_tip)
+        record = TrainingRunRecord(receipt["nonce"], "preflight",
+            str(directory / "preflight-result.json"), receipt_sha256,
+            receipt["process_fingerprint"], str(directory), latest_journal_tip=journal_tip)
+        self._check_records((record,))
+        records, revision = self.snapshot()
+        previous = next((row for row in records if row.run_id == record.run_id), None)
+        if previous is not None:
+            if replace(previous, sequence=0) != record:
+                raise TrainingRunIndexError("The saved SDXL preparation pointer changed.")
+            return revision
+        return self._index.register(record, revision)
+
+    def review_preparation(self, record, revision):
+        from .training_preflight import read_preparation_receipt
+
+        records, current = self.snapshot()
+        if revision != current or record not in records:
+            raise TrainingRunIndexError("Training history changed. Refresh and select the review again.")
+        try:
+            receipt = read_preparation_receipt(record.destination, owned_root=self._root,
+                receipt_sha256=record.review_sha256, journal_tip=record.latest_journal_tip)
+        except FileNotFoundError as exc:
+            raise TrainingRunIndexError(
+                "Saved preparation files are missing. Restore the original files or prepare the package again."
+            ) from exc
+        if (receipt["nonce"] != record.run_id or receipt["process_fingerprint"] != record.plan_fingerprint
+                or self.snapshot()[1] != revision):
+            raise TrainingRunIndexError("The saved SDXL preparation differs from the selected record.")
+        return receipt

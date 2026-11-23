@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from functools import partial
 import io
 import os
 from pathlib import Path
+import re
 from uuid import uuid4
 import zipfile
 
@@ -12,6 +14,8 @@ from . import training_dataset_preparation as selected
 from .training_preflight import ContainedRuntimeQualificationService, PreflightReply
 from .training_process import ProcessInput, TrainingProcessError, _bytes, _sha, _write_new
 from .training_source_io import _assert_unredirected, read_stable_training_source
+
+MAX_VERIFIER_SOURCE_BYTES = 32 * 1024 * 1024
 
 WORKER = Path(__file__).resolve().parents[1] / 'tools/training_dataset_profile_worker.py'
 MAX_VERIFIER_SOURCE_BYTES = 32 * 1024 * 1024
@@ -262,3 +266,142 @@ class ContainedDatasetPreparationService(ContainedRuntimeQualificationService):
         if destination is not None:
             _write_new(destination / 'dataset-preparation-qualification.json', _bytes(report))
         return report, destination
+
+
+class TrainingDatasetAdmissionHold(TrainingProcessError):
+    """The selected package does not fit the reviewed preparation profile."""
+
+    def __init__(self, holds):
+        super().__init__("dataset_admission_held")
+        self.holds = tuple(sorted(holds))
+
+
+class TrainingPreparationRetentionError(TrainingProcessError):
+    """The prepared workspace exists, but its history pointer could not be saved."""
+
+    def __init__(self, workspace, retry=None):
+        super().__init__("The dataset was prepared, but its receipt could not be saved to history.")
+        self.workspace = workspace
+        self.retry = retry
+
+
+class ReviewedDatasetVerifier:
+    """Bind reviewed worker work and an explicit, bounded saved-history scope."""
+
+    def __init__(self, inventory, python_relative, work_root, *, history_root=None):
+        from .training_process import ProcessInventory
+
+        if type(inventory) is not ProcessInventory or not Path(work_root).is_absolute():
+            raise ValueError("An exact reviewed worker and absolute Training work root are required.")
+        work_root = Path(work_root)
+        history_root = work_root if history_root is None else Path(history_root)
+        if (not history_root.is_absolute() or ".." in history_root.parts
+                or history_root == history_root.parent
+                or history_root not in (work_root, work_root.parent)):
+            raise ValueError("Use the owned Training work root or its explicit immediate history parent.")
+        self.inventory = inventory
+        self.python_relative = python_relative
+        self.work_root = work_root
+        self.history_root = history_root
+
+    @classmethod
+    def from_verified_file_rows(cls, runtime, rows, manifest, work_root, *, should_cancel=None, history_root=None):
+        """Pin an installed copy using file rows already authenticated by its owner."""
+        from .training_file_inventory import SoftwareInventoryService
+        from .training_process import ProcessInventory
+
+        runtime = Path(runtime)
+        manifest = Path(manifest)
+        work_root = Path(work_root)
+        if (not runtime.is_absolute() or not work_root.is_absolute()
+                or not manifest.is_absolute() or manifest.parent != work_root):
+            raise TrainingProcessError("Use an absolute worker root and a separate owned inventory directory.")
+        service = SoftwareInventoryService()
+        inventory = service.capture(runtime, should_cancel=should_cancel)
+        actual = {name: {"directory": True} for name, _ in inventory.directories if name != "."}
+        actual.update({name: {"bytes": state[2], "sha256": digest}
+                       for name, state, digest in inventory.files})
+        if actual != rows or "python.exe" not in actual or "sha256" not in actual["python.exe"]:
+            raise TrainingProcessError("The installed Training worker differs from its verified package files.")
+        service.save(inventory, manifest)
+        pin = ProcessInventory(inventory.root, str(manifest), inventory.fingerprint,
+                               len(inventory.files), inventory.byte_count)
+        return cls(pin, "python.exe", work_root, history_root=history_root)
+
+    def _selected_package(self, package):
+        from .training_adapter_preview import SdxlLoraRecipe
+
+        package_root = Path(package.destination).resolve(strict=True)
+        root = self.work_root.resolve(strict=True)
+        if any(root.is_relative_to(path) for path in
+               (package_root, Path(self.inventory.root).resolve(strict=True))):
+            raise TrainingProcessError("Use a separate owned directory for dataset verification.")
+        selection = {
+            "root": str(package_root),
+            "package_fingerprint": package.package_fingerprint,
+            "manifest_sha256": selected.digest(package.manifest),
+            "recipe": asdict(SdxlLoraRecipe()),
+        }
+        return root, selection
+
+    def prepare(self, package, *, source, environment, python_base, jobs,
+                should_cancel=None, progress=None):
+        """Prepare a selected SDXL dataset using the same reviewed worker inventory."""
+        from tempfile import mkdtemp
+
+        paths = tuple(Path(path) for path in (source, environment, python_base))
+        if any(not path.is_absolute() or ".." in path.parts for path in paths):
+            raise TrainingProcessError("Select explicit absolute trainer source, environment and base Python directories.")
+        root, selection = self._selected_package(package)
+        if any(root.is_relative_to(path) for path in paths):
+            raise TrainingProcessError("Use a separate owned directory for Training preparation.")
+        summary = selected.assess_manifest(package.manifest)
+        if summary["holds"]:
+            raise TrainingDatasetAdmissionHold(summary["holds"])
+        worker = ContainedRuntimeQualificationService.from_reviewed_worker_inventory(
+            self.inventory, self.python_relative, should_cancel=should_cancel,
+        )
+        work = Path(mkdtemp(prefix="dataset-preparation-", dir=root))
+        memory = selected.SelectionMemory(selection)
+        try:
+            result = worker.preflight(paths[0], paths[1], work, jobs, profile='kohya-uv-45088f04', prepare=True,
+                python_base=paths[2], selected_dataset={"memory": memory.descriptor,
+                    "binding": selected.binding(selection), "summary": summary},
+                should_cancel=should_cancel, progress=progress)
+            if result[1] is not None:
+                from .training_process import TrainingRunJournal
+                from .training_run_index import ScopedPreparationHistory
+
+                receipt = result[3]
+                nonce = receipt["nonce"]
+                if type(nonce) is not str or re.fullmatch(r"[0-9a-f]{32}", nonce) is None:
+                    raise TrainingProcessError("The completed preparation receipt has an invalid identity.")
+                directory = work / ("preflight-" + nonce)
+                retain = None
+                try:
+                    _, tip = TrainingRunJournal(directory).read()
+                    retain = partial(ScopedPreparationHistory(self.history_root).retain,
+                        directory, receipt_sha256=_sha(_bytes(receipt)), journal_tip=tip)
+                    retain()
+                except (OSError, ValueError, RuntimeError) as exc:
+                    raise TrainingPreparationRetentionError(result[1].root, retry=retain) from exc
+            return result
+        finally:
+            memory.close()
+
+    def __call__(self, package, *, should_cancel):
+        from tempfile import mkdtemp
+
+        from .background_jobs import BackgroundJobManager
+
+        root, selection = self._selected_package(package)
+        worker = ContainedDatasetPreparationService.from_reviewed_worker_inventory(
+            self.inventory, self.python_relative, should_cancel=should_cancel,
+        )
+        work = Path(mkdtemp(prefix="dataset-review-", dir=root))
+        jobs = BackgroundJobManager()
+        try:
+            return worker.check(selection, selected.assess_manifest(package.manifest), work, jobs,
+                                should_cancel=should_cancel)
+        finally:
+            jobs.shutdown(wait=True)

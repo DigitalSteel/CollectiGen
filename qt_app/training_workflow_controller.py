@@ -162,15 +162,24 @@ class TrainingWorkflowController(QObject):
     resourceRegistered = Signal(str)
 
     def __init__(self, jobs, parent, *, workflow_factory=None, run_service=None,
-                 run_index=None, saved_setup=None, preparation_root=None):
+                 run_index=None, saved_setup=None, preparation_root=None,
+                 run_output_scope=None, session_allowed=None, draft_store_path=None,
+                 clone_opener=None, prepare_opener=None, experiments_index=None, evaluation_opener=None, validation_root=None):
         super().__init__(parent)
         self.jobs = jobs
         from core.training_execution import TrainingExecutionService
         from core.training_execution_readiness import TrainingExecutionReadinessService
         self.run_index, self.saved_setup = run_index, saved_setup
+        self._session_allowed = session_allowed
+        self._draft_store_path = draft_store_path
+        self._clone_opener = clone_opener
+        self._prepare_opener = prepare_opener
+        self._experiments_index = experiments_index
+        self._evaluation_opener = evaluation_opener
+        self._validation_root = validation_root
         self.workflow_factory = workflow_factory or (lambda: TrainingWorkflowService(jobs,
             readiness=TrainingExecutionReadinessService(run_index=run_index),
-            preparation_root=preparation_root))
+            preparation_root=preparation_root, run_output_scope=run_output_scope))
         self.run_service = run_service if run_service is not None else (
             TrainingExecutionService(run_index=run_index) if run_index is not None else None)
         self.dialogs = set()
@@ -221,7 +230,8 @@ class TrainingWorkflowController(QObject):
         return True
 
     def prepare(self, package, registry, recipe, *, request=None, previous=None, contract=None):
-        if self._closing: return None
+        if self._closing or (self._session_allowed is not None and not self._session_allowed()):
+            return None
         family = package.manifest.get('training_configuration', {}).get('target', {}).get('model_family', '') if isinstance(getattr(package, 'manifest', None), dict) else ''
         if str(family).casefold() == 'anima':
             if previous is not None:
@@ -245,7 +255,7 @@ class TrainingWorkflowController(QObject):
         if previous is not None: service = _ResumeService(service, previous, contract)
         dialog = TrainingExecutionSetupDialog(package, registry, recipe, self.jobs,
             service=service, saved_setup=self.saved_setup if previous is None else None,
-            parent=self.parent())
+            session_allowed=self._session_allowed, parent=self.parent())
         if request is not None:
             for key, value in request.items():
                 if key == 'checkpoint_interval': dialog.checkpoint_interval.setValue(value)
@@ -259,6 +269,10 @@ class TrainingWorkflowController(QObject):
     def _open_trainer_setup_for(self, dialog):
         """Keep the current preparation review while the canonical Setup opens."""
         shell = self.parent()
+        manager_setup = getattr(shell, 'open_existing_trainer_setup', None)
+        if callable(manager_setup):
+            manager_setup()
+            return
         setup_page = getattr(shell, 'setup_page', None)
         if setup_page is None and hasattr(shell, 'navigation'):
             # Main-window sections are lazy. A run started directly from
@@ -347,14 +361,17 @@ class TrainingWorkflowController(QObject):
         self._start_retained_index()
 
     def experiments(self):
-        if self._closing or self.run_index is None: return None
+        if (self._closing or self.run_index is None
+                or (self._session_allowed is not None and not self._session_allowed())): return None
         from core.paths import TRAINING_PLAN_DRAFTS_PATH
         from .training_experiments_dialog import TrainingExperimentsDialog
         for dialog in self.dialogs:
             if isinstance(dialog, TrainingExperimentsDialog):
                 self.show_review(dialog); return dialog
-        dialog = TrainingExperimentsDialog(self.run_index, self.jobs,
-            TRAINING_PLAN_DRAFTS_PATH, self.parent())
+        dialog = TrainingExperimentsDialog(self._experiments_index or self.run_index, self.jobs,
+            self._draft_store_path or TRAINING_PLAN_DRAFTS_PATH, self.parent(),
+            saved_drafts_available=self._clone_opener is not None)
+        dialog.savedDraftsRequested.connect(lambda: self._open_cloned_draft(None))
         dialog.openRunRequested.connect(self._open_retained)
         dialog.draftCreated.connect(self._open_cloned_draft)
         dialog.evaluationRequested.connect(lambda review: self._open_retained(review.record, dialog._revision))
@@ -362,7 +379,10 @@ class TrainingWorkflowController(QObject):
         return self._show(dialog)
 
     def _return_to_training_prepare(self):
-        if self._closing:
+        if self._closing or (self._session_allowed is not None and not self._session_allowed()):
+            return
+        if self._prepare_opener is not None:
+            self._prepare_opener()
             return
         from .training_workspace import open_training_workspace
         if open_training_workspace(self.parent()):
@@ -384,22 +404,29 @@ class TrainingWorkflowController(QObject):
         return self._show(dialog)
 
     def open_validation(self):
-        if self._closing: return None
+        if self._closing or (self._session_allowed is not None and not self._session_allowed()):
+            return None
         from PySide6.QtWidgets import QFileDialog
         from .training_validation_dialog import TrainingValidationDialog
         path, _ = QFileDialog.getOpenFileName(self.parent(), 'Open Retained Validation', '', 'Validation review (*.json)')
-        if not path: return None
+        if (not path or self._closing
+                or (self._session_allowed is not None and not self._session_allowed())):
+            return None
         dialog = TrainingValidationDialog.open_retained(path, jobs=self.jobs, parent=self.parent())
         if hasattr(dialog, 'reviewRetained'):
             dialog.reviewRetained.connect(lambda payload: self._queue_retained('validation', payload, dialog))
         return self._show(dialog)
 
     def _open_cloned_draft(self, draft):
-        if self._closing: return
+        if self._closing or (self._session_allowed is not None and not self._session_allowed()): return
+        if self._clone_opener is not None:
+            self._clone_opener(draft)
+            return
         from .training_workspace import open_training_workspace
         open_training_workspace(self.parent(), draft=draft)
 
-    def evaluation(self, run_id='', required_resource=''):
+    def evaluation(self, run_id='', required_resource='', *, on_return=None, batch_review_only=False,
+                   generation_allowed=None, protect_existing_draft=False):
         if self._closing: return None
         from core.generation_execution import GenerationExecutionService
         from .training_evaluation_dialog import TrainingEvaluationDialog
@@ -424,7 +451,7 @@ class TrainingWorkflowController(QObject):
         dialog = TrainingEvaluationDialog(self.jobs,
             GenerationExecutionService(_generation_data_root(host) / 'generation', self.jobs), template,
             settings=getattr(getattr(host, 'state', None), 'settings', None),
-            run_id=run_id, parent=self.parent())
+            run_id=run_id, parent=self.parent(), batch_review_only=batch_review_only)
         dialog.required_resource = required_resource
         def detach_generation():
             current = linked['generation']
@@ -462,7 +489,9 @@ class TrainingWorkflowController(QObject):
             except Exception:ready=False
             if not ready or not dialog.confirm_evaluation_handoff(context):return
             navigation = getattr(host, 'navigation', None)
-            if navigation is not None:
+            if on_return is not None:
+                on_return()
+            elif navigation is not None:
                 navigation.setCurrentRow(8)
             dialog.show()
             dialog.raise_()
@@ -484,9 +513,11 @@ class TrainingWorkflowController(QObject):
         def generation_closed():
             detach_generation()
             if not self._closing and dialog in self.dialogs:
-                context=dialog.evaluation_handoff_context()
-                if not dialog.confirm_evaluation_handoff(context):return
-                dialog.setProperty('trainingComparisonTemplateReturned',False);dialog._update()
+                navigation = getattr(host, 'navigation', None)
+                if on_return is not None:
+                    on_return()
+                elif navigation is not None:
+                    navigation.setCurrentRow(8)
                 if dialog.session is not None:
                     dialog.status.setText(
                         'Generate closed. This saved comparison remains fixed. '
@@ -520,13 +551,8 @@ class TrainingWorkflowController(QObject):
                 detach_generation()
                 linked['generation'] = current
                 current._training_comparison_return_owner = dialog
-                def returned():
-                    if linked['generation'] is current:return_to_review()
-                def closed():
-                    if linked['generation'] is current:generation_closed()
-                linked['handlers']=(returned,closed)
-                current.training_comparison_return_requested.connect(returned)
-                current.workspace_closed.connect(closed)
+                current.training_comparison_return_requested.connect(return_to_review)
+                current.workspace_closed.connect(generation_closed)
             current.training_comparison_return.show()
             current.training_comparison_return_button.setFocus()
             dialog.setProperty('trainingComparisonTemplateReturned',False);dialog._update()
@@ -536,44 +562,59 @@ class TrainingWorkflowController(QObject):
                 'No settings are adopted until you choose Use Reviewed Generate Settings.'
             )
 
+        def handoff_allowed():
+            if generation_allowed is None or generation_allowed():
+                return True
+            dialog.status.setText('The Manager session ended. Reopen Training Comparison to continue.')
+            return False
+
         def open_template():
-            context=dialog.evaluation_handoff_context()
-            if not dialog.confirm_evaluation_handoff(context):return
-            request=object();linked['opening_request']=request;delivered=[False]
-            def on_opened(current):
-                if delivered[0]:return
-                delivered[0]=True
-                if linked.get('opening_request') is request:opened(current,context)
+            if not handoff_allowed(): return
             linked['started'] = True
-            open_generation_workspace(self.parent(), on_opened=on_opened)
+            open_generation_workspace(self.parent(), on_opened=opened, source_result_allowed=generation_allowed)
 
         dialog.templateRequested.connect(open_template)
         dialog.finished.connect(lambda *_: detach_generation())
         def open_sample(plan):
-            if self._closing or dialog not in self.dialogs:return
-            context=dialog.evaluation_handoff_context()
-            if dialog.confirm_evaluation_handoff(context):
-                open_generation_workspace(self.parent(),force_new=True,initial_plan=plan)
+            if not handoff_allowed(): return
+            if (batch_review_only or protect_existing_draft) and self._comparison_generate_busy():
+                dialog.status.setText(
+                    'Close the open Generate draft after saving any changes, then open this sample again.'
+                )
+                return
+            open_generation_workspace(self.parent(), force_new=True, initial_plan=plan,
+                                      on_opened=opened, source_result_allowed=generation_allowed)
+
         dialog.generationRequested.connect(open_sample)
-        dialog.batchRequested.connect(lambda selection: self._open_evaluation_batch(dialog, selection))
+        dialog.batchRequested.connect(lambda selection: self._open_evaluation_batch(
+            dialog, selection, handoff_allowed=handoff_allowed, generation_allowed=generation_allowed,
+            protect_existing_draft=protect_existing_draft, on_generation_opened=opened))
         return self._show(dialog)
 
-    def _open_evaluation_batch(self, source, selection):
+    def _comparison_generate_busy(self):
+        from .generation_workflow import _host
+
+        host = _host(self.parent())
+        current = getattr(host, '_generation_dialog', None)
+        return current is not None and not current._closed
+
+    def _open_evaluation_batch(self, source, selection, *, handoff_allowed=None, generation_allowed=None,
+                               protect_existing_draft=False, on_generation_opened=None):
         """Reopen one exact saved comparison group in a fresh Generate plan."""
         if self._closing or source not in self.dialogs or self._batch_task is not None:
             return
         context=source.evaluation_handoff_context()
         if not source.confirm_evaluation_handoff(context):return
         from pathlib import Path
+        if handoff_allowed is not None and not handoff_allowed(): return
         from core.generation_experiments import load_experiment
         from core.generation_planning import GenerationPlan
-        from .generation_workflow import _generation_data_root, _host, open_generation_workspace
+        from .generation_workflow import open_generation_workspace
         try:
             group, path, digest = selection
             group_id = group['id']
             selected = Path(path).absolute()
-            directory = _generation_data_root(_host(self.parent())) / 'generation' / 'experiments'
-            if selected.parent != directory:
+            if selected.parent != (source.service.root / 'experiments').absolute():
                 raise ValueError('The saved comparison group is outside the generation workspace.')
         except (KeyError, TypeError, ValueError) as exc:
             source.status.setText('The selected comparison group is invalid: ' + str(exc)[:1000]); return
@@ -599,11 +640,14 @@ class TrainingWorkflowController(QObject):
                 if delivered[0]:return
                 delivered[0]=True
                 if self._closing or source not in self.dialogs: return
-                if not source.confirm_evaluation_handoff(context):return
-                if not generation_dialog.runtime_allowed:
-                    source.status.setText('Comparison batch saved. Its first sample opened as an offline draft. '
-                                          'Batch execution requires an available generator.')
+                if source.batch_review_only:
+                    source.status.setText(
+                        'Comparison batch saved. Its first sample opened in Generate. '
+                        'Batch submission is unavailable.'
+                    )
                     return
+                if on_generation_opened is not None:
+                    on_generation_opened(generation_dialog)
                 generation_dialog.open_experiment()
                 experiment = getattr(generation_dialog, '_experiment_dialog', None)
                 if experiment is None or not callable(getattr(experiment, 'open_exact_group', None)):
@@ -612,7 +656,7 @@ class TrainingWorkflowController(QObject):
                 if not experiment.open_exact_group(selected, digest, group_id):
                     source.status.setText('Generate is busy. Reopen the saved comparison group there after current work finishes.')
             open_generation_workspace(self.parent(), force_new=True,
-                initial_plan=plan, on_opened=opened)
+                initial_plan=plan, on_opened=opened, source_result_allowed=generation_allowed)
         task.signals.complete.connect(lambda plan: finish(plan))
         task.signals.failed.connect(lambda error: finish(error=error))
         task.signals.cancelled.connect(lambda: finish(error='Comparison group opening was cancelled.'))
@@ -701,10 +745,12 @@ class TrainingWorkflowController(QObject):
             retained_tip=context.review.record.latest_journal_tip)
 
     def _run(self, prepared, package, registry, recipe, request, *, retained=False, retained_tip=''):
-        if self._closing: return None
+        if self._closing or (self._session_allowed is not None and not self._session_allowed()):
+            return None
         dialog = TrainingRunDialog(prepared.plan, prepared.contract, self.jobs, registry,
             expected_registry=prepared.contract['resources']['registry_revision'],
-            service=self.run_service, retained=retained, retained_tip=retained_tip, parent=self.parent())
+            service=self.run_service, retained=retained, retained_tip=retained_tip,
+            session_allowed=self._session_allowed, parent=self.parent())
         dialog.reviewPackageRequested.connect(lambda _: self.packageReviewRequested.emit(package))
         dialog.resourceRegistered.connect(self.resourceRegistered)
         dialog.resumeRequested.connect(lambda previous: self._resume(dialog, package, registry, recipe, request, previous))
@@ -729,23 +775,30 @@ class TrainingWorkflowController(QObject):
         return self._show(dialog)
 
     def _validation(self, source, selected):
-        if self._closing or source not in self.dialogs: return None
+        if (self._closing or source not in self.dialogs
+                or (self._session_allowed is not None and not self._session_allowed())): return None
         from core.paths import USER_DATA_DIR
         from .training_validation_dialog import TrainingValidationDialog
         dialog = TrainingValidationDialog(source.plan, source.contract, selected,
-            self.jobs, evaluation_root=USER_DATA_DIR / 'training-validation', parent=self.parent())
+            self.jobs, evaluation_root=(self._validation_root if self._validation_root is not None
+                             else USER_DATA_DIR / 'training-validation'), parent=self.parent())
         if hasattr(dialog, 'reviewRetained'):
             dialog.reviewRetained.connect(lambda payload: self._queue_retained('validation', payload, dialog))
         return self._show(dialog)
 
     def _evaluate_resource(self, source, resource_id):
-        if self._closing or source not in self.dialogs or not resource_id: return
+        if (self._closing or source not in self.dialogs or not resource_id
+                or (self._session_allowed is not None and not self._session_allowed())): return
         from .generation_workflow import open_generation_workspace
         def opened(_dialog):
             if not self._closing and source in self.dialogs:
-                self.evaluation(source.plan.run_id, resource_id)
+                if self._evaluation_opener is not None:
+                    self._evaluation_opener(run_id=source.plan.run_id, required_resource=resource_id)
+                else:
+                    self.evaluation(source.plan.run_id, resource_id)
         open_generation_workspace(self.parent(), resource_id=resource_id,
-            selected_role='lora', force_new=True, on_opened=opened)
+            selected_role='lora', force_new=True, on_opened=opened,
+            source_result_allowed=self._session_allowed)
 
     def _resume(self, run, package, registry, recipe, request, previous):
         selected = deepcopy(request)

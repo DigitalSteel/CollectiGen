@@ -313,6 +313,7 @@ def test_dialog_keeps_changed_generation_result_out_of_ingest(tmp_path, changed,
     try:
         dialog.show()
         dialog.receive_receipt(result)
+        dialog.tabs.setCurrentIndex(dialog._results_tab_index)
         dialog.send_verified_to_ingest()
         assert not dialog.ingest_button.isEnabled()
         deadline = time.monotonic() + 5
@@ -321,7 +322,8 @@ def test_dialog_keeps_changed_generation_result_out_of_ingest(tmp_path, changed,
             time.sleep(.005)
         assert not dialog._pending
         assert not received and dialog.isVisible()
-        assert "verified output changed" in dialog.status.text()
+        assert dialog.result_notice.isVisible()
+        assert "verified output changed" in dialog.result_notice.text()
         assert not dialog.ingest_button.isEnabled()
         assert dialog._ingest_issue
         assert dialog.receipt == result

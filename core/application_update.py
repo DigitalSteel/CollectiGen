@@ -9,6 +9,7 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any, Callable
 from uuid import uuid4
@@ -227,58 +228,96 @@ class ApplicationUpdateService:
 
     def _download(
         self, source: ReleaseAssetSource, artifact: ReleaseArtifact,
-        progress=None, should_cancel=None,
+        progress=None, should_cancel=None, *, downloads_root=None,
     ) -> Path:
-        downloads = self.state_root / "downloads"
+        downloads = self.state_root / "downloads" if downloads_root is None else Path(downloads_root)
         downloads.mkdir(parents=True, exist_ok=True)
         part = downloads / (artifact.name + ".part")
         if part.exists() and part.stat().st_size > artifact.size_bytes:
             part.unlink()
         offset = part.stat().st_size if part.exists() else 0
-        headers = {"User-Agent": f"CollectiGen/{self.current_version}"}
-        if offset:
-            headers["Range"] = f"bytes={offset}-"
-        request = urllib.request.Request(source.url, headers=headers)
-        try:
-            if should_cancel and should_cancel():
-                raise InterruptedError("The update download was cancelled safely.")
-            response = self.opener(request, timeout=60)
-            status = int(getattr(response, "status", response.getcode()))
-            if offset and status != 206:
-                response.close()
-                offset = 0
-                part.unlink(missing_ok=True)
-                response = self.opener(urllib.request.Request(source.url, headers={"User-Agent": headers["User-Agent"]}), timeout=60)
-            mode = "ab" if offset else "wb"
-            with response, part.open(mode) as output:
-                copied = offset
-                while True:
+        # A cancellation can retain all bytes before the EOF read. Do not request
+        # an unsatisfiable range: complete retained bytes still need the same
+        # signed size/hash verification below before they can be promoted.
+        if should_cancel and should_cancel():
+            raise InterruptedError("The update download was cancelled safely.")
+        copied = offset
+        if offset != artifact.size_bytes:
+            headers = {"User-Agent": f"CollectiGen/{self.current_version}"}
+            if offset:
+                headers["Range"] = f"bytes={offset}-"
+            request = urllib.request.Request(source.url, headers=headers)
+            try:
+                response = self.opener(request, timeout=60)
+                status = getattr(response, "status", None)
+                status = int(response.getcode() if status is None else status)
+                if offset and status == 200:
+                    # The server ignored Range and supplied the full body.
+                    offset = 0
+                elif status != (206 if offset else 200):
+                    response.close()
+                    raise UpdateServiceError("The release server returned an unexpected download response status.")
+                if offset:
+                    expected_range = f"bytes {offset}-{artifact.size_bytes - 1}/{artifact.size_bytes}"
+                    get_ranges = getattr(getattr(response, "headers", None), "get_all", None)
+                    if not callable(get_ranges) or get_ranges("Content-Range") != [expected_range]:
+                        response.close()
+                        raise UpdateServiceError("The resumed download does not match the requested signed byte range.")
+                mode = "ab" if offset else "wb"
+                with response:
                     if should_cancel and should_cancel():
                         raise InterruptedError("The update download was cancelled safely.")
-                    block = response.read(1024 * 1024)
-                    if not block:
-                        break
-                    output.write(block)
-                    copied += len(block)
-                    if copied > artifact.size_bytes:
-                        raise UpdateServiceError("Downloaded release exceeds its signed size.")
-                    if progress:
-                        progress(copied, artifact.size_bytes, artifact.name)
-        except InterruptedError:
-            raise
-        except (OSError, urllib.error.URLError) as exc:
-            raise UpdateServiceError(f"The update download was interrupted and can be resumed: {exc}") from exc
+                    with part.open(mode) as output:
+                        copied = offset
+                        while True:
+                            if should_cancel and should_cancel():
+                                raise InterruptedError("The update download was cancelled safely.")
+                            remaining = artifact.size_bytes - copied
+                            block = response.read(min(1024 * 1024, remaining + 1))
+                            if not block:
+                                break
+                            if should_cancel and should_cancel():
+                                raise InterruptedError("The update download was cancelled safely.")
+                            if len(block) > remaining:
+                                raise UpdateServiceError("Downloaded release exceeds its signed size.")
+                            output.write(block)
+                            copied += len(block)
+                            if progress:
+                                progress(copied, artifact.size_bytes, artifact.name)
+            except InterruptedError:
+                raise
+            except (OSError, urllib.error.URLError, IncompleteRead) as exc:
+                if should_cancel and should_cancel():
+                    raise InterruptedError("The update download was cancelled safely.") from exc
+                raise UpdateServiceError(f"The update download was interrupted and can be resumed: {exc}") from exc
+        if should_cancel and should_cancel():
+            raise InterruptedError("The update download was cancelled safely.")
+        if downloads_root is None and copied < artifact.size_bytes:
+            raise UpdateServiceError("The download ended before its signed size was reached. Retry to resume it.")
         try:
-            verify_artifact(part, artifact)
+            verify_artifact(part, artifact, should_cancel=should_cancel)
         except ReleaseContractError as exc:
             rejected = part.with_suffix(part.suffix + ".rejected")
             rejected.unlink(missing_ok=True)
             part.replace(rejected)
             raise UpdateServiceError(f"Downloaded package was quarantined because verification failed: {exc}") from exc
+        if should_cancel and should_cancel():
+            raise InterruptedError("The update download was cancelled safely.")
         complete = downloads / artifact.name
-        complete.unlink(missing_ok=True)
         part.replace(complete)
         return complete
+
+    def fetch_metadata(self, url: str, *, limit: int = MAX_METADATA_BYTES) -> bytes:
+        """Transport only; caller owns origin, trust and selection admission."""
+        if type(limit) is not int or not 0 < limit <= 1024 * 1024:
+            raise UpdateServiceError("Metadata limit must be bounded and positive.")
+        return self._request(url, limit=limit)
+
+    def download_artifact(self, source, artifact, *, cache_directory,
+                          progress=None, should_cancel=None) -> Path:
+        """Transport only into an explicit caller-owned cache, never queue/apply."""
+        return self._download(source, artifact, progress, should_cancel,
+                              downloads_root=cache_directory)
 
     @staticmethod
     def _validate_zip(archive: zipfile.ZipFile) -> None:

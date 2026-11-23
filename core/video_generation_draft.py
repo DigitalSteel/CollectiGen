@@ -81,6 +81,16 @@ class VideoAuthoringDraft:
                    if baseline is not None else None)
 
 
+def scoped_video_draft_path(directory: Path, path: str | Path) -> Path:
+    """Accept only an explicit direct child of the admitted draft directory."""
+    directory = Path(directory)
+    target = Path(path).absolute()
+    if not directory.is_absolute() or target.parent != directory or ":" in target.name or target.suffix.casefold() != ".json":
+        raise ValueError("Choose a .json draft in this workspace's video draft folder.")
+    _assert_unredirected(target)
+    return target
+
+
 def save_video_draft(path: str | Path, request: VideoGenerationRequest | VideoAuthoringDraft) -> Path:
     """Create a complete new draft, refusing a raced destination or redirect."""
     if not isinstance(request, (VideoGenerationRequest, VideoAuthoringDraft)):

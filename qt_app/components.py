@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from shiboken6 import isValid
 
-from core import estimate_ai_duration
+import core
 from PySide6.QtCore import QAbstractTableModel,QEvent,QModelIndex,QObject,QRect,QSize,QTimer,Qt,Signal
 from PySide6.QtGui import QBrush,QColor,QKeySequence,QPainter,QPalette,QShortcut,QTextCursor
 from PySide6.QtWidgets import (
@@ -548,7 +548,7 @@ def _duration_text(seconds: float) -> str:
 
 
 def ai_estimate_text(settings,count: int,model_ids) -> str:
-    estimate=estimate_ai_duration(settings,count,model_ids)
+    estimate=core.estimate_ai_duration(settings,count,model_ids)
     if not estimate.benchmarked_models:
         reason="Existing benchmark results are stale. " if estimate.stale_models else ""
         return reason+"Time estimate unavailable. Run the hardware benchmark in Setup to measure this configuration."
@@ -563,7 +563,7 @@ def ai_estimate_text(settings,count: int,model_ids) -> str:
 
 
 def ai_estimate_short_text(settings,count: int,model_ids) -> str:
-    estimate=estimate_ai_duration(settings,count,model_ids)
+    estimate=core.estimate_ai_duration(settings,count,model_ids)
     if not estimate.benchmarked_models:
         return "AI estimate unavailable • Benchmark again in Setup" if estimate.stale_models else "AI estimate unavailable • Benchmark in Setup"
     text="AI estimate: "+_duration_text(estimate.warm_seconds).removeprefix("about ")

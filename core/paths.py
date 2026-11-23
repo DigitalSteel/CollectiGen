@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 
-APP_ROOT = Path(__file__).resolve().parents[1]
+PROGRAM_ROOT = Path(__file__).resolve().parents[1]
+# A component launcher binds its profile before importing this module.
+# The standalone public Organizer export has no component launcher.
+_profile = sys.modules.get("core.application_profile")
+APP_ROOT = (_profile.selected_profile_root() if _profile is not None else None) or PROGRAM_ROOT
 DATA_DIR = APP_ROOT / "data"
 DEFAULTS_DIR = DATA_DIR / "defaults"
 

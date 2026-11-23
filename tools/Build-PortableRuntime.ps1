@@ -2,6 +2,8 @@
 param(
     [string]$Destination = "",
     [string]$RuntimeRoot = "",
+    [ValidateSet("collectigen-core","organizer-image")]
+    [string]$CapabilityProfile = "collectigen-core",
     [switch]$SystemVCRuntime,
     [switch]$Force
 )
@@ -10,6 +12,9 @@ $ErrorActionPreference = "Stop"
 $RepositoryRoot = Split-Path -Parent $PSScriptRoot
 $PinsPath = Join-Path $PSScriptRoot "runtime-pins.json"
 $RuntimeLockPath = Join-Path $RepositoryRoot "requirements-runtime.lock"
+if ($CapabilityProfile -eq "organizer-image") {
+    $RuntimeLockPath = Join-Path $RepositoryRoot "requirements-organizer-image-runtime.lock"
+}
 $Pins = Get-Content -LiteralPath $PinsPath -Raw | ConvertFrom-Json
 if ($Pins.schema_version -ne 2) { throw "The runtime pin schema is unsupported." }
 $PythonVersion = [string]$Pins.python.version
@@ -20,6 +25,21 @@ $VersionText = Get-Content -LiteralPath (Join-Path $RepositoryRoot "version.py")
 $VersionMatch = [regex]::Match($VersionText, '(?m)^\s*VERSION\s*=\s*"([^"]+)"\s*$')
 if (-not $VersionMatch.Success) { throw "The CollectiGen application version could not be read from version.py." }
 $AppVersion = $VersionMatch.Groups[1].Value
+
+function Assert-PlainDirectoryPath([string]$Path) {
+    $Current = [System.IO.Path]::GetFullPath($Path)
+    while ($Current) {
+        if (Test-Path -LiteralPath $Current) {
+            $Item = Get-Item -LiteralPath $Current -Force
+            if (-not $Item.PSIsContainer -or ($Item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+                throw "Runtime directory must not contain a redirected or non-directory ancestor: $Current"
+            }
+        }
+        $Parent = Split-Path -Parent $Current
+        if ($Parent -eq $Current) { break }
+        $Current = $Parent
+    }
+}
 
 $AllowedRuntimeRoot = [System.IO.Path]::GetFullPath((Join-Path $RepositoryRoot "data\runtime"))
 if (-not $RuntimeRoot) { $RuntimeRoot = $AllowedRuntimeRoot }
@@ -37,6 +57,12 @@ if (-not $Destination.StartsWith($RuntimePrefix, [System.StringComparison]::Ordi
 $ExifToolDestination = Join-Path $RuntimeRoot "exiftool"
 $PythonBackup = $Destination + ".previous"
 $ExifToolBackup = $ExifToolDestination + ".previous"
+foreach ($OwnedDirectory in @($RuntimeRoot,$Destination,$ExifToolDestination,$PythonBackup,$ExifToolBackup)) {
+    Assert-PlainDirectoryPath $OwnedDirectory
+}
+if ($Destination -eq $ExifToolDestination -or $Destination.StartsWith($ExifToolDestination + '\',[System.StringComparison]::OrdinalIgnoreCase) -or $ExifToolDestination.StartsWith($Destination + '\',[System.StringComparison]::OrdinalIgnoreCase)) {
+    throw "Python and ExifTool runtime destinations must be disjoint."
+}
 if (-not (Test-Path -LiteralPath $Destination) -and (Test-Path -LiteralPath $PythonBackup)) {
     Move-Item -LiteralPath $PythonBackup -Destination $Destination
 }
@@ -51,6 +77,9 @@ $BuildRoot = Join-Path $RuntimeRoot (".build-" + [guid]::NewGuid().ToString("N")
 $StagePython = Join-Path $BuildRoot "python"
 $StageExifTool = Join-Path $BuildRoot "exiftool"
 $DownloadRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("collectigen-runtime-" + [guid]::NewGuid().ToString("N"))
+if ($CapabilityProfile -eq "organizer-image") {
+    $DownloadRoot = Join-Path $RuntimeRoot (".downloads-" + [guid]::NewGuid().ToString("N"))
+}
 $HadPython = Test-Path -LiteralPath $Destination
 $HadExifTool = Test-Path -LiteralPath $ExifToolDestination
 $SwappedPython = $false
@@ -119,8 +148,23 @@ try {
     if ($LASTEXITCODE -ne 0 -or $InstalledPipVersion -ne [string]$Pins.pip_wheel.version) {
         throw "pip validation failed. Expected $($Pins.pip_wheel.version) but received '$InstalledPipVersion'."
     }
-    & $Python -m pip install --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: --requirement $RuntimeLockPath
-    if ($LASTEXITCODE -ne 0) { throw "Required package installation failed with exit code $LASTEXITCODE." }
+    # Do not inherit user/global/site pip sources or installation options.
+    $SavedPipEnvironment = @{}
+    foreach ($Variable in @(Get-ChildItem Env: | Where-Object { $_.Name -like "PIP_*" })) {
+        $SavedPipEnvironment[$Variable.Name] = $Variable.Value
+        Remove-Item -LiteralPath ("Env:" + $Variable.Name)
+    }
+    $env:PIP_CONFIG_FILE = "nul"
+    try {
+        & $Python -I -m pip --isolated install --disable-pip-version-check --no-cache-dir --require-hashes --only-binary=:all: --no-deps --index-url https://pypi.org/simple --requirement $RuntimeLockPath
+        if ($LASTEXITCODE -ne 0) { throw "Required package installation failed with exit code $LASTEXITCODE." }
+    }
+    finally {
+        foreach ($Variable in @(Get-ChildItem Env: | Where-Object { $_.Name -like "PIP_*" })) {
+            Remove-Item -LiteralPath ("Env:" + $Variable.Name)
+        }
+        foreach ($Name in $SavedPipEnvironment.Keys) { Set-Item -LiteralPath ("Env:" + $Name) -Value $SavedPipEnvironment[$Name] }
+    }
     & $Python -m pip check
     if ($LASTEXITCODE -ne 0) { throw "The portable runtime contains incompatible packages." }
 
@@ -156,7 +200,14 @@ try {
         $RemovedMicrosoftRuntimeCopies = Remove-MicrosoftRuntimeCopies $StagePython
     }
 
-    $ResolvedVersions = (& $Python -c "import json, PIL, PySide6, av, pip; print(json.dumps({'PySide6': PySide6.__version__, 'Pillow': PIL.__version__, 'PyAV': av.__version__, 'pip': pip.__version__}))") | ConvertFrom-Json
+    $VersionProbe = "import json, PIL, PySide6, pip; print(json.dumps({'PySide6': PySide6.__version__, 'Pillow': PIL.__version__, 'pip': pip.__version__}))"
+    if ($CapabilityProfile -eq "collectigen-core") {
+        $VersionProbe = "import json, PIL, PySide6, av, pip; print(json.dumps({'PySide6': PySide6.__version__, 'Pillow': PIL.__version__, 'PyAV': av.__version__, 'pip': pip.__version__}))"
+    }
+    $ResolvedVersions = (& $Python -c $VersionProbe) | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "The selected runtime profile packages could not load." }
+    $CorePackages = [ordered]@{ PySide6=$ResolvedVersions.PySide6; Pillow=$ResolvedVersions.Pillow }
+    if ($CapabilityProfile -eq "collectigen-core") { $CorePackages.PyAV=$ResolvedVersions.PyAV }
     $ResolvedPackagesJson = (& $Python -m pip list --disable-pip-version-check --format=json | Out-String)
     $ResolvedPackages = @()
     foreach ($Package in (ConvertFrom-Json -InputObject $ResolvedPackagesJson)) {
@@ -170,7 +221,9 @@ try {
     Add-CriticalFile $Critical $BuildRoot (Join-Path $StagePython "Lib\site-packages\PySide6\QtGui.pyd")
     Add-CriticalFile $Critical $BuildRoot (Join-Path $StagePython "Lib\site-packages\PySide6\QtWidgets.pyd")
     Add-CriticalFile $Critical $BuildRoot ((Get-ChildItem -LiteralPath (Join-Path $StagePython "Lib\site-packages\PIL") -Filter "_imaging*.pyd" | Select-Object -First 1).FullName)
-    foreach ($VideoPackage in @("av", "av.libs")) {
+    $VideoPackages = @()
+    if ($CapabilityProfile -eq "collectigen-core") { $VideoPackages = @("av", "av.libs") }
+    foreach ($VideoPackage in $VideoPackages) {
         $VideoRoot = Join-Path $StagePython "Lib\site-packages\$VideoPackage"
         foreach ($VideoBinary in (Get-ChildItem -LiteralPath $VideoRoot -Recurse -File | Where-Object { $_.Extension -in @(".dll", ".pyd") })) {
             Add-CriticalFile $Critical $BuildRoot $VideoBinary.FullName
@@ -183,13 +236,13 @@ try {
 
     $Manifest = [ordered]@{
         schema_version = 2
-        profile = "collectigen-core"
+        profile = $CapabilityProfile
         application_version = $AppVersion
         runtime_pins_sha256 = (Get-FileHash -LiteralPath $PinsPath -Algorithm SHA256).Hash.ToLowerInvariant()
         runtime_lock_sha256 = (Get-FileHash -LiteralPath $RuntimeLockPath -Algorithm SHA256).Hash.ToLowerInvariant()
         python_version = $PythonVersion
         pip_version = $ResolvedVersions.pip
-        core_packages = [ordered]@{ PySide6=$ResolvedVersions.PySide6; Pillow=$ResolvedVersions.Pillow; PyAV=$ResolvedVersions.PyAV }
+        core_packages = $CorePackages
         resolved_packages = $ResolvedPackages
         architecture = [string]$Pins.python.architecture
         python_source = [string]$Pins.python.url
@@ -220,9 +273,15 @@ try {
 
     & $Python -c "import PIL, PySide6, sys; print(f'Portable runtime ready: Python {sys.version.split()[0]}, PySide6 {PySide6.__version__}, Pillow {PIL.__version__}')"
     if ($LASTEXITCODE -ne 0) { throw "The portable runtime validation failed." }
+    $ManifestValidator = "import sys; sys.path.insert(0, sys.argv.pop(1)); from runtime_contract import load_expected_runtime_contract, validate_runtime; contract=load_expected_runtime_contract(sys.argv[4],sys.argv[5],capability_profile=sys.argv[6]); result=validate_runtime(sys.argv[1],application_version=sys.argv[3],runtime_root=sys.argv[2],expected_contract=contract,capability_profile=sys.argv[6]); print('\n'.join(result.issues)); sys.exit(0 if result.ready else 1)"
+    & $Python -I -B -c $ManifestValidator $RepositoryRoot (Join-Path $StagePython "collectigen-runtime.json") $BuildRoot $AppVersion $PinsPath $RuntimeLockPath $CapabilityProfile
+    if ($LASTEXITCODE -ne 0) { throw "The portable runtime manifest read-back failed." }
 
+    foreach ($OwnedDirectory in @($RuntimeRoot,$Destination,$ExifToolDestination,$PythonBackup,$ExifToolBackup,$StagePython,$StageExifTool)) {
+        Assert-PlainDirectoryPath $OwnedDirectory
+    }
     foreach ($Backup in @($PythonBackup,$ExifToolBackup)) {
-        if (Test-Path -LiteralPath $Backup) { Remove-Item -LiteralPath $Backup -Recurse -Force }
+        if (Test-Path -LiteralPath $Backup) { Assert-PlainDirectoryPath $Backup; Remove-Item -LiteralPath $Backup -Recurse -Force }
     }
     if ($HadPython) { Move-Item -LiteralPath $Destination -Destination $PythonBackup; $SwappedPython=$true }
     if ($HadExifTool) { Move-Item -LiteralPath $ExifToolDestination -Destination $ExifToolBackup; $SwappedExifTool=$true }
@@ -231,16 +290,18 @@ try {
     Move-Item -LiteralPath $StageExifTool -Destination $ExifToolDestination
     $InstalledExifTool=$true
     foreach ($Backup in @($PythonBackup,$ExifToolBackup)) {
-        if (Test-Path -LiteralPath $Backup) { Remove-Item -LiteralPath $Backup -Recurse -Force -ErrorAction SilentlyContinue }
+        if (Test-Path -LiteralPath $Backup) { Assert-PlainDirectoryPath $Backup; Remove-Item -LiteralPath $Backup -Recurse -Force -ErrorAction SilentlyContinue }
     }
     Write-Host "Portable CollectiGen runtime created at $Destination"
     Write-Host "Run tools\Check-CoreDependencyUpdates.ps1 before publishing a release."
 }
 catch {
     if ($InstalledPython -and (Test-Path -LiteralPath $Destination)) {
+        Assert-PlainDirectoryPath $Destination
         Remove-Item -LiteralPath $Destination -Recurse -Force
     }
     if ($InstalledExifTool -and (Test-Path -LiteralPath $ExifToolDestination)) {
+        Assert-PlainDirectoryPath $ExifToolDestination
         Remove-Item -LiteralPath $ExifToolDestination -Recurse -Force
     }
     if ($SwappedPython -and (Test-Path -LiteralPath $PythonBackup)) {
@@ -253,6 +314,6 @@ catch {
 }
 finally {
     foreach ($Folder in @($BuildRoot,$DownloadRoot)) {
-        if (Test-Path -LiteralPath $Folder) { Remove-Item -LiteralPath $Folder -Recurse -Force }
+        if (Test-Path -LiteralPath $Folder) { Assert-PlainDirectoryPath $Folder; Remove-Item -LiteralPath $Folder -Recurse -Force }
     }
 }

@@ -6,6 +6,7 @@ from copy import copy, deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
+from itertools import islice
 import io
 from itertools import islice
 import json
@@ -33,6 +34,7 @@ from .training_source_io import _assert_unredirected, _identity, read_stable_tra
 
 ADAPTER_ID = "collectigen.swarmui.t2i.v1"
 _LOCK = threading.RLock()
+_MAX_RECEIPT_BYTES = 8 * 1024 * 1024
 _REQUIRED_SWARM_PARAMETERS = frozenset({
     "prompt", "negativeprompt", "model", "width", "height", "seed", "steps",
     "cfgscale", "sampler", "scheduler", "donotsave", "exactbackendid", "automaticvae",
@@ -794,6 +796,9 @@ class GenerationExecutionService:
         if target.exists():
             previous, _ = read_stable_training_source(target, max_bytes=_MAX_RECEIPT_BYTES)
             atomic_verified_bytes(target.with_suffix(".previous.json"), previous)
+            current, _ = read_stable_training_source(target, max_bytes=_MAX_RECEIPT_BYTES)
+            if current != previous:
+                raise ValueError("The retained generation receipt changed before saving.")
         write_verified_json(target, receipt, label="Generation job receipt")
 
     def history(self, *, should_cancel=None):
@@ -1440,6 +1445,15 @@ class GenerationExecutionService:
         receipt = self.review_verified_result(job_id, expected_receipt_digest)
         return GenerationIngestHandoff(self.root, job_id, expected_receipt_digest,
                                        Path(receipt["outputs"][0]["path"]).absolute())
+
+    def review_verified_candidate_result(self, job_id, expected_plan_digest):
+        """Verify a saved candidate's receipt and output without recovering the job."""
+        with _LOCK:
+            receipt = self._read(job_id)
+            if receipt.get("prepared", {}).get("plan", {}).get("digest") != expected_plan_digest:
+                raise ValueError("The saved candidate does not match its generation receipt.")
+            self._check_outputs(receipt)
+            return receipt
 
     def _check_outputs(self, receipt, *, max_verification_bytes=None, should_cancel=None):
         if receipt.get("state") != "verified" or len(receipt.get("outputs", [])) != 1:

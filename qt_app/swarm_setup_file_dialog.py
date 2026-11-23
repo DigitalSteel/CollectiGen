@@ -303,6 +303,7 @@ class SwarmSetupFileDialog(ManualGenerationSetupDialog):
         self.file_status.setText("Reading the selected local file…")
         self.choose_file_button.setEnabled(False)
         self.refresh_file_button.setEnabled(False)
+        self.stop_file_button.setEnabled(True)
         self.stop_file_button.show()
         self.use_preset_button.setEnabled(False)
         self.add_block_button.setEnabled(False)
@@ -332,15 +333,14 @@ class SwarmSetupFileDialog(ManualGenerationSetupDialog):
     def _read_complete(self, task, review):
         if self._source_task is not task:
             return
+        if self._closing:
+            self._read_failed(task, "Reading stopped.")
+            return
         self._source_task = None
         self._source_timer.stop()
         self.source_activity.set_active(False)
         self.source_activity.hide()
         self._source_elapsed.invalidate()
-        if self._closing:
-            self.setEnabled(True)
-            self.done(self._close_result)
-            return
         self._source_review = review
         self.source_resource_group.hide()
         self.no_resource_refs.show()
@@ -390,8 +390,7 @@ class SwarmSetupFileDialog(ManualGenerationSetupDialog):
         self.source_activity.hide()
         self._source_elapsed.invalidate()
         if self._closing:
-            self.setEnabled(True)
-            self.done(self._close_result)
+            super().reject()
             return
         self.file_status.setText(
             f"No new source review was completed: {error} Authored setup text remains."
@@ -412,14 +411,11 @@ class SwarmSetupFileDialog(ManualGenerationSetupDialog):
         self.source_activity.set_active(True, text)
 
     def stop_reading(self):
-        # Keep the observer: task.cancel() detaches it and suppresses return.
-        if self._source_task is not None and self._source_task.job_id:
-            self._source_stopping = True
+        if self._source_task is not None and self._source_task.job_id and self.stop_file_button.isEnabled():
+            self.stop_file_button.setEnabled(False)
+            self.file_status.setText("Stopping the selected file read…")
+            # Keep the observer so the terminal callback restores the controls.
             self.jobs.cancel(self._source_task.job_id)
-            self._refresh_source_activity()
-
-    def has_active_background_work(self):
-        return self._source_task is not None or self.save_in_progress
 
     def _show_selected(self, _index):
         if self._source_review is None:
@@ -1085,36 +1081,16 @@ class SwarmSetupFileDialog(ManualGenerationSetupDialog):
                 self.save_button.setEnabled(False)
                 self.status.setText(f"{exc} Match the source LoRAs again or leave them unmatched.")
 
-    def _save_complete(self, task, path):
-        if self._task is not task:
-            return
-        self.name.setEnabled(False)
-        self.task_tabs.setEnabled(False)
-        super()._save_complete(task, path)
-
-    def done(self, result):
-        if self.save_in_progress or not self._settle_setup_reading():
-            return
+    def reject(self):
         if self._source_task is not None:
-            self._close_result = result
             self._closing = True
             self.stop_reading()
-            self._refresh_source_activity()
-            self.setEnabled(False)
             return
-        super().done(result)
-
-    def reject(self):
-        self.done(0)
-
-    def accept(self):
-        self.done(1)
+        super().reject()
 
     def closeEvent(self, event):
-        if self.save_in_progress or not self._settle_setup_reading():
-            event.ignore()
-        elif self._source_task is not None:
+        if self._source_task is not None:
             self.reject()
             event.ignore()
-        else:
-            super().closeEvent(event)
+            return
+        super().closeEvent(event)

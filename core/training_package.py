@@ -44,6 +44,7 @@ MANIFEST_NAME="collectigen-training-manifest.json"
 CONFIG_PATH="config/manual-training-package-v1.json"
 README_PATH="README.txt"
 PACKAGE_SCHEMA_VERSION=1
+BOUND_PACKAGE_SCHEMA_VERSION=2
 RECOVERY_SCHEMA_VERSION=1
 RECOVERY_ACTIVE_STATUSES={
     "prepared","staging","staged_complete","promoted","attention_required",
@@ -246,6 +247,10 @@ def _write_new_package_bytes(root: Path,relative: str,payload: bytes) -> Path:
     return target
 
 
+class TrainingPackageInspectionLimit(ValueError):
+    """A selected reference exceeds the bounded inspection policy."""
+
+
 @dataclass(frozen=True)
 class TrainingPackageVerificationLimits:
     """Opt-in limits for inspecting a user-selected reference, not publication."""
@@ -278,7 +283,7 @@ def _inspection_read(path, limit, cancel):
     if cancel(): raise InterruptedError("Training package verification was cancelled.")
     before = _inspection_signature(path)
     if before[2] > limit:
-        raise ValueError("Package inspection byte limit exceeded.")
+        raise TrainingPackageInspectionLimit("Package inspection byte limit exceeded.")
     raw = bytearray(); total = 0
     with path.open("rb") as stream:
         opened = os.fstat(stream.fileno())
@@ -294,7 +299,7 @@ def _inspection_read(path, limit, cancel):
             if not chunk: break
             total += len(chunk)
             if total > limit:
-                raise ValueError("Package inspection byte limit exceeded during reading.")
+                raise TrainingPackageInspectionLimit("Package inspection byte limit exceeded during reading.")
             raw.extend(chunk)
         if _identity(os.fstat(stream.fileno())) != before[:5]:
             raise ValueError("Package file changed during inspection.")
@@ -310,7 +315,7 @@ def _package_files(root: Path, *, limits=None, should_cancel=None) -> tuple[tupl
             raise InterruptedError("Training package verification was cancelled.")
         current=stack.pop()
         if limits and len(current.relative_to(root).parts) > limits.depth:
-            raise ValueError("Package inspection depth limit exceeded.")
+            raise TrainingPackageInspectionLimit("Package inspection depth limit exceeded.")
         if limits and _has_redirected_component(current):
             raise ValueError("Package directory changed or is redirected.")
         with os.scandir(current) as entries:
@@ -319,7 +324,7 @@ def _package_files(root: Path, *, limits=None, should_cancel=None) -> tuple[tupl
                     raise InterruptedError("Training package verification was cancelled.")
                 count += 1
                 if limits and count > limits.entries:
-                    raise ValueError("Package inspection entry limit exceeded.")
+                    raise TrainingPackageInspectionLimit("Package inspection entry limit exceeded.")
                 path=Path(entry.path)
                 relative=path.relative_to(root).as_posix()
                 if _is_redirected(path):
@@ -331,7 +336,7 @@ def _package_files(root: Path, *, limits=None, should_cancel=None) -> tuple[tupl
                         size=entry.stat(follow_symlinks=False).st_size
                         total += size
                         if size > max(limits.manifest_bytes, limits.artifact_bytes) or total > limits.total_bytes:
-                            raise ValueError("Package inspection inventory byte limit exceeded.")
+                            raise TrainingPackageInspectionLimit("Package inspection inventory byte limit exceeded.")
                     files.append(relative)
                 else:
                     redirects.append(relative)
@@ -405,6 +410,34 @@ class TrainingPackageItem:
 
 
 @dataclass(frozen=True)
+class TrainingCollectionBinding:
+    version_id: str
+    collection_id: str
+    collection_store_revision: str
+    candidate_plan_fingerprint: str
+    schema_version: int=1
+
+    def to_dict(self):
+        value={"schema_version":self.schema_version,"version_id":self.version_id,
+            "collection_id":self.collection_id,"collection_store_revision":self.collection_store_revision,
+            "candidate_plan_fingerprint":self.candidate_plan_fingerprint}
+        self.from_dict(value)
+        return value
+
+    @classmethod
+    def from_dict(cls,value):
+        value=_require_fields(value,{"schema_version","version_id","collection_id",
+            "collection_store_revision","candidate_plan_fingerprint"},"The Collection binding")
+        if (type(value["schema_version"]) is not int or value["schema_version"]!=1
+                or not isinstance(value["collection_id"],str)
+                or not re.fullmatch(r"concept\.[0-9a-f]{32}",value["collection_id"])
+                or any(not isinstance(value[key],str) or not _is_digest(value[key]) for key in (
+                    "version_id","collection_store_revision","candidate_plan_fingerprint"))):
+            raise ValueError("The Collection binding has invalid identity or revision evidence.")
+        return cls(**value)
+
+
+@dataclass(frozen=True)
 class TrainingPackagePlan:
     candidate_plan: TrainingCandidatePlan
     candidate_manifest: dict[str,object]
@@ -419,6 +452,8 @@ class TrainingPackagePlan:
     cancelled: bool=False
     destination_parent_state: dict[str,object]=field(default_factory=dict)
     forbidden_roots: tuple[Path,...]=()
+    collection_version: TrainingCollectionBinding|None=None
+    collection_guard: Callable|None=field(default=None,compare=False,repr=False)
 
     @property
     def ready(self) -> bool:
@@ -431,12 +466,13 @@ class TrainingPackagePlan:
     def to_preview_dict(self,*,item_limit: int|None=None) -> dict[str,object]:
         selected=self.items if item_limit is None else self.items[:item_limit]
         return {
-            "schema_version":PACKAGE_SCHEMA_VERSION,
+            "schema_version":BOUND_PACKAGE_SCHEMA_VERSION if self.collection_version else PACKAGE_SCHEMA_VERSION,
             "kind":"collectigen_training_package_preview",
             "destination_name":self.destination.name,
             "destination_disposition":self.destination_disposition,
             "intent_fingerprint":self.intent_fingerprint,
             "candidate_plan_fingerprint":self.candidate_manifest.get("plan_fingerprint"),
+            **({"collection_version":self.collection_version.to_dict()} if self.collection_version else {}),
             "training_configuration":self.candidate_plan.configuration.to_dict(),
             "items":[item.to_preview_dict() for item in selected],
             "preview_truncated":len(selected)!=len(self.items),
@@ -463,6 +499,7 @@ class TrainingPackageVerification:
     manifest: dict[str,object]=field(default_factory=dict)
     issues: tuple[str,...]=()
     inspection_sources: tuple=()
+    inspection_limited: bool=False
 
 
 @dataclass(frozen=True)
@@ -519,9 +556,11 @@ class TrainingPackageService:
     def _intent_payload(
         candidate_manifest: Mapping[str,object],configuration: TrainingConfiguration,
         items: Iterable[TrainingPackageItem],generated_files: Iterable[str],
+        collection_version: TrainingCollectionBinding|None=None,
     ) -> dict[str,object]:
         return {
-            "schema_version":PACKAGE_SCHEMA_VERSION,
+            "schema_version":BOUND_PACKAGE_SCHEMA_VERSION if collection_version else PACKAGE_SCHEMA_VERSION,
+            **({"collection_version":collection_version.to_dict()} if collection_version else {}),
             "adapter":configuration.to_dict()["adapter"],
             "candidate_plan_fingerprint":candidate_manifest.get("plan_fingerprint"),
             "training_configuration":configuration.to_dict(),
@@ -604,12 +643,21 @@ class TrainingPackageService:
         decision: ExternalWriteDecision|None=None,
         forbidden_roots: Iterable[str|Path]=(),progress: ProgressCallback|None=None,
         should_cancel: CancelCallback|None=None,
+        collection_version: TrainingCollectionBinding|None=None,collection_guard: Callable|None=None,
     ) -> TrainingPackagePlan:
         notify=progress or (lambda *_:None); cancel=should_cancel or (lambda:False)
         destination=Path(destination).expanduser().absolute()
         selected_decision=decision or ExternalWriteDecision.from_values(backup_enabled=False)
         candidate_manifest=candidate_plan.to_manifest_dict()
         issues=[]; items=[]; cancelled=False
+        if collection_version is not None:
+            collection_version.to_dict()
+            if (collection_version.candidate_plan_fingerprint!=candidate_manifest["plan_fingerprint"]
+                    or not callable(collection_guard)):
+                issues.append(TrainingPackageIssue("collection_binding_invalid","blocking",
+                    "The Collection version or current-state guard is unavailable.",
+                    "A bound export requires matching candidate evidence and a current Collection lease.",
+                    "Rebuild through the Collection version export preparation route."))
         try:
             if not self._candidate_plan_is_current(
                 candidate_plan,candidate_manifest,should_cancel=cancel,
@@ -729,7 +777,7 @@ class TrainingPackageService:
             ))
         generated=self._generated_files(items)
         intent_payload=self._intent_payload(
-            candidate_manifest,configuration,items,generated,
+            candidate_manifest,configuration,items,generated,collection_version,
         )
         intent=_stable_hash(intent_payload)
         disposition="create"
@@ -789,6 +837,7 @@ class TrainingPackageService:
             candidate_plan,candidate_manifest,destination,disposition,
             tuple(items),generated,intent,estimate,tuple(issues),selected_decision,
             cancelled,parent_state,tuple(guarded_roots),
+            collection_version,collection_guard,
         )
 
     @staticmethod
@@ -915,12 +964,14 @@ class TrainingPackageService:
     ) -> dict[str,object]:
         roles={role:sum(item.role==role for item in plan.items) for role in ("training","validation","holdout")}
         payload={
-            "schema_version":PACKAGE_SCHEMA_VERSION,
+            "schema_version":BOUND_PACKAGE_SCHEMA_VERSION if plan.collection_version else PACKAGE_SCHEMA_VERSION,
+            **({"collection_version":plan.collection_version.to_dict()} if plan.collection_version else {}),
             "kind":"collectigen_training_package",
             "intent_fingerprint":plan.intent_fingerprint,
             "package_plan":self._intent_payload(
                 plan.candidate_manifest,plan.candidate_plan.configuration,
                 plan.items,plan.generated_files,
+                plan.collection_version,
             ),
             "adapter":plan.candidate_plan.configuration.to_dict()["adapter"],
             "candidate_plan":plan.candidate_manifest,
@@ -1021,6 +1072,28 @@ class TrainingPackageService:
 
     def apply(
         self,plan: TrainingPackagePlan,execution: ExternalWriteExecution,* ,
+        progress: ProgressCallback|None=None,should_cancel: CancelCallback|None=None,
+    ) -> TrainingPackageResult:
+        if plan.collection_version is None:
+            return self._apply_admitted(plan,execution,progress=progress,should_cancel=should_cancel)
+        try:
+            if (not callable(plan.collection_guard)
+                    or plan.collection_version.candidate_plan_fingerprint!=plan.candidate_manifest.get("plan_fingerprint")
+                    or plan.intent_fingerprint!=_stable_hash(self._intent_payload(
+                        plan.candidate_manifest,plan.candidate_plan.configuration,plan.items,
+                        plan.generated_files,plan.collection_version))):
+                raise ValueError("The Collection binding or exact package intent changed after preview.")
+            if should_cancel and should_cancel():
+                return TrainingPackageResult("cancelled",plan.destination)
+            with plan.collection_guard():
+                return self._apply_admitted(plan,execution,progress=progress,should_cancel=should_cancel)
+        except InterruptedError:
+            return TrainingPackageResult("cancelled",plan.destination)
+        except Exception as exc:
+            return TrainingPackageResult("failed",plan.destination,issues=(str(exc),))
+
+    def _apply_admitted(
+        self,plan: TrainingPackagePlan,execution: ExternalWriteExecution,*,
         progress: ProgressCallback|None=None,should_cancel: CancelCallback|None=None,
     ) -> TrainingPackageResult:
         notify=progress or (lambda *_:None); cancel=should_cancel or (lambda:False)
@@ -1277,6 +1350,7 @@ class TrainingPackageService:
             root=Path(destination).expanduser().absolute()
             return TrainingPackageVerification(
                 root,False,issues=(f"The package failed closed during verification: {exc}",),
+                inspection_limited=isinstance(exc,TrainingPackageInspectionLimit),
             )
 
     def _verify_package(
@@ -1309,8 +1383,10 @@ class TrainingPackageService:
         checkpoint()
         manifest=json.loads(manifest_bytes.decode("utf-8"))
         checkpoint()
-        _require_fields(manifest,MANIFEST_FIELDS,"The package manifest")
-        if manifest.get("schema_version")!=PACKAGE_SCHEMA_VERSION or manifest.get(
+        schema=manifest.get("schema_version")
+        bound=schema==BOUND_PACKAGE_SCHEMA_VERSION
+        _require_fields(manifest,MANIFEST_FIELDS|({"collection_version"} if bound else set()),"The package manifest")
+        if type(schema) is not int or schema not in {PACKAGE_SCHEMA_VERSION,BOUND_PACKAGE_SCHEMA_VERSION} or manifest.get(
             "kind"
         )!="collectigen_training_package":
             raise ValueError("The package manifest kind or schema version is unsupported.")
@@ -1336,20 +1412,24 @@ class TrainingPackageService:
             raw_candidates=manifest.get("candidate_plan",{}).get("candidates",[])
             raw_artifacts=manifest.get("artifacts",[])
             if len(raw_candidates)>limits.candidates or len(raw_artifacts)>limits.artifacts:
-                raise ValueError("Package inspection candidate or artifact limit exceeded.")
+                raise TrainingPackageInspectionLimit("Package inspection candidate or artifact limit exceeded.")
         candidate_manifest=validate_training_plan_manifest(
             manifest.get("candidate_plan"),should_cancel=cancel,
         )
         checkpoint()
-        if int(candidate_manifest.get("schema_version") or 0) not in {4,5,6} or set(
-            candidate_manifest
-        )!={
+        candidate_fields={
             "schema_version","kind","goal","selection_scope","profile",
             "profile_provenance","counts","candidates","issues",
             "dataset_analysis","permission_review","training_configuration",
             "training_configuration_issues","package_ready","limitations",
             "cancelled","plan_fingerprint",
-        }:
+        }
+        if "assessment_context_fingerprint" in candidate_manifest:
+            if not _is_digest(candidate_manifest["assessment_context_fingerprint"]):
+                raise ValueError("The embedded candidate plan has an invalid assessment context.")
+            candidate_fields.add("assessment_context_fingerprint")
+        if (int(candidate_manifest.get("schema_version") or 0) not in {4,5,6}
+                or set(candidate_manifest)!=candidate_fields):
             raise ValueError("The embedded candidate plan has unsupported fields or version.")
         configuration=TrainingConfiguration.from_dict(
             manifest.get("training_configuration")
@@ -1358,13 +1438,13 @@ class TrainingPackageService:
         if configuration_payload!=manifest.get("training_configuration"):
             raise ValueError("The training configuration is not canonical.")
         package_plan=_require_fields(
-            manifest.get("package_plan"),PACKAGE_PLAN_FIELDS,
+            manifest.get("package_plan"),PACKAGE_PLAN_FIELDS|({"collection_version"} if bound else set()),
             "The exact package plan",
         )
         if intent!=_stable_hash(package_plan):
             raise ValueError("The package intent fingerprint does not match its plan.")
         if (
-            package_plan.get("schema_version")!=PACKAGE_SCHEMA_VERSION
+            package_plan.get("schema_version")!=schema
             or package_plan.get("candidate_plan_fingerprint")
                 !=candidate_manifest.get("plan_fingerprint")
             or package_plan.get("training_configuration")!=configuration_payload
@@ -1372,6 +1452,11 @@ class TrainingPackageService:
             or manifest.get("adapter")!=configuration_payload["adapter"]
         ):
             raise ValueError("The package plan, candidate plan, settings, or adapter differ.")
+        if bound:
+            binding=TrainingCollectionBinding.from_dict(manifest.get("collection_version"))
+            if (binding.to_dict()!=package_plan.get("collection_version")
+                    or binding.candidate_plan_fingerprint!=candidate_manifest.get("plan_fingerprint")):
+                raise ValueError("The Collection binding differs from the exact package intent.")
 
         source_counts=_require_fields(
             candidate_manifest.get("counts"),{
@@ -1542,7 +1627,7 @@ class TrainingPackageService:
             if limits:
                 remaining=limits.total_bytes-inspected_bytes
                 if remaining < 0:
-                    raise ValueError("Package inspection total byte limit exceeded.")
+                    raise TrainingPackageInspectionLimit("Package inspection total byte limit exceeded.")
                 inspected_content,signature=_inspection_read(target,min(limits.artifact_bytes,remaining),cancel)
                 inspected_bytes += len(inspected_content)
                 fingerprint={"size":len(inspected_content),"sha256":hashlib.sha256(inspected_content).hexdigest()}
@@ -1578,7 +1663,7 @@ class TrainingPackageService:
                     raise ValueError(f"Image {relative} differs from its declared transform.")
                 with Image.open(io.BytesIO(inspected_content) if limits else target) as opened:
                     if limits and opened.width * opened.height > limits.image_pixels:
-                        raise ValueError("Package inspection image pixel limit exceeded.")
+                        raise TrainingPackageInspectionLimit("Package inspection image pixel limit exceeded.")
                     opened.load()
                     decoded=(
                         list(opened.size),opened.mode,str(opened.format or "").upper(),
@@ -1692,7 +1777,7 @@ class TrainingPackageService:
         ):
             raise ValueError("The package lineage, exclusions, output, or limitations are inconsistent.")
 
-        files,redirects=_package_files(root,limits=limits,should_cancel=cancel if limits else None)
+        files,redirects=_package_files(root,limits=limits,should_cancel=cancel)
         if redirects:
             raise ValueError("The package contains redirected or unsupported entries: "+", ".join(redirects))
         expected_files=set(expected_generated)
@@ -1744,6 +1829,7 @@ class TrainingPackageService:
             if first_manifest.get("training_configuration")!=second_manifest.get("training_configuration"):
                 differences.append("The target or adapter-neutral training settings differ.")
             for key,label in (
+                ("collection_version","The exact Collection version binding differs."),
                 ("adapter","The package adapter identity or compatibility declaration differs."),
                 ("expected_output","The expected output declaration differs."),
                 ("lineage","The base-model, plan, profile, or output-lineage declaration differs."),
@@ -1819,7 +1905,7 @@ class TrainingPackageService:
 
     @staticmethod
     def _read_recovery_receipt(
-        receipt: Path,
+        receipt: Path,*,should_cancel: CancelCallback|None=None,
     ) -> tuple[dict[str,object],Path,Path]:
         parent=receipt.parent
         if (
@@ -1827,7 +1913,8 @@ class TrainingPackageService:
             or _has_redirected_component(parent)
         ):
             raise ValueError("The recovery receipt is unavailable or redirected.")
-        payload=json.loads(receipt.read_text(encoding="utf-8"))
+        raw,_=_inspection_read(receipt,64*1024,should_cancel or (lambda:False))
+        payload=json.loads(raw.decode("utf-8"))
         _require_fields(payload,RECOVERY_FIELDS,"The recovery receipt")
         operation_id=str(payload.get("operation_id") or "")
         status=str(payload.get("status") or "")
@@ -1919,8 +2006,9 @@ class TrainingPackageService:
         if cancel():
             raise InterruptedError("Training package recovery preview was cancelled.")
         receipt=Path(receipt_path).expanduser().absolute()
+        limits=TrainingPackageVerificationLimits()
         try:
-            payload,destination,stage=self._read_recovery_receipt(receipt)
+            payload,destination,stage=self._read_recovery_receipt(receipt,should_cancel=cancel)
             if cancel():
                 raise InterruptedError("Training package recovery preview was cancelled.")
             if _directory_state(receipt.parent)!=payload["destination_parent_state"]:
@@ -1937,11 +2025,12 @@ class TrainingPackageService:
                     raise ValueError("The promoted manifest is redirected.")
                 verification=self.verify(
                     destination,expected_intent=str(payload["intent_fingerprint"]),
-                    should_cancel=cancel,
+                    should_cancel=cancel,limits=limits,
                 )
                 if not verification.valid:
                     raise ValueError("The promoted package does not verify: "+" ".join(verification.issues))
-                manifest_sha=hashlib.sha256((destination/MANIFEST_NAME).read_bytes()).hexdigest()
+                manifest_bytes,_=_inspection_read(destination/MANIFEST_NAME,limits.manifest_bytes,cancel)
+                manifest_sha=hashlib.sha256(manifest_bytes).hexdigest()
                 if manifest_sha!=payload["manifest_sha256"]:
                     raise ValueError("The promoted manifest differs from the recovery receipt.")
                 consequence="Recovery can reconcile the verified published package and finalize its receipt."
@@ -1954,11 +2043,12 @@ class TrainingPackageService:
                     raise ValueError("The staged manifest is redirected.")
                 verification=self.verify(
                     stage,expected_intent=str(payload["intent_fingerprint"]),
-                    should_cancel=cancel,
+                    should_cancel=cancel,limits=limits,
                 )
                 if not verification.valid:
                     raise ValueError("The staged package does not verify: "+" ".join(verification.issues))
-                manifest_sha=hashlib.sha256((stage/MANIFEST_NAME).read_bytes()).hexdigest()
+                manifest_bytes,_=_inspection_read(stage/MANIFEST_NAME,limits.manifest_bytes,cancel)
+                manifest_sha=hashlib.sha256(manifest_bytes).hexdigest()
                 if manifest_sha!=payload["manifest_sha256"]:
                     raise ValueError("The staged manifest differs from the recovery receipt.")
                 consequence=(
@@ -2014,12 +2104,52 @@ class TrainingPackageService:
         candidate_plan: TrainingCandidatePlan|None=None,
         forbidden_roots: Iterable[str|Path]=(),
         expected_phase: str|None=None,
+        expected_intent: str="",
+        collection_version: TrainingCollectionBinding|None=None,
+        collection_guard: Callable|None=None,
+    ) -> TrainingPackageResult:
+        options=dict(candidate_plan=candidate_plan,forbidden_roots=forbidden_roots,
+            expected_phase=expected_phase,expected_intent=expected_intent)
+        if collection_version is None:
+            return self._recover_admitted(receipt_path,**options)
+        receipt=Path(receipt_path).expanduser().absolute()
+        try:
+            collection_version.to_dict()
+            if not callable(collection_guard):
+                raise ValueError("Bound package recovery requires a current Collection guard.")
+            with collection_guard():
+                return self._recover_admitted(receipt,admitted_collection_version=collection_version,**options)
+        except Exception as exc:
+            return TrainingPackageResult("recovery_required",receipt.parent,recovery_receipt=receipt,
+                issues=(str(exc),))
+
+    @staticmethod
+    def _recovery_collection_issue(verification,admitted_collection_version):
+        manifest=verification.manifest
+        if manifest.get("schema_version")==BOUND_PACKAGE_SCHEMA_VERSION:
+            if (admitted_collection_version is None
+                    or admitted_collection_version.to_dict()!=manifest.get("collection_version")):
+                return "Bound package recovery requires the matching Collection binding and current guard."
+        elif admitted_collection_version is not None:
+            return "The reviewed Collection binding does not match this unbound package."
+        return ""
+
+    def _recover_admitted(
+        self,receipt_path: str|Path,*,
+        candidate_plan: TrainingCandidatePlan|None=None,
+        forbidden_roots: Iterable[str|Path]=(),
+        expected_phase: str|None=None,
+        expected_intent: str="",
+        admitted_collection_version: TrainingCollectionBinding|None=None,
     ) -> TrainingPackageResult:
         receipt=Path(receipt_path).expanduser().absolute(); parent=receipt.parent
         try:
             payload,destination,stage=self._read_recovery_receipt(receipt)
         except (OSError,UnicodeError,json.JSONDecodeError,ValueError) as exc:
             return TrainingPackageResult("failed",parent,issues=(f"The recovery receipt is invalid: {exc}",))
+        if expected_intent and payload["intent_fingerprint"]!=expected_intent:
+            return TrainingPackageResult("failed",destination,recovery_receipt=receipt,
+                issues=("The recovery receipt belongs to a different frozen package intent.",))
         if expected_phase is not None and payload["status"]!=expected_phase:
             return TrainingPackageResult(
                 "recovery_required",destination,recovery_receipt=receipt,
@@ -2074,6 +2204,10 @@ class TrainingPackageService:
                         ("The published manifest does not match the recovery receipt.",)
                     ),
                 )
+            collection_issue=self._recovery_collection_issue(verification,admitted_collection_version)
+            if collection_issue:
+                return TrainingPackageResult("recovery_required",destination,recovery_receipt=receipt,
+                    verification=verification,issues=(collection_issue,))
             payload["status"]="complete"; payload["result"]=verification.package_fingerprint
             try:
                 write_verified_json(receipt,payload,label="Training package recovery receipt")
@@ -2127,6 +2261,10 @@ class TrainingPackageService:
         verification=self.verify(stage,expected_intent=expected_intent)
         if not verification.valid:
             return TrainingPackageResult("recovery_required",destination,recovery_receipt=receipt,verification=verification,issues=verification.issues)
+        collection_issue=self._recovery_collection_issue(verification,admitted_collection_version)
+        if collection_issue:
+            return TrainingPackageResult("recovery_required",destination,recovery_receipt=receipt,
+                verification=verification,issues=(collection_issue,),recovery_phase="staged_complete")
         try:
             manifest_sha=hashlib.sha256((stage/MANIFEST_NAME).read_bytes()).hexdigest()
         except OSError as exc:

@@ -7,7 +7,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView, QDialog, QDialogButtonBox, QHeaderView, QHBoxLayout, QLabel,
-    QProgressBar, QPushButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
+    QProgressBar, QPushButton, QToolButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
 )
 
 from core.training_run_index import (
@@ -38,10 +38,11 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
     retryRetainedRequested = Signal()
     feedback_workflow = "Local training history"
 
-    def __init__(self, index, jobs, parent=None, *, read_only=False):
+    def __init__(self, index, jobs, parent=None, *, read_only=False, preparations=False):
         super().__init__(parent)
         self.index, self.jobs = index, jobs
         self._read_only = read_only
+        self._preparations = preparations
         self._task = None
         self._closing = False
         self._cancel_requested = False
@@ -70,19 +71,28 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         self._retained_retry_available = False
 
         self.setModal(False)
-        self.setWindowTitle("Local Training History")
+        self.setWindowTitle("Saved Preparations" if preparations else "Local Training History")
         self.resize(940, 700)
         layout = QVBoxLayout(self)
         from .components import ContextHelpButton
         from .help_content import section_help
         heading = QHBoxLayout()
-        heading.addWidget(self._label("Find a saved Training review", "sectionTitle"), 1)
-        self.help_button = ContextHelpButton('Saved Training history', section_help('training-saved-history'),
+        heading.addWidget(self._label("Reopen a prepared SDXL dataset" if preparations else
+            "Find a saved Training review", "sectionTitle"), 1)
+        help_text = section_help('training-saved-history')
+        if preparations:
+            help_text = ("## Saved SDXL preparations\n\nChoose Refresh, select a preparation, then Review Selected Preparation. "
+                "This checks its saved receipt; it does not recheck live inputs or start training. "
+                "User-chosen names are preserved; the default preparation number is stable, and its full identifier stays in Details. "
+                "Forget removes only the list entry. Keep the original prepared workspace. "
+                "The general saved-history rules below also apply.\n\n") + help_text
+        self.help_button = ContextHelpButton('Saved SDXL preparations' if preparations else 'Saved Training history', help_text,
             self, learning_context='training-saved-history', focus_scope=self)
         heading.addWidget(self.help_button)
         layout.addLayout(heading)
         layout.addWidget(self._label(
-            "Find and open saved training reviews. This window cannot change the saved list."
+            "Select a prepared dataset, then review its saved receipt. Preparation does not start training."
+            if preparations else "Find and open saved training reviews. Opening a review does not start training."
             if self._read_only else
             "Find previous local training runs and setup checks. Open a run to review "
             "its result, check recovery, or choose an earlier checkpoint."))
@@ -101,7 +111,7 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         layout.addWidget(self.page_error)
 
         self.runs = QTreeWidget()
-        self.runs.setHeaderLabels(["Run", "Kind", "Phase", "Destination"])
+        self.runs.setHeaderLabels(["Preparation" if preparations else "Run", "Kind", "Status" if preparations else "Phase", "Destination"])
         self.runs.setRootIsDecorated(False)
         self.runs.setSelectionMode(QAbstractItemView.SingleSelection)
         self.runs.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -111,6 +121,12 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         header.setSectionResizeMode(1, QHeaderView.ResizeToContents)
         header.setSectionResizeMode(2, QHeaderView.ResizeToContents)
         header.setSectionResizeMode(3, QHeaderView.Stretch)
+        if preparations:
+            # The scoped index currently contains SDXL dataset preparations.
+            # Identity and exact location remain in Details, not repeated columns.
+            self.runs.setColumnHidden(1, True)
+            self.runs.setColumnHidden(3, True)
+            header.setSectionResizeMode(0, QHeaderView.Stretch)
         self.runs.itemSelectionChanged.connect(self._selection_changed)
         layout.addWidget(self.runs, 1)
         self.empty_state = EmptyStatePanel(
@@ -129,7 +145,18 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         pages.addStretch(1)
         layout.addLayout(pages)
 
-        self.detail = self._label("Select a saved run to see its details.")
+        self.selected_summary = self._label("")
+        self.selected_summary.setVisible(preparations)
+        layout.addWidget(self.selected_summary)
+        self.details_button = QToolButton()
+        self.details_button.setText("Preparation details")
+        self.details_button.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.details_button.setArrowType(Qt.RightArrow)
+        self.details_button.setCheckable(True)
+        self.details_button.setVisible(preparations)
+        self.details_button.toggled.connect(self._update_actions)
+        layout.addWidget(self.details_button, 0, Qt.AlignLeft)
+        self.detail = self._label("Select a saved preparation to see its details." if preparations else "Select a saved run to see its details.")
         self.detail.setTextInteractionFlags(Qt.TextSelectableByMouse)
         layout.addWidget(self.detail)
         self.forget_explanation = self._label(
@@ -162,7 +189,7 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         actions.addStretch(1)
         actions.addWidget(buttons)
         actions.addWidget(self.review_return_button)
-        self.open_button = QPushButton("Open Selected")
+        self.open_button = QPushButton("Review Selected Preparation" if preparations else "Open Selected")
         self.open_button.setProperty("primary", True)
         self.open_button.clicked.connect(self._open_selected)
         self.forget_button = QPushButton("Forget From This List")
@@ -492,10 +519,15 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         self._history_reload_needed = False
         self.runs.clear()
         for record in page.records:
-            name = record.annotation.name or Path(record.destination).name or record.run_id[:8]
+            name = record.annotation.name or (
+                f"SDXL preparation {record.sequence}" if self._preparations else
+                Path(record.destination).name or record.run_id[:8])
             kind = {"execution": "Training run", "readiness": "Readiness check",
-                "anima": "Anima run", "validation": "Held-out validation"}[record.kind]
+                "anima": "Anima run", "validation": "Held-out validation",
+                "preflight": "SDXL dataset preparation"}[record.kind]
             phase = record.phase.replace("_", " ").title()
+            if self._preparations and record.phase == "prepared":
+                phase = "Prepared · training not started"
             item = QTreeWidgetItem([name, kind, phase, record.destination])
             item.setData(0, Qt.UserRole, (record.run_id, record.sequence))
             item.setToolTip(0, record.run_id)
@@ -503,14 +535,19 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
             self.runs.addTopLevelItem(item)
         first = min(page.offset + 1, page.total)
         last = min(page.offset + len(page.records), page.total)
+        summary = "Saved preparations" if self._preparations else "Saved reviews"
         self.page_summary.setText(
-            f"Saved reviews: {page.total:,} · Showing {first:,}–{last:,}" if page.records else
-            f"Saved reviews: {page.total:,}")
+            f"{summary}: {page.total:,} · Showing {first:,}–{last:,}" if page.records else
+            f"{summary}: {page.total:,}")
         if not page.records:
-            title = "No Runs on This Page" if page.total else "No Training History"
+            title = (("No Preparations on This Page" if page.total else "No Saved Preparations")
+                if self._preparations else "No Runs on This Page" if page.total else "No Training History")
             self.empty_state.title_label.setText(title)
             self.empty_state.setAccessibleName(title)
-            if page.total:
+            if self._preparations:
+                guidance = ("The saved list changed. Choose Previous or Refresh to load available preparations." if page.total else
+                    "Open a training package in Train and choose Prepare SDXL Dataset. Its saved preparation will appear here; training does not start.")
+            elif page.total:
                 guidance = "The saved list changed. Choose Previous or Refresh to load available runs."
             elif self._read_only:
                 guidance = ("No saved runs are available in this workspace. Return to Applications "
@@ -522,7 +559,7 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         self.empty_state.setVisible(not page.records)
         self.runs.setVisible(bool(page.records))
         self.status.setText(
-            "Select a saved review to open." if page.records else "")
+            ("Select a saved preparation to review." if self._preparations else "Select a saved review to open.") if page.records else "")
         self._selection_changed()
 
     @staticmethod
@@ -566,15 +603,22 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
     def _selection_changed(self):
         record = self._selected()
         if record is None:
-            self.detail.setText("Select a saved run to see its details.")
+            self.selected_summary.setText("")
+            self.detail.setText("Select a saved preparation to see its details." if self._preparations else "Select a saved run to see its details.")
         else:
             kind = {"execution": "Local training run", "readiness": "Local readiness check",
-                "anima": "Retained Anima run", "validation": "Held-out validation"}[record.kind]
+                "anima": "Retained Anima run", "validation": "Held-out validation",
+                "preflight": "SDXL dataset preparation"}[record.kind]
+            if self._preparations:
+                name = record.annotation.name or f"SDXL preparation {record.sequence}"
+                self.selected_summary.setText(
+                    f"{name}\nReview Selected Preparation opens its saved receipt. It does not recheck live inputs or start training.")
             self.detail.setText(
                 f"{kind} · {record.phase.replace('_', ' ')}\n"
                 + (f"Name: {record.annotation.name}\n" if record.annotation.name else "") +
-                f"Run ID: {record.run_id}\nDestination: {record.destination}\n"
-                + ("The saved review will be checked before opening."
+                f"{'Preparation ID' if self._preparations else 'Run ID'}: {record.run_id}\nDestination: {record.destination}\n"
+                + ("Review Selected Preparation checks the saved receipt. Live inputs are not rechecked." if self._preparations else
+                   "The saved review will be checked before opening."
                    if self._read_only else
                    "The saved review will be checked before recovery or result verification."))
         self._update_actions()
@@ -659,8 +703,15 @@ class TrainingHistoryDialog(FeedbackEnabledDialog):
         self.forget_button.setEnabled(
             not self._read_only and idle and not self._needs_recovery
             and selected is not None and bool(self._revision))
-        self.detail.setVisible(selected is not None)
-        self.forget_explanation.setVisible(not self._read_only and selected is not None)
+        show_details = selected is not None and (not self._preparations or self.details_button.isChecked())
+        self.details_button.setVisible(self._preparations and selected is not None)
+        self.details_button.setEnabled(idle)
+        self.details_button.setArrowType(Qt.DownArrow if self.details_button.isChecked() else Qt.RightArrow)
+        self.selected_summary.setVisible(self._preparations and selected is not None)
+        self.detail.setVisible(show_details)
+        self.forget_explanation.setVisible(not self._read_only and show_details)
+        if self._preparations:
+            self.forget_button.setVisible(not self._read_only and show_details)
         self.previous_button.setVisible(self._offset > 0 or self._next_offset is not None)
         self.next_button.setVisible(self._offset > 0 or self._next_offset is not None)
         can_recover = self._needs_recovery and not self._read_only

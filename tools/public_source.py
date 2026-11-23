@@ -10,6 +10,10 @@ import sys
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 
 PRIVATE_PATH_PARTS = {
     ".agents",
@@ -107,6 +111,12 @@ CONTENT_SCAN_EXEMPT = {"tools/public_source.py", "tests/test_public_source.py"}
 # sd-scripts 6721028c79ee85a78b3a06dfd8954dae310a1cce, Apache-2.0.
 # Preserve original source bytes; any change requires a fresh provenance review.
 REVIEWED_UPSTREAM_MATCHES = {
+    # The suite's detector contains a literal pattern for Unix home paths.
+    # Admit only that rule/line in the exact reviewed detector bytes.
+    "tools/tag_public_projection_review.py": (
+        "d0b8a2d4cedc3227ce51a4533e78c5e78323643f02fd01076d3257ade9978f6d",
+        frozenset({("Unix home path", 201)}),
+    ),
     "tools/trainer-sources/sd-scripts/library/hunyuan_image_text_encoder.py": (
         "2d940f764c484b29904668ab5e3c52753737b62183db5dc244266e6de19e1ab5",
         frozenset({("Unix home path", 179)}),
@@ -180,6 +190,24 @@ def load_manifest(path: Path) -> dict[str, Any]:
     reviewed = {_normalized_path(value) for value in payload.get("reviewed_defaults", [])}
     if not reviewed.issubset(set(files)):
         raise PublicSourceError("Every reviewed default must also be explicitly allowlisted.")
+    if payload.get("export_scope") == "component-source":
+        components = payload.get("component_ids")
+        known = {"collectigen.tag-encyclopedia": "suite_core/encyclopedia/MODULE_MANIFEST.json",
+                 "collectigen.suite-manager": "suite_core/manager/MODULE_MANIFEST.json",
+                 "collectigen.media-organizer": "suite_core/media_organizer/MODULE_MANIFEST.json",
+                 "collectigen.generate": "suite_core/generate/MODULE_MANIFEST.json",
+                 "collectigen.train": "suite_core/train/MODULE_MANIFEST.json"}
+        if (type(components) is not list or not components
+                or any(type(c) is not str or c not in known for c in components)
+                or len(set(components)) != len(components)
+                or reviewed or payload.get("required_provenance") or ".gitattributes" in files
+                or any(path.startswith("data/") and path != "data/defaults/release-trust.json"
+                       and not (path == "data/model_workflow_baseline.json"
+                                and "collectigen.suite-manager" in components) for path in files)
+                or any(known[c] not in files for c in components)):
+            raise PublicSourceError("Component source requires exact component manifests and no catalog/default content.")
+    elif payload.get("export_scope") is not None:
+        raise PublicSourceError("Unsupported public export scope.")
     return payload
 
 
@@ -293,6 +321,29 @@ def prepare_files(
 
 
 def validate_default_references(prepared: dict[str, bytes], manifest: dict[str, Any]) -> list[str]:
+    if manifest.get("export_scope") == "component-source":
+        for component in manifest["component_ids"]:
+            directory = {"collectigen.suite-manager": "manager",
+                         "collectigen.tag-encyclopedia": "encyclopedia",
+                         "collectigen.media-organizer": "media_organizer",
+                         "collectigen.generate": "generate",
+                         "collectigen.train": "train"}[component]
+            identity = json.loads(prepared[f"suite_core/{directory}/MODULE_MANIFEST.json"])
+            if identity.get("module_id") != component or not identity.get("software_version"):
+                return ["Component source manifest identity mismatch."]
+            if component in {"collectigen.generate", "collectigen.train"}:
+                if type(identity.get("schema_version")) is not int or identity["schema_version"] != 1:
+                    return ["Component source manifest identity mismatch."]
+                from suite_core.discovery.component_release_signature import _version
+                try:
+                    _version(identity["software_version"])
+                except ValueError:
+                    return ["Component source manifest identity mismatch."]
+        trust = prepared.get("data/defaults/release-trust.json")
+        if trust is not None:
+            from suite_core.discovery.component_release_signature import _trust
+            _trust(trust)  # Public-only schema: unknown/private key fields remain rejected.
+        return []
     from core.character_projection_storage import (
         character_record_compatibility_payloads,
     )
@@ -752,6 +803,8 @@ def build_public_source(
             "Reviewed-default approval digest does not match. "
             f"Review the deterministic default diff and approve digest {digest}."
         )
+    if manifest.get("export_scope") == "component-source":
+        prepared[".gitattributes"] = b"# Preserve exact inventoried component source bytes.\n* -text\n"
     if output.exists() and any(output.iterdir()):
         raise PublicSourceError("Public export destination must not exist or must be empty.")
     output.mkdir(parents=True, exist_ok=True)
@@ -775,6 +828,9 @@ def build_public_source(
             for relative, data in sorted(prepared.items(), key=lambda item: item[0].casefold())
         },
     }
+    if manifest.get("export_scope") == "component-source":
+        source_manifest["export_scope"] = "component-source"
+        source_manifest["component_ids"] = manifest["component_ids"]
     source_manifest["files"]["reviewed-defaults.diff.json"] = {
         "sha256": _sha256(default_diff_bytes),
         "size_bytes": len(default_diff_bytes),
@@ -821,7 +877,8 @@ def main(argv: list[str] | None = None) -> int:
         args.output.resolve(),
         manifest_path,
         args.approve_defaults_digest,
-        completeness_check=lambda: audit_private_distribution_completeness(root),
+        completeness_check=((lambda: []) if manifest.get("export_scope") == "component-source"
+                            else lambda: audit_private_distribution_completeness(root)),
         source_ref=args.source_ref,
         working_tree=args.working_tree,
         reviewed_defaults_ref=args.reviewed_defaults_ref,

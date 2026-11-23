@@ -138,13 +138,15 @@ class TrainingExecutionSetupDialog(FeedbackEnabledDialog):
     manualPackageRequested = Signal()
     feedback_workflow = 'Local training preparation'
 
-    def __init__(self, package, registry, recipe, jobs, *, service, saved_setup=None, parent=None):
+    def __init__(self, package, registry, recipe, jobs, *, service, saved_setup=None,
+                 session_allowed=None, parent=None):
         super().__init__(parent)
         self._instruction_initializing=True
         self._instruction_returned=False
         self.finished.connect(lambda _result:setattr(self,"_instruction_returned",True))
         self.package, self.registry, self.recipe, self.jobs, self.service = package, registry, recipe, jobs, service
         self.saved_setup = saved_setup
+        self._session_allowed = session_allowed
         self.preparation = None
         self._prepared_request = None
         self._task = None
@@ -350,6 +352,11 @@ class TrainingExecutionSetupDialog(FeedbackEnabledDialog):
         return validated
 
     def _finish_saved_setup(self, delivery, outer_error=''):
+        if self._session_allowed is not None and not self._session_allowed():
+            message = 'The Training session ended. Current choices were kept.'
+            self.saved_setup_status.setText(message)
+            self._phase = message
+            return
         if not isinstance(delivery, _SavedSetupDelivery):
             message = str(outer_error or 'The saved training setup could not be loaded.')[:2000]
             self.saved_setup_status.setText(message)
@@ -435,6 +442,9 @@ class TrainingExecutionSetupDialog(FeedbackEnabledDialog):
         if not self._instruction_allowed():return
         if self._task is not None or not self._ready or bool(getattr(self.service, 'recovery_required', False)):
             return
+        if self._session_allowed is not None and not self._session_allowed():
+            self.status.setText('The Training session ended. Reopen the package to prepare a run.')
+            return
         try: request = self._current_request()
         except ValueError as exc:
             self.status.setText(str(exc)); return
@@ -443,9 +453,11 @@ class TrainingExecutionSetupDialog(FeedbackEnabledDialog):
         self._serial += 1; token = self._serial
         def operation(job):
             should_cancel, progress = self._callbacks(job)
+            def cancel_preparation():
+                return should_cancel() or (self._session_allowed is not None and not self._session_allowed())
             try:
                 result = self.service.prepare(self.package, self.registry, self.recipe, deepcopy(request),
-                    should_cancel=should_cancel, progress=progress)
+                    should_cancel=cancel_preparation, progress=progress)
                 return _Delivery(token, request, result)
             except Exception as exc:
                 return _Delivery(token, request, error=str(exc)[:2000])

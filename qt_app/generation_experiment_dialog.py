@@ -28,9 +28,10 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
     feedback_workflow = "Generation alternatives"
     _terminal_signal = Signal(object)
 
-    def __init__(self, owner):
+    def __init__(self, owner, *, planning_only=False):
         super().__init__(owner)
         self.owner = owner
+        self.planning_only = planning_only
         self.experiment = None
         self.path = None
         self.digest = None
@@ -57,16 +58,12 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self.setWindowTitle("Generate Alternatives and Compare")
         self.resize(1200, 850)
         layout = QVBoxLayout(self)
-        intro = QLabel("Draft → Choose → Finish. Review a bounded group, generate one at a time, then finish only your selected results.")
-        intro.setWordWrap(True)
-        intro_row = QHBoxLayout()
-        intro_row.addWidget(intro, 1)
-        self.help_button = ContextHelpButton(
-            "Generation Alternatives", section_help("generation-alternatives"), self,
-            learning_context="generation-alternatives", focus_scope=self,
+        intro = QLabel(
+            "Draft → Choose → Finish. Review a bounded group, generate one at a time, then finish only your selected results."
+            if not planning_only else
+            "Plan alternatives offline. Reopen saved groups, compare verified images, or save a separate draft."
         )
-        intro_row.addWidget(self.help_button)
-        layout.addLayout(intro_row)
+        intro.setWordWrap(True); layout.addWidget(intro)
         self.workspaces = QTabWidget()
         create_page = QWidget(); create_layout = QVBoxLayout(create_page)
         review_page = QWidget(); review_layout = QVBoxLayout(review_page)
@@ -177,7 +174,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self.retry = QPushButton("Prepare Selected Retries"); self.retry.clicked.connect(self.retry_selected)
         self.retry.setToolTip("Return selected failed or cancelled candidates to pending after checking their retained jobs. Review them again before generating.")
         self.recover = QPushButton("Reconcile Retained Jobs"); self.recover.clicked.connect(self.reconcile)
-        self.use = QPushButton("Create Draft from Candidate…")
+        self.use = QPushButton("Save Candidate as New Draft" if planning_only else "Create Draft from Candidate…")
         self.use.setToolTip(
             "Copy this candidate's complete request, including prompt, model and seed, into "
             "a separate Generate draft. The saved comparison and original request stay unchanged."
@@ -487,7 +484,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
             from PIL import Image
             from core.training_source_io import read_stable_training_source
             _row, receipt, paths = self._verified([frozen])[0]
-            raw, identity = read_stable_training_source(Path(paths[0]))
+            raw, identity = read_stable_training_source(Path(paths[0]), max_bytes=96 * 1024 * 1024)
             if identity["sha256"] != receipt["outputs"][0]["sha256"]:
                 raise ValueError("The selected result changed; reconcile the retained job.")
             with Image.open(BytesIO(raw)) as image:
@@ -530,6 +527,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
 
     def refresh_actions(self):
         self.refresh_lora_choices()
+        runtime = not self.planning_only
         idle = not self.busy()
         selection_idle = self._task is None and not self._running and self._job is None
         rows = self.experiment["candidates"] if self.experiment else []
@@ -542,22 +540,24 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self.status.setVisible(self.workspaces.currentIndex() == 1 or not has_group
             or bool(self._form_error) or self._operation_error or self.busy())
         show_reorder = len(selected) == 1 and selected[0]["state"] == "pending"
-        show_retry = bool(selected) and all(r["state"] in {"failed", "cancelled"} for r in selected)
-        show_recover = any(r["state"] != "pending" for r in rows)
+        show_retry = runtime and bool(selected) and all(r["state"] in {"failed", "cancelled"} for r in selected)
+        show_recover = runtime and any(r["state"] != "pending" for r in rows)
         show_use = len(selected) == 1
         self.candidate_area.setVisible(has_group)
         self.details.setVisible(has_group and bool(self.details.toPlainText()))
         self.result_panel.setVisible(any(r["state"] == "verified" for r in rows))
+        self.finish.setVisible(runtime)
+        self.ingest.setVisible(runtime)
         self.payload_details.setVisible(has_group)
-        self.review.setVisible(has_group)
+        self.review.setVisible(runtime and has_group)
         self.up.setVisible(show_reorder); self.down.setVisible(show_reorder)
         self.retry.setVisible(show_retry); self.recover.setVisible(show_recover)
         self.use.setVisible(show_use)
         self.candidate_actions.setVisible(show_reorder or show_retry or show_recover or show_use)
         self.empty_stage_spacer.setVisible(not has_group)
-        self.safety_review.setVisible(bool(pending))
-        self.ack.setVisible(bool(pending) and bool(self.prepared))
-        self.start.setVisible(bool(pending) and bool(self.prepared)
+        self.safety_review.setVisible(runtime and bool(pending))
+        self.ack.setVisible(runtime and bool(pending) and bool(self.prepared))
+        self.start.setVisible(runtime and bool(pending) and bool(self.prepared)
             and self.workspaces.currentIndex() == 1)
         self.pause.setVisible(self._running)
         self.cancel.setVisible(self._job is not None or self._task is not None or self._thumb_task is not None)
@@ -567,10 +567,10 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self.build.setEnabled(idle and self._grid_valid and (not lora_needed or self.lora.count() > 0))
         self.load.setEnabled(idle)
         self.payload_details.setEnabled(idle and bool(rows))
-        self.review.setEnabled(idle and bool(pending) and self.safety_review.isChecked() and self.owner.adapter is not None and bool(self.owner.binding))
+        self.review.setEnabled(runtime and idle and bool(pending) and self.safety_review.isChecked() and self.owner.adapter is not None and bool(self.owner.binding))
         self.review.setToolTip("Check your generator and selected model on Readiness first.")
         needs_readiness = bool(pending) and (self.owner.adapter is None or not self.owner.binding)
-        self.readiness_handoff.setVisible(bool(pending))
+        self.readiness_handoff.setVisible(runtime and bool(pending))
         self.readiness_button.setVisible(needs_readiness)
         self.readiness_button.setEnabled(idle)
         if self.owner.adapter is None:
@@ -581,12 +581,12 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
             self.readiness_notice.setText("Review the content safety of every candidate, then check the pending candidates separately.")
         else:
             self.readiness_notice.setText("Generator and model readiness do not approve this group. Check every pending candidate before generating.")
-        self.start.setEnabled(idle and bool(pending) and self.ack.isChecked()
+        self.start.setEnabled(runtime and idle and bool(pending) and self.ack.isChecked()
             and all(r["id"] in self.prepared for r in pending) and self.review_identity == self._identity())
         for button in (self.up, self.down): button.setEnabled(idle and len(selected) == 1 and selected[0]["state"] == "pending")
-        self.retry.setEnabled(idle and bool(selected) and all(r["state"] in {"failed", "cancelled"} for r in selected))
-        self.recover.setEnabled(idle and bool(rows)); self.compare.setEnabled(idle and verified and len(selected) <= 4)
-        self.finish.setEnabled(idle and verified); self.ingest.setEnabled(idle and verified)
+        self.retry.setEnabled(idle and show_retry)
+        self.recover.setEnabled(idle and show_recover); self.compare.setEnabled(idle and verified and len(selected) <= 4)
+        self.finish.setEnabled(runtime and idle and verified); self.ingest.setEnabled(runtime and idle and verified)
         self.use.setEnabled(idle and len(selected) == 1)
         self.pause.setEnabled(self._running); self.cancel.setEnabled(
             self._job is not None or self._task is not None or self._thumb_task is not None)
@@ -618,9 +618,13 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
             rows[index], rows[other] = rows[other], rows[index]
             self._run("Save candidate order", self._persist, self._saved)
 
+    def _check_execution_authority(self):
+        check = getattr(self.owner, '_check_alternatives_submission_authority', None)
+        if callable(check):
+            check()
+
     def prepare_group(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         if self.busy() or not self.experiment or not self.owner.adapter or not self.owner.binding or not self.safety_review.isChecked(): return
         self.prepared = {}; self.ack.setChecked(False)
         self._cancel_requested = False
@@ -629,6 +633,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         def work():
             result = {}
             for row in pending:
+                self._check_execution_authority()
                 if self._cancel_requested:
                     raise InterruptedError("Candidate checks cancelled; no generation was submitted.")
                 plan = GenerationPlan.from_dict(row["plan"])
@@ -687,8 +692,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         close = QPushButton("Close"); close.clicked.connect(dialog.accept); layout.addWidget(close); dialog.exec()
 
     def start_group(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         if not self.start.isEnabled() or self.busy(): return
         self._running = True; self._pause = False; self._cancel_requested = False; self._advance()
 
@@ -702,13 +706,20 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
             self.refresh_actions(); return
         if row["id"] not in self.prepared or self.review_identity != self._identity():
             self._failed("The reviewed setup changed. Check the remaining candidates again."); return
+        try:
+            self._check_execution_authority()
+        except ValueError as exc:
+            self._failed(str(exc))
+            return
         self._row_id = row["id"]; row["state"] = "submitting"
         self._terminal_payload = None
         prepared = deepcopy(self.prepared[row["id"]]); adapter = self.owner.adapter
         def submit():
             digest = self._persist()
             self.digest = digest
-            job = self.service.submit(adapter, prepared, confirmed=True,
+            authority = ({'check_authority': self._check_execution_authority}
+                         if not getattr(self.owner, 'runtime_allowed', True) else {})
+            job = self.service.submit(adapter, prepared, confirmed=True, **authority,
                 listener=lambda job: self._terminal_signal.emit({"id": row["id"], "receipt": getattr(job, "result", None),
                     "error": str(getattr(job, "error", "")), "state": str(getattr(job, "state", ""))}))
             return digest, job
@@ -766,8 +777,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         if self._job is None and self._task is None: self._running = False
 
     def retry_selected(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         if self.busy(): return
         rows = deepcopy(self.selected())
         if not rows: return
@@ -790,8 +800,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self._run("Verify retry authority", check, done)
 
     def reconcile(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         if self.busy() or not self.experiment: return
         value = deepcopy(self.experiment)
         def work():
@@ -808,6 +817,10 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
     def _verified(self, rows):
         result = []
         for row in rows:
+            if self.planning_only:
+                receipt = self.service.review_verified_candidate_result(row["job_id"], row["plan"]["digest"])
+                result.append((row, receipt, [output["path"] for output in receipt["outputs"]]))
+                continue
             receipt = self.service.recover(row["job_id"])
             if receipt.get("prepared", {}).get("plan", {}).get("digest") != row["plan"]["digest"]:
                 raise ValueError("The saved candidate does not match its generation receipt. Reconcile this group.")
@@ -826,7 +839,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
             from core.training_source_io import read_stable_training_source
             values = []
             for row, receipt, paths in self._verified(rows):
-                raw, identity = read_stable_training_source(Path(paths[0]))
+                raw, identity = read_stable_training_source(Path(paths[0]), max_bytes=96 * 1024 * 1024)
                 if identity["sha256"] != receipt["outputs"][0]["sha256"]: raise ValueError("A result changed while opening comparison.")
                 values.append((row["label"], paths[0], raw))
             return values
@@ -847,6 +860,17 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         rows = self.selected()
         if self.busy() or len(rows) != 1: return
         plan = GenerationPlan.from_dict(rows[0]["plan"]).fork()
+        if self.planning_only:
+            from core.generation_planning import save_plan
+            from core.generation_saved_work import new_draft_path
+
+            def save():
+                save_plan(new_draft_path(self.owner.storage_root), plan)
+
+            self.status.setText("Saving the selected alternative as a separate draft…")
+            self._run("Save alternative image draft", save, lambda _:
+                self.status.setText("New draft saved. Close this group and the current draft, then choose Plan an Image to reopen it."))
+            return
         def opened(_draft):
             self.status.setText(
                 "A separate Generate draft opened from this candidate. The saved comparison "
@@ -859,8 +883,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         })
 
     def finish_selected(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         rows = deepcopy(self.selected())
         if self.busy() or not rows or any(r["state"] != "verified" for r in rows): return
         def done(values):
@@ -895,8 +918,7 @@ class GenerationExperimentDialog(FeedbackEnabledDialog):
         self._run("Verify selected finishing sources", lambda: self._verified(rows), done)
 
     def ingest_selected(self):
-        if not close_learning_libraries(self):
-            return
+        if self.planning_only: return
         rows = deepcopy(self.selected())
         if self.busy() or not rows or any(r["state"] != "verified" for r in rows): return
         self._run("Verify selected Ingest results", lambda: self._verified(rows),

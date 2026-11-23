@@ -131,6 +131,13 @@ class GenerationDialog(FeedbackEnabledDialog):
         prompt_knowledge=None,
         swarm_preset_service=None,
         runtime_allowed=True,
+        review_verified_results=False,
+        checked_connection=None,
+        checked_connection_provider=None,
+        checked_image_submission=False,
+        review_generator_connection=None,
+        offline_alternatives=False,
+        file_selection_allowed=None,
         parent=None,
     ) -> None:
         super().__init__(parent)
@@ -149,6 +156,18 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.prompt_knowledge = prompt_knowledge
         self.swarm_preset_service = swarm_preset_service
         self.runtime_allowed = runtime_allowed
+        self._file_selection_allowed = file_selection_allowed
+        self._alternatives_allowed = runtime_allowed or offline_alternatives
+        self._save_verified_result_draft = offline_alternatives and review_verified_results and not runtime_allowed
+        self._checked_connection = checked_connection
+        self._review_generator_connection = review_generator_connection
+        self._checked_submission_supported = checked_image_submission
+        self._checked_connection_provider = checked_connection_provider
+        self._checked_image_submission = bool(checked_image_submission and checked_connection
+                                              and callable(checked_connection_provider))
+        self._image_submission_allowed = runtime_allowed or self._checked_image_submission
+        self._review_verified_results = review_verified_results and not runtime_allowed
+        self._offline_job_recovery = self._review_verified_results and checked_image_submission
         self.storage_root = Path(storage_root)
         self.source_record = GenerationRecord.from_dict(source_record.to_dict()) if source_record else None
         self.source_identity = _mapping(source_identity)
@@ -163,6 +182,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         initial_fragments = tuple(_fragment(item) for item in knowledge_fragments)
         self.characters = tuple(_mapping(item) for item in characters)
         self.outfits = tuple(_mapping(item) for item in outfits)
+        self._native_prompt_catalog = (self.prompt_knowledge, self.characters, self.outfits)
         self._outfit_scope_cache: dict[str, dict[str, Any]] = {}
         self.plan = GenerationPlan.create(
             self.source_record, intent="reproduce" if source_record else "new",
@@ -178,6 +198,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self._advanced_base_digest = self.plan.digest
         from core.generation_saved_work import new_draft_path
         self._draft_path = new_draft_path(self.storage_root)
+        self._reconnect_picker_open = False
+        self._planning_file_picker_open = False
         self._draft_saved_digest = "" if source_record or self.source_identity else self.plan.digest
         self._draft_close_pending = False
         self._draft_close_workspace = False
@@ -233,6 +255,10 @@ class GenerationDialog(FeedbackEnabledDialog):
         layout.addLayout(heading_row)
         self.workflow_context = WorkflowContextSummary()
         layout.addWidget(self.workflow_context)
+        self.review_connection_button = QPushButton("Generator Setup…")
+        self.review_connection_button.setVisible(callable(self._review_generator_connection))
+        self.review_connection_button.clicked.connect(self._open_checked_connection_review)
+        layout.addWidget(self.review_connection_button, 0, Qt.AlignLeft)
         self.status = _GenerationStatusLabel(self.connection_issue or "You can save or export this request without a generator connection.")
         self.status.setWordWrap(True); self.status.setTextFormat(Qt.PlainText)
         layout.addWidget(self.status)
@@ -269,8 +295,10 @@ class GenerationDialog(FeedbackEnabledDialog):
         connection = self._build_connection_tab()
         self._results_tab_index = self.tabs.addTab(self._scroll(self._build_results_tab()), "Results && Queue")
         self._readiness_tab_index = self.tabs.addTab(self._scroll(connection), "Readiness")
-        self.tabs.setTabVisible(self._results_tab_index, self.runtime_allowed)
-        self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed)
+        if self._review_verified_results and not self._offline_job_recovery:
+            self.tabs.setTabText(self._results_tab_index, "Verified Results")
+        self.tabs.setTabVisible(self._results_tab_index, self.runtime_allowed or self._review_verified_results)
+        self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed or self._checked_connection is not None)
         body = QHBoxLayout()
         body.addWidget(self.tabs, 1)
         self.source_panel = self._build_source_panel()
@@ -291,12 +319,15 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.save_button = QPushButton("Save Draft As…")
         self.load_button = QPushButton("Open Draft…")
         self.export_button = QPushButton("Export Request…")
+        self.recover_draft_button = QPushButton("Recover Draft Save…")
+        self.recover_draft_button.clicked.connect(self._choose_recover_draft)
+        buttons.addButton(self.recover_draft_button, QDialogButtonBox.ActionRole)
         for button, callback in ((self.save_button, self._choose_save), (self.load_button, self._choose_load), (self.export_button, self._choose_export)):
             button.clicked.connect(callback); buttons.addButton(button, QDialogButtonBox.ActionRole)
         self.submit_button = QPushButton("Submit Reviewed Request")
         self.submit_button.setProperty("primary", True); self.submit_button.clicked.connect(self.submit_reviewed)
         buttons.addButton(self.submit_button, QDialogButtonBox.AcceptRole)
-        self.submit_button.setVisible(self.runtime_allowed)
+        self.submit_button.setVisible(self._image_submission_allowed)
         buttons.addButton(self.next_step_button, QDialogButtonBox.ActionRole)
         self.more_draft_actions_button = QPushButton("More Draft Actions…")
         self.more_draft_actions_button.setCheckable(True)
@@ -326,8 +357,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             return False
 
     def _autosave_draft(self, *, closing=False):
-        if (self._closed or self._shutdown_requested or self._planning_file_picker_open
-                or self._pending or self._execution_active()):
+        if self._closed or self._shutdown_requested or self._planning_file_picker_open or self._pending or self._execution_active():
             return
         if not closing and (not self.isVisible() or self._draft_save_error):
             return
@@ -342,7 +372,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             self._remember_saved(*result)
             self._draft_saved_digest = snapshot.digest
             self._draft_save_error = False
-            self.draft_status.setText("Draft saved locally · use Resume Image Draft in Generate to reopen it.")
+            self.draft_status.setText("Draft saved locally · use the image draft chooser in Generate to reopen it.")
             if self._shutdown_requested:
                 self._draft_close_pending = self._draft_close_workspace = False
                 self._draft_after_save = None
@@ -389,11 +419,14 @@ class GenerationDialog(FeedbackEnabledDialog):
         from .generation_saved_work_dialog import SavedGenerationWorkDialog
         if self._pending or not self.confirm_draft_loss(after_saved=self.resume_saved_draft):
             return
-        browser = SavedGenerationWorkDialog(self.jobs, self.storage_root, "drafts", parent=self)
+        browser = SavedGenerationWorkDialog(
+            self.jobs, self.storage_root, "drafts", parent=self,
+            file_transfer_allowed=self._file_selection_allowed,
+        )
         self._saved_work_dialog = browser
         accepted = browser.exec() == QDialog.Accepted
         if not browser.has_active_background_work(): self._saved_work_dialog = None
-        if accepted and browser.selected_path:
+        if accepted and browser.selected_path and self._saved_work_selection_current():
             target = Path(browser.selected_path)
             self._run("load", lambda: load_plan_with_digest(target),
                       lambda value: self._apply_loaded_plan(value[0], target, value[1]))
@@ -693,13 +726,21 @@ class GenerationDialog(FeedbackEnabledDialog):
             self.reference_cards_layout.addWidget(card)
 
     def reconnect_sources(self):
-        if self._pending or self._execution_active(): return
+        if self._reconnect_picker_open or self._planning_file_picker_open or self._pending or self._execution_active():
+            return
         expected = self.plan.source_identity
         if expected.get("derived_frame"):
             self.status.setText("Reopen this extracted frame from its verified video result, then Open Draft to restore the request and frame lineage.")
             return
-        files, _ = QFileDialog.getOpenFileNames(self, "Reconnect Exact Original Images", "", "Images (*.png *.jpg *.jpeg *.webp)")
-        if not files: return
+        self._reconnect_picker_open = True
+        try:
+            files = self._choose_plan_file(
+                QFileDialog.getOpenFileNames, "Reconnect Exact Original Images", "", "Images (*.png *.jpg *.jpeg *.webp)")
+        finally:
+            self._reconnect_picker_open = False
+            self._notify_background_work_finished()
+        if not files:
+            return
         collection = expected.get("collection", [])
         if not 1 <= len(collection) <= 4 or len(files) != len(collection):
             self.status.setText(f"Choose all {len(collection)} exact original source images together.")
@@ -732,7 +773,10 @@ class GenerationDialog(FeedbackEnabledDialog):
             self.source_current_provider = self._reference_current
             self.source_current = deepcopy(expected)
             self.prepared = self.binding = None
-            self._refresh_from_plan("Exact source images reconnected. Check the model and prepare this draft again.")
+            message = "Exact source images reconnected. Check the model and prepare this draft again."
+            if not self.runtime_allowed:
+                message = "Exact source images reconnected for offline review."
+            self._refresh_from_plan(message)
         self._run("reconnect-sources", prepare, done)
 
     def clear_reference_images(self):
@@ -1169,6 +1213,34 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.size_width.valueChanged.connect(self._edit); self.size_height.valueChanged.connect(self._edit); self.steps.valueChanged.connect(self._edit)
         return page
 
+    def _adopt_prompt_catalog(self, catalog):
+        """Use detached prompt choices; never import them into native Knowledge."""
+        had_characters = bool(self.characters)
+        if catalog is None:
+            self.prompt_knowledge, self.characters, self.outfits = self._native_prompt_catalog
+        else:
+            self.prompt_knowledge = catalog
+            self.characters, self.outfits = catalog.characters, catalog.outfits
+        self._outfit_scope_cache.clear()
+        selected = self.wearer_choice.currentData()
+        self.wearer_choice.blockSignals(True)
+        try:
+            self.wearer_choice.clear()
+            self.wearer_choice.addItem("Choose a character", "")
+            for character in self.characters:
+                identity = str(character.get("id") or character.get("character_id") or "")
+                self.wearer_choice.addItem(str(character.get("name") or character.get("label") or identity), identity)
+            self.wearer_choice.setCurrentIndex(max(0, self.wearer_choice.findData(selected)))
+        finally:
+            self.wearer_choice.blockSignals(False)
+        if not self.characters:
+            self.outfit_scope_choice.setCurrentIndex(self.outfit_scope_choice.findData("generic"))
+        elif not had_characters:
+            self.outfit_scope_choice.setCurrentIndex(self.outfit_scope_choice.findData("associated"))
+        if catalog is not None and self.outfits:
+            self.advanced_tasks.setCurrentIndex(0)
+        self._refresh_prompt_tags()
+
     def _refresh_prompt_tags(self) -> None:
         while self.prompt_tag_grid.count():
             item = self.prompt_tag_grid.takeAt(0)
@@ -1176,7 +1248,12 @@ class GenerationDialog(FeedbackEnabledDialog):
                 item.widget().deleteLater()
         query = self.prompt_tag_search.text().strip().casefold()
         knowledge = self.prompt_knowledge
-        if len(query) < 2 or knowledge is None:
+        if knowledge is None:
+            self.prompt_tag_status.setText(
+                "No prompt catalog is attached. In Organizer, choose Knowledge Actions > Export Prompt Catalog for Generate. "
+                "In Manager Generate, choose Use Organizer Prompt Catalog. Manual prompts remain available.")
+            return
+        if len(query) < 2:
             self.prompt_tag_status.setText("Type at least two characters to search the shared Tag vocabulary. Suggestions do not change Image Knowledge.")
             return
         matches = []
@@ -1455,52 +1532,15 @@ class GenerationDialog(FeedbackEnabledDialog):
         if dialog.exec() == QDialog.Accepted:
             self.apply_model_guidance(dialog.plan, dialog.selected_generation_configuration())
 
-    def apply_model_guidance(self, guidance, configuration, *, expected_registry_revision=None) -> bool:
-        """Apply one reviewed preview to a new request revision, preserving source evidence."""
-        if configuration is None or guidance is None or guidance.request.workflow_kind != "generation":
-            return False
-        from .generation_workflow import _registered_resource_with_label, _updated_resource_labels
-        resources = [item.to_dict() for item in self.plan.request.resources]
-        changes = configuration.request_changes()
+    def apply_model_guidance(self, guidance, configuration, *, expected_registry_revision=None, selected_resources=()) -> bool:
+        """Apply the canonical reviewed configuration without losing exact resource evidence."""
+        from core.generation_planning import apply_reviewed_model_guidance
         try:
-            if (expected_registry_revision is not None and
-                    (self.registry is None or self.registry.snapshot()[1] != expected_registry_revision)):
-                raise ValueError("Registered models changed. Review a fresh recommendation before applying it.")
-            chosen = [(guidance.request.base_model_id, "checkpoint")] if guidance.request.base_model_id else []
-            requirements = {item.slot: item for item in guidance.companion_requirements}
-            for binding in guidance.request.resource_bindings:
-                requirement = requirements.get(binding.slot)
-                if requirement is None:
-                    raise ValueError("A companion requirement changed; reopen Model Guidance.")
-                chosen.append((binding.resource_id, requirement.role))
-            if chosen and self.registry is None:
-                raise ValueError("Open this planner from Models or Dataset to apply exact registered model choices.")
-            selected_labels = []
-            for identity, role in chosen:
-                resource, label = _registered_resource_with_label(self.registry, identity, selected_role=role)
-                resources = [item for item in resources if not (
-                    item.get("role") == role and
-                    (role in {"checkpoint", "vae", "controlnet"} or item.get("id") == resource.id))]
-                resources.append(resource.to_dict())
-                selected_labels.append((resource.to_dict(), label))
-                if role == "checkpoint":
-                    changes.update(model="", model_hash=resource.hashes["sha256"])
-            changes["resources"] = resources
-            context = _updated_resource_labels(self.plan.target_context, resources)
-            for resource, label in selected_labels:
-                context = _updated_resource_labels(context, resources, selected=resource, label=label)
-            context["model_guidance"] = {"recipe_id": configuration.recipe_id,
-                "recipe_version": configuration.recipe_version, "family": configuration.target_model_family,
-                "model_version": configuration.target_model_version,
-                "record_id": getattr(guidance, "record_id", ""),
-                "source_urls": list(getattr(guidance, "source_urls", ())),
-                "authority": "reviewed_configuration_advice", "execution_readiness": "preflight_required",
-                "resource_bindings": [{"slot": item.slot, "resource_id": item.resource_id} for item in guidance.request.resource_bindings]}
-            if (expected_registry_revision is not None and
-                    self.registry.snapshot()[1] != expected_registry_revision):
-                raise ValueError("Registered models changed. Review a fresh recommendation before applying it.")
-            self.plan = self.plan.revise({"request": changes, "target_context": context, "goal": guidance.request.goal}, source="model_guidance",
-                consequence="Applied reviewed model-specific generation settings and selected resources; exact adapter preflight remains required")
+            plan = apply_reviewed_model_guidance(self.plan, self.registry, guidance, configuration,
+                expected_registry_revision=expected_registry_revision, selected_resources=selected_resources)
+            if plan is None:
+                return False
+            self.plan = plan
         except (ValueError, RuntimeError, GenerationPlanError) as exc:
             self.status.setText(str(exc)); return False
         self.binding = self.prepared = self.receipt = None
@@ -1789,7 +1829,11 @@ class GenerationDialog(FeedbackEnabledDialog):
 
     def _build_connection_tab(self) -> QWidget:
         page = QWidget(); layout = QVBoxLayout(page)
-        note = QLabel("Check your generator, selected model and request before generating. Checks do not start generation. Manage the generator in Setup.")
+        note = QLabel(
+            "Check the saved generator, bind the exact model and prepare the request for review."
+            if self._checked_connection is not None else
+            "Check your generator, selected model and request before generating. Checks do not start generation. Manage the generator in Setup."
+        )
         note.setWordWrap(True); layout.addWidget(note)
         self.alternatives_return_button = QPushButton("Return to Saved Alternatives")
         self.alternatives_return_button.clicked.connect(self.return_to_alternatives)
@@ -1803,7 +1847,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         layout.addWidget(self.setup_button, 0, Qt.AlignRight)
         manual = QWidget(); form = QFormLayout(manual)
         self.endpoint = QLineEdit(self.initial_endpoint); self.endpoint.setAccessibleName("Local generator endpoint")
-        self.endpoint.setReadOnly(self.setup_available)
+        self.endpoint.setReadOnly(self.setup_available or self._checked_connection is not None)
         self.local_model_name = QLineEdit(); self.local_model_name.setPlaceholderText("Exact model name reported by the generator")
         self.local_model_path = QLineEdit(); self.local_model_path.setPlaceholderText("User-chosen local .safetensors file")
         form.addRow("Local endpoint", self.endpoint); form.addRow("Generator model name", self.local_model_name); form.addRow("Local safe tensor file", self.local_model_path)
@@ -1826,6 +1870,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         layout.addWidget(self.memory_status)
         self.connection_detail = QTextEdit(); self.connection_detail.setReadOnly(True); self.connection_detail.setAccessibleName("Local adapter capability probe")
         layout.addWidget(self.connection_detail, 1)
+        self.connection_detail.setVisible(self.manual_connection.isChecked())
+        self.manual_connection.toggled.connect(self.connection_detail.setVisible)
         return page
 
     def _build_results_tab(self) -> QWidget:
@@ -1884,19 +1930,27 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.history_choice = QComboBox(); self.history_button = QPushButton("Refresh Recent Jobs")
         self.history_choice.setAccessibleName("Recent generation jobs")
         self.history_choice.activated.connect(self._select_history)
-        self.recover_button = QPushButton("Check Saved Job")
+        self.recover_button = QPushButton("Open Verified Result"
+                                          if self._review_verified_results and not self._offline_job_recovery
+                                          else "Open or Recover Selected Job")
         self.history_button.clicked.connect(self.load_history); self.recover_button.clicked.connect(self.recover_selected)
         history_row = QHBoxLayout(); history_row.addWidget(self.history_button); history_row.addWidget(self.history_choice, 1); history_row.addWidget(self.recover_button)
         self.opened_result_status = QLabel()
         self.opened_result_status.setWordWrap(True)
         self.opened_result_status.setTextFormat(Qt.PlainText)
         handoff_row = QHBoxLayout(); handoff_row.addWidget(self.preview_result_button); handoff_row.addWidget(self.ingest_button); handoff_row.addStretch(1)
+        self.copy_receipt_path_button = QPushButton("Copy Receipt Path for Organizer")
+        self.copy_receipt_path_button.clicked.connect(self.copy_manager_receipt_path)
+        self.copy_receipt_path_button.setVisible(self._review_verified_results)
+        handoff_row.insertWidget(2, self.copy_receipt_path_button)
         outcome_form.addRow(self.choose_ingested_button, self.record_outcome_button)
-        self.finish_result_button = QPushButton("Finish Result…")
+        self.finish_result_button = QPushButton(
+            "Resize a Copy…" if self._save_verified_result_draft else "Finish Result…")
         self.finish_result_button.clicked.connect(self.finish_result)
         outcome_actions.addLayout(history_row)
         outcome_actions.addWidget(self.opened_result_status)
         outcome_actions.addLayout(handoff_row)
+        outcome_actions.addWidget(self.result_preview)
         outcome_actions.addWidget(self.ingest_folder_recovery)
         self.more_result_actions = QWidget()
         extras = QVBoxLayout(self.more_result_actions)
@@ -1911,18 +1965,35 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.result_action = QComboBox()
         for label, action in (("Repeat with same seed", "same_seed"), ("Try a new seed", "new_seed"),
                               ("Remix this result", "remix"), ("Generatively upscale this result", "upscale")):
+            if self._save_verified_result_draft and action == "upscale":
+                continue
             self.result_action.addItem(label, action)
-        self.result_action_button = QPushButton("Create Draft from Verified Result")
+        self.result_action_button = QPushButton(
+            "Save New Draft from Result" if self._save_verified_result_draft else "Create Draft from Verified Result")
         self.result_action_button.clicked.connect(self.create_result_draft)
+        if self._save_verified_result_draft:
+            self.result_action.currentIndexChanged.connect(lambda: self.result_action_button.setText(
+                "Select Verified Image for Remix" if self.result_action.currentData() == "remix"
+                else "Save New Draft from Result"))
         iteration_row.addWidget(self.result_action)
         iteration_row.addWidget(self.result_action_button)
         iteration_row.addStretch(1)
-        extras.addLayout(iteration_row)
-        extras.addWidget(self.outcome_toggle)
-        extras.addWidget(outcome)
-        extras.addWidget(self.results_experiment_button, 0, Qt.AlignLeft)
-        layout.addWidget(self.more_result_actions)
-        layout.addWidget(self.result_preview)
+        outcome_actions.addLayout(iteration_row)
+        layout.addLayout(outcome_actions)
+        layout.addWidget(self.outcome_toggle); layout.addWidget(outcome)
+        layout.addWidget(self.results_experiment_button, 0, Qt.AlignLeft)
+        if self._review_verified_results:
+            self.results_status.setText(
+                "Open a verified result or recover an interrupted job from files already saved on this computer."
+                if self._offline_job_recovery else
+                "Refresh recent jobs, then open and preview a verified result."
+            )
+            for widget in (self.ingest_button,
+                           self.outcome_toggle, self.results_experiment_button):
+                widget.hide()
+            self.finish_result_button.setVisible(self._save_verified_result_draft)
+            self.result_action.setVisible(self._save_verified_result_draft)
+            self.result_action_button.setVisible(self._save_verified_result_draft)
         layout.addStretch(1)
         return page
 
@@ -2660,7 +2731,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         output_blocker = self._output_followup_blocker()
         memory_blocker = self._memory_submission_blocker()
         input_issue, _target = self._ordinary_input_issue()
-        self.submit_button.setEnabled(prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
+        self.submit_button.setEnabled(self._image_submission_allowed and prepared_valid and self._seed_input_valid() and not output_blocker and not memory_blocker and not input_issue and self.safety_ack.isChecked() and not self._pending and not active and source_ready)
         self.submit_button.setToolTip("Reconnect the exact source image before submitting Remix." if not source_ready else input_issue or memory_blocker)
         idle = not self._pending and not active
         if (getattr(self, "_memory_observation_plan_digest", None) != self.plan.digest
@@ -2689,8 +2760,9 @@ class GenerationDialog(FeedbackEnabledDialog):
                             and not selection_needs_open)
         self.history_button.setVisible(not active)
         self.history_choice.setVisible(not active and bool(self.history_choice.count()))
-        can_check_job = (self.runtime_allowed and isinstance(selected_job, dict)
-                         and bool(selected_job.get("job_id")) and (not verified_job or bool(self._ingest_issue)))
+        can_check_job = ((self.runtime_allowed or self._review_verified_results)
+                         and isinstance(selected_job, dict) and bool(selected_job.get("job_id"))
+                         and (not verified_job or bool(self._ingest_issue)))
         self.recover_button.setVisible(can_check_job and not active)
         self.recover_button.setEnabled(can_check_job and idle)
         if saved_check_error:
@@ -2700,14 +2772,16 @@ class GenerationDialog(FeedbackEnabledDialog):
                 f"Selected: {self._saved_job_title(selected_job)}. Choose {job_action} to continue."
             )
         elif self.receipt:
-            self.opened_result_status.setText(
-                f"Opened result: {self._opened_result_name()}. Result actions use this job."
-            )
+            if self._offline_job_recovery and self.receipt.get("state") != "verified":
+                self.opened_result_status.setText(f"Opened job: {self._opened_result_name()}. No verified result.")
+            else:
+                self.opened_result_status.setText(
+                    f"Opened result: {self._opened_result_name()}. Result actions use this job."
+                )
         elif self.history_choice.count():
             self.opened_result_status.setText("Choose a recent job and open or recover it to review its result.")
-        self.opened_result_status.setVisible(not (self.runtime_allowed and self.tabs.currentIndex() == 3)
-                                           and bool(self.receipt or self.history_choice.count()))
-        outcome_available = bool(self.receipt and not selection_needs_open)
+        self.opened_result_status.setVisible(bool(self.receipt or self.history_choice.count()))
+        outcome_available = bool(self.receipt and not selection_needs_open and not self._review_verified_results)
         self.outcome_toggle.setVisible(outcome_available)
         self.outcome_toggle.setEnabled(outcome_available and idle)
         self.outcome_group.setVisible(outcome_available and self.outcome_toggle.isChecked())
@@ -2728,7 +2802,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         if self._output_preview and self._output_preview.get("application_blocker"):
             self.output_apply_button.setEnabled(False)
         self.output_apply_button.setToolTip((self._output_preview or {}).get("application_blocker", ""))
-        self.check_button.setEnabled(idle and self.runtime_allowed)
+        self.check_button.setEnabled(idle and (self.runtime_allowed or self._checked_connection is not None))
         self.choose_resource_button.setEnabled(self.registry is not None and not self._pending and not active)
         for button in (self.add_lora_button, self.choose_vae_button, self.choose_other_resource_button):
             button.setEnabled(self.registry is not None and not self._pending and not active)
@@ -2747,15 +2821,24 @@ class GenerationDialog(FeedbackEnabledDialog):
         if not extras_available:
             self.more_result_actions_toggle.setChecked(False)
         self.more_result_actions_toggle.setVisible(extras_available)
-        self.results_experiment_button.setVisible(result_actions_available)
+        self.results_experiment_button.setVisible(result_actions_available and not self._review_verified_results)
         self.ingest_folder_recovery.setVisible(self._ingest_folder_recovery and verified_job)
         self.ingest_folder_button.setEnabled(idle)
-        for widget in (self.preview_result_button, self.finish_result_button, self.ingest_button,
-                       self.result_action, self.result_action_button):
-            widget.setVisible(result_actions_available)
-            widget.setEnabled(result_actions_available and idle)
-        memory_failure = bool(self.receipt and not selection_needs_open
-                              and self.receipt.get("failure_class") in {"out_of_memory", "resource_limited"})
+        can_ingest = result_actions_available and not self._review_verified_results
+        can_copy = result_actions_available and self._review_verified_results
+        can_create_draft = result_actions_available and (
+            not self._review_verified_results or self._save_verified_result_draft)
+        for widget, available in (
+            (self.ingest_button, can_ingest),
+            (self.copy_receipt_path_button, can_copy),
+            (self.preview_result_button, result_actions_available),
+            (self.finish_result_button, can_create_draft),
+            (self.result_action_button, can_create_draft),
+            (self.result_action, can_create_draft),
+        ):
+            widget.setVisible(available)
+            widget.setEnabled(available and idle)
+        memory_failure = bool(self.receipt and self.receipt.get("failure_class") in {"out_of_memory", "resource_limited"})
         recovery_ready = bool(self.receipt and (self.receipt.get("proven_unsubmitted") is True
             or self.receipt.get("server_stopped") is True))
         self.memory_recovery_help.setVisible(memory_failure)
@@ -2795,7 +2878,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             elif self.history_button.isEnabled():
                 self.history_button.setFocus(Qt.OtherFocusReason)
         self.source_panel.setEnabled(idle)
-        self.experiment_button.setEnabled(self.runtime_allowed and not self._pending and (idle or bool(self._experiment_dialog)))
+        self.experiment_button.setEnabled(self._alternatives_allowed and not self._pending and (idle or bool(self._experiment_dialog)))
         self.results_experiment_button.setEnabled(self.experiment_button.isEnabled())
         self.save_recipe_button.setEnabled(idle and not input_issue)
         self.save_recipe_button.setToolTip(input_issue)
@@ -2811,41 +2894,35 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.save_button.setVisible(expanded or self._draft_save_error
                                     or (show_draft_tools and has_work and self.save_button.isEnabled()))
         self.load_button.setVisible(expanded)
+        self.recover_draft_button.setVisible(expanded and not self.runtime_allowed)
+        self.recover_draft_button.setEnabled(not self._pending and not self._execution_active())
         self.export_button.setVisible(expanded)
         review_stage = (bool(self.prepared and self.prepared.get(
             "valid", self.prepared.get("request") is not None))
             or self._next_step_tab == 1 or self.submit_button.isEnabled())
         self.submit_button.setVisible(
-            self.runtime_allowed and show_draft_tools and review_stage and not self._pending and not self._execution_active()
-        )
-        result_step_in_view = self.tabs.currentIndex() == self._next_step_tab == 3 and (
-            self.results_status.isVisibleTo(self) or bool(self._pending.keys() & _RESULT_CHECK_STATUS) or any(
-                button.isVisibleTo(self) and button.isEnabled()
-                for button in (self.recover_button, self.ingest_button, self.preview_result_button, self.cancel_button)
-            )
-        )
-        self.next_step_button.setVisible(not self.submit_button.isEnabled() and not result_step_in_view)
-        self.next_step_button.setText(
-            "Return to Request" if self.tabs.currentIndex() == 3 and self._next_step_tab == 0
-            else "Show Next Step…"
+            self._image_submission_allowed and review_stage and not self._pending and not self._execution_active()
         )
         self.more_draft_actions_button.setText(
             "Fewer Draft Actions" if expanded else "More Draft Actions…"
         )
 
     def open_experiment(self):
-        if not self._require_generation_runtime():
+        if not self._alternatives_allowed:
             return
         if self._pending or self._shutdown_requested: return
         if self._experiment_dialog is None:
             if self._execution_active(): return
             from .generation_experiment_dialog import GenerationExperimentDialog
-            self._experiment_dialog = GenerationExperimentDialog(self)
+            self._experiment_dialog = GenerationExperimentDialog(self, planning_only=not self._image_submission_allowed)
+        self._experiment_dialog.planning_only = not self._image_submission_allowed
         self._experiment_dialog.refresh_actions()
         self.alternatives_return_button.hide()
         self._experiment_dialog.show(); self._experiment_dialog.raise_()
 
     def review_alternatives_readiness(self):
+        if not (self.runtime_allowed or self._checked_submission_supported):
+            return
         group = self._experiment_dialog
         if group is None or group.busy() or not group.experiment:
             return
@@ -2861,6 +2938,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.open_experiment()
 
     def finish_result(self):
+        if self._review_verified_results and not self._save_verified_result_draft:
+            return
         if (self._pending or self._execution_active() or self._selected_job_needs_open()
                 or not self.receipt or self.receipt.get("state") != "verified"):
             return
@@ -2877,7 +2956,8 @@ class GenerationDialog(FeedbackEnabledDialog):
             goal = plan.target_context.get("deferred_finishing", {}).get("output_goal",
                 plan.target_context.get("output_goal", {}))
             child = GenerationFinishingDialog(self.jobs, self.storage_root, paths, verified_source,
-                parent=self, settings=self.settings, initial_goals={Path(path).absolute(): goal for path in paths})
+                parent=self, settings=self.settings, initial_goals={Path(path).absolute(): goal for path in paths},
+                allow_handoff=not self._review_verified_results)
             child.ingest_requested.connect(self.ingest_requested.emit)
             def refine(value):
                 self.result_action_requested.emit({"action": "remix", "plan": None, "paths": [value["path"]],
@@ -2977,6 +3057,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             records, self.plan.knowledge_fragments, parent=self, jobs=self.jobs,
             settings=self.settings,
             suggestion_source=getattr(self, "setup_suggestion_source", None),
+            suggestion_provider=getattr(self, "image_setup_suggestion_provider", None),
             source_identity=deepcopy(self.source_identity),
             source_current_provider=self.source_current_provider,
             registry=self.registry,
@@ -3022,14 +3103,85 @@ class GenerationDialog(FeedbackEnabledDialog):
         def finished(_result):
             if self._image_setup_dialog is dialog:
                 self._image_setup_dialog=None
+            if _result == QDialog.Accepted and 'unfinished_image_setup_review' in self.plan.target_context:
+                context = dict(self.plan.target_context)
+                context.pop('unfinished_image_setup_review')
+                self.plan = self.plan.revise({'target_context': context}, source='image_setup_saved',
+                    consequence='Reusable setup save completed; unfinished review marker cleared, recovery history retained')
+                self._generation += 1
+                self._refresh_from_plan()
             self.workspace_closed.disconnect(close_review)
         self.workspace_closed.connect(close_review)
         dialog.finished.connect(finished)
         dialog.open()
 
+    def restore_saved_image_setup_review(self, *, resume_admission=None):
+        """Reopen proposal state with fresh admitted services and source checks."""
+        value = self.plan.target_context.get('unfinished_image_setup_review')
+        if value is None:
+            return False
+        if self._closed or self._shutdown_requested or self._pending or self._execution_active():
+            return False
+        existing = getattr(self, '_image_setup_dialog', None)
+        if existing is not None:
+            existing.raise_(); existing.activateWindow()
+            return True
+        from core.generation_setup_review_draft import validate_review_snapshot
+        from core.annotation import GenerationRecord
+        from .generation_workflow import _source_identity
+        try:
+            snapshot = validate_review_snapshot(value)
+            if snapshot['source_identity'] != self.source_identity:
+                raise ValueError('The original image setup source binding differs from this draft.')
+            source = snapshot['suggestion_source']
+            authorized = False
+            if resume_admission is not None:
+                from .generation_workflow import _generation_workspace_host
+                from suite_core.workflow_modules.session import ModuleEntrySession
+                from core.generation_module_handoff import read_reviewed_handoff
+                host = _generation_workspace_host(self)
+                session = getattr(host, 'module_session', None)
+                if (type(session) is ModuleEntrySession and resume_admission is session.initial_draft
+                        and resume_admission.get('resume_image_review') is True):
+                    session.assert_ready()
+                    saved_plan, _path, _token = read_reviewed_handoff(session.workspace_root, resume_admission)
+                    authorized = saved_plan.digest == self.plan.digest
+            if not authorized and source is not None:
+                # A locator inside imported JSON grants no access. Only the
+                # original authenticated live handoff can resume automatically;
+                # after restart/import, require an explicit source selection.
+                chosen, _filter = QFileDialog.getOpenFileName(self,
+                    'Reconnect the original image for this unfinished review', '',
+                    'Images (*.png *.jpg *.jpeg *.webp)')
+                if not chosen:
+                    self.status.setText('The unfinished review remains saved. Reconnect its original image to resume.')
+                    return False
+                source = chosen
+                snapshot['suggestion_source'] = chosen
+            self.source_records = tuple(GenerationRecord.from_dict(row) for row in snapshot['records'])
+            self.setup_suggestion_source = Path(source) if source is not None else None
+            expected = deepcopy(snapshot['source_identity'])
+            if source is not None:
+                def current_source():
+                    options = {}
+                    if 'derived_frame' in expected:
+                        options['frame_reference_provider'] = lambda: deepcopy(expected['derived_frame'])
+                    return _source_identity((Path(source),), **options)
+                self.source_current_provider = current_source
+            else:
+                # An absent original is not evidence that a nonempty source is
+                # still valid. The existing review will hold Save on mismatch.
+                self.source_current_provider = lambda: {} if not expected else None
+            self.start_setup_from_image()
+            review = getattr(self, '_image_setup_dialog', None)
+            if review is None:
+                raise ValueError('Finish the active check before reopening the saved image review.')
+            return review.restore_unfinished_review_snapshot(snapshot)
+        except (ValueError, RuntimeError, OSError) as error:
+            self.status.setText('The unfinished review remains saved; it was not accepted or analysed. ' + str(error))
+            return False
+
     def load_recipe(self, *, selected_path=None, selected_digest=None, on_unapplied=None):
-        if not close_learning_libraries(self):
-            return
         if self._pending or self._execution_active(): return
         from core.generation_recipes import load_recipe, recipe_storage_digest
         if selected_path is None:
@@ -3038,12 +3190,13 @@ class GenerationDialog(FeedbackEnabledDialog):
                 self.jobs, self.storage_root, "recipes", parent=self,
                 registry=self.registry, settings=self.settings,
                 protected_model_roots=self.protected_model_roots,
+                file_transfer_allowed=self._file_selection_allowed,
             )
             self._saved_work_dialog = browser
             browser.background_work_finished.connect(self._notify_background_work_finished)
             accepted = browser.exec() == QDialog.Accepted
             self._saved_work_dialog = None
-            if not accepted or self._shutdown_requested or not browser.selected_path: return
+            if not accepted or not browser.selected_path or not self._saved_work_selection_current(): return
             path = browser.selected_path
             selected_digest = browser.selected_digest
         else:
@@ -3197,17 +3350,47 @@ class GenerationDialog(FeedbackEnabledDialog):
             self.result_preview.set_image(QPixmap.fromImage(image), receipt["outputs"][0]["path"])
             self.result_preview.show()
             self.tabs.widget(3).ensureWidgetVisible(self.result_preview)
-            self.set_result_notice("Verified result preview is open.")
-        self._run("result_preview", prepare, show,
-                  lambda error: self._hold_failed_saved_check(receipt, error))
+            message = ("Verified result preview. Copy its receipt path to review a copy in Organizer."
+                       if self._review_verified_results else
+                       "Verified result preview. Send it to Ingest when ready to review it.")
+            self.status.setText(message)
+        self._run("result_preview", prepare, show)
+
+    def copy_manager_receipt_path(self):
+        if not self._review_verified_results or not self.copy_receipt_path_button.isEnabled():
+            return
+        from PySide6.QtWidgets import QApplication
+        from core.generation_execution import GenerationExecutionService
+
+        receipt = deepcopy(self.receipt)
+
+        def verify():
+            source, = GenerationExecutionService(self.storage_root, None).verified_output_paths(receipt)
+            return str(Path(source).with_name("receipt.json"))
+
+        def copy_path(path):
+            if self.receipt != receipt or self._selected_job_needs_open():
+                return
+            QApplication.clipboard().setText(path)
+            self.status.setText(
+                "Receipt path copied. If Organizer shows Ingest → Import → Review Manager Result, "
+                "paste the path there to review a copy. If the action is missing, keep the receipt and "
+                "result together until you have an Organizer version that supports this handoff."
+            )
+
+        self._run("copy_receipt_path", verify, copy_path)
 
     def create_result_draft(self):
+        if self._review_verified_results and not self._save_verified_result_draft:
+            return
         if (not self.receipt or self.receipt.get("state") != "verified" or self._pending
                 or self._execution_active() or self._selected_job_needs_open()):
             return
         from core.generation_execution import GenerationExecutionService
         receipt = deepcopy(self.receipt)
         action = str(self.result_action.currentData())
+        if self._save_verified_result_draft and action not in {"same_seed", "new_seed", "remix"}:
+            return
         def prepare():
             paths = GenerationExecutionService(self.storage_root, self.jobs).verified_output_paths(receipt)
             plan = None
@@ -3225,6 +3408,29 @@ class GenerationDialog(FeedbackEnabledDialog):
                 if plan.source_identity and plan.source_identity != self.source_identity:
                     raise ValueError("Reopen this request from its original source before repeating it; its source is not attached here.")
             return {"action": action, "paths": paths, "plan": plan}
+        if self._save_verified_result_draft:
+            if action == "remix":
+                def prepare_remix():
+                    service = GenerationExecutionService(self.storage_root, self.jobs)
+                    paths = service.verified_output_paths(receipt)
+                    output = receipt["outputs"][0]
+                    return {"action": "remix", "paths": paths, "plan": None,
+                            "verified_source_evidence": {"image_sha256": output["sha256"],
+                                                         "knowledge_sha256": output["sidecar_sha256"]},
+                            "verified_source": lambda: service.verified_output_paths(receipt)}
+
+                self._run("result_draft", prepare_remix, self.result_action_requested.emit)
+                return
+            from core.generation_saved_work import new_draft_path
+
+            def save_iteration():
+                plan = prepare()["plan"]
+                save_plan(new_draft_path(self.storage_root), plan)
+
+            self.status.setText("Checking the verified result and saving a separate draft…")
+            self._run("result_draft", save_iteration, lambda _:
+                self.status.setText("New draft saved. Close this draft, then choose Plan an Image to reopen it."))
+            return
         self._run("result_draft", prepare, self.result_action_requested.emit)
 
     def set_result_notice(self, message: str) -> None:
@@ -3261,8 +3467,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.results_view_changed.emit()
 
     def _selected_job_needs_open(self) -> bool:
-        """A cached history row never grants another receipt's result actions."""
-        selected = self._selected_saved_job()
+        """Result actions require the exact receipt displayed by the queue."""
+        selected = self.history_choice.currentData()
         if not isinstance(selected, dict):
             return False
         return bool(selected.get("job_id") and (selected != self.receipt or self._saved_check_error(selected)))
@@ -3351,11 +3557,46 @@ class GenerationDialog(FeedbackEnabledDialog):
                      if callable(self.source_image_provider) else "Saved image reference; reconnect the exact original to continue.")
 
         if not self.runtime_allowed:
+            if self._checked_image_submission and self._review_verified_results and self._execution_active():
+                self.results_status.setText("This image job is in progress. You can cancel submitted work here.")
+                self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
+                    result="A retained job outcome in Manager.", readiness="Image job in progress.",
+                    next_step="Wait for the outcome or cancel submitted work in Verified Results.")
+                self._next_step_tab = 3
+                return
+            terminal = self._submission_state() if self._submission_terminal_seen else ''
+            if self._checked_image_submission and self._review_verified_results and terminal in {'complete', 'failed', 'cancelled'}:
+                messages = {
+                    'cancelled': ('Image job cancelled.', 'Review the retained outcome before starting another request.'),
+                    'failed': ('Image job failed.', 'Review its retained receipt and resolve the reported problem before retrying.'),
+                    'complete': ('Image job finished.', 'Open the saved result to verify it and review it in Organizer.'),
+                }
+                summary, next_step = messages[terminal]
+                self.results_status.setText(summary + ' ' + next_step)
+                self.results_status.show()
+                self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
+                    result='The retained image job outcome.', readiness=summary, next_step=next_step)
+                self._next_step_tab = 3
+                return
+            if self._checked_connection is not None:
+                self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
+                    result="A prepared request for review, or a saved draft.",
+                    readiness=("Checked local generator." if self._checked_image_submission else "Preparation only."),
+                    next_step=(("Review and submit the request." if self._checked_image_submission else
+                                "Save the draft or export the request.") if prepared_valid else
+                               "Open Readiness to check the saved generator, bind an exact model and prepare the request."))
+                self._next_step_tab = self._readiness_tab_index
+                return
             next_step = ("Enter an image prompt on Request." if not self.plan.request.positive_prompt
                          else input_issue or "Review your request, then save the draft or export the request.")
             self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
                 result="A saved draft or exported request.",
-                readiness="Planning only. Generator access is unavailable here.", next_step=next_step)
+                readiness=("Planning only. Use Generator Setup to check an existing local generator."
+                           if callable(self._review_generator_connection) else
+                           "Planning only. To generate, save this draft and return to Applications. "
+                           "Choose Generator Setup, then reopen the draft after saving a checked connection."
+                           if self._review_verified_results and self._offline_job_recovery else
+                           "Planning only. Generator access is unavailable here."), next_step=next_step)
             self._next_step_tab = 0 if not self.plan.request.positive_prompt or input_issue else 1
             return
         result = "New images; originals unchanged. Verified results go to Ingest as unreviewed."
@@ -3611,16 +3852,29 @@ class GenerationDialog(FeedbackEnabledDialog):
         if not self._pending:
             self._io_timer.stop()
 
-    def _require_generation_runtime(self):
+    def _require_generation_runtime(self, *, preparation=False):
         if self.runtime_allowed:
             return True
+        if self._checked_connection is not None:
+            if not preparation:
+                self.status.setText("Manager can prepare this request for review. Submission is unavailable.")
+                return False
+            if (callable(self._checked_connection_provider)
+                    and self._checked_connection_provider() == self._checked_connection
+                    and self.endpoint.text() == self._checked_connection[0]):
+                return True
+            if callable(self._review_generator_connection):
+                self._clear_checked_connection()
+            else:
+                self.adapter = self.binding = self.prepared = None
+                self.status.setText("The saved generator connection changed. Reopen the image plan after reviewing it.")
+                self._update_actions()
+            return False
         self.status.setText("This workspace supports planning and export. Generator access is unavailable here.")
         return False
 
     def check_connection(self) -> None:
-        if not self._require_generation_runtime():
-            return
-        if not close_learning_libraries(self):
+        if not self._require_generation_runtime(preparation=True):
             return
         if self._pending or self._execution_active(): return
         if self.connection_issue:
@@ -3631,8 +3885,11 @@ class GenerationDialog(FeedbackEnabledDialog):
         if not endpoint.startswith("http://127.0.0.1") and not endpoint.startswith("http://localhost"):
             self.status.setText("Choose a localhost endpoint before checking a generator."); return
         try:
+            options = {}
+            if self._checked_connection is not None:
+                options["expected_server_id"] = self._checked_connection[1]
             adapter = SwarmLocalAdapter(endpoint, memory_evidence_provider=
-                GenerationExecutionService(self.storage_root, self.jobs).memory_evidence_provider())
+                GenerationExecutionService(self.storage_root, self.jobs).memory_evidence_provider(), **options)
         except ValueError as exc:
             self.status.setText(str(exc)); return
         self.adapter = None; self.binding = None; self.prepared = None
@@ -3643,10 +3900,25 @@ class GenerationDialog(FeedbackEnabledDialog):
             context.update(adapter_id=probe.get("adapter_id", ""), adapter_version=probe.get("version", ""), fingerprint=probe.get("fingerprint", ""))
             self.plan = self.plan.revise({"target_context": context}, source="probe", consequence="Local adapter identity checked")
             self.connection_detail.setPlainText(_plain_json(probe)); self.status.setText("Local connection checked. Bind an exact local model before preparing."); self._refresh_from_plan()
-        self._run("probe", adapter.probe, done)
+        self._run_checked_connection("probe", adapter.probe, done)
+
+    def _run_checked_connection(self, key, call, done):
+        if self._checked_connection is None:
+            self._run(key, call, done)
+            return
+
+        def run_current():
+            self._check_submission_authority()
+            return call()
+
+        def accept_current(result):
+            if self._require_generation_runtime(preparation=True):
+                done(result)
+
+        self._run(key, run_current, accept_current)
 
     def bind_local_model(self) -> None:
-        if not close_learning_libraries(self):
+        if not self._require_generation_runtime(preparation=True):
             return
         if self._pending or self._execution_active() or self.adapter is None: return
         name, path = self.local_model_name.text().strip(), Path(self.local_model_path.text().strip())
@@ -3655,10 +3927,10 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.status.setText("Binding the selected local model…")
         adapter = self.adapter
         self.binding = None; self.prepared = None
-        self._run("binding", lambda: adapter.bind_model(name, path, self.registry), self._bound)
+        self._run_checked_connection("binding", lambda: adapter.bind_model(name, path, self.registry), self._bound)
 
     def find_selected_model(self):
-        if not close_learning_libraries(self):
+        if not self._require_generation_runtime(preparation=True):
             return
         if self._pending or self._execution_active() or self.adapter is None:
             self.status.setText("Check the local connection first, then find the selected main model.")
@@ -3693,7 +3965,7 @@ class GenerationDialog(FeedbackEnabledDialog):
                 return
             item = selected[index]
             identity = "sha256:" + item.hashes.get("sha256", "").removeprefix("sha256:")
-            self._run("model_discovery", lambda: adapter.discover_registered_model(identity, self.registry, role=item.role),
+            self._run_checked_connection("model_discovery", lambda: adapter.discover_registered_model(identity, self.registry, role=item.role),
                 lambda result: discovered(result, item, index))
         def discovered(result, item, index):
             names = [str(row["name"]) for row in result["candidates"]]
@@ -3709,11 +3981,13 @@ class GenerationDialog(FeedbackEnabledDialog):
             def bound(value):
                 bindings[item.id] = value
                 next_resource(index + 1)
-            self._run("binding", lambda: adapter.bind_model(name, Path(result["path"]), self.registry,
+            self._run_checked_connection("binding", lambda: adapter.bind_model(name, Path(result["path"]), self.registry,
                 expected_resource_id=identity, role=item.role, slot=item.provenance.get("swarm_parameter", "")), bound)
         next_resource(0)
 
     def _bound(self, binding: Any) -> None:
+        if self._checked_connection is not None and not self._require_generation_runtime(preparation=True):
+            return
         self.binding = _mapping(binding)
         resource_id = str(self.binding.get("resource_id", "")).removeprefix("sha256:")
         self.plan = self.plan.revise({"request": {"model": self.binding.get("name", ""), "model_hash": resource_id}}, source="binding", consequence="Exact local model binding selected")
@@ -3721,7 +3995,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.prepared = None; self.connection_detail.setPlainText(_plain_json(binding)); self._refresh_from_plan("Exact local model is bound. Review its visible name and hash, then prepare.")
 
     def prepare_request(self) -> None:
-        if not close_learning_libraries(self):
+        if not self._require_generation_runtime(preparation=True):
             return
         if self._pending or self._execution_active(): return
         input_issue, _target = self._ordinary_input_issue()
@@ -3776,7 +4050,7 @@ class GenerationDialog(FeedbackEnabledDialog):
             self._memory_cost_message = cost["message"]
             self.memory_status.setText(self._memory_observation_text(observation) + "\n" + assessment["message"] + "\n" + cost["message"])
             self._prepared(result)
-        self._run("prepare", prepare, done)
+        self._run_checked_connection("prepare", prepare, done)
 
     @staticmethod
     def _memory_observation_text(observation):
@@ -3801,11 +4075,16 @@ class GenerationDialog(FeedbackEnabledDialog):
         return ""
 
     def _prepared(self, prepared: Any) -> None:
+        if self._checked_connection is not None and not self._require_generation_runtime(preparation=True):
+            return
         self.prepared = _mapping(prepared)
         valid = bool(self.prepared and self.prepared.get("valid", self.prepared.get("request") is not None))
         self.connection_detail.setPlainText(_plain_json(prepared))
-        self.status.setText("Prepared request is ready for explicit submission; GPU memory fit remains unproven. Review the memory observation in Readiness." if valid else "Preflight blocked this request. Review the reported blockers before preparing again.")
-        if valid and self._memory_submission_blocker():
+        if valid and self._checked_connection is not None and not self._checked_image_submission:
+            self.status.setText("Request prepared for review. Manager cannot submit it.")
+        else:
+            self.status.setText("Prepared request is ready for explicit submission; GPU memory fit remains unproven. Review the memory observation in Readiness." if valid else "Preflight blocked this request. Review the reported blockers before preparing again.")
+        if valid and self._image_submission_allowed and self._memory_submission_blocker():
             self.status.setText(self._memory_submission_blocker())
         if valid and self.binding:
             from core.generation_execution import GenerationExecutionService
@@ -3925,10 +4204,26 @@ class GenerationDialog(FeedbackEnabledDialog):
         self._sync_advanced_json_from_plan(force=True)
         self._refresh_from_plan("Validated neutral JSON edits were applied with a new audit diff. Bind and prepare again before submitting.")
 
-    def submit_reviewed(self) -> None:
-        if not self._require_generation_runtime():
+    def _check_alternatives_submission_authority(self):
+        """Use the same checked Manager connection for each queued image job."""
+        if self._closed or self._shutdown_requested:
+            raise ValueError("Generate is closing. Reopen the saved group to continue.")
+        if self.runtime_allowed:
             return
-        if not close_learning_libraries(self):
+        allowed = self._file_selection_allowed
+        if (not self._checked_image_submission
+                or (allowed is not None and not allowed())):
+            raise ValueError("The Manager session or generator connection ended. Reopen the saved group after checking it again.")
+        self._check_submission_authority()
+
+    def _check_submission_authority(self):
+        if self._checked_connection is None or self._checked_connection_provider() != self._checked_connection:
+            if callable(self._review_generator_connection):
+                raise ValueError("The saved generator connection changed. Choose Generator Setup and check it again.")
+            raise ValueError("The saved generator connection changed. Reopen Generate after reviewing it.")
+
+    def submit_reviewed(self) -> None:
+        if not self._require_generation_runtime(preparation=self._checked_image_submission):
             return
         if self._shutdown_requested:
             return
@@ -3956,6 +4251,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.receipt = None; self._ingest_issue = ""; self._ingest_folder_recovery = False
         self.set_result_notice("")
         self.status.setText("Submitting the reviewed request…")
+        if self._checked_image_submission and self._review_verified_results:
+            self.tabs.setCurrentIndex(3)
         def listener(job) -> None:
             # The coordinator drops completed results after notifying observers.
             # Capture the durable receipt now and marshal it onto the Qt thread.
@@ -3975,7 +4272,9 @@ class GenerationDialog(FeedbackEnabledDialog):
             if self.receipt is None:
                 self.status.setText("Request submitted. Progress remains attached to its durable receipt.")
             self._poll_submission()
-        self._run("submit", lambda: service.submit(adapter, prepared, confirmed=True, listener=listener), done)
+        options = {"check_authority": self._check_submission_authority} if self._checked_image_submission else {}
+        self._run("submit", lambda: service.submit(adapter, prepared, confirmed=True, listener=listener,
+                                                   **options), done)
 
     def _receive_submission_completion(self, event: object) -> None:
         if self._closed:
@@ -4021,7 +4320,10 @@ class GenerationDialog(FeedbackEnabledDialog):
         if callable(cancel) and self._submitted_job_id:
             cancel(self._submitted_job_id)
             self._cancellation_requested = True
-        self.status.setText("Cancellation requested. The eventual outcome will still be verified before Ingest.")
+        self.cancel_button.setEnabled(False)
+        self.status.setText("Cancellation requested. Manager retains the job outcome."
+                            if self._review_verified_results else
+                            "Cancellation requested. The eventual outcome will still be verified before Ingest.")
         self._update_actions()
 
     def _request_submitted_shutdown_cancel(self) -> None:
@@ -4062,6 +4364,18 @@ class GenerationDialog(FeedbackEnabledDialog):
             checked, digest = load_plan_with_digest(target)
             if checked.digest != plan.digest:
                 raise ValueError("The draft changed while loading. Open it again before editing.")
+        from core.generation_prompt_catalog import catalog_from_plan
+        catalog = catalog_from_plan(plan)  # Refuse malformed imported choices before replacing the open draft.
+        if not self.runtime_allowed:
+            self.source_record = None
+            self.source_identity = deepcopy(plan.source_identity)
+            self.source_current = {}
+            self.source_current_provider = None
+            self.source_image_provider = None
+            self.source_image_bytes = None
+            self._primary_source_identity = {}
+            self._primary_current_provider = None
+            self._additional_references = []
         self.plan = plan; self.prepared = None; self.binding = None; self.receipt = None; self.adapter = None
         self.set_result_notice("")
         self._sync_advanced_json_from_plan(force=True)
@@ -4071,10 +4385,13 @@ class GenerationDialog(FeedbackEnabledDialog):
         self._remember_saved(target, digest)
         self._draft_saved_digest = plan.digest
         self._draft_save_error = False
-        self.draft_status.setText("Draft loaded. Edits are saved locally.")
-        self.status.setText(self.connection_issue)
-        self._generation += 1
-        self._refresh_from_plan()
+        self.draft_status.setText(
+            "Saved draft loaded · changes will be saved locally for Resume Image Draft."
+            if self._review_verified_results else "Draft loaded. Edits are saved locally."
+        )
+        message = (f"Loaded prompt catalog: {catalog.summary}. Choose text on Request or Outfits in Advanced; Knowledge editing stays in Organizer."
+                   if catalog is not None else "Loaded plan. Review and prepare it again before submitting.")
+        self._generation += 1; self._refresh_from_plan(message)
         return self.plan
 
     def load_from(self, path: str | Path):
@@ -4127,6 +4444,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.status.setText("Request retained. Close other memory-heavy work or choose Lower Memory and preview its smaller base and faithful final size. Quick Preview only skips finishing. Review every change and prepare again before submitting.")
 
     def record_outcome(self) -> None:
+        if self._review_verified_results:
+            return
         if self._selected_job_needs_open() or self._pending:
             self.set_result_notice("Open or recover the selected job before recording its outcome.")
             return
@@ -4151,6 +4470,8 @@ class GenerationDialog(FeedbackEnabledDialog):
             lambda outcome: self.set_result_notice("Outcome review recorded for the verified Ingest copy."),
         )
     def send_verified_to_ingest(self) -> None:
+        if self._review_verified_results:
+            return
         if (self._pending or self._ingest_issue or self._selected_job_needs_open()
                 or not self.receipt or self.receipt.get("state") != "verified"):
             return
@@ -4188,10 +4509,12 @@ class GenerationDialog(FeedbackEnabledDialog):
             self.set_ingest_identity({"path": path})
             self.set_result_notice("Selected a result to check. Record Outcome Review verifies its Ingest transfer, lineage and bytes.")
 
-    def load_history(self, *, on_open: bool = False) -> None:
+    def load_history(self, *, on_open: bool = False, keep_current_tab: bool = False) -> None:
         from core.generation_execution import GenerationExecutionService
         service = GenerationExecutionService(self.storage_root, self.jobs)
         def done(receipts):
+            if self._review_verified_results and not self._offline_job_recovery:
+                receipts = [receipt for receipt in receipts if receipt.get("state") == "verified"]
             previous = self.history_choice.currentData()
             previous_id = str(previous.get("job_id") or "") if isinstance(previous, dict) else ""
             opened_id = str((self.receipt or {}).get("job_id") or "")
@@ -4228,29 +4551,47 @@ class GenerationDialog(FeedbackEnabledDialog):
         self._run("history", service.history, done)
 
     def recover_selected(self) -> None:
-        if self._pending or self._shutdown_requested:
+        if not self._review_verified_results and not self._require_generation_runtime():
             return
-        if not self._require_generation_runtime():
-            return
-        receipt = self._selected_saved_job()
+        receipt = self.history_choice.currentData()
         if not isinstance(receipt, dict) or not receipt.get("job_id"):
-            self.set_result_notice("Load and select a retained job first."); return
+            self.status.setText("Load and select a retained job first."); return
         from core.generation_execution import GenerationExecutionService, digest
         service = GenerationExecutionService(self.storage_root, self.jobs)
-        self.set_result_notice("Reconciling the retained local session without resubmitting…")
+        offline_recovery = (self._offline_job_recovery and receipt.get("state") != "verified")
+        self.status.setText("Checking locally saved job files…" if offline_recovery else
+                            "Checking the retained verified result…" if self._review_verified_results else
+                            "Reconciling the retained local session without resubmitting…")
         expected_id = str(receipt["job_id"])
         expected_digest = digest(receipt)
         def opened(current):
             if str(_mapping(current).get("job_id") or "") != expected_id:
                 self.set_result_notice("Recovery returned a different job. Select and open the intended job again.")
                 return
-            self._failed_saved_checks.pop(expected_id, None)
-            self._refresh_saved_job_label(receipt, current)
+            if digest(current) != expected_digest:
+                for index in range(self.history_choice.count()):
+                    listed = self.history_choice.itemData(index)
+                    if isinstance(listed, dict) and listed.get("job_id") == expected_id and digest(listed) == expected_digest:
+                        self.history_choice.setItemData(index, current)
+                        self.history_choice.setItemText(index, self._history_label(current))
+                        break
             self.receive_receipt(current)
+            if offline_recovery and current.get("state") == "outcome_unknown":
+                self.status.setText("No completed result could be verified from the saved files. "
+                                    "Check the original generator before trying again.")
+            elif offline_recovery and current.get("state") in {"failed", "cancelled"}:
+                self.status.setText(f"This job was {current['state']}. Its receipt remains available.")
 
-        self._run("recovery", lambda: service.recover(
-            expected_id, adapter=self.adapter, expected_receipt_digest=expected_digest), opened,
-            lambda error: self._hold_failed_saved_check(receipt, error))
+        def open_result():
+            if self._review_verified_results:
+                if offline_recovery:
+                    return service.recover(expected_id, expected_receipt_digest=expected_digest)
+                return service.review_verified_result(expected_id, expected_digest)
+            return service.recover(expected_id, adapter=self.adapter, expected_receipt_digest=expected_digest)
+
+        self._run("recovery", open_result, opened,
+                  lambda error: self.status.setText(
+                      f"Could not open the selected job. {error} Retry {self.recover_button.text()}."))
 
     def _execution_active(self) -> bool:
         return (any(child.has_active_background_work() for child in self._finishing_dialogs)
@@ -4264,7 +4605,7 @@ class GenerationDialog(FeedbackEnabledDialog):
         return str(getattr(self._submitted_progress, "state", ""))
 
     def has_active_background_work(self) -> bool:
-        if self._planning_file_picker_open:
+        if self._reconnect_picker_open or self._planning_file_picker_open:
             return True
         if self._prompt_templates_dialog and self._prompt_templates_dialog.has_active_background_work():
             return True
@@ -4321,9 +4662,8 @@ class GenerationDialog(FeedbackEnabledDialog):
         self._closed = True; self._generation += 1; self._io_timer.stop(); self._progress_timer.stop()
 
     def reject(self) -> None:
-        if self._planning_file_picker_open:
+        if self._reconnect_picker_open or self._planning_file_picker_open:
             return
-        if not close_learning_libraries(self): return
         if self.has_active_background_work():
             self.hide()
             return
@@ -4335,10 +4675,9 @@ class GenerationDialog(FeedbackEnabledDialog):
         super().reject()
 
     def closeEvent(self, event) -> None:
-        if self._planning_file_picker_open:
+        if self._reconnect_picker_open or self._planning_file_picker_open:
             event.ignore()
             return
-        if not close_learning_libraries(self): event.ignore(); return
         if self.has_active_background_work():
             event.ignore()
             self.hide()
@@ -4390,6 +4729,98 @@ class GenerationDialog(FeedbackEnabledDialog):
             self.setup_requested.emit()
         self._run("save-for-setup", lambda: self._save_path(path, snapshot), saved)
 
+    def save_for_manager_return(self, *, on_saved, review_snapshot=None, on_failed=None):
+        """Guard the original local draft before a cross-process settings return.
+
+        The unfinished review is proposal data, never a saved/accepted recipe.
+        Failed saves keep this request and the caller's exact review open.
+        """
+        if (self._closed or self._shutdown_requested or self._pending or self._execution_active()
+                or self._planning_file_picker_open or not self._draft_inputs_valid()):
+            self.status.setText('Finish the current check or invalid edits before saving and returning to Manager.')
+            return False
+        before = self.plan
+        snapshot = before
+        if review_snapshot is not None:
+            from core.generation_setup_review_draft import validate_review_snapshot
+            try:
+                context = dict(before.target_context)
+                context['unfinished_image_setup_review'] = validate_review_snapshot(review_snapshot)
+                snapshot = before.revise({'target_context': context}, source='manager_settings_return',
+                    consequence='Saved unfinished image setup choices for explicit return; no recipe or analysis accepted')
+            except (ValueError, RuntimeError, TypeError) as error:
+                self.status.setText('The unfinished review could not be saved. All choices remain open. ' + str(error))
+                return False
+        path = self._draft_path
+        def work():
+            from core.generation_planning import load_plan_with_digest
+            target, token = self._save_path(path, snapshot)
+            loaded, observed = load_plan_with_digest(target)
+            if loaded != snapshot or observed != token:
+                raise ValueError('The saved return draft changed during readback.')
+            return target, token
+        def failed(error):
+            self.status.setText('The return draft was not confirmed saved. Your review remains open. ' + str(error))
+            if callable(on_failed):
+                on_failed(str(error))
+        def saved(result):
+            from core.generation_module_handoff import draft_descriptor
+            self._remember_saved(*result)
+            self._draft_saved_digest = snapshot.digest
+            self._draft_save_error = False
+            if self.plan != before:
+                failed('The request changed while saving; save its current revision before returning.')
+                return
+            self.plan = snapshot
+            self._generation += 1
+            self._refresh_from_plan('Draft and unfinished review saved. Returning to Manager does not start analysis or generation.')
+            descriptor = draft_descriptor({'relative_path': result[0].relative_to(self.storage_root.parent).as_posix(),
+                                           'sha256': result[1]})
+            QTimer.singleShot(0, lambda: on_saved(descriptor))
+        self._run('save-for-manager-return', work, saved, failed)
+        return True
+
+    def _open_checked_connection_review(self):
+        review = self._review_generator_connection
+        provider = self._checked_connection_provider
+        allowed = self._file_selection_allowed
+        if (not callable(review) or not callable(provider) or self._closed or self._shutdown_requested
+                or self._pending or self._execution_active() or (allowed is not None and not allowed())):
+            return
+        self.review_connection_button.setEnabled(False)
+        try:
+            review()
+        finally:
+            if not self._closed:
+                self.review_connection_button.setEnabled(True)
+        if self._closed or self._shutdown_requested or (allowed is not None and not allowed()):
+            return
+        connection = provider()
+        if connection == self._checked_connection:
+            return
+        if connection is None:
+            self._clear_checked_connection()
+            return
+        from core.generation_transport import local_endpoint
+        endpoint = local_endpoint(connection[0])
+        self._checked_connection = connection
+        self._checked_image_submission = bool(self._checked_submission_supported)
+        self._image_submission_allowed = self.runtime_allowed or self._checked_image_submission
+        self.tabs.setTabVisible(self._readiness_tab_index, True)
+        self.endpoint.setReadOnly(True)
+        self.resume_from_setup(endpoint)
+
+    def _clear_checked_connection(self):
+        self._checked_connection = None
+        self._checked_image_submission = False
+        self._image_submission_allowed = self.runtime_allowed
+        self.adapter = self.binding = self.prepared = None
+        self.tabs.setTabVisible(self._readiness_tab_index, self.runtime_allowed)
+        self.connection_issue = "The saved generator connection changed. Choose Generator Setup and check it again."
+        self.connection_detail.clear()
+        self.status.setText(self.connection_issue)
+        self._update_actions()
+
     def resume_from_setup(self, endpoint: str = "", connection_issue: str = "") -> None:
         """Reuse the exact draft and source guard, with fresh execution review."""
         if endpoint:
@@ -4410,12 +4841,13 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.check_button.setFocus(Qt.OtherFocusReason)
 
     def _choose_save(self):
-        if not close_learning_libraries(self):
+        if self._planning_file_picker_open:
             return
         if not self._draft_inputs_valid():
             self.status.setText("Complete invalid values or apply the Advanced edits before saving this draft.")
             return
-        path, _ = QFileDialog.getSaveFileName(self, "Save Generation Plan", str(self.storage_root / "generation-plan.json"), "Generation plan (*.json)")
+        path = self._choose_plan_file(QFileDialog.getSaveFileName, "Save Generation Plan",
+                                      str(self.storage_root / "generation-plan.json"), "Generation plan (*.json)")
         if path:
             snapshot = self.plan
             def saved(result):
@@ -4425,21 +4857,35 @@ class GenerationDialog(FeedbackEnabledDialog):
                 self.draft_status.setText("Draft saved to your chosen file · reopen it with Open Draft.")
                 self.status.setText("Draft saved with a read-back check.")
             self._run("save", lambda: self._save_path(path, snapshot), saved)
+    def _saved_work_selection_current(self):
+        if self._closed or self._shutdown_requested:
+            return False
+        if self._file_selection_allowed is not None and not self._file_selection_allowed():
+            self.status.setText("The Manager session ended. Reopen Generate to choose saved work.")
+            return False
+        return True
+
     def _choose_plan_file(self, picker, *args, **kwargs):
         if self._planning_file_picker_open:
+            return ""
+        allowed = self._file_selection_allowed
+        if allowed is not None and not allowed():
+            self.status.setText("The Manager session ended. Reopen Generate to choose a file.")
             return ""
         self._planning_file_picker_open = not self.runtime_allowed
         try:
             path, _ = picker(self, *args, **kwargs)
-            return path
         finally:
             self._planning_file_picker_open = False
             self._notify_background_work_finished()
+        if allowed is not None and not allowed():
+            if not self._closed and not self._shutdown_requested:
+                self.status.setText("The Manager session ended. Reopen Generate to choose a file.")
+            return ""
+        return path
 
     def _choose_load(self):
         if self._planning_file_picker_open:
-            return
-        if not close_learning_libraries(self):
             return
         if not self.confirm_draft_loss(after_saved=self._choose_load): return
         path = self._choose_plan_file(
@@ -4462,13 +4908,47 @@ class GenerationDialog(FeedbackEnabledDialog):
                 self._apply_loaded_plan(*result)
                 if import_copy:
                     self._draft_path = result[1]
-                    self.status.setText("Imported a local draft. The original request file was preserved.")
+                    message = "Imported a local draft. The original request file was preserved."
+                    if self.plan.source_identity:
+                        message += " Use Reconnect Source Images to verify the recorded source."
+                    self.status.setText(message)
 
             self._run("load", load, opened)
+    def _choose_recover_draft(self):
+        if self.runtime_allowed or self._pending or self._execution_active():
+            return
+
+        def choose_recovery(parent):
+            path, selected_filter = QFileDialog.getOpenFileName(
+                parent, "Choose the draft with an interrupted save", str(self.storage_root),
+                "Generation plan (*.json)",
+            )
+            if path and QMessageBox.question(
+                parent, "Recover interrupted draft save",
+                "Check the selected draft against its recovery receipt? The open draft stays unchanged.",
+                QMessageBox.Yes | QMessageBox.Cancel, QMessageBox.Cancel,
+            ) == QMessageBox.Yes:
+                return path, selected_filter
+            return "", selected_filter
+
+        path = self._choose_plan_file(choose_recovery)
+        if not path:
+            return
+        target = Path(path).absolute()
+        from core.generation_planning import recover_plan
+
+        def recovered(outcome):
+            messages = {
+                "committed": "Recovery verified the saved draft. Use Open Draft to review it.",
+                "unchanged": "Recovery verified the previous state. Open the draft if it exists.",
+                "nothing_pending": "The selected draft has no interrupted save to recover.",
+            }
+            self.status.setText(messages[outcome])
+
+        self._run("recover-draft", lambda: recover_plan(target), recovered)
+
     def _choose_export(self):
         if self._planning_file_picker_open:
-            return
-        if not close_learning_libraries(self):
             return
         if not self._draft_inputs_valid():
             self.status.setText("Complete invalid values or apply the Advanced edits before exporting.")

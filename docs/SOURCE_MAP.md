@@ -1,29 +1,20 @@
 # Source map
 
-Where each component's source of record lives. **Every task pushes its branch to `DigitalSteel/CollectiGen-Dev` before it finishes.** Work that exists only in a Kanban scratch workspace is not done, and nothing may be released from it.
+`main` in `DigitalSteel/CollectiGen-Dev` is the source for every component: Media Organizer, Tag Encyclopedia, Suite Manager, Train, Generate, and shared tooling. Develop against `main` and push task branches to the private Dev repository. Work left only in a local scratch workspace is not a release input.
 
-## Current state (until the MAIN-01 convergence lands)
+Build each release from a reviewed `main` commit and record the exact commit, component version, and build inputs in `BUILD-EVIDENCE.md`. Component versions and packaging boundaries remain independent. Use the applicable frozen-source manifest for Manager, Train, and Generate. The general public export and the component source export have separate allowlists.
 
-The project grew as separate lines that forked from the same `core/` and `qt_app/` code. They are preserved here so nothing is lost while they are merged.
+`DigitalSteel/CollectiGen` (public) is a publication target, not a development branch. Publish only through the reviewed allowlisted export; do not publish private Git history or develop on its `codex/*` branches.
 
-| Component | Branch in CollectiGen-Dev | Tip | Built from it |
+## Retained release history
+
+These refs are historical build evidence, not development or new release lines:
+
+| Component | Archived ref in CollectiGen-Dev | Commit | Release |
 | --- | --- | --- | --- |
-| Media Organizer, Tag Encyclopedia, shared private tooling and docs | `main` | latest | Organizer and Encyclopedia work, agent rules |
-| Suite Manager (with the TRN-01 Train receiver route) | `archive/trn01-manager-0.10.0` | `749048cb` | Manager 0.10.0-alpha.1 |
-| Train | `archive/trn01-train-0.2.3` | `f69fed1f` | Train 0.2.3-alpha.1 |
-| Generate | `archive/trn01-generate-0.1.3` | `261b88d1` | Generate 0.1.3-alpha.1 |
-| Media Organizer public lane (retained guide source) | `archive/trn01-organizer-0.7.2` | `f6961821` | Organizer 0.7.2-alpha.1 |
+| Suite Manager | `archive/trn01-manager-0.10.0` | `749048cb` | 0.10.0-alpha.1 |
+| Train | `archive/trn01-train-0.2.3` | `f69fed1f` | 0.2.3-alpha.1 |
+| Generate | `archive/trn01-generate-0.1.3` | `261b88d1` | 0.1.3-alpha.1 |
+| Media Organizer | `archive/trn01-organizer-0.7.2` | `f6961821` | 0.7.2-alpha.1 |
 
-The Manager branch carries the full suite history (560 commits) back to the public-source export `8fae47cb` of October 18, 2026. Train and Generate are their producers' sealed source trees plus one successor commit each.
-
-`DigitalSteel/CollectiGen` (public) is a **publication target**, not a development line: release tags, assets and the public source export. Do not develop on its `codex/*` branches.
-
-## Target (MAIN-01)
-
-One `main` in `CollectiGen-Dev` from which every component builds:
-
-1. Converge Manager, Train and Generate into one suite commit that still builds all three.
-2. Merge that suite line into `main`. A three-way merge on the October 18 export already resolves most files automatically: 533 additions, 12 suite-newer files and 28 clean merges. The remaining 63 shared files, with 272 conflict hunks, mostly in training, generation and video, need reviewed resolution and tests.
-3. Make the public export and every release come from `main`.
-
-Until then, release each component from its branch above and record that commit in `BUILD-EVIDENCE.md`.
+The convergence takes `suite/main` as a second parent, retaining Manager history back to the October 18, 2026 public-source export `8fae47cb`. Do not squash or rebase the convergence merge.

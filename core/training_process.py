@@ -32,6 +32,7 @@ MAX_EVENTS = 32
 LEGACY_ENVIRONMENT = "diagnostic-offline-v1"
 LOCAL_ENVIRONMENT = "local-processing-v1"
 VERIFICATION_SECONDS = 180
+SCOPED_VERIFICATION_SECONDS = 300
 PENDING_NAME = ".trainer-active.json"
 TERMINAL = {"exited_unverified", "cancelled", "failed", "interrupted"}
 TRANSITIONS = {"": {"reserved"}, "reserved": {"starting", "failed", "cancelled", "interrupted"},
@@ -327,8 +328,12 @@ class TrainingProcessService:
     reports_process_invocation = True
 
     """Caller owns the reviewed plan; coordinator admission lasts until tree death."""
-    def __init__(self, *, backend=WindowsTrainingJob):
+    def __init__(self, *, backend=WindowsTrainingJob, verifier_python=None, verifier_inventory=None):
         self.backend = backend
+        # Only the explicit owner-reviewed worker runtime may replace the source
+        # interpreter. Never infer a verifier from a target trainer command.
+        self._verifier_python = verifier_python
+        self._verifier_inventory = verifier_inventory
         self._held = {}
         self._held_lock = threading.RLock()
 
@@ -520,7 +525,9 @@ class TrainingProcessService:
                 job.update(0, 0, "Verifying selected software and process inputs")
                 last_verification_progress = time.monotonic()
             return cancel()
-        prelaunch_deadline = time.monotonic() + VERIFICATION_SECONDS
+        scoped = self._verifier_python is not None or self._verifier_inventory is not None
+        verification_seconds = SCOPED_VERIFICATION_SECONDS if scoped else VERIFICATION_SECONDS
+        prelaunch_deadline = time.monotonic() + (2 if scoped else 1) * verification_seconds
         try:
             _cancel(cancel)
             if _directory(plan.root) != plan.root_identity:
@@ -634,7 +641,7 @@ class TrainingProcessService:
                     raise TrainingProcessError(log_error[0] if log_error else "Process log shutdown is unverified.")
                 if not reason:
                     stopped = False  # Post-exit verifier also needs observed death.
-                    self._verify_owned_inputs(plan, owner, "after-exit", verification_cancel, time.monotonic() + VERIFICATION_SECONDS)
+                    self._verify_owned_inputs(plan, owner, "after-exit", verification_cancel, time.monotonic() + verification_seconds)
                     stopped = self._wait_stopped(owner)
                     if not stopped:
                         raise TrainingProcessError("Input-verifier termination is unverified; retain recovery evidence.")
@@ -688,10 +695,13 @@ class TrainingProcessService:
             if owner is not None:
                 owner.close()
 
-    @staticmethod
-    def _verify_owned_inputs(plan, owner, phase, cancel, deadline):
-        verify_owned_inputs(plan, owner, phase,
-            TrainingProcessService._environment(plan.destination / "work", plan.environment_profile), cancel, deadline)
+    def _verify_owned_inputs(self, plan, owner, phase, cancel, deadline):
+        environment = self._environment(plan.destination / "work", plan.environment_profile)
+        if self._verifier_python is None and self._verifier_inventory is None:
+            verify_owned_inputs(plan, owner, phase, environment, cancel, deadline)
+        else:
+            verify_owned_inputs(plan, owner, phase, environment, cancel, deadline,
+                verifier_python=self._verifier_python, verifier_inventory=self._verifier_inventory)
 
     @staticmethod
     def _wait_stopped(owner, timeout=3):
