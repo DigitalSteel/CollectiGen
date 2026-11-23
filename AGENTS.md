@@ -44,7 +44,7 @@ Classify the request first:
 
 - **Question or read-only audit:** inspect only what answers it. No implementation checklist, roadmap retrieval, tests or next-task recommendation.
 - **Planning:** read the relevant roadmap slice and code; confirm dependencies.
-- **Implementation, fix or build:** check `git status` and recent commits, identify the owned paths and the checks that cover them, then do the work.
+- **Implementation, fix or build:** check `git status` and recent commits, identify the owned paths and the checks that cover them, then do the work. Before finishing, push your branch to `DigitalSteel/CollectiGen-Dev`; work left only in a scratch workspace is not done. [`docs/SOURCE_MAP.md`](docs/SOURCE_MAP.md) lists where each component's source lives.
 
 Setup: use `.\.venv\Scripts\python.exe` from the repository root (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
