@@ -1,4 +1,28 @@
-# CollectiGen Generate 0.1.0-alpha.1
+# CollectiGen Generate 0.1.3-alpha.1
+
+- Retain the offline assistant guide; no Generate workflow changes.
+- Prepare a fresh compatibility profile for the published and successor Suite Manager versions.
+
+Source preview. Installed compatibility and recovery verification are pending.
+
+# CollectiGen Generate 0.1.2-alpha.1
+
+- Include the offline assistant workflow guide and action catalog.
+- Prepare a module package for verification with both Suite Manager versions.
+
+Engineering preview. Installation and recovery qualification remains pending.
+
+# CollectiGen Generate 0.1.1-alpha.1
+
+November 18, 2026 · Alpha
+
+- Preserve exact whole seeds written in decimal or exponent notation, including
+  JSON numbers, seed strings and infotext variation seeds. New reads keep those
+  values exact in the display and saved record.
+- Use Manager 0.8.0-alpha.1 with launcher 0.1.1 to review and confirm the
+  update from Generate 0.1.0-alpha.1.
+
+## Previous alpha
 
 November 17, 2026 · Alpha
 

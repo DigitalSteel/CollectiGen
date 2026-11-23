@@ -1,18 +1,21 @@
-# CollectiGen Train 0.1.0-alpha.1
+# CollectiGen Train 0.2.3-alpha.1
 
-November 17, 2026 · Alpha
+- Open the training draft selected in Suite Manager and retain the offline assistant guide.
+- Prepare a fresh compatibility profile for the published and successor Suite Manager versions.
 
-- Train has its own application window, installed and opened from Suite
-  Manager's Applications section.
-- Open a training package and review its resources before preparing an SDXL
-  dataset. Preparation shows elapsed time and supports a safe cancellation.
-- Saved Preparations reopens prepared datasets and their receipts. Stable
-  preparation names stay distinct from training runs, available under More.
-- Manager handles installation, updates, shared settings and connections.
-  Updates and restarts remain explicit choices.
+Source preview. Installed compatibility and recovery verification are pending.
 
-Use Manager 0.8.0-alpha.1 with launcher 0.1.1 from the complete Suite distribution.
-See README.md for startup and recovery guidance. Preparation and history were
-checked with generated images and disposable settings. Opening a package or
-preparing a dataset does not start training. Real training, model quality and
-hardware suitability remain separate checks.
+# CollectiGen Train 0.2.2-alpha.1
+
+- Include the offline assistant workflow guide and action catalog.
+- Prepare a module package for verification with both Suite Manager versions.
+
+Engineering preview. Installation and recovery qualification remains pending.
+
+# CollectiGen Train 0.2.1-alpha.1
+
+November 18, 2026 · Alpha
+
+- The Train Help guide now names the exact More → Review Interrupted Package action.
+
+Requires Manager 0.8.0-alpha.1 and launcher 0.1.1. Saved work stays in the existing workspace. Use Manager Applications for Train updates and recovery.
