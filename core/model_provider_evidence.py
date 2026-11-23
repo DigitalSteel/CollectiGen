@@ -693,3 +693,29 @@ class ProviderEvidenceService:
                 cached["currentness"]="changed"
             return cached
         return cls._unavailable(query,operation,state,detail)
+
+
+def provider_request_target(query: ProviderQuery) -> tuple[str, dict]:
+    """Validated target/identity for one explicit non-search provider lookup."""
+    normalized = _normalize(query)
+    if normalized.kind == "search":
+        raise ProviderEvidenceError("Choose one explicit provider identity.")
+    return _query_target(normalized)
+
+
+def parse_provider_metadata_json(raw: bytes):
+    """Reuse the strict bounded provider JSON decoder; no model loading."""
+    if not isinstance(raw, bytes) or len(raw) > MAX_RESPONSE_BYTES:
+        raise ProviderEvidenceError("Provider JSON exceeds the metadata byte limit.")
+    return _strict_json(raw)
+
+
+def fetch_provider_metadata(url, headers, timeout, cancelled):
+    """Stable injectable metadata transport seam; caller owns query consent.
+
+    This wrapper adds no confirmation, credentials, cache or executable loader.
+    Hosts, redirects, cancellation and response bounds reuse native transport.
+    """
+    provider = "hugging_face" if (urlparse(url).hostname or "").lower() in _HOSTS["hugging_face"] else "civitai"
+    _safe_url(url, provider)
+    return _default_fetch(url, headers, timeout, cancelled)

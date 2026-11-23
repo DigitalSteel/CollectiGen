@@ -13,7 +13,19 @@ from pathlib import Path
 from typing import Any, Iterable
 from uuid import uuid4
 from .automation_rule_conversion import RulePairAdmission
-from .catalog_admission import catalog_admission
+import sys
+from .catalog_admission import (
+    ENROLLED_PACK_RECEIPT, catalog_admission, require_catalog_admission,
+    checkpoint_catalog_admission,
+)
+from suite_core.knowledge.pack_container import (
+    checked_archive_entries as _shared_checked_archive_entries,
+    extract_pack_safely as _shared_extract_pack_safely,
+    validate_manifest as _shared_validate_manifest,
+    is_record_list as _shared_is_record_list,
+    validate_json_depth, FOUNDATION_PACK_SCHEMA_VERSION, FOUNDATION_PACK_SCOPE,
+    MAX_FOUNDATION_MANIFEST_BYTES,
+)
 
 from .knowledge_relationships import (
     ALLOWED_DIMENSION,
@@ -30,6 +42,7 @@ from .knowledge_relationships import (
     KnowledgeRelationship,
     RelationshipEndpoint,
 )
+from .relationship_workspace import relationship_fingerprint
 from .relationship_store import RelationshipStore, validate_relationships
 from .category_registry import CategoryRecord, CategoryRegistry
 from .category_base_relationships import (
@@ -66,7 +79,7 @@ from .pattern_registry import PatternRecord
 from .tag_database import CONTENT_RATINGS, MergeRule, TagDatabase, TagRecord
 from .tag_alias_relationships import (
     publish_tag_alias_storage_authority,
-    tag_alias_compatibility_index,
+    tag_alias_compatibility_index, tag_alias_compatibility_payload,
 )
 from .default_sync import load_effective_tag_defaults
 from .removed_tag_pack import (
@@ -90,7 +103,10 @@ from .consumer_policies import (
 
 MAX_PACK_FILES = 64
 MAX_PACK_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
-MAX_PACK_RELATIONSHIPS = 20_000
+# Explicit Foundation defaults have their own bounded envelope; ordinary user
+# archives remain50MiB. The schema10 manifest has a separate128KiB metadata cap.
+MAX_FOUNDATION_BYTES = 64 * 1024 * 1024
+MAX_PACK_RELATIONSHIPS = 40_000
 MAX_PACK_RECORDS = 20_000
 PACK_RECORDS = (
     ("tags", "data/user/tags.json", "data/tags.json", "tags"),
@@ -206,6 +222,232 @@ class KnowledgePackRecordPatch:
 
 
 @dataclass(frozen=True)
+class FoundationProposal:
+    """Explicit complete source inventory; never inferred from Pack filenames.
+
+    Payloads are exact approved default bytes, not portable user patches. The
+    native review binds them to recipient identity, epoch and before evidence.
+    """
+    version: int
+    source_reference: str
+    source_inventory: tuple[tuple[str, str], ...]
+    payloads: tuple[tuple[str, bytes], ...]
+
+    def __post_init__(self):
+        if type(self.version) is not int or self.version != 1:
+            raise ValueError("Unsupported Foundation proposal version")
+        if type(self.source_reference) is not str or not self.source_reference.strip() or len(self.source_reference) > 8192:
+            raise ValueError("Explicit bounded Foundation source reference required")
+        if type(self.payloads) is not tuple or not 0 < len(self.payloads) <= MAX_PACK_FILES:
+            raise ValueError("Bounded immutable Foundation payload inventory required")
+        names, inventory, total = set(), [], 0
+        for row in self.payloads:
+            if type(row) is not tuple or len(row) != 2:
+                raise ValueError("Malformed Foundation payload")
+            name, raw = row
+            _foundation_relative(name)
+            if name.casefold() in names or type(raw) is not bytes:
+                raise ValueError("Duplicate or mutable Foundation payload")
+            if len(raw) > MAX_PACK_UNCOMPRESSED_BYTES:
+                raise ValueError("Foundation participant exceeds native recovery byte budget")
+            names.add(name.casefold())
+            total += len(raw)
+            if total > MAX_FOUNDATION_BYTES:
+                raise ValueError("Foundation proposal exceeds native byte budget")
+            _foundation_json(raw)
+            inventory.append((name, sha256(raw).hexdigest()))
+        if type(self.source_inventory) is not tuple or self.source_inventory != tuple(sorted(inventory)):
+            raise ValueError("Foundation bytes differ from the exact source inventory")
+
+
+def _foundation_relative(name):
+    if (type(name) is not str or not name.startswith("data/defaults/")
+            or name != "data/defaults/" + Path(name).name
+            or not name.endswith(".json") or any(c in name for c in "\\:")):
+        raise ValueError("Foundation requires a canonical default JSON participant")
+    return name
+
+
+def _foundation_json(raw):
+    validate_json_depth(raw)
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate Foundation JSON field")
+            result[key] = value
+        return result
+    def nonfinite(_value):
+        raise ValueError("Nonfinite Foundation JSON value")
+    value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=nonfinite)
+    if type(value) is not dict:
+        raise ValueError("Foundation participant must contain a JSON object")
+    return value
+
+
+@dataclass(frozen=True)
+class FoundationPack:
+    """Decoded input, not public clearance or recipient mutation approval."""
+    proposal: FoundationProposal
+    approved_release: ApprovedDefaultPackRelease
+    display_version: str
+    content_rating_boundary: str
+
+
+def _foundation_display(value):
+    from .component_release_identity import ComponentReleaseIdentity
+    if type(value) is not str:
+        raise ValueError("Explicit Foundation display identity required")
+    prefix = value[:2]
+    maturity = {"a.": "alpha", "b.": "beta"}.get(prefix, "stable")
+    identity = ComponentReleaseIdentity(value[2:] if maturity != "stable" else value, maturity)
+    if identity.display_version != value:
+        raise ValueError("Noncanonical Foundation display identity")
+    return identity
+
+
+def _pack_input_manifest(pack_path):
+    _check_export_path(Path(pack_path))
+    if Path(pack_path).stat().st_size > MAX_FOUNDATION_BYTES + MAX_FOUNDATION_MANIFEST_BYTES + 2 * 1024 * 1024:
+        raise ValueError("Foundation archive exceeds its input byte bound")
+    with zipfile.ZipFile(pack_path) as archive:
+        _shared_checked_archive_entries(archive, max_files=MAX_PACK_FILES,
+            max_uncompressed_bytes=MAX_FOUNDATION_BYTES + MAX_FOUNDATION_MANIFEST_BYTES,
+            max_member_bytes=MAX_PACK_UNCOMPRESSED_BYTES)
+        rows = [item for item in archive.infolist() if item.filename == "manifest.json"]
+        if len(rows) != 1 or rows[0].file_size > MAX_FOUNDATION_MANIFEST_BYTES:
+            raise ValueError("Foundation/Knowledge Pack requires one bounded manifest")
+        with archive.open(rows[0]) as handle:
+            raw = handle.read(MAX_FOUNDATION_MANIFEST_BYTES + 1)
+        if len(raw) > MAX_FOUNDATION_MANIFEST_BYTES:
+            raise ValueError("Knowledge Pack manifest exceeds its byte bound")
+        return _foundation_json(raw)
+
+
+def load_foundation_pack(pack_path) -> FoundationPack:
+    """Reconstruct typed Foundation input through the existing bounded ZIP reader.
+
+    Release metadata is input evidence. The planner still requires the caller's
+    explicitly approved descriptor, enrolled recipient and reviewed before state.
+    """
+    from .default_catalog_release import ApprovedDefaultPackRelease
+    manifest = _pack_input_manifest(pack_path)
+    _shared_validate_manifest(manifest, allow_foundation=True)
+    if manifest.get("schema_version") != FOUNDATION_PACK_SCHEMA_VERSION or manifest.get("scope") != FOUNDATION_PACK_SCOPE:
+        raise ValueError("Explicit Foundation mode required")
+    source_state = _export_path_state(Path(pack_path))
+    if set(manifest) != {"format", "schema_version", "scope", "files", "content_rating_boundary", "foundation"}:
+        raise ValueError("Unknown/missing Foundation manifest authority fields")
+    mode = manifest["foundation"]
+    if (type(mode) is not dict or set(mode) != {"version", "source_reference", "source_inventory", "approved_release", "display_version"}
+            or type(mode["version"]) is not int or mode["version"] != 1):
+        raise ValueError("Unsupported Foundation wire mode")
+    _foundation_display(mode["display_version"])
+    if manifest["content_rating_boundary"] not in CONTENT_RATING_BOUNDARIES:
+        raise ValueError("Foundation requires an explicit content-rating boundary")
+    inventory = mode["source_inventory"]
+    if (type(inventory) is not list or not inventory or len(inventory) > MAX_PACK_FILES - 1
+            or any(type(row) is not list or len(row) != 2 for row in inventory)):
+        raise ValueError("Malformed Foundation wire inventory")
+    inventory = tuple(tuple(row) for row in inventory)
+    for name, digest in inventory:
+        _foundation_relative(name)
+        if type(digest) is not str or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Malformed Foundation payload fingerprint")
+    if manifest["files"] != [name for name, _digest in inventory]:
+        raise ValueError("Foundation manifest membership differs from its source inventory")
+    approved = ApprovedDefaultPackRelease.decode(json.dumps(mode["approved_release"]))
+    with tempfile.TemporaryDirectory() as temporary:
+        work = Path(temporary)
+        with zipfile.ZipFile(pack_path) as archive:
+            expected = {"manifest.json", *manifest["files"]}
+            if len(archive.infolist()) != len(expected) or set(archive.namelist()) != expected:
+                raise ValueError("Foundation archive membership differs from its manifest")
+            _extract_pack_safely(archive, work, foundation=True)
+        if _foundation_json((work / "manifest.json").read_bytes()) != manifest:
+            raise RuntimeError("Foundation manifest changed during loading")
+        rows = tuple((name, (work / name).read_bytes()) for name, _digest in inventory)
+        proposal = FoundationProposal(mode["version"], mode["source_reference"], inventory, rows)
+    if _export_path_state(Path(pack_path)) != source_state:
+        raise RuntimeError("Foundation archive changed during loading")
+    return FoundationPack(proposal, approved, mode["display_version"], manifest["content_rating_boundary"])
+
+
+def _maybe_foundation_pack(pack_path):
+    """Probe only the existing manifest; ordinary packs keep their native route."""
+    with zipfile.ZipFile(pack_path) as archive:
+        rows = [row for row in archive.infolist() if row.filename == "manifest.json"]
+        if len(rows) != 1 or rows[0].file_size > MAX_FOUNDATION_MANIFEST_BYTES:
+            return None  # Ordinary validation still rejects unsupported schema/mode.
+        raw = archive.read(rows[0])
+        validate_json_depth(raw)
+        manifest = json.loads(raw)
+    if type(manifest) is dict and (manifest.get("schema_version") == FOUNDATION_PACK_SCHEMA_VERSION
+            or manifest.get("scope") == FOUNDATION_PACK_SCOPE or "foundation" in manifest):
+        return load_foundation_pack(pack_path)
+    return None
+
+
+def _same_foundation_release_approval(left, right):
+    """Wire release/source approval is immutable; predecessor is recipient state.
+
+    The native planner still requires the exact installed predecessor (or the
+    already committed release/source for repeat). Never use a wire predecessor
+    as authority to replace that admission or change source/metadata bytes.
+    """
+    return replace(left, previous_release_fingerprint=None) == replace(right, previous_release_fingerprint=None)
+
+
+def export_foundation_pack(output, *, proposal, approved_release, display_version, content_rating_boundary="explicit"):
+    """Produce a local candidate from explicitly supplied reviewed/synthetic input.
+
+    No classifier, publication, signing or allocation decision is inferred here.
+    This refuses replacement and verifies a loader round-trip before publishing.
+    """
+    from .default_catalog_release import ApprovedDefaultPackRelease
+    if type(proposal) is not FoundationProposal or type(approved_release) is not ApprovedDefaultPackRelease:
+        raise TypeError("Typed Foundation proposal and approved release required")
+    proposal.__post_init__()
+    _foundation_display(display_version)
+    if content_rating_boundary not in CONTENT_RATING_BOUNDARIES:
+        raise ValueError("Explicit Foundation content boundary required")
+    manifest = {"format": "tagmanager_knowledge_pack", "schema_version": FOUNDATION_PACK_SCHEMA_VERSION,
+        "scope": FOUNDATION_PACK_SCOPE, "files": [name for name, _digest in proposal.source_inventory],
+        "content_rating_boundary": content_rating_boundary, "foundation": {"version": proposal.version,
+        "source_reference": proposal.source_reference, "source_inventory": proposal.source_inventory,
+        "approved_release": json.loads(approved_release.encode()), "display_version": display_version}}
+    raw = (json.dumps(manifest, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+    if len(raw) > MAX_FOUNDATION_MANIFEST_BYTES or len(proposal.payloads) >= MAX_PACK_FILES:
+        raise ValueError("Foundation manifest/file count exceeds its byte bound")
+    output = Path(output).absolute()
+    _check_export_path(output)
+    if _export_path_state(output) is not None:
+        raise FileExistsError("Foundation candidate destination already exists")
+    parent = _export_parent_identity(output.parent)
+    with tempfile.TemporaryDirectory(prefix=".foundation-", dir=output.parent) as temporary:
+        staged = Path(temporary) / "candidate.zip"
+        with zipfile.ZipFile(staged, "x", zipfile.ZIP_DEFLATED) as archive:
+            for name, payload in (("manifest.json", raw), *tuple(sorted(proposal.payloads))):
+                entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                entry.external_attr = 0o100644 << 16
+                archive.writestr(entry, payload)
+        with staged.open("r+b") as handle:
+            os.fsync(handle.fileno())
+        expected = FoundationPack(replace(proposal, payloads=tuple(sorted(proposal.payloads))),
+                                  approved_release, display_version, content_rating_boundary)
+        if load_foundation_pack(staged) != expected:
+            raise RuntimeError("Foundation candidate failed exact loader round-trip")
+        if _export_parent_identity(output.parent) != parent or _export_path_state(output) is not None:
+            raise RuntimeError("Foundation candidate destination changed during production")
+        if os.name == "nt":
+            os.rename(staged, output)
+        else:
+            os.link(staged, output)
+    return output
+
+
+@dataclass(frozen=True)
 class KnowledgePackImportPlan:
     pack_path: str
     pack_fingerprint: str
@@ -225,6 +467,13 @@ class KnowledgePackImportPlan:
     issues: tuple[str, ...] = ()
     content_findings: tuple[KnowledgePackContentFinding, ...] = ()
     consumer_policy_extras: tuple[tuple[str, Any], ...] = ()
+    catalog_identity_binding: tuple[tuple[str, Any], ...] = ()
+    catalog_receipt_epoch: str = ""
+    approved_default_release_json: str = ""
+    foundation_proposal: FoundationProposal | None = None
+    foundation_default_tags: tuple[tuple[Any, ...], ...] = ()
+    foundation_default_categories: tuple[tuple[str, str, str], ...] = ()
+    foundation_effective_tags: tuple[tuple[Any, ...], ...] = ()
 
     @property
     def can_apply(self) -> bool:
@@ -321,6 +570,7 @@ def _relationship_content_fingerprint(
 
 
 def _atomic_bytes(path: Path, payload: bytes) -> None:
+    checkpoint_catalog_admission()
     _check_export_path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(prefix=f".{path.name}-", suffix=".tmp", dir=path.parent)
@@ -332,6 +582,7 @@ def _atomic_bytes(path: Path, payload: bytes) -> None:
             os.fsync(handle.fileno())
         _check_export_path(path)
         os.replace(temporary, path)
+        checkpoint_catalog_admission()
     finally:
         temporary.unlink(missing_ok=True)
 
@@ -347,29 +598,11 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _extract_pack_safely(archive: zipfile.ZipFile, target: Path) -> None:
-    """Extract a small data-only pack without path traversal or link entries."""
-    entries=archive.infolist()
-    if len(entries)>MAX_PACK_FILES:
-        raise ValueError(f"Knowledge Pack contains too many files ({len(entries)}; maximum {MAX_PACK_FILES}).")
-    total=sum(max(0,int(item.file_size)) for item in entries)
-    if total>MAX_PACK_UNCOMPRESSED_BYTES:
-        raise ValueError("Knowledge Pack is too large after extraction.")
-    root=target.resolve()
-    for item in entries:
-        name=item.filename.replace("\\","/")
-        relative=Path(name)
-        unix_mode=(item.external_attr>>16)&0o170000
-        if not name or relative.is_absolute() or ".." in relative.parts or unix_mode==0o120000:
-            raise ValueError(f"Knowledge Pack contains an unsafe path: {item.filename}")
-        destination=(target/relative).resolve()
-        if destination!=root and root not in destination.parents:
-            raise ValueError(f"Knowledge Pack contains an unsafe path: {item.filename}")
-        if item.is_dir():
-            destination.mkdir(parents=True,exist_ok=True); continue
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        with archive.open(item,"r") as source,destination.open("wb") as output:
-            shutil.copyfileobj(source,output)
+def _extract_pack_safely(archive: zipfile.ZipFile, target: Path, *, foundation=False) -> None:
+    """Native wrapper retains caller limits and extraction behavior."""
+    _shared_extract_pack_safely(archive, target, max_files=MAX_PACK_FILES,
+        max_uncompressed_bytes=MAX_FOUNDATION_BYTES + MAX_FOUNDATION_MANIFEST_BYTES if foundation else MAX_PACK_UNCOMPRESSED_BYTES,
+        max_member_bytes=MAX_PACK_UNCOMPRESSED_BYTES if foundation else None)
 
 
 def _load(path: Path, key: str) -> list[dict[str, Any]]:
@@ -1525,6 +1758,8 @@ def _export_parent_identity(path: Path) -> tuple:
 def _verify_export_archive(staged: Path, work: Path, manifest: dict) -> None:
     expected = {"manifest.json", *manifest["files"]}
     with zipfile.ZipFile(staged) as archive:
+        _shared_checked_archive_entries(archive, max_files=MAX_PACK_FILES,
+                                       max_uncompressed_bytes=MAX_PACK_UNCOMPRESSED_BYTES)
         names = archive.namelist()
         if len(names) != len(expected) or set(names) != expected or archive.testzip() is not None:
             raise RuntimeError("The staged Knowledge Pack failed archive verification.")
@@ -1751,6 +1986,7 @@ def _pack_summary_from_work(work: Path) -> dict[str, int]:
 def _pack_target_paths(app_root: Path) -> tuple[Path, ...]:
     relatives = {relative for _label, relative, _legacy, _key in PACK_RECORDS}
     relatives.add(RELATIONSHIPS_RELATIVE)
+    relatives.add("data/user/default_knowledge_state.json")
     return tuple(app_root / relative for relative in sorted(relatives))
 
 
@@ -1764,6 +2000,8 @@ def _pack_authority_paths(app_root: Path) -> tuple[Path, ...]:
     )
     paths.update(defaults.glob("*tags.json"))
     paths.add(app_root / "data" / "user" / "default_knowledge_state.json")
+    if (app_root / "data/user/catalog_identity.json").exists():
+        paths.add(app_root / "data/user/catalog_identity.json")
     return tuple(sorted(paths, key=lambda value: str(value).casefold()))
 
 
@@ -1777,7 +2015,7 @@ def _authority_fingerprints(app_root: Path) -> tuple[tuple[str, str], ...]:
 def _verify_pack_authority(
     app_root: Path, plan: KnowledgePackImportPlan, *, message: str
 ) -> None:
-    current_paths = _pack_authority_paths(app_root)
+    current_paths = _foundation_plan_paths(app_root, plan.foundation_proposal)
     if _paths_fingerprint(current_paths) != plan.authority_fingerprint:
         raise RuntimeError(message)
     if not plan.authority_fingerprints:
@@ -2290,9 +2528,11 @@ def _record_import_plan(
     payloads: dict[str, dict[str, Any]] = {}
     for kind, filename, key, _label, _disabled_key in _PORTABLE_RECORD_SPECS:
         path = work / "data" / "user" / filename
-        payload = payloads.setdefault(filename, _read_payload_checked(path) if path.exists() else {})
+        if filename not in payloads:
+            payloads[filename] = _read_payload_checked(path) if path.exists() else {}
+        payload = payloads[filename]
         values = payload.get(key, [])
-        if not isinstance(values, list) or any(not isinstance(item, dict) for item in values):
+        if not _shared_is_record_list(values):
             return (), (), (f"The {key} patch contains an invalid record list.",)
         imported[kind] = [json.loads(json.dumps(item)) for item in values]
     disabled_record_count = sum(
@@ -2819,23 +3059,14 @@ def _relationship_dependency_issue(
     return ""
 
 
-def _load_manifest(work: Path) -> dict[str, Any]:
+def _load_manifest(work: Path, *, foundation=False) -> dict[str, Any]:
     manifest_path = work / "manifest.json"
     if not manifest_path.exists():
         raise ValueError(
             "This ZIP does not contain a CollectiGen Knowledge Pack manifest."
         )
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if not isinstance(manifest, dict):
-        raise ValueError("The Knowledge Pack manifest must contain a JSON object.")
-    if manifest.get("format") != "tagmanager_knowledge_pack":
-        raise ValueError("Unsupported knowledge pack format.")
-    schema_version = int(manifest.get("schema_version", 1) or 0)
-    if schema_version < 1 or schema_version > SUPPORTED_PACK_SCHEMA_VERSION:
-        raise ValueError(
-            f"Knowledge Pack schema {schema_version} is not supported by this version of CollectiGen."
-        )
-    return manifest
+    return _shared_validate_manifest(manifest, supported_schema=SUPPORTED_PACK_SCHEMA_VERSION, allow_foundation=foundation)
 
 
 def _relationship_import_plan(
@@ -2859,9 +3090,7 @@ def _relationship_import_plan(
     if not isinstance(payload, dict):
         return (), (), ("The relationship patch must contain a JSON object.",)
     relationship_values = payload.get("relationships", ())
-    if not isinstance(relationship_values, list) or any(
-        not isinstance(item, dict) for item in relationship_values
-    ):
+    if not _shared_is_record_list(relationship_values):
         return (), (), (
             "The relationship patch contains an invalid relationship record list.",
         )
@@ -3206,6 +3435,10 @@ def _relationship_selector_remap(
             ).relationships.values(),
         ]
     )
+    local_by_content: dict[tuple[Any, ...], list[KnowledgeRelationship]] = {}
+    for item in local:
+        key = (_relationship_semantic_key(item), _relationship_content_fingerprint(item))
+        local_by_content.setdefault(key, []).append(item)
     result: dict[str, str] = {}
     for original, relationship, decision in zip(raw, relationships, decisions):
         source_id = str(original.get("id") or "")
@@ -3213,14 +3446,9 @@ def _relationship_selector_remap(
             continue
         target_id = relationship.id
         if decision.outcome == "already_present":
-            matches = [
-                item
-                for item in local
-                if _relationship_semantic_key(item)
-                == _relationship_semantic_key(relationship)
-                and _relationship_content_fingerprint(item)
-                == _relationship_content_fingerprint(relationship)
-            ]
+            key = (_relationship_semantic_key(relationship),
+                   _relationship_content_fingerprint(relationship))
+            matches = local_by_content.get(key, [])
             if len(matches) == 1:
                 target_id = matches[0].id
         result[source_id] = target_id
@@ -3327,8 +3555,17 @@ def _stage_tag_relationship_storage_retirement(
     tags = TagDatabase(source_tags)
     local_categories = app_root / "data" / "user" / "categories.json"
     source_categories = staged_targets.get(local_categories, local_categories)
+    default_categories = app_root / "data" / "defaults" / "categories.json"
+    if source_categories != local_categories:
+        # A staged projection has its own root. Keep the strict enrolled-store
+        # admission intact by using a private copy of the admitted defaults.
+        staged_defaults = stage / default_categories.relative_to(app_root)
+        if default_categories.exists():
+            staged_defaults.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(default_categories, staged_defaults)
+        default_categories = staged_defaults
     categories = CategoryRegistry(
-        app_root / "data" / "defaults" / "categories.json",
+        default_categories,
         source_categories,
     )
     categories.configure_category_base_authority(effective.values())
@@ -3448,9 +3685,62 @@ def _stage_character_relationship_storage_retirement(
 
 
 def plan_knowledge_pack_import(
+    app_root: Path, pack_path: Path, *, approved_default_release: ApprovedDefaultPackRelease | None = None,
+    foundation_proposal: FoundationProposal | None = None,
+) -> KnowledgePackImportPlan:
+    """Build a preview admitted by persisted identity and operation history."""
+    _check_export_path(Path(pack_path))
+    input_fingerprint = _file_fingerprint(Path(pack_path))
+    wire = _maybe_foundation_pack(pack_path)
+    wire_fingerprint = input_fingerprint if wire is not None else None
+    if wire is not None:
+        from .default_catalog_release import ApprovedDefaultPackRelease
+        if (type(approved_default_release) is not ApprovedDefaultPackRelease
+                or not _same_foundation_release_approval(approved_default_release, wire.approved_release)):
+            raise ValueError("Foundation wire release requires the exact explicitly approved descriptor")
+        if foundation_proposal is not None and foundation_proposal != wire.proposal:
+            raise ValueError("Foundation wire input differs from the supplied source proposal")
+        foundation_proposal = wire.proposal
+    with catalog_admission(app_root, sys.modules[__name__], role="plan") as admission:
+        if foundation_proposal is not None:
+            if not admission.enrolled or approved_default_release is None:
+                raise ValueError("Foundation review requires enrolled identity and approved release tracking")
+            plan = _plan_foundation_import(Path(app_root), Path(pack_path), foundation_proposal, wire=wire)
+            if wire is not None and plan.pack_fingerprint != wire_fingerprint:
+                raise RuntimeError("Foundation archive changed during planning")
+        else:
+            plan = _plan_knowledge_pack_import_admitted(app_root, pack_path)
+        if approved_default_release is not None:
+            from .default_catalog_release import ApprovedDefaultPackRelease
+            if type(approved_default_release) is not ApprovedDefaultPackRelease:
+                raise TypeError("Supply an explicitly approved immutable default Pack release")
+            state_path = Path(app_root) / "data/user/default_knowledge_state.json"
+            state = _read_payload_checked(state_path) if state_path.exists() else {}
+            repeat_foundation = foundation_proposal is not None and _foundation_release_matches(state, approved_default_release)
+            if repeat_foundation:
+                _require_installed_foundation_source(Path(app_root), approved_default_release, foundation_proposal)
+            from .default_catalog_release import release_records, require_previous
+            prior = release_records(state).get(approved_default_release.pack_id) if repeat_foundation else require_previous(state, approved_default_release)
+            if prior is not None:
+                observe_approved_default_pack_release(app_root, approved_default_release.pack_id)
+            if foundation_proposal is None and (plan.schema_version < 8 or plan.imported_relationships or plan.removal_decisions
+                    or any(p.kind not in {"tag", "category"} for p in plan.record_patches)
+                    or any(d.kind == "category" and d.outcome != "already_present" for d in plan.record_decisions)
+                    or any(p.kind == "tag" and (p.source_id != p.stable_id or p.local_id != p.stable_id)
+                           for p in plan.record_patches)):
+                raise ValueError("Approved default Tag state requires a bounded Tag Pack")
+            plan = replace(plan, approved_default_release_json=approved_default_release.encode())
+        if admission.enrolled:
+            plan = replace(plan, catalog_identity_binding=tuple(sorted(admission.binding.items())),
+                           catalog_receipt_epoch=admission.receipt_epoch)
+        result = plan
+    return review_foundation_import_plan(app_root, result, capture_effective=False) if foundation_proposal is not None else result
+
+
+def _plan_knowledge_pack_import_admitted(
     app_root: Path, pack_path: Path
 ) -> KnowledgePackImportPlan:
-    """Build an exact, stale-guarded preview without changing local authority."""
+    require_catalog_admission(app_root, sys.modules[__name__])
     app_root = Path(app_root)
     pack_path = Path(pack_path)
     pack_fingerprint = _file_fingerprint(pack_path)
@@ -3712,6 +4002,8 @@ def _stage_record_import(
     staged_paths: dict[str, Path] = {}
     target_paths: dict[Path, Path] = {}
     results: dict[str, dict[str, int]] = {}
+    record_tables: dict[tuple[str, str], tuple[list[dict[str, Any]], dict[str, int]]] = {}
+    disabled_tables: dict[tuple[str, str], set[str]] = {}
     for patch, decision in zip(plan.record_patches, plan.record_decisions):
         if patch.kind != decision.kind or patch.stable_id != decision.stable_id:
             raise RuntimeError("The Knowledge Pack record preview changed while staging.")
@@ -3747,21 +4039,28 @@ def _stage_record_import(
             staged_paths[patch.filename] = staged
             target_paths[target] = staged
         payload = payloads[patch.filename]
-        records = [
-            json.loads(json.dumps(item))
-            for item in payload.get(patch.key, ())
-            if isinstance(item, dict)
-        ]
-        by_id = {
-            str(item.get("id") or ""): index
-            for index, item in enumerate(records)
-            if str(item.get("id") or "")
-        }
+        table_key = (patch.filename, patch.key)
+        if table_key not in record_tables:
+            records = [
+                json.loads(json.dumps(item))
+                for item in payload.get(patch.key, ())
+                if isinstance(item, dict)
+            ]
+            by_id = {
+                str(item.get("id") or ""): index
+                for index, item in enumerate(records)
+                if str(item.get("id") or "")
+            }
+            record_tables[table_key] = (records, by_id)
+        records, by_id = record_tables[table_key]
         disabled_key = patch.disabled_key or RECORD_DISABLED_KEY.get(patch.kind, "")
-        disabled = {
-            str(value) for value in payload.get(disabled_key, ())
-            if disabled_key and str(value).strip()
-        }
+        disabled_table_key = (patch.filename, disabled_key)
+        if disabled_table_key not in disabled_tables:
+            disabled_tables[disabled_table_key] = {
+                str(value) for value in payload.get(disabled_key, ())
+                if disabled_key and str(value).strip()
+            }
+        disabled = disabled_tables[disabled_table_key]
 
         if decision.outcome in {"add", "override"}:
             if patch.payload is None:
@@ -3770,6 +4069,7 @@ def _stage_record_import(
             record["id"] = patch.local_id
             index = by_id.get(patch.local_id)
             if index is None:
+                by_id[patch.local_id] = len(records)
                 records.append(record)
             else:
                 records[index] = record
@@ -3786,16 +4086,23 @@ def _stage_record_import(
                 item for item in records
                 if str(item.get("id") or "") != patch.local_id
             ]
+            by_id = {
+                str(item.get("id") or ""): index
+                for index, item in enumerate(records)
+                if str(item.get("id") or "")
+            }
+            record_tables[table_key] = (records, by_id)
             counts["disabled_defaults"] += 1
         else:
             raise RuntimeError(
                 f"Unsupported Knowledge Pack record outcome {decision.outcome!r}."
             )
         payload[patch.key] = records
-        if disabled_key:
-            payload[disabled_key] = sorted(disabled)
 
     for filename, payload in payloads.items():
+        for (disabled_filename, disabled_key), disabled in disabled_tables.items():
+            if disabled_filename == filename and disabled_key:
+                payload[disabled_key] = sorted(disabled)
         staged = staged_paths[filename]
         staged.parent.mkdir(parents=True, exist_ok=True)
         staged.write_text(
@@ -3961,6 +4268,9 @@ def _restore_pack_transaction(
     manifest_path: Path, manifest: dict[str, Any], app_root: Path,
     *, preflight: tuple | None = None,
 ) -> bool:
+    admission = require_catalog_admission(app_root, sys.modules[__name__], ordinary=False, receipt=manifest_path)
+    if admission is not None and hasattr(admission, "validate_restore"):
+        preflight = admission.validate_restore(manifest, preflight)
     # Durable status wins over an in-memory "complete" set before receipt I/O.
     if preflight is None:
         durable, receipt_state = _read_pack_receipt(manifest_path, app_root)
@@ -3972,6 +4282,7 @@ def _restore_pack_transaction(
         if _export_path_state(manifest_path) != receipt_state:
             raise RuntimeError("Knowledge Pack recovery receipt changed after batch preflight. Recovery is paused.")
     for target, before, after, payload, current in prepared:
+        checkpoint_catalog_admission()
         if _export_path_state(manifest_path) != receipt_state:
             raise RuntimeError("Knowledge Pack recovery receipt changed. Recovery is paused.")
         if _export_path_state(target) != current:
@@ -3993,6 +4304,8 @@ def _restore_pack_transaction(
             raise RuntimeError("Knowledge changed before recovery completed. Recovery remains pending.")
     if _export_path_state(manifest_path) != receipt_state:
         raise RuntimeError("Knowledge Pack recovery receipt changed. Recovery remains pending.")
+    if "foundation_transition" in durable:
+        _require_foundation_authority(app_root, durable, phase="before")
     finalized = dict(durable, status="restored", restored_at=_utc_now())
     try:
         _atomic_json(manifest_path, finalized)
@@ -4027,12 +4340,32 @@ def _read_pack_receipt(path: Path, app_root: Path) -> tuple[dict, tuple]:
 
 
 def _prepare_pack_restore(manifest_path: Path, manifest: dict, app_root: Path) -> list[tuple]:
+    admission = require_catalog_admission(app_root, sys.modules[__name__], ordinary=False)
+    if admission is not None and admission.enrolled:
+        if hasattr(admission, "admit_manifest"):
+            manifest = admission.admit_manifest(manifest_path, manifest)
+        else:
+            if type(manifest.get("schema_version")) is not int or manifest["schema_version"] != ENROLLED_PACK_RECEIPT:
+                raise RuntimeError("Enrolled recovery requires a supported identity-bound receipt.")
+            from suite_core.catalog_identity_candidate import require_inverse_catalog
+            require_inverse_catalog(_recovery_bytes(Path(app_root).absolute()/"data/user/catalog_identity.json")[0],
+                                    manifest.get("catalog_identity_binding"))
+            manifest = dict(manifest, schema_version=2)
+    return _prepare_pack_restore_verified(manifest_path, manifest, app_root)
+
+
+def _prepare_pack_restore_verified(manifest_path: Path, manifest: dict, app_root: Path) -> list[tuple]:
     if type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 2:
         raise RuntimeError("This Knowledge Pack recovery receipt has no supported verified before state. Manual review is required.")
     files = manifest.get("files")
     if not isinstance(files, list) or not 0 < len(files) <= MAX_PACK_FILES:
         raise RuntimeError("Knowledge Pack recovery contains an invalid participant list.")
     allowed = {Path(os.path.abspath(path)) for path in _pack_target_paths(app_root)}
+    if "foundation_transition" in manifest:
+        # Receipt mode alone never grants a legacy or inverse restore default writes.
+        if manifest.get("identity_bound_operation") != "pack_import" or not manifest.get("catalog_identity_binding"):
+            raise RuntimeError("Foundation restore requires enrolled import authority")
+        allowed.update(_require_foundation_authority(app_root, manifest))
     seen = set(); prepared = []
     def valid_hash(value):
         return isinstance(value, str) and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
@@ -4108,7 +4441,8 @@ def recover_interrupted_knowledge_pack_imports(
     """Restore any pack transaction that stopped before its verified commit."""
     with RulePairAdmission(Path(app_root).absolute()/"data"/"user").admit():
         try:
-            return _recover_interrupted_knowledge_pack_imports_admitted(app_root)
+            with catalog_admission(app_root, sys.modules[__name__], role="recovery"):
+                return _recover_interrupted_knowledge_pack_imports_admitted(app_root)
         except (RuntimeError, OSError, ValueError) as exc:
             raise KnowledgePackRecoveryHold(
                 str(exc), Path(app_root).absolute()/"backups"/"knowledge-pack-import",
@@ -4132,8 +4466,28 @@ def import_knowledge_pack(
     *,
     plan: KnowledgePackImportPlan | None = None,
 ) -> dict[str, dict[str, int]]:
+    # Private stage reads cannot run inside original-catalog admission. Recheck
+    # supplied Foundation plans too; direct native callers retain this safety gate.
+    plan = plan or plan_knowledge_pack_import(app_root, pack_path)
+    if plan.schema_version == FOUNDATION_PACK_SCHEMA_VERSION and plan.foundation_proposal is None:
+        raise ValueError("Foundation wire apply requires the typed reviewed source proposal")
+    if plan.schema_version == FOUNDATION_PACK_SCHEMA_VERSION:
+        from .default_catalog_release import ApprovedDefaultPackRelease
+
+        if _file_fingerprint(Path(pack_path)) != plan.pack_fingerprint:
+            raise RuntimeError("Foundation Pack changed after preview")
+        wire = load_foundation_pack(pack_path)
+        if (wire.proposal != plan.foundation_proposal
+                or not _same_foundation_release_approval(wire.approved_release,
+                    ApprovedDefaultPackRelease.decode(plan.approved_default_release_json))
+                or wire.content_rating_boundary != plan.content_rating_boundary):
+            raise ValueError("Reviewed Foundation authority differs from its exact wire input")
+    if plan.foundation_proposal is not None:
+        plan = review_foundation_import_plan(app_root, plan, capture_effective=False)
     # Bind the stores this importer actually writes, not another active profile.
-    with RulePairAdmission(Path(app_root).absolute()/"data"/"user").admit():
+    with catalog_admission(app_root, sys.modules[__name__], role="import") as admission:
+        plan = plan or plan_knowledge_pack_import(app_root, pack_path)
+        admission.validate_plan(plan)
         return _import_knowledge_pack_admitted(app_root,pack_path,plan=plan)
 
 
@@ -4143,11 +4497,14 @@ def _import_knowledge_pack_admitted(
     *,
     plan: KnowledgePackImportPlan | None = None,
 ) -> dict[str, dict[str, int]]:
+    admission = require_catalog_admission(app_root, sys.modules[__name__])
     app_root = Path(app_root)
     pack_path = Path(pack_path)
     if _pending_pack_receipts(app_root):
         raise RuntimeError("Knowledge Pack recovery is pending. Complete recovery before importing another pack.")
     plan = plan or plan_knowledge_pack_import(app_root, pack_path)
+    if admission is not None:
+        admission.validate_plan(plan)
     if Path(plan.pack_path).resolve() != pack_path.resolve():
         raise RuntimeError("This import preview belongs to a different Knowledge Pack.")
     if _file_fingerprint(pack_path) != plan.pack_fingerprint:
@@ -4161,6 +4518,9 @@ def _import_knowledge_pack_admitted(
             "Local or shipped knowledge changed after preview. Inspect the pack again before importing."
         ),
     )
+    if plan.foundation_proposal is not None and (
+            admission is None or not admission.enrolled or not plan.approved_default_release_json):
+        raise ValueError("Foundation apply requires reviewed enrolled release authority")
     if not plan.can_apply:
         raise ValueError("Resolve every Knowledge Pack hold before applying the import.")
 
@@ -4170,14 +4530,16 @@ def _import_knowledge_pack_admitted(
         work = temporary_root / "pack"
         work.mkdir()
         with zipfile.ZipFile(pack_path, "r") as archive:
-            _extract_pack_safely(archive, work)
-        manifest = _load_manifest(work)
+            _extract_pack_safely(archive, work, foundation=plan.schema_version == FOUNDATION_PACK_SCHEMA_VERSION)
+        manifest = _load_manifest(work, foundation=plan.schema_version == FOUNDATION_PACK_SCHEMA_VERSION)
         if int(manifest.get("schema_version", 1) or 1) != plan.schema_version:
             raise RuntimeError("The Knowledge Pack schema changed after preview.")
 
         stage = temporary_root / "stage"
         staged_targets: dict[Path, Path] = {}
-        if plan.schema_version >= 8:
+        if plan.foundation_proposal is not None:
+            results["foundation"] = {"participants": len(plan.foundation_proposal.payloads)}
+        elif plan.schema_version >= 8:
             record_results, record_targets = _stage_record_import(
                 app_root, stage, plan
             )
@@ -4232,7 +4594,7 @@ def _import_knowledge_pack_admitted(
                         staged_targets[local] = staged
                     results[label] = _merge_records(staged, imported, key)
 
-        if (work / RELATIONSHIPS_RELATIVE).exists():
+        if plan.foundation_proposal is None and (work / RELATIONSHIPS_RELATIVE).exists():
             local = app_root / RELATIONSHIPS_RELATIVE
             staged = stage / RELATIONSHIPS_RELATIVE
             staged_targets[local] = staged
@@ -4240,7 +4602,7 @@ def _import_knowledge_pack_admitted(
                 app_root, staged, plan
             )
 
-        if plan.schema_version>=6 and plan.imported_removal_archives:
+        if plan.foundation_proposal is None and plan.schema_version>=6 and plan.imported_removal_archives:
             removal_paths={
                 "tags":app_root/"data"/"user"/"tags.json",
                 "categories":app_root/"data"/"user"/"categories.json",
@@ -4303,15 +4665,34 @@ def _import_knowledge_pack_admitted(
                 "conflicts":0,
             }
 
-        _stage_category_base_storage_retirement(
-            app_root, stage, staged_targets,
-        )
-        _stage_character_relationship_storage_retirement(
-            app_root, stage, staged_targets,
-        )
-        _stage_tag_relationship_storage_retirement(
-            app_root, stage, staged_targets,
-        )
+        if plan.foundation_proposal is not None:
+            _validate_foundation_proposal(app_root, plan.foundation_proposal)
+            for relative, raw in plan.foundation_proposal.payloads:
+                staged = stage / relative
+                staged.parent.mkdir(parents=True, exist_ok=True)
+                staged.write_bytes(raw)
+                staged_targets[app_root / relative] = staged
+        else:
+            _stage_category_base_storage_retirement(app_root, stage, staged_targets)
+            _stage_character_relationship_storage_retirement(app_root, stage, staged_targets)
+            _stage_tag_relationship_storage_retirement(app_root, stage, staged_targets)
+
+        if plan.approved_default_release_json:
+            from .default_catalog_release import ApprovedDefaultPackRelease
+            approved = ApprovedDefaultPackRelease.decode(plan.approved_default_release_json)
+            target = app_root / "data/user/default_knowledge_state.json"
+            state = _read_payload_checked(target) if target.exists() else {}
+            from .default_catalog_release import stage_release_state
+            payload = state if plan.foundation_proposal is not None and _foundation_release_matches(state, approved) else stage_release_state(state, approved, pack_fingerprint=plan.pack_fingerprint)
+            staged = stage / "data/user/default_knowledge_state.json"
+            staged.parent.mkdir(parents=True, exist_ok=True)
+            if plan.foundation_proposal is not None and payload is state and target.exists():
+                staged.write_bytes(_recovery_bytes(target)[0])
+            else:
+                staged.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            if _read_payload_checked(staged) != payload:
+                raise RuntimeError("Approved default release state failed native staging read-back")
+            staged_targets[target] = staged
 
         changed = {
             target: staged
@@ -4372,6 +4753,8 @@ def _import_knowledge_pack_admitted(
                     "expected_after": sha256(changed[target].read_bytes()).hexdigest(),
                 }
             )
+        if not 0 < len(entries) <= MAX_PACK_FILES:
+            raise RuntimeError("Knowledge Pack transaction exceeds its native participant budget")
         recovery_path = backup / "recovery.json"
         recovery: dict[str, Any] = {
             "schema_version": 2,
@@ -4381,9 +4764,39 @@ def _import_knowledge_pack_admitted(
             "authority_fingerprint": plan.authority_fingerprint,
             "files": entries,
         }
+        if plan.approved_default_release_json:
+            recovery["approved_default_release_json"] = plan.approved_default_release_json
+        if admission is not None and admission.enrolled:
+            recovery.update(schema_version=ENROLLED_PACK_RECEIPT,
+                            catalog_identity_binding=dict(admission.binding),
+                            catalog_receipt_epoch=plan.catalog_receipt_epoch,
+                            identity_bound_operation="pack_import",
+                            default_authority_fingerprints=_default_baseline_from_plan(app_root, plan))
+            if plan.foundation_proposal is not None:
+                proposal = plan.foundation_proposal
+                recovery["foundation_transition"] = {
+                    "version": proposal.version, "source_reference": proposal.source_reference,
+                    "source_inventory": [list(row) for row in proposal.source_inventory],
+                    "immutable_dependencies": [[Path(path).relative_to(app_root).as_posix(), digest]
+                        for path, digest in plan.authority_fingerprints
+                        if not Path(path).is_relative_to(app_root / "data/defaults") and Path(path) not in changed],
+                    "changed_defaults": sorted(target.relative_to(app_root).as_posix()
+                        for target in changed if target.is_relative_to(app_root / "data/defaults")),
+                }
+                _require_foundation_authority(app_root, recovery, phase="before")
+            if plan.foundation_proposal is not None:
+                _verify_pack_authority(app_root, plan, message="Knowledge changed during Foundation backup; review again")
+                admission.validate_plan(plan)
+                prepared = _prepare_pack_restore_verified(recovery_path, dict(recovery, schema_version=2), app_root)
+                if any((row[4][-1] if row[4] is not None else "missing") != row[1] for row in prepared):
+                    raise RuntimeError("Foundation participant changed before mutation")
+            admission.begin(recovery_path, recovery)
         _atomic_json(recovery_path, recovery)
         try:
             for target, staged in changed.items():
+                if plan.foundation_proposal is not None:
+                    checkpoint_catalog_admission()
+                    _require_foundation_authority(app_root, recovery)
                 expected = expected_authority.get(str(target.resolve()).casefold())
                 if expected is not None and _file_fingerprint(target) != expected:
                     raise RuntimeError(
@@ -4396,6 +4809,8 @@ def _import_knowledge_pack_admitted(
                     raise RuntimeError(
                         f"Knowledge Pack import read-back verification failed for {target.name}."
                     )
+            if plan.foundation_proposal is not None:
+                _require_foundation_authority(app_root, recovery, phase="after")
             recovery["status"] = "complete"
             recovery["completed_at"] = _utc_now()
             _atomic_json(recovery_path, recovery)
@@ -4411,3 +4826,529 @@ def _import_knowledge_pack_admitted(
             # it or report an uncommitted failure after a post-replace error.
     results["backup"] = {"path": str(backup)}
     return results
+
+
+def _require_installed_foundation_source(root, approved, proposal):
+    from .default_catalog_release import ApprovedDefaultPackRelease, release_records
+    inventory = [list(row) for row in proposal.source_inventory]
+    state = _read_payload_checked(root / "data/user/default_knowledge_state.json")
+    installed = release_records(state).get(approved.pack_id)
+    committed_pack = installed.get("native_pack_fingerprint") if type(installed) is dict else None
+    for path in (root / "backups/knowledge-pack-import").glob("*/recovery.json"):
+        receipt, _stamp = _read_pack_receipt(path, root)
+        metadata = receipt.get("approved_default_release_json")
+        if receipt["status"] != "complete" or not metadata:
+            continue
+        recorded = ApprovedDefaultPackRelease.decode(metadata)
+        mode = receipt.get("foundation_transition")
+        if (recorded.release_fingerprint == approved.release_fingerprint
+                and receipt.get("pack_fingerprint") == committed_pack
+                and type(mode) is dict and mode.get("source_inventory") == inventory
+                and mode.get("source_reference") == proposal.source_reference):
+            return
+    raise RuntimeError("Installed Foundation source inventory differs; review a distinct release transition")
+
+
+def _foundation_release_matches(state, approved):
+    """Release identity excludes predecessor and carrier packaging observations."""
+    from .default_catalog_release import ApprovedDefaultPackRelease, release_records
+    previous = release_records(state).get(approved.pack_id)
+    if type(previous) is not dict:
+        return False
+    fields = {key: previous.get(key) for key in ApprovedDefaultPackRelease.__dataclass_fields__}
+    installed = ApprovedDefaultPackRelease.decode(json.dumps(fields))
+    return installed.release_fingerprint == approved.release_fingerprint
+
+
+def _foundation_plan_paths(root, proposal):
+    if proposal is not None:
+        _check_export_path(root / "data/defaults")
+    paths = set(_pack_authority_paths(root))
+    if proposal is not None:
+        if type(proposal) is not FoundationProposal:
+            raise TypeError("Supply an explicit typed Foundation proposal")
+        paths.update((root / "data/defaults").glob("*.json"))
+        paths.update(root / name for name, _raw in proposal.payloads)
+    return tuple(sorted(paths, key=lambda path: str(path).casefold()))
+
+
+def _validate_foundation_proposal(root, proposal):
+    if type(proposal) is not FoundationProposal:
+        raise TypeError("Supply an explicit typed Foundation proposal")
+    proposal.__post_init__()
+    _check_export_path(root / "data/defaults")
+    # Complete replacement inventory, with no deletion or implicit discovery.
+    present = {path.relative_to(root).as_posix() for path in (root / "data/defaults").glob("*.json")}
+    if not present.issubset(dict(proposal.source_inventory)):
+        raise RuntimeError("Foundation source omits an existing default participant")
+
+
+def _copy_foundation_review_stage(root, staged_root, proposal, authority, *, overlay=True):
+    """Private read-review input, never a native write/restore participant."""
+    for path in authority:
+        _check_export_path(path)
+        if path.exists() and path.name != "catalog_identity.json":
+            target = staged_root / path.relative_to(root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(_recovery_bytes(path)[0])
+    for name, raw in proposal.payloads if overlay else ():
+        target = staged_root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+
+def review_foundation_import_plan(app_root, plan, *, capture_effective=True):
+    """Seal a canonical effective read surface onto an already-reviewed plan.
+
+    Original selected admission verifies the exact before state around copying and
+    after review. Private staged capture occurs after leaving original admission;
+    cross-catalog nested admission remains forbidden. No receipt or user mutation.
+    """
+    if type(plan) is not KnowledgePackImportPlan:
+        raise TypeError("Supply the existing native import plan")
+    if plan.foundation_proposal is None or not plan.can_apply:
+        return plan
+    from .foundation_dependencies import prepare_foundation_dependencies, qualify_foundation_relationships
+    from .shared_tag_snapshot import capture_tag_snapshot
+    from .tag_alias_relationships import TagAliasRelationshipService
+    from suite_core.knowledge import Source
+    root, proposal = Path(app_root), plan.foundation_proposal
+    native = sys.modules[__name__]
+    with tempfile.TemporaryDirectory() as temporary:
+        before_root, staged_root = Path(temporary) / "before", Path(temporary) / "after"
+        with catalog_admission(root, native, role="foundation-review") as admission:
+            admission.validate_plan(plan)
+            _verify_pack_authority(root, plan, message="Foundation knowledge changed after preview")
+            if _file_fingerprint(Path(plan.pack_path)) != plan.pack_fingerprint:
+                raise RuntimeError("Foundation Pack changed after preview")
+            _copy_foundation_review_stage(root, before_root, proposal, _foundation_plan_paths(root, proposal), overlay=False)
+            _copy_foundation_review_stage(root, staged_root, proposal, _foundation_plan_paths(root, proposal))
+            _verify_pack_authority(root, plan, message="Foundation review inputs changed during copy")
+        def stage_revision(stage):
+            def revision():
+                values = tuple((path.relative_to(stage).as_posix(), _file_fingerprint(path))
+                               for path in _foundation_plan_paths(stage, proposal))
+                return sha256(json.dumps(values, separators=(",", ":")).encode()).hexdigest()
+            return revision
+        before_revision, staged_revision = stage_revision(before_root), stage_revision(staged_root)
+        from .default_tag_identity import DefaultTagIdentityHold
+        try:
+            before = prepare_foundation_dependencies(before_root, revision=before_revision,
+                expected_revision=before_revision())
+            after = prepare_foundation_dependencies(staged_root, revision=staged_revision,
+                expected_revision=staged_revision())
+        except DefaultTagIdentityHold as error:
+            raise ValueError("Staged Foundation relationships have invalid or missing effective dependencies: "
+                             "saved identity admission: " + str(error)) from error
+        def relationships(stage):
+            rows = dict(RelationshipStore(stage / DEFAULT_RELATIONSHIPS_RELATIVE).relationships)
+            rows.update(RelationshipStore(stage / RELATIONSHIPS_RELATIVE).relationships)
+            return rows
+        findings = qualify_foundation_relationships(before=before, after=after,
+            before_relationships=relationships(before_root), relationships=relationships(staged_root).values())
+        if findings:
+            raise ValueError("Staged Foundation relationships have invalid or missing effective dependencies")
+        if not capture_effective:
+            with catalog_admission(root, native, role="foundation-review") as admission:
+                admission.validate_plan(plan)
+                _verify_pack_authority(root, plan, message="Foundation knowledge changed after preview")
+            return plan
+        def capture_stage(stage, dependencies, revision, reference):
+            observed = revision()
+            reader = dependencies._reader
+            categories = CategoryRegistry(stage / "data/defaults/categories.json",
+                stage / "data/user/categories.json")
+            aliases = TagAliasRelationshipService(reader.tags,
+                default_path=stage / DEFAULT_RELATIONSHIPS_RELATIVE,
+                user_path=stage / RELATIONSHIPS_RELATIVE)
+            return capture_tag_snapshot(tags=reader.raw_tags, categories=categories, aliases=aliases,
+                relationships=aliases.workspace.effective,
+                source=Source(reference, observed, observed, tuple(sorted(categories.categories))),
+                revision=revision, effective_reader=reader)
+
+        # The source review excludes recipient overrides, but uses the same native
+        # reader/alias authority as effective capture. A raw compatibility index
+        # cannot resolve historical alias endpoints or canonical-name precedence.
+        # This is another private read view, never a writer, receipt or enrollment.
+        default_root = Path(temporary) / "defaults-only"
+        _copy_foundation_review_stage(root, default_root, proposal, ())
+        empty_tags = default_root / "data/user/tags.json"
+        empty_tags.parent.mkdir(parents=True, exist_ok=True)
+        empty_tags.write_text(json.dumps({"schema_version": 11, "tags": [], "merge_rules": []}), encoding="utf-8")
+        default_revision = lambda: _paths_fingerprint(_foundation_plan_paths(default_root, proposal))
+        source_dependencies = prepare_foundation_dependencies(default_root,
+            revision=default_revision, expected_revision=default_revision())
+        default_snapshot = capture_stage(default_root, source_dependencies, default_revision,
+                                         "reviewed private Foundation defaults-only source")
+        defaults = tuple((row.id, row.display, row.category_id, row.aliases,
+            row.minimum_rating, row.classification_status) for row in default_snapshot.tags)
+        default_categories = tuple((row.id, row.label, row.path) for row in default_snapshot.categories)
+        snapshot = capture_stage(staged_root, after, staged_revision, "reviewed private Foundation stage")
+        effective = tuple((row.id, row.display, row.category_id, row.aliases,
+            row.minimum_rating, row.classification_status) for row in snapshot.tags)
+        with catalog_admission(root, native, role="foundation-review") as admission:
+            admission.validate_plan(plan)
+            _verify_pack_authority(root, plan, message="Foundation knowledge changed after preview")
+        return replace(plan, foundation_default_tags=defaults,
+                       foundation_default_categories=default_categories, foundation_effective_tags=effective)
+
+
+def _plan_foundation_import(root, pack, proposal, *, wire=None):
+    _validate_foundation_proposal(root, proposal)
+    authority = _foundation_plan_paths(root, proposal)
+    for path in authority:
+        _check_export_path(path)
+    evidence = tuple((str(path.resolve()), _file_fingerprint(path)) for path in authority)
+    with tempfile.TemporaryDirectory() as temporary:
+        staged_root = Path(temporary)
+        _copy_foundation_review_stage(root, staged_root, proposal, authority)
+        carrier = pack
+        if wire is not None:
+            carrier = staged_root / "foundation-carrier.zip"
+            with zipfile.ZipFile(carrier, "x") as archive:
+                archive.writestr("manifest.json", json.dumps({"format": "tagmanager_knowledge_pack",
+                    "schema_version": 9, "content_rating_boundary": wire.content_rating_boundary}))
+                archive.writestr("data/user/tags.json", json.dumps({"schema_version": 11, "tags": [], "merge_rules": []}))
+        plan = _plan_knowledge_pack_import_admitted(staged_root, carrier)
+        # This bounded mode installs exact defaults. A user-patch carrier would
+        # promote incoming defaults into user authority or normalize histories.
+        with zipfile.ZipFile(carrier) as archive:
+            work = staged_root / "carrier"
+            _extract_pack_safely(archive, work)
+        for _label, relative, _legacy, key in PACK_RECORDS:
+            payload = _read_payload_checked(work / relative) if (work / relative).exists() else {}
+            if payload.get(key) or any(payload.get(field) for field in (
+                    "disabled_default_ids", "disabled_default_merge_rule_ids", "removed_tag_ids",
+                    "legacy_removed_tag_ids", "merged_tag_ids", "removed_vocabulary", "base_fingerprints")):
+                raise ValueError("Foundation carrier must not contain user record directives")
+        if plan.schema_version < 8 or plan.record_patches or plan.imported_relationships or plan.removal_decisions:
+            raise ValueError("Foundation requires a schema 8/9 carrier without user mutations")
+        defaults = RelationshipStore(staged_root / DEFAULT_RELATIONSHIPS_RELATIVE).relationships
+        users = RelationshipStore(staged_root / RELATIONSHIPS_RELATIVE).relationships
+        effective = dict(defaults); effective.update(users)
+        issues = validate_relationships(effective.values())
+        effective_tags = load_effective_tag_defaults(staged_root / "data/defaults")
+        foundation_issues = list(plan.issues)
+        foundation_issues.extend("Foundation identity: " + finding for finding in effective_tags.findings)
+        record_payloads = {
+            label: _read_payload_checked(staged_root / "data/defaults" / Path(relative).name)
+            for label, relative, _legacy, _key in PACK_RECORDS
+            if label not in {"tags", "merge_rules"}
+            and (staged_root / "data/defaults" / Path(relative).name).exists()
+        }
+        source_tags = {"tags": list(effective_tags.tags), "merge_rules": [
+            row for name in ("foundation_tags.json", "community_tags.json", "promoted_tags.json")
+            for row in _read_records(staged_root / "data/defaults" / name, "merge_rules")]}
+        source_relationships = _read_payload_checked(staged_root / DEFAULT_RELATIONSHIPS_RELATIVE) if (
+            staged_root / DEFAULT_RELATIONSHIPS_RELATIVE).exists() else {"relationships": []}
+        verified_boundary, findings = _content_review(staged_root, tags_payload=source_tags,
+            record_payloads=record_payloads, relationships_payload=source_relationships)
+        if (plan.content_rating_boundary in CONTENT_RATING_ORDER
+                and CONTENT_RATING_ORDER[plan.content_rating_boundary] < CONTENT_RATING_ORDER[verified_boundary]):
+            foundation_issues.append("Foundation content understates its reviewed rating; at least "
+                                     + verified_boundary.title() + " is required")
+        # Raw Foundation families outside the canonical review remain preserved,
+        # but cannot establish a lower content boundary through an empty carrier.
+        reviewed_names = {"foundation_tags.json", "community_tags.json", "promoted_tags.json", "relationships.json"}
+        reviewed_names.update(Path(relative).name for label, relative, _legacy, _key in PACK_RECORDS
+                              if label != "consumer_policies")
+        unsupported = sorted(name for name, _raw in proposal.payloads if Path(name).name not in reviewed_names)
+        if unsupported and plan.content_rating_boundary != "explicit":
+            foundation_issues.append("Foundation lower content boundary has unreviewed definition families: "
+                                     + ", ".join(unsupported))
+        default_aliases = tag_alias_compatibility_index(defaults.values())
+        default_tags = []
+        for raw in effective_tags.tags:
+            record = TagRecord.from_dict(raw)
+            projected = tag_alias_compatibility_payload(record, defaults.values(), index=default_aliases)
+            default_tags.append((record.id, record.display, record.category, tuple(projected.get("aliases", ())),
+                record.content_sensitivity.minimum_rating, record.content_sensitivity.classification_status))
+        default_categories = CategoryRegistry(staged_root / "data/defaults/categories.json",
+            staged_root / "data/user/foundation-review-categories.json")
+        default_categories.configure_category_base_authority(defaults.values())
+        category_view = tuple((row.id, row.name, default_categories.path_label(row.id))
+                             for row in sorted(default_categories.categories.values(), key=lambda row: row.id))
+        plan = replace(plan, issues=tuple(foundation_issues), content_findings=findings,
+            foundation_default_tags=tuple(sorted(default_tags)), foundation_default_categories=category_view)
+        if issues:
+            raise ValueError("Staged Foundation relationships have invalid or missing effective dependencies")
+    return replace(plan, pack_path=str(pack.resolve()), pack_fingerprint=_file_fingerprint(pack),
+        schema_version=FOUNDATION_PACK_SCHEMA_VERSION if wire is not None else plan.schema_version,
+        authority_fingerprints=evidence,
+        authority_fingerprint=_paths_fingerprint(authority), foundation_proposal=proposal)
+
+
+def _require_foundation_authority(app_root, value, *, phase="pending"):
+    """Authorize declared default participants using the native receipt hashes.
+
+    Immutable dependencies retain their reviewed hashes. Changed defaults use
+    the same expected_before/expected_after evidence as every other participant.
+    """
+    root = Path(app_root).absolute()
+    _check_export_path(root / "data/defaults")
+    mode = value.get("foundation_transition")
+    if (type(mode) is not dict or set(mode) != {"version", "source_reference", "source_inventory", "changed_defaults", "immutable_dependencies"}
+            or type(mode.get("version")) is not int or mode["version"] != 1
+            or type(mode.get("source_reference")) is not str or not mode["source_reference"].strip()
+            or len(mode["source_reference"]) > 8192):
+        raise RuntimeError("Unsupported Foundation receipt authority")
+    def rows(items):
+        if type(items) is not list or not 0 < len(items) <= MAX_PACK_FILES:
+            raise RuntimeError("Malformed Foundation inventory")
+        result = {}
+        for row in items:
+            if type(row) is not list or len(row) != 2:
+                raise RuntimeError("Malformed Foundation inventory row")
+            name, digest = row
+            try: _foundation_relative(name)
+            except ValueError as error: raise RuntimeError(str(error)) from error
+            if name in result or type(digest) is not str or (digest != "missing" and
+                    (len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest))):
+                raise RuntimeError("Invalid Foundation inventory evidence")
+            result[name] = digest
+        return result
+    source, baseline = rows(mode["source_inventory"]), rows(value.get("default_authority_fingerprints"))
+    if "missing" in source.values():
+        raise RuntimeError("Foundation source inventory cannot contain missing payloads")
+    required = {path.relative_to(root).as_posix() for path in _pack_authority_paths(root)
+                if path.is_relative_to(root / "data/defaults")} | set(source) | {
+                    path.relative_to(root).as_posix() for path in (root / "data/defaults").glob("*.json")}
+    if set(baseline) != required:
+        raise RuntimeError("Foundation default membership drifted")
+    participants = mode["changed_defaults"]
+    if (type(participants) is not list or any(type(name) is not str for name in participants)
+            or len(set(participants)) != len(participants) or not set(participants).issubset(source)):
+        raise RuntimeError("Malformed changed Foundation participants")
+    files = value.get("files")
+    if type(files) is not list or not 0 < len(files) <= MAX_PACK_FILES:
+        raise RuntimeError("Malformed Foundation transaction participants")
+    entries = {}
+    changed_user = set()
+    seen_targets = set()
+    for item in files:
+        if type(item) is not dict or type(item.get("target")) is not str:
+            raise RuntimeError("Malformed Foundation transaction participant")
+        target = Path(item["target"])
+        if not target.is_absolute() or ".." in target.parts or target in seen_targets:
+            raise RuntimeError("Unsafe or duplicate Foundation transaction target")
+        seen_targets.add(target)
+        if not target.is_relative_to(root / "data/defaults"):
+            if target != root / "data/user/default_knowledge_state.json":
+                raise RuntimeError("Foundation carrier cannot mutate user records")
+            changed_user.add(target)
+            before, after = item.get("expected_before"), item.get("expected_after")
+            if (type(item.get("existed")) is not bool or type(before) is not str or type(after) is not str
+                    or len(after) != 64 or any(c not in "0123456789abcdef" for c in after)
+                    or (before != "missing" and (len(before) != 64 or any(c not in "0123456789abcdef" for c in before)))
+                    or item["existed"] != (before != "missing")):
+                raise RuntimeError("Malformed Foundation tracking before/after evidence")
+            allowed = {before} if phase == "before" else {after} if phase == "after" else {before, after}
+            state = _export_path_state(target)
+            if (state[-1] if state is not None else "missing") not in allowed:
+                raise RuntimeError("Foundation tracking changed unexpectedly")
+        if target.is_relative_to(root / "data/defaults"):
+            name = target.relative_to(root).as_posix()
+            if name not in participants or name in entries:
+                raise RuntimeError("Undeclared or duplicate Foundation participant")
+            entries[name] = item
+    expected_dependencies = {path.relative_to(root).as_posix()
+        for path in (*_pack_target_paths(root), root / "data/user/catalog_identity.json") if path not in changed_user}
+    dependencies = mode["immutable_dependencies"]
+    if type(dependencies) is not list or len(dependencies) != len(expected_dependencies):
+        raise RuntimeError("Incomplete Foundation immutable dependencies")
+    observed_dependencies = set()
+    for row in dependencies:
+        if type(row) is not list or len(row) != 2:
+            raise RuntimeError("Malformed Foundation immutable dependency")
+        name, digest = row
+        if (type(name) is not str or name not in expected_dependencies or name in observed_dependencies
+                or type(digest) is not str or (digest != "missing" and
+                    (len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)))):
+            raise RuntimeError("Unsafe Foundation immutable dependency")
+        observed_dependencies.add(name)
+        state = _export_path_state(root / name)
+        if (state[-1] if state is not None else "missing") != digest:
+            raise RuntimeError("Foundation immutable dependency changed unexpectedly")
+    if set(entries) != set(participants):
+        raise RuntimeError("Missing changed Foundation participant")
+    for name, before in baseline.items():
+        entry = entries.get(name)
+        if entry is not None:
+            if (entry.get("expected_before") != before or entry.get("expected_after") != source[name]
+                    or type(entry.get("existed")) is not bool or entry["existed"] != (before != "missing")):
+                raise RuntimeError("Foundation participant differs from native before/after evidence")
+            allowed = {before} if phase == "before" else {entry["expected_after"]} if phase == "after" else {before, entry["expected_after"]}
+        else:
+            if name in source and source[name] != before:
+                raise RuntimeError("Changed Foundation default was not declared as a participant")
+            allowed = {before}
+        state = _export_path_state(root / name)
+        if (state[-1] if state is not None else "missing") not in allowed:
+            raise RuntimeError("Foundation participant or immutable dependency changed unexpectedly")
+    return {root / name for name in participants}
+
+
+def _default_baseline_from_plan(app_root, plan):
+    """Durable explicit shipped evidence from the already-verified prewrite plan."""
+    root = Path(app_root).absolute()
+    expected = {str(Path(path).resolve()).casefold(): digest for path, digest in plan.authority_fingerprints}
+    rows = [[path.relative_to(root).as_posix(), expected[str(path.resolve()).casefold()]]
+            for path in _foundation_plan_paths(root, plan.foundation_proposal) if path.is_relative_to(root / "data/defaults")]
+    if plan.foundation_proposal is None:
+        _require_default_baseline(root, {"default_authority_fingerprints": rows})
+    return rows
+
+
+def _require_default_baseline(app_root, value):
+    if "foundation_transition" in value:
+        return _require_foundation_authority(app_root, value,
+            phase="before" if value.get("status") == "restored" else "pending")
+    root = Path(app_root).absolute()
+    rows = value.get("default_authority_fingerprints")
+    required = {path.relative_to(root).as_posix() for path in _pack_authority_paths(root)
+                if path.is_relative_to(root / "data/defaults")}
+    if type(rows) is not list or not rows:
+        raise RuntimeError("Selected recovery lacks durable historical default evidence")
+    observed = {}
+    for row in rows:
+        if type(row) is not list or len(row) != 2 or any(type(item) is not str for item in row):
+            raise RuntimeError("Malformed durable default evidence")
+        name, digest = row
+        if name not in required or name in observed or (digest != "missing" and
+                (len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest))):
+            raise RuntimeError("Unsafe or incomplete durable default evidence")
+        observed[name] = digest
+    if set(observed) != required:
+        raise RuntimeError("Shipped default membership differs from durable evidence")
+    for name, digest in observed.items():
+        state = _export_path_state(root / name)  # Canonical unredirected regular-file check.
+        if (state[-1] if state is not None else "missing") != digest:
+            raise RuntimeError("Shipped defaults differ from the durable selected baseline")
+
+
+def _require_pack_sandbox(sandbox):
+    from suite_core.completed_pack_undo_candidate import SyntheticPackUndoSandbox
+    if type(sandbox) is not SyntheticPackUndoSandbox or sandbox.native is not sys.modules[__name__]:
+        raise RuntimeError("Use the exact canonical engine and explicit synthetic sandbox")
+    return sandbox._marker()
+
+
+def _selected_pack_source(sandbox, selection):
+    from suite_core.completed_pack_undo_candidate import SelectedCompletedImport
+    marker = _require_pack_sandbox(sandbox)
+    if (type(selection) is not SelectedCompletedImport or selection.incarnation != sandbox.incarnation
+            or selection.marker_sha256 != marker):
+        raise RuntimeError("Completed import selection belongs to another catalog")
+    relative = Path(selection.receipt_relative)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise RuntimeError("Unsafe selected completed receipt")
+    path = sandbox.root / relative
+    value, stamp = _read_pack_receipt(path, sandbox.root)
+    if (stamp[-1] != selection.receipt_sha256 or type(value.get("schema_version")) is not int
+            or value["schema_version"] != ENROLLED_PACK_RECEIPT or value["status"] != "complete"
+            or value.get("identity_bound_operation") != "pack_import"):
+        raise RuntimeError("Selected completed physical import changed")
+    from suite_core.catalog_identity_candidate import require_inverse_catalog
+    require_inverse_catalog(_recovery_bytes(sandbox.root / "data/user/catalog_identity.json")[0], value.get("catalog_identity_binding"))
+    _require_default_baseline(sandbox.root, value)
+    return path, value
+
+
+def select_enrolled_completed_pack(sandbox, receipt):
+    from suite_core.completed_pack_undo_candidate import SelectedCompletedImport
+    with sandbox._guard():
+        marker = _require_pack_sandbox(sandbox)
+        path = Path(receipt).absolute()
+        _value, stamp = _read_pack_receipt(path, sandbox.root)
+        selected = SelectedCompletedImport(sandbox.incarnation, marker, str(path.relative_to(sandbox.root)), stamp[-1])
+        _selected_pack_source(sandbox, selected)
+        return selected
+
+
+def undo_enrolled_completed_pack(sandbox, selection):
+    from dataclasses import asdict
+    from .catalog_admission import ENROLLED_INVERSE_RECEIPT, selected_pack_admission
+    _require_pack_sandbox(sandbox)
+    with sandbox._guard():
+        _source, reviewed = _selected_pack_source(sandbox, selection)
+        if "foundation_transition" in reviewed:
+            raise RuntimeError("Completed Foundation Undo requires separate inverse authority qualification")
+    with selected_pack_admission(sandbox, sys.modules[__name__], selection=selection, operation="undo") as admission:
+        source, original = _selected_pack_source(sandbox, selection)
+        prepared = _prepare_pack_restore(source, original, sandbox.root)
+        if any(row[4] is None or row[4][-1] != row[2] for row in prepared):
+            raise RuntimeError("Newer or restored participant bytes block completed Undo")
+        inverse = source.parent.parent / ("synthetic-undo-" + uuid4().hex) / "recovery.json"
+        inverse.parent.mkdir(exist_ok=False)
+        for entry, row in zip(original["files"], prepared):
+            if entry["existed"]:
+                backup = inverse.parent / entry["backup"]
+                _atomic_bytes(backup, row[3])
+                if _recovery_bytes(backup)[0] != row[3]:
+                    raise RuntimeError("Inverse backup read-back failed")
+        fresh = _prepare_pack_restore(source, original, sandbox.root)
+        if any(row[4] is None or row[4][-1] != row[2] for row in fresh):
+            raise RuntimeError("Catalog changed before inverse publication")
+        pending = dict(schema_version=ENROLLED_INVERSE_RECEIPT, operation_kind="synthetic_pack_undo",
+            operation_id=inverse.parent.name, status="pending", undo_of=asdict(selection), files=original["files"],
+            catalog_identity_binding=original["catalog_identity_binding"], identity_bound_operation="pack_undo",
+            default_authority_fingerprints=original["default_authority_fingerprints"])
+        admission.begin(inverse, pending)
+        _atomic_json(inverse, pending)
+        _restore_pack_transaction(inverse, pending, sandbox.root)
+        return inverse
+
+
+def recover_enrolled_pack(sandbox, receipt, *, selection=None):
+    from .catalog_admission import selected_pack_admission
+    _require_pack_sandbox(sandbox)
+    operation = "import_recovery" if selection is None else "inverse_recovery"
+    with selected_pack_admission(sandbox, sys.modules[__name__], selection=selection,
+                                 receipt=receipt, operation=operation) as admission:
+        durable, _stamp = _read_pack_receipt(admission.owned_receipt, sandbox.root)
+        if durable["status"] == "restored":
+            _prepare_pack_restore(admission.owned_receipt, durable, sandbox.root)
+            return False
+        return _restore_pack_transaction(admission.owned_receipt, durable, sandbox.root)
+
+
+def recover_selected_knowledge_pack_import(app_root, receipt, *, catalog_identity_binding):
+    """Native selected enrolled import recovery; no synthetic sandbox fallback."""
+    from .catalog_admission import selected_native_pack_recovery
+    with selected_native_pack_recovery(Path(app_root), sys.modules[__name__], receipt=receipt,
+                                       catalog_identity_binding=catalog_identity_binding) as admission:
+        durable, _stamp = _read_pack_receipt(admission.owned_receipt, Path(app_root))
+        if durable["status"] == "restored":
+            _prepare_pack_restore(admission.owned_receipt, durable, Path(app_root))
+            return False
+        return _restore_pack_transaction(admission.owned_receipt, durable, Path(app_root))
+
+
+def observe_approved_default_pack_release(app_root, pack_id):
+    """Read native installed release evidence under ordinary catalog admission."""
+    from .default_catalog_release import ApprovedDefaultPackRelease, release_records
+    with catalog_admission(Path(app_root), sys.modules[__name__], role="default-release-observation"):
+        state_path = Path(app_root) / "data/user/default_knowledge_state.json"
+        state = _read_payload_checked(state_path) if state_path.exists() else {}
+        value = release_records(state).get(pack_id)
+        if value is None:
+            return None
+        if type(value) is not dict:
+            raise ValueError("Malformed native approved Pack state")
+        known = {key: value.get(key) for key in ApprovedDefaultPackRelease.__dataclass_fields__}
+        approved = ApprovedDefaultPackRelease.decode(json.dumps(known))
+        committed = False
+        for path in (Path(app_root) / "backups/knowledge-pack-import").glob("*/recovery.json"):
+            receipt, _stamp = _read_pack_receipt(path, Path(app_root))
+            if receipt["status"] != "complete" or not receipt.get("approved_default_release_json"):
+                continue
+            observation = ApprovedDefaultPackRelease.decode(receipt["approved_default_release_json"])
+            if (observation.encode() == approved.encode()
+                    and receipt.get("pack_fingerprint") == value.get("native_pack_fingerprint")
+                    and any(Path(entry.get("target", "")) == state_path.absolute()
+                            for entry in receipt.get("files", ()) if type(entry) is dict)):
+                committed = True
+                break
+        if not committed:
+            raise RuntimeError("Approved default Pack state lacks its completed native commit receipt")
+        return json.loads(json.dumps(value))

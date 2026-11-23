@@ -18,7 +18,7 @@ from core.image_knowledge_history import RestoreUnit, ImageKnowledgeHistory
 from .components import ContextHelpButton, EmptyStatePanel, bind_status_footer, guard_scrollable_value_controls
 from .help_content import section_help
 from .modal_feedback import FeedbackEnabledDialog
-from .history_task_lifetime import HistoryTaskLifetime
+from .history_workflow import HistoryTaskLifetime
 
 
 UNIT_LABELS = {"descriptions": "Descriptions and their decisions", "tags": "Tags and required tag state",

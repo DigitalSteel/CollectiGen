@@ -374,6 +374,37 @@ def test_actual_single_tag_policy_route_refuses_selected_hold_without_reload(sel
 
 
 @pytest.mark.parametrize("selected_host",["policy"],indirect=True)
+def test_selected_modifier_batch_and_undo_adopt_exact_saved_authority(selected_host,qt_test_scope):
+    from time import monotonic, sleep
+
+    host,session,workspace,_=selected_host
+    page=host.page
+    page._ensure_tag_editor()
+    page._load_tag_record_into_editor(session.tags.tags["synthetic-blue"],load_examples=False)
+
+    def wait_for_save():
+        deadline=monotonic()+10
+        while page._modifier_policy_save_task is not None and monotonic()<deadline:
+            qt_test_scope.settle(1)
+            sleep(.005)
+        assert page._modifier_policy_save_task is None
+        assert not session.reload_required, page.tag_save_status.text()
+        session.require_editor_ready()
+        assert workspace.session is session.category_session
+        assert page._modifier_policy_service.tags is session.tags
+
+    user_relationships=session.authorities.relationship_user
+    before=user_relationships.read_bytes()
+    assert page._apply_modifier_compatibility_request("synthetic-blue","modifier_color",(),("fox",))
+    wait_for_save()
+    assert user_relationships.read_bytes()!=before
+    assert "modifier_color" in session.services["modifier_policy_service"].effective_for_tag("fox").groups
+    assert page._undo_last_modifier_compatibility_batch()
+    wait_for_save()
+    assert "modifier_color" not in session.services["modifier_policy_service"].effective_for_tag("fox").groups
+
+
+@pytest.mark.parametrize("selected_host",["policy"],indirect=True)
 @pytest.mark.parametrize("advanced",[False,True])
 def test_visible_ordinary_policy_save_then_tag_draft_save_and_reopen(selected_host,qt_test_scope,advanced):
     from PySide6.QtCore import QTimer
@@ -385,6 +416,9 @@ def test_visible_ordinary_policy_save_then_tag_draft_save_and_reopen(selected_ho
     scope_timer=qt_test_scope.own_timer(QTimer())
     def scope_drive():
         scope=QApplication.activeModalWidget()
+        if isinstance(scope,QMessageBox) and scope.windowTitle()=="Reset Direct Allowed Details Policy?":
+            QTest.mouseClick(scope.button(QMessageBox.Yes),Qt.LeftButton)
+            return
         if not isinstance(scope,ModifierValueScopeDialog):return
         try:
             scope.mode.setCurrentIndex(scope.mode.findData(VALUE_SCOPE_ONLY))
@@ -722,18 +756,19 @@ def test_selected_editor_omits_private_promotion_without_import(selected_host,mo
     assert not session.reload_required
 
 
-def test_public_only_editor_import_and_original_optional_promotion(tmp_path):
-    """Finite public source copy; never read/import private promotion sources."""
+def test_frozen_editor_import_and_original_optional_promotion(tmp_path):
+    """Import only the frozen stage's allowlisted editor sources."""
     import json,shutil,subprocess,sys
     from pathlib import Path
     from tools.public_source import load_manifest
     root=Path(__file__).resolve().parents[1]
-    public=set(load_manifest(root/"tools/public-source-manifest.json")["files"])
-    inventory=json.loads((root/"suite_core/encyclopedia/MODULE_MANIFEST.json").read_bytes())
-    delivered=tmp_path/"public-editor"
-    paths=((set(inventory["runtime_files"])|set(inventory["support_files"]))&public)-{"core/app_state.py"}
+    component=set(load_manifest(root/"tools/component-source-manifest.json")["files"])
+    frozen=json.loads((root/"tools/encyclopedia_build/source-manifest.json").read_bytes())
+    delivered=tmp_path/"frozen-editor"
+    paths={row["path"] for row in frozen["source_rows"]}
+    assert paths<=component
     assert {"qt_app/knowledge_page.py","qt_app/tag_details_host.py","core/knowledge_editor_context.py"}<=paths
-    assert not {"core/knowledge_promotion.py","qt_app/knowledge_promotion_dialog.py"}&paths
+    assert not {"core/app_state.py","core/knowledge_promotion.py","qt_app/knowledge_promotion_dialog.py"}&paths
     for name in sorted(paths):
         target=delivered/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root/name,target)
@@ -749,6 +784,7 @@ sys.meta_path.insert(0,RejectApplicationOwner())
 assert not (Path(sys.argv[1])/'core/app_state.py').exists()
 from qt_app.knowledge_page import KnowledgePage
 from qt_app.tag_details_host import TagDetailsEditorHost
+from qt_app.learning_library_dialog import LearningLibraryDialog
 from suite_core.encyclopedia.editing_ui import EncyclopediaEditingBridge
 page=types.SimpleNamespace(editor_context=types.SimpleNamespace(standalone=False))
 assert KnowledgePage._knowledge_promotion_dialog_type(page) is None

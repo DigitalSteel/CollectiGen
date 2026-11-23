@@ -29,6 +29,58 @@ class Suite:
 
 
 SUITES: dict[str, Suite] = {
+    "standalone-encyclopedia": Suite(
+        "Standalone Encyclopedia/native catalog review and separate source distribution closure.",
+        ("suite_core/tests/test_encyclopedia.py", "suite_core/tests/test_encyclopedia_distribution.py",
+         "tests/test_encyclopedia_compiled_routing.py",
+         "tests/test_encyclopedia_custody.py",
+         "tests/test_encyclopedia_editing.py",
+         "tests/test_encyclopedia_entry_adapter.py",
+         "tests/test_encyclopedia_native_qt_runner.py",
+         "tests/test_encyclopedia_qt_qualification.py",
+         "tests/test_encyclopedia_root_custody.py",
+         "tests/test_encyclopedia_data_compatibility.py", "tests/test_encyclopedia_named_codecs.py",
+         "tests/test_effective_tag_snapshot_reader.py",
+         "tests/test_encyclopedia_catalog.py",
+         "tests/test_encyclopedia_connection.py",
+         "tests/test_encyclopedia_empty_defaults.py",
+         "tests/test_encyclopedia_enrollment.py",
+         "tests/test_encyclopedia_entry_control.py",
+         "suite_core/tests/test_encyclopedia_root_dispatch.py",
+         "suite_core/tests/test_catalog_migration_preview.py",
+         "suite_core/tests/test_foundation_retirement_review.py",
+        "suite_core/tests/test_encyclopedia_image_gallery.py",
+        "suite_core/tests/test_organizer_encyclopedia_actual_dataset_controls.py",
+        "suite_core/tests/test_encyclopedia_entry_actions_ui.py",
+        "suite_core/tests/test_encyclopedia_enrollment_ui.py",
+        "suite_core/tests/test_encyclopedia_real_controller_ui.py",
+        "suite_core/tests/test_encyclopedia_content_entry.py",
+         "tests/test_encyclopedia_qualification_build.py",
+        "tests/test_encyclopedia_frozen_subset.py",
+         "suite_core/tests/test_encyclopedia_root_recovery_ui.py",
+         "suite_core/tests/test_tag_database_epoch.py",
+        "suite_core/tests/test_tag_database_apply_delivery.py",
+         "suite_core/tests/test_encyclopedia_downloaded_defaults.py",
+         "suite_core/tests/test_encyclopedia_editor_shell.py",
+         "suite_core/tests/test_encyclopedia_restore_category_ui.py",
+         "suite_core/tests/test_encyclopedia_adapter_delivery.py",
+         "suite_core/tests/test_encyclopedia_organizer_sender.py",
+         "tests/test_encyclopedia_failed_owner_recovery.py",
+         "tests/test_encyclopedia_help_commands.py",
+         "tests/test_encyclopedia_installation.py",
+          "tests/test_encyclopedia_install_compatibility.py",
+          "suite_core/tests/test_encyclopedia_observation_ui.py",
+          "suite_core/tests/test_encyclopedia_setup_presentation_ui.py",
+          "suite_core/tests/test_encyclopedia_pending_task_ui.py",
+          "suite_core/tests/test_encyclopedia_startup_progress_ui.py",
+         "tests/test_encyclopedia_qualified_vocabulary.py",
+         "tests/test_encyclopedia_root_admission.py",
+         "tests/test_encyclopedia_save_retry_publication.py",
+         "tests/test_encyclopedia_update_check.py",
+         "tests/test_encyclopedia_update_data_contract.py",
+         "tests/test_standalone_encyclopedia_update.py",
+        ),
+    ),
     "acceptance-harness": Suite(
         "Process-bound accessibility stages, original-scope binding and suite-wide harness coverage; native execution remains opt-in.",
         ("tests/test_acceptance_runner.py", "tests/test_acceptance_windows_native.py", "tests/test_suite_harness.py",
@@ -339,6 +391,10 @@ class ImpactRule:
 
 
 IMPACT_RULES = (
+    ImpactRule(("suite_core/encyclopedia/*.py", "suite_core/encyclopedia/MODULE_MANIFEST.json",
+                "suite_core/encyclopedia/RELEASE_HISTORY.json", "qt_app/browse_components.py",
+                "suite_core/tests/test_encyclopedia.py", "suite_core/tests/test_encyclopedia_distribution.py"),
+               ("standalone-encyclopedia",)),
     ImpactRule(("tools/acceptance/**", "tools/suite_harness.py", "tools/suite-harness.json",
                 "docs/UI_JOURNEYS.json", "suite_core/*/MODULE_MANIFEST.json"),
                ("acceptance-harness",)),
@@ -588,7 +644,8 @@ def _matches(path: str, patterns: Iterable[str]) -> bool:
 
 
 def canonical_test_modules(root: Path = ROOT) -> tuple[str, ...]:
-    paths = [*root.glob("test_*.py"), *(root / "tests").glob("test_*.py")]
+    paths = [*root.glob("test_*.py"), *(root / "tests").glob("test_*.py"),
+             *(root / "suite_core" / "tests").glob("test_*.py")]
     return tuple(sorted(path.relative_to(root).as_posix() for path in paths))
 
 

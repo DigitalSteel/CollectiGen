@@ -292,13 +292,14 @@ def test_admitted_hint_opens_exact_native_scope_without_audit_preview_or_write(h
                  and node.name == "ImageIdentityCorrectionWidget")
     method = next(node for node in owner.body if isinstance(node, ast.FunctionDef)
                   and node.name == "open_scope")
-    namespace = {}
+    namespace = {"__name__": "qt_app.image_identity_correction_widget", "__package__": "qt_app"}
     exec(compile(ast.Module(body=[method], type_ignores=[]), "native-correction-open-scope", "exec"), namespace)
     messages, labels = [], []
     def forbidden(*args, **kwargs):
         pytest.fail("Receiving a hint must not start audit, preview, apply or metadata writes")
     widget = SimpleNamespace(
         has_active_background_work=lambda: False,
+        settle_learning_reading=lambda: True,  # No Learning child in this fake owner.
         _matching_scope={}, _matching_preview=None,
         _render_matching_preview=lambda: None,
         matching_return_button=SimpleNamespace(setVisible=lambda value: None),
@@ -324,6 +325,7 @@ class NativeCorrection:
         self.matching_scope_label = SimpleNamespace(setText=self.labels.append)
         self.open_tag_encyclopedia = SimpleNamespace(connect=lambda callback: None)
     def has_active_background_work(self): return self.busy
+    def settle_learning_reading(self): return True  # No Learning child in this fake owner.
     def _render_matching_preview(self): pass
     def _set_matching_status(self, message): self.messages.append(message)
     def show(self):
@@ -365,6 +367,8 @@ def install_native_body(path, class_name, method_name, target, namespace):
     tree = ast.parse((Path(__file__).resolve().parents[2] / path).read_text(encoding="utf-8-sig"))
     owner = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
     method = next(node for node in owner.body if isinstance(node, ast.FunctionDef) and node.name == method_name)
+    namespace.setdefault("__name__", path.removesuffix(".py").replace("/", "."))
+    namespace.setdefault("__package__", namespace["__name__"].rpartition(".")[0])
     exec(compile(ast.Module(body=[method], type_ignores=[]), path + "::" + method_name, "exec"), namespace)
     setattr(target, method_name, namespace[method_name])
 
@@ -478,6 +482,7 @@ class CloseEvent:
 
 
 class CloseBase(NativeQueueHost):
+    def findChildren(self, _kind): return []  # The fake owner has no Learning dialogs.
     def closeEvent(self, event): event.accept()
 
 
@@ -487,6 +492,7 @@ _close_method = next(node for node in _owner.body
 _close_class = ast.ClassDef(name="NativeCloseHost", bases=[ast.Name(id="CloseBase", ctx=ast.Load())],
                            keywords=[], body=[deepcopy(_close_method)], decorator_list=[])
 _close_namespace = {"CloseBase": CloseBase, "QCloseEvent": CloseEvent,
+                    "__name__": "qt_app.main_window", "__package__": "qt_app",
                     "QMessageBox": SimpleNamespace(warning=lambda *args: None)}
 exec(compile(ast.fix_missing_locations(ast.Module(body=[_close_class], type_ignores=[])),
              "original-native-close", "exec"), _close_namespace)

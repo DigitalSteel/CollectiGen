@@ -18,7 +18,10 @@ def test_standalone_runtime_inventory_is_complete_and_separate(tmp_path):
     runtime = inventory["runtime_files"]
     assert len(runtime) == len(set(runtime))
     assert "suite_core/knowledge/catalog_migration_preview.py" in runtime
-    public = load_manifest(ROOT / "tools/public-source-manifest.json")
+    # Dev's public Organizer export intentionally does not carry the standalone
+    # runtime; the private component-source export must cover the whole closure.
+    component_path = ROOT / "tools/component-source-manifest.json"
+    public = load_manifest(component_path if component_path.is_file() else ROOT / "tools/public-source-manifest.json")
     assert set(runtime) | set(inventory["support_files"]) <= set(public["files"])
     assert "qt_app/browse_components.py" in public["files"]
     if public.get("export_scope") == "component-source":

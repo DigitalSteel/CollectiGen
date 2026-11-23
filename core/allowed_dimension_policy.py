@@ -286,7 +286,7 @@ class AllowedDimensionPolicyResolution:
     def allows_value(
         self,family_id: str,value_id: str,category_path_ids: Iterable[str] = (),
     ) -> bool:
-        return self.scope_for(family_id).allows(value_id,category_path_ids)
+        return not self.blocked_reason and self.scope_for(family_id).allows(value_id,category_path_ids)
 
 
 @dataclass(frozen=True)
@@ -622,6 +622,64 @@ def _record_value_scope(
     )
 
 
+@dataclass(frozen=True)
+class LegacyModifierPolicyCompatibility:
+    """Finite reviewed legacy selection, never a native family assignment.
+
+    Keep the original dimension and stock scope. Resolved targets are a detached
+    recipient identity view, not replacement IDs to write into source records.
+    """
+    relationship_id: str
+    dimension_id: str
+    bank_group: str
+    scope: AllowedDimensionValueScope
+    selected_targets: tuple
+    reason: str = ""
+
+    @property
+    def supported(self):
+        return not self.reason
+
+
+def inspect_legacy_finite_modifier_policy(row, *, foundation, categories, resolve_tag):
+    """One shared finite legacy admission rule for Foundation and runtime consumers."""
+    if row.kind != "allowed_dimension" or len(row.endpoints) < 2:
+        return None
+    base, dimension = row.endpoints[:2]
+    bank = {"modifier_size": "size", "modifier_state": "state"}.get(dimension.id)
+    if dimension.kind != "modifier_dimension" or bank is None:
+        return None
+    if (categories is not None and foundation.canonical_modifier_group(dimension.id, categories)
+            in getattr(categories, "categories", {})):
+        return None  # Existing native dimension authority takes precedence.
+    scope = _record_value_scope(row, dimension.id)
+    reason = ""
+    details = dict(row.details)
+    if row.disabled or not row.reviewed or base.kind != "tag":
+        reason = "unsupported_legacy_policy_authority"
+    elif any(details.get(key, dimension.id) != dimension.id
+             for key in ("canonical_family_id", "modifier_dimension_id")):
+        reason = "conflicting_legacy_dimension_identity"
+    elif not foundation.modifiers.get(bank):
+        reason = "unavailable_legacy_modifier_bank"
+    elif (scope.mode != VALUE_SCOPE_ONLY or not scope.value_ids
+          or scope.category_ids or scope.exception_value_ids or scope.exception_category_ids
+          or any(endpoint.kind != "tag" or
+                 endpoint.extras.get(SCOPE_ROLE_KEY, SCOPE_ROLE_SELECTION) != SCOPE_ROLE_SELECTION
+                 for endpoint in row.endpoints[2:])
+          or len(scope.value_ids) != len(row.endpoints[2:])):
+        # A finite exact selection is already semantic authority in the saved
+        # relationship. All/except/branch scopes need family closure, which
+        # this compatibility path deliberately cannot infer from a bank.
+        reason = "unsupported_legacy_value_scope"
+    elif resolve_tag(base.id) is None:
+        reason = "unavailable_legacy_policy_base"
+    targets = tuple((identity, resolve_tag(identity)) for identity in scope.value_ids)
+    if not reason and any(target is None for _, target in targets):
+        reason = "unavailable_legacy_selected_tag"
+    return LegacyModifierPolicyCompatibility(row.id, dimension.id, bank, scope, targets, reason)
+
+
 def allowed_dimension_compatibility_payload(
     record: Any,
     resolution: AllowedDimensionPolicyResolution,
@@ -866,6 +924,8 @@ class AllowedDimensionPolicyService:
         self,scope: AllowedDimensionValueScope,
     ) -> tuple[str,...]:
         issues=[]; family_id=scope.family_id
+        if scope.mode != VALUE_SCOPE_UNREVIEWED and family_id not in self.categories.reusable_modifier_family_ids():
+            return (f"unavailable reviewed modifier family {family_id!r}",)
         for value_id in (*scope.value_ids,*scope.exception_value_ids):
             record=self.tags.tags.get(value_id)
             if record is None:
@@ -1052,7 +1112,10 @@ class AllowedDimensionPolicyService:
                         blocked.append(
                             f"Allowed Details family {canonical!r} repeats one branch or exact Tag reference."
                         )
-                    scope_issues=self._scope_reference_issues(scope)
+                    legacy = inspect_legacy_finite_modifier_policy(relationship,
+                        foundation=self.foundation, categories=self.categories,
+                        resolve_tag=self.tags.resolve_tag_id)
+                    scope_issues = ((legacy.reason,) if legacy.reason else ()) if legacy is not None else self._scope_reference_issues(scope)
                     if scope_issues:
                         blocked.append(
                             f"Allowed Details family {canonical!r} has invalid scope references: "+

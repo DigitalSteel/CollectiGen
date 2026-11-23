@@ -893,3 +893,74 @@ def retired_refinement_hold(knowledge, stable_id):
     return ('Historical replacement needs a complete, versioned original modifier '
             'snapshot with verified provenance. This recovery archive does not establish '
             'that authority. Keep or skip this review; no replacement was staged.')
+
+
+@dataclass(frozen=True)
+class ImageTagOccurrence:
+    owner_kind: str
+    owner_id: str
+    owner_group: str
+    label: str
+    values: tuple[str, ...]
+
+    @property
+    def scope_ref(self):
+        return f"{self.owner_kind}:{self.owner_id}:{self.owner_group}"
+
+
+def image_tag_occurrences(annotation, value):
+    """Read exact native containers; never flatten equal facts on different owners."""
+    key=normalize_tag(value); result=[]
+    def add(kind,owner,group,label,values):
+        if any(normalize_tag(v)==key for v in values):
+            result.append(ImageTagOccurrence(kind,owner,group,label,tuple(values)))
+    add('image','','sdxl_tags','Image-wide',annotation.sdxl_tags)
+    # Uncategorized is retained but cannot silently be moved into another scope.
+    for kind,groups in (('global',annotation.global_tags),('scene',annotation.scene),
+                        ('custom_group',annotation.custom_groups)):
+        for group,values in groups.items():add(kind,'',group,f'{kind}: {group}',values)
+    add('visual_style','','style_tags','Visual style',annotation.visual_style.style_tags)
+    for owner in annotation.characters:
+        for group,values in owner.tags.items():
+            add('character',owner.id,group,f'Character {owner.slot}: {group}',values)
+    for owner in annotation.objects:add('object',owner.id,'tags',f'Object {owner.slot}',owner.tags)
+    for owner in annotation.contexts:add('context',owner.id,'tags',owner.label or f'Context {owner.kind}',owner.tags)
+    return tuple(result)
+
+
+def active_refinement_inputs(knowledge, categories, relationships, source_id):
+    """Bounded projection from native live records/slots, without text inference or IO."""
+    from .knowledge_relationships import ADVISORY_ASSOCIATION, SPECIFICITY, MODIFIER_VALUE
+    from .modifier_composition import modifier_composition_resolutions, EffectiveModifierComposition
+    records=knowledge.tags
+    def available(tid):
+        return (tid in records and tid not in getattr(knowledge,'removed_tag_ids',())
+                and getattr(knowledge,'resolve_tag_id',lambda value:value)(tid)==tid)
+    if not available(source_id):raise ValueError('source_identity_missing')
+    relationships=tuple(relationships)
+    source_rows=tuple(r for r in relationships if r.kind==MODIFIER_VALUE
+                      and r.endpoints and r.endpoints[0].id==source_id)
+    source_slots=modifier_composition_resolutions(source_rows,tags=knowledge,categories=categories)
+    bases={row.base_tag_id for row in source_slots.get(source_id,{}).values() if row.is_set}
+    sources={source_id}|(bases if len(bases)==1 else set())
+    links=tuple(r for r in relationships if r.reviewed and not r.disabled and r.version==1
+                and r.directed and len(r.endpoints)==2 and all(e.kind=='tag' for e in r.endpoints)
+                and ((r.kind==ADVISORY_ASSOCIATION and r.endpoints[0].id in sources)
+                     or (r.kind==SPECIFICITY and r.endpoints[1].id in sources)))
+    candidates=tuple(dict.fromkeys(r.endpoints[1 if r.kind==ADVISORY_ASSOCIATION else 0].id for r in links))
+    wanted=sources|set(candidates)
+    # Existing compounds only: exact base ID, not spelling/category similarity.
+    wanted.update(r.endpoints[0].id for r in relationships if r.kind==MODIFIER_VALUE and r.endpoints
+                  and dict(r.details).get('base_tag_id') in candidates)
+    if len(wanted)>256 or len(candidates)>64:raise ValueError('refinement_input_bound')
+    slots=tuple(r for r in relationships if r.kind==MODIFIER_VALUE and r.endpoints and r.endpoints[0].id in wanted)
+    if len(slots)+len(links)>1024:raise ValueError('refinement_input_bound')
+    resolved=modifier_composition_resolutions(slots,tags=knowledge,categories=categories)
+    displays={tid:records[tid].display for tid in sorted(wanted) if available(tid)}
+    compositions=[]
+    for tid in displays:
+        canonical=tuple(resolved.get(tid,{}).values())
+        values=tuple(row.value_id for row in canonical if row.is_set)
+        compatibility=tuple(str(v) for v in records[tid].attributes if str(v) not in values)
+        compositions.append(EffectiveModifierComposition(tid,(*values,*compatibility),canonical,compatibility))
+    return dict(displays=displays,relationships=links,compositions=tuple(compositions),candidate_ids=candidates)

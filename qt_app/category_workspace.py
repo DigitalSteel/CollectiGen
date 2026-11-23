@@ -598,6 +598,7 @@ class CategoryWorkspace(QWidget):
         defer_sequence=False,prepared_session=None,identity_group_cache=None,
         defer_initial_details=False,prepared_structure_search_index=None,
         history_operation_factory=None,history_opener=None,history_recovery_handler=None,
+        session_factory=None,merge_service_factory=None,merge_saved_adopter=None,
         parent=None,
     ):
         super().__init__(parent); self.tags=tags; self.categories=categories; self.patterns=patterns; self.characters=characters; self.settings=settings
@@ -606,6 +607,9 @@ class CategoryWorkspace(QWidget):
         self._removal_history_factory=history_operation_factory
         self._removal_history_opener=history_opener
         self._removal_recovery_handler=history_recovery_handler
+        self._session_factory=session_factory or CategoryWorkspaceSession
+        self._merge_service_factory=merge_service_factory or TagIdentityMergeService
+        self._merge_saved_adopter=merge_saved_adopter
         self._image_tag_removal_dialogs=[]
         self.evidence_queries=evidence_queries or EvidenceQueryService()
         self._identity_group_cache=dict(identity_group_cache or {})
@@ -615,7 +619,7 @@ class CategoryWorkspace(QWidget):
                 TagIdentityMergeService.recover_interrupted(tags.path.parent)
                 CategoryWorkspaceSession.recover_interrupted(tags.path.parent)
                 categories.load(); tags.load(); patterns.load(); tags.apply_category_ordering(categories)
-            prepared_session=CategoryWorkspaceSession(
+            prepared_session=self._session_factory(
                 tags,categories,patterns,characters,
             )
         elif (
@@ -1482,7 +1486,7 @@ class CategoryWorkspace(QWidget):
             QMessageBox.information(self,"Merge not available","Select two or more SDXL Tags that you have determined are the same identity."); return
         if self.has_unsaved_changes():
             QMessageBox.information(self,"Wait for System Knowledge","The current System Knowledge change is still saving. Start the duplicate merge after it finishes."); return
-        service=TagIdentityMergeService(self.tags,self.categories,self.characters)
+        service=self._merge_service_factory(self.tags,self.categories,self.characters)
         dialog=TagIdentityMergeDialog(records,service,use_summary=self._tag_merge_use_summary(records),parent=self)
         if dialog.exec()!=QDialog.Accepted:return
         survivor_id=dialog.survivor_id(); donor_ids=tuple(record.id for record in records if record.id!=survivor_id)
@@ -1563,9 +1567,10 @@ class CategoryWorkspace(QWidget):
             )
             self.matching_images_button.setVisible(bool(matching_scope))
         try:
+            if self._merge_saved_adopter is not None:self._merge_saved_adopter(result)
             if self.characters is not None:self.characters.load()
             self.categories.load(); self.tags.load(); self.patterns.load(); self.tags.apply_category_ordering(self.categories)
-            self.session=CategoryWorkspaceSession(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session
+            self.session=self._session_factory(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session
         except Exception:
             refresh_failed()
             return
@@ -2423,7 +2428,7 @@ class CategoryWorkspace(QWidget):
         self._automatic_save_task=None; self._automatic_save_outcome=False; self._set_automatic_save_busy(False)
         try:
             self.categories.load(); self.tags.load(); self.patterns.load(); self.tags.apply_category_ordering(self.categories)
-            self.session=CategoryWorkspaceSession(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session
+            self.session=self._session_factory(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session
         except Exception as reload_error:
             self.session.reset(); self.refresh_all()
             failure_message=(
@@ -3504,6 +3509,6 @@ class CategoryWorkspace(QWidget):
     def reload_from_live(self):
         if self.has_unsaved_changes():return False
         self.categories.load(); self.tags.load(); self.patterns.load(); self.tags.apply_category_ordering(self.categories)
-        self.session=CategoryWorkspaceSession(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session; self.refresh_all()
+        self.session=self._session_factory(self.tags,self.categories,self.patterns,self.characters); self.sequence.session=self.session; self.refresh_all()
         if self.selected_key:self._show_details(self.selected_key,refresh_examples=False)
         return True

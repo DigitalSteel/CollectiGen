@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+
 from .record_layout import WeakReferenceableRecord
 
 import copy
@@ -452,6 +453,7 @@ class TagDatabase:
         self.load()
 
     def load(self) -> None:
+        self.invalidate_default_identity_context()
         raw=self.path.read_bytes() if self.path.exists() else None
         from .tag_storage_decode import KnowledgeLifecycleCodec, decode_tag_storage
         lifecycle = KnowledgeLifecycleCodec("tag", self.SCHEMA_VERSION, self.ENROLLED_SCHEMA_VERSION)
@@ -669,6 +671,7 @@ class TagDatabase:
             self._save_unadmitted()
 
     def _save_unadmitted(self) -> None:
+        self.invalidate_default_identity_context()
         payload = self._payload()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         temporary = self.path.with_suffix(self.path.suffix + ".tmp")
@@ -690,6 +693,7 @@ class TagDatabase:
             return self._save_verified_unadmitted(backup_root=backup_root)
 
     def _save_verified_unadmitted(self, *, backup_root: str | Path | None = None) -> Path:
+        self.invalidate_default_identity_context()
         expected=self._payload()
         current=self.path.read_bytes() if self.path.exists() else None
         if current!=getattr(self,"_loaded_bytes",None):
@@ -804,6 +808,7 @@ class TagDatabase:
             raise
 
     def _rebuild_lookup(self) -> None:
+        self.invalidate_default_identity_context()
         self._relationship_signature_revision=(
             getattr(self,"_relationship_signature_revision",0)+1
         )
@@ -899,7 +904,8 @@ class TagDatabase:
         """Publish canonical alias ownership and labels to every identity consumer."""
         self._alias_authority_enabled=True
         self._canonical_alias_owners={
-            normalize_tag(key):tuple(sorted({str(value) for value in owners if str(value)}))
+            normalize_tag(key):tuple(sorted({resolved for value in owners if str(value)
+                                            if (resolved:=self.resolve_tag_id(str(value)))}))
             for key,owners in alias_owners.items() if normalize_tag(key)
         }
         self._canonical_alias_labels={
@@ -1247,16 +1253,81 @@ class TagDatabase:
         matches = self.removed_identity_ids(value)
         return matches[0] if len(matches) == 1 else None
 
+    @property
+    def default_identity_generation(self) -> int:
+        return getattr(self, "_default_identity_generation", 0)
+
+    def invalidate_default_identity_context(self) -> None:
+        self._default_identity_context = None
+        self._default_identity_generation = self.default_identity_generation + 1
+
+    def bind_default_identity_context(self, context, *, pair_revision: str) -> None:
+        """Bind explicit guarded caller evidence; never read tracking here."""
+        from .default_tag_identity import DefaultTagIdentityContext, DefaultTagIdentityHold, document_revision
+        self._default_identity_context = None
+        if not isinstance(context, DefaultTagIdentityContext) or (
+            context.tags_identity != str(self.path.absolute())
+            or context.tags_revision != document_revision(getattr(self, "_loaded_bytes", None))
+            or context.generation != self.default_identity_generation
+            or context.revision != pair_revision
+        ):
+            raise DefaultTagIdentityHold("Tag/tracking identity context is stale or belongs to another participant")
+        self._default_identity_context = context
+
+    def require_default_identity_revision(self, pair_revision: str) -> None:
+        """Host calls this around a mapped batch; no hidden polling/IO."""
+        from .default_tag_identity import DefaultTagIdentityHold
+        context = getattr(self, "_default_identity_context", None)
+        if context is None or context.revision != pair_revision:
+            self.invalidate_default_identity_context()
+            raise DefaultTagIdentityHold("Tag/tracking identity context changed; explicitly rebind")
+
+    def effective_identity_projection(self):
+        """Detach the admitted runtime graph; never rewrite lifecycle history.
+
+        Unresolved raw chains remain explicit so retired/dangling/cycle holds
+        retain their native meaning. Context-only equivalents are included.
+        The host must still guard the complete Tags/tracking pair revision.
+        """
+        context = getattr(self, "_default_identity_context", None)
+        if context is not None:
+            from .default_tag_identity import DefaultTagIdentityHold, document_revision
+        if context is not None and (
+            context.generation != self.default_identity_generation
+            or context.tags_revision != document_revision(getattr(self,"_loaded_bytes",None))
+            or context.tags_identity != str(self.path.absolute())
+        ):
+            raise DefaultTagIdentityHold("Effective identity projection context is stale")
+        identities = set(self.merged_tag_ids)
+        if context is not None:
+            identities.update(context.mappings)
+        result = {}
+        for identity in sorted(identities - self.tags.keys()):
+            resolved = self.resolve_tag_id(identity)
+            if resolved is not None:
+                result[identity] = resolved
+            elif identity in self.merged_tag_ids:
+                result[identity] = self.merged_tag_ids[identity]
+        return tuple(sorted(result.items())), tuple(sorted(self.removed_tag_ids))
+
     def resolve_tag_id(self, stable_id: str) -> str | None:
-        """Resolve a live tag ID through reviewed duplicate-merge tombstones."""
-        current=str(stable_id or "").strip()
-        seen=set()
-        while current and current not in seen:
-            if current in self.tags:
-                return current
-            seen.add(current)
-            current=str(self.merged_tag_ids.get(current) or "").strip()
-        return None
+        """Resolve native redirects and an explicitly admitted default identity."""
+        context=getattr(self,"_default_identity_context",None)
+        if context is None:
+            current=str(stable_id or "").strip()
+            seen=set()
+            while current and current not in seen:
+                if current in self.tags:
+                    return current
+                seen.add(current)
+                current=str(self.merged_tag_ids.get(current) or "").strip()
+            return None
+        from .default_tag_identity import resolve_tag_identity, DefaultTagIdentityHold
+        if context is not None and context.generation!=self.default_identity_generation:
+            raise DefaultTagIdentityHold("Native identity context generation is stale")
+        return resolve_tag_identity(stable_id, active_ids=self.tags,
+            removed_ids=self.removed_tag_ids, redirects=self.merged_tag_ids,
+            context=getattr(self, "_default_identity_context", None))
 
     def validate_tag_relationships(
         self,
@@ -1397,6 +1468,27 @@ class TagDatabase:
     def find(self, value: str) -> TagRecord | None:
         rid = self._lookup.get(normalize_tag(value)); return self.tags.get(rid) if rid else None
 
+    def reserved_tag_ids(self) -> frozenset[str]:
+        """Every provably issued ID in already loaded authority; no hidden I/O.
+
+        Recovery history remains reserved after restoration. This is allocation
+        policy, not permission to restore, enroll, or reconstruct missing history.
+        """
+        reserved=set(self.tags) | set(self.removed_tag_ids) | set(self.merged_tag_ids)
+        reserved.update(self.merged_tag_ids.values())
+        for archive in self.removed_tag_archives.values():
+            reserved.update(archive.tag_ids)
+            reserved.update(archive.related_tags_before)
+        envelope=getattr(getattr(self,"_lifecycle_codec",None),"envelope",None)
+        if envelope is not None:
+            reserved.update(entry.reference.record_id for entry in envelope.entries)
+        context=getattr(self,"_default_identity_context",None)
+        if context is not None:
+            reserved.update(context.admitted_ids)
+            reserved.update(context.mappings)
+            reserved.update(context.mappings.values())
+        return frozenset(reserved)
+
     def add_known_tag(self, value: str, *, category: str, concept_id: str | None = None,
                       properties: dict[str, str] | None = None, seen_count: int = 0,
                       provenance: dict[str, Any] | None = None,
@@ -1414,13 +1506,15 @@ class TagDatabase:
             if provenance and provenance not in existing.provenance: existing.provenance.append(provenance)
             return existing
         base = _slug(value); rid = base; counter = 2
-        while rid in self.tags: rid = f"{base}_{counter}"; counter += 1
+        reserved=self.reserved_tag_ids() if getattr(self, "_default_identity_context", None) is not None else self.tags
+        while rid in reserved: rid = f"{base}_{counter}"; counter += 1
         group,priority=self._default_ordering(category)
         record = TagRecord(rid, value.strip(), category, seen_count=seen_count, first_seen=now, last_seen=now,
                            concept_id=concept_id, properties=dict(properties or {}),
                            provenance=[provenance] if provenance else [],
                            ordering=TagOrdering(group=group,priority=priority))
-        self.removed_tag_ids.discard(rid)
+        if getattr(self, "_default_identity_context", None) is None:
+            self.removed_tag_ids.discard(rid)
         self.tags[rid] = record
         if rebuild_lookup: self._rebuild_lookup()
         return record
