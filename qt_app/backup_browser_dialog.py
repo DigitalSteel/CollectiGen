@@ -52,6 +52,7 @@ from .image_backup_dialog import (
 from .modal_feedback import FeedbackEnabledDialog
 from .retained_image_preview import (
     RetainedPreviewUnavailable,
+    comparison_verdict_text,
     decode_current_thumbnail,
     decode_retained_thumbnail,
 )
@@ -476,19 +477,19 @@ class BackupBrowserDialog(FeedbackEnabledDialog):
         self._set_compare_verdict(current, image)
 
     def _set_compare_verdict(self, current, image) -> None:
-        if current.identical_to_retained:
-            verdict = "Same bytes: the current file matches this retained version."
-        else:
-            verdict = (
-                "Different bytes: the current file differs from this retained version."
-            )
         retained_pixmap = self.preview.pixmap()
-        if retained_pixmap is not None and not retained_pixmap.isNull():
-            if retained_pixmap.toImage() == image:
-                verdict += " The two previews look identical at thumbnail size."
-            else:
-                verdict += " The two previews look different."
-        self.compare_label.setText(verdict)
+        retained_image = (
+            retained_pixmap.toImage()
+            if retained_pixmap is not None and not retained_pixmap.isNull()
+            else None
+        )
+        self.compare_label.setText(
+            comparison_verdict_text(
+                identical_to_retained=current.identical_to_retained,
+                retained_image=retained_image,
+                current_image=image,
+            )
+        )
 
     def _choose_current(self) -> None:
         if self.current_inspection is None:
