@@ -1,6 +1,6 @@
 # CollectiGen Media Organizer
 
-**Media Organizer 0.7.0-alpha.6** is a local unsigned source candidate. It retains
+**Media Organizer 0.7.0-alpha.7** is a local unsigned source candidate. It retains
 Organizer's published 0.7.0 image workflows and adds keyboard return from
 Encyclopedia details without losing the selected row or view context. Generate
 and Training execution belong to Suite Manager.
