@@ -60,6 +60,11 @@ def _item_payload(index: int, item: IngestImportItem, action: str,
             after = member.source.stat()
             if (after.st_size, after.st_mtime_ns) != member.signature():
                 raise ValueError("A selected image family changed while sealing its identity.")
+            pinned = dict(transfer.expected_hashes)
+            if pinned and pinned.get(str(member.source)) != digest.hexdigest():
+                raise ValueError(
+                    "A selected verified image family changed after its exact review."
+                )
         except OSError as exc:
             raise ValueError(f"A selected image family is unavailable: {exc}") from exc
         members.append({"source": str(member.source), "target": str(member.target),

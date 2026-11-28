@@ -21,6 +21,7 @@ from .image_derivatives import DerivativeIngestHandoff
 
 if TYPE_CHECKING:
     from .generation_execution import GenerationIngestHandoff
+    from .image_backup import RetainedIngestHandoff
 
 
 IngestImportAction = Literal["copy", "move"]
@@ -146,7 +147,9 @@ class IngestImportPlanningService:
         destination_profile: LibraryProfile | None = None,
         transfers=None,
         preserve_source: bool = False,
-        verified_versions: tuple[DerivativeIngestHandoff | GenerationIngestHandoff, ...] = (),
+        verified_versions: tuple[
+            DerivativeIngestHandoff | GenerationIngestHandoff | RetainedIngestHandoff, ...
+        ] = (),
     ) -> None:
         self.ingest_root = Path(ingest_root).expanduser().resolve()
         self.library_registry = library_registry or LibraryProfileRegistry()
@@ -184,7 +187,7 @@ class IngestImportPlanningService:
             expected = {version.output for version in self.verified_versions}
             if chosen != expected or len(expected) != len(self.verified_versions):
                 return IngestImportPlan(self.ingest_root, destination_profile=self.destination_profile,
-                    errors=("Saved version selection changed; return to Saved Versions and review it again.",))
+                    errors=("The reviewed family selection changed; review the saved version or protected backup again.",))
             try:
                 pinned_families = {version.output: version.verify()
                                    for version in self.verified_versions}
@@ -397,7 +400,7 @@ class IngestImportPlanningService:
                 if image in pinned_families:
                     pins = pinned_families[image]
                     if {str(member.source) for member in copy_plan.members} != {path for path, _ in pins}:
-                        raise ValueError("Saved version family changed; return to Saved Versions and review it again.")
+                        raise ValueError("The reviewed family changed; review the saved version or protected backup again.")
                     copy_plan = replace(copy_plan, expected_hashes=pins)
                     self.transfers._engine.prepare_hashes(copy_plan, should_cancel)
             except Exception as exc:

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .library_profiles import LibraryProfile,LibraryProfileRegistry,LibraryRole
+from .path_safety import is_remote_path
 
 
 EXTERNAL_WRITE_BACKUP_ALWAYS="always"
@@ -125,6 +126,10 @@ class ExternalWritePolicy:
                 "Libraries & Storage before starting a protected write.",
             )
         issues=[]
+        if is_remote_path(destination):
+            issues.append(
+                "The external-write backup folder must use machine-local storage, not a network path."
+            )
         if destination.is_symlink():
             issues.append(
                 "The external-write backup folder cannot be a symbolic link."

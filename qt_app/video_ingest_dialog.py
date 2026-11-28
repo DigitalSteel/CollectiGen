@@ -21,7 +21,7 @@ class VideoIngestDialog(QDialog):
     imported = Signal(object)
 
     def __init__(self, state, ingest_root, *, service=None, receipt_path=None,
-                 source_path=None, parent=None, operation_owner="ingest"):
+                 source_path=None, select_path=None, parent=None, operation_owner="ingest"):
         super().__init__(parent)
         self.setWindowTitle("Ingest Videos")
         self.resize(1100, 760)
@@ -31,6 +31,7 @@ class VideoIngestDialog(QDialog):
         self.service = service
         self.receipt_path = Path(receipt_path) if receipt_path else None
         self.source_path = Path(source_path) if source_path else None
+        self.select_path = Path(select_path) if select_path else None
         self._task = None
         self._player = None
         self._closing = False
@@ -158,6 +159,8 @@ class VideoIngestDialog(QDialog):
                 item.setData(Qt.UserRole, str(row.path))
                 item.setToolTip(str(row.path))
                 self.rows.addItem(item)
+                if self.select_path is not None and row.path == self.select_path:
+                    self.rows.setCurrentItem(item)
             self.details.clear()
             if page.total == 0 and not page.issues:
                 self.details.setPlainText(

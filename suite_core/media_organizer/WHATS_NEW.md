@@ -1,3 +1,17 @@
+# Media Organizer 0.7.0-alpha.3 (local unsigned candidate)
+
+2026-11-28 (America/New_York)
+
+- Manual resize now also offers **Flip Vertical**, **Flip Horizontal**, **Square Crop (Center)**,
+  **Rotate 90° Clockwise** and **Rotate 90° Counterclockwise**. Each one writes a single
+  protected derivative and leaves the original family untouched.
+- **Protected Backups** browses, compares, verifies and restores the retained backup versions
+  of one image, and can hand a verified retained version back through Ingest.
+- Browse lists video clips by filename alongside images, with a Media type filter, partial
+  listing recovery and recorded-audio status on clip cards.
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
+
 # Media Organizer 0.7.0-alpha.2 (local unsigned candidate)
 
 2026-11-27 (America/New_York)

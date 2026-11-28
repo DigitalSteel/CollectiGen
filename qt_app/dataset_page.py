@@ -29,8 +29,9 @@ from core.paths import CATEGORIES_PATH,DEFAULTS_DIR,EXPORT_PROFILES_PATH,MODEL_R
 from core.model_resource_registry import ModelResourceRegistry
 from core.tag_collection import normalize_tag
 from core.dataset_search_projection import (
-    DatasetSearchProjectionStore,DatasetSearchSpec,
+    DatasetSearchProjectionStore,DatasetSearchSpec,normalize_dataset_query,
 )
+from core.library_media import LibraryClip,discover_library_clips
 from core.ingest_gallery_projection import RevisionDict
 from .ai_run_dialog import RunAIDialog
 from .components import DisclosureButton,EmptyStatePanel,PageHeader,RangeCheckTreeWidget,compact_button,counted_noun,show_operation_in_progress,ui_setting_bool
@@ -780,6 +781,42 @@ class _ProjectionBatchDialog(FeedbackEnabledDialog):
         return tuple(result)
 
 
+def _admitted_protected_backup_source(page):
+    """The one selected local Dataset image the header may reuse.
+
+    The Dataset header only hands a source to the comparison when the user has
+    explicitly selected exactly one image that the current Dataset inventory
+    still holds and that is still an ordinary, unredirected local file. No
+    selection, a multiple or mixed selection, a stale entry and an unsafe path
+    all return None, so the browser keeps its generic browse and manual
+    current-image choice. The current path is never taken from a backup
+    receipt.
+    """
+    selected=getattr(page,"selected_paths",None)
+    if not callable(selected):
+        return None
+    try:
+        paths=tuple(dict.fromkeys(Path(value) for value in selected()))
+    except (OSError,RuntimeError,TypeError,ValueError):
+        return None
+    if len(paths)!=1:
+        return None
+    path=paths[0]
+    dataset=getattr(page,"dataset",None)
+    try:
+        inventory={str(Path(value)) for value in getattr(dataset,"images",()) or ()}
+    except (OSError,RuntimeError,TypeError,ValueError):
+        return None
+    if not inventory or str(path) not in inventory:
+        return None
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+    except OSError:
+        return None
+    return path
+
+
 class DatasetPage(QWidget):
     refresh_requested=Signal(); library_paths_changed=Signal(object); change_library=Signal(); open_ingest_requested=Signal(); content_ratings_requested=Signal(object); edit_tag_requested=Signal(str,object); create_tag_requested=Signal(str,object)
     knowledge_changed=Signal(); open_tag_encyclopedia=Signal(str,object)
@@ -806,6 +843,9 @@ class DatasetPage(QWidget):
         self._conflicts_ready=not self._defer_expensive_initialization
         self._conflict_error=""
         self.filtered=[]; self.page=0; self.generation=0; self.cards={}
+        self._library_clips=(); self._library_clip_issues=()
+        self._library_clips_token=None; self._clip_by_path={}
+        self._library_clips_complete=True
         self._dataset_search_store=DatasetSearchProjectionStore()
         self._dataset_search_task=None; self._dataset_search_generation=0
         self._dataset_search_source_generation=0
@@ -917,6 +957,14 @@ class DatasetPage(QWidget):
         self.media_library_button.setToolTip("Inspect images, videos and unexpected media in a library")
         self.media_library_button.clicked.connect(self.open_media_library)
         self.header.actions.addWidget(self.media_library_button)
+        self.protected_backups_button=QPushButton("Protected Backups…")
+        self.protected_backups_button.setProperty("compact",True)
+        self.protected_backups_button.setToolTip(
+            "Browse, search and verify retained image backups in the saved protected backups folder"
+        )
+        self.protected_backups_button.setAccessibleName("Protected image backups")
+        self.protected_backups_button.clicked.connect(self.open_protected_backups)
+        self.header.actions.addWidget(self.protected_backups_button)
         self.summary_visibility_button.setAccessibleName("Show or hide Dataset summary")
         self._update_summary_visibility_button()
         self.library_actions=QToolButton(); self.library_actions.setText("Library Actions"); self.library_actions.setPopupMode(QToolButton.InstantPopup); self.library_actions.setProperty("compact",True)
@@ -1006,10 +1054,11 @@ class DatasetPage(QWidget):
         self.stage_tabs.setCurrentIndex(2)
         self.stage_tabs.currentChanged.connect(self._dataset_stage_changed)
         self.search=QLineEdit(); self.search.setPlaceholderText("Search filenames, SDXL Tags, or Descriptions…")
-        self.search.setAccessibleName("Search Dataset images")
+        self.search.setAccessibleName("Search Dataset images and video clips")
         self.search.setAccessibleDescription(
-            "Search filenames, folder paths, indexed SDXL Tags, and confirmed "
-            "Plain Language Descriptions in the included libraries."
+            "Search image filenames, folder paths, indexed SDXL Tags, and confirmed "
+            "Plain Language Descriptions in the included libraries. Video clips "
+            "match by filename."
         )
         state_group,self.state_filter_label,self.state_filter=_labeled_filter(
             "Image Knowledge detail",
@@ -1027,6 +1076,13 @@ class DatasetPage(QWidget):
             "Filter by the separate Training TXT projection or missing Image Knowledge record state.",
         )
         self.projection_filter_group=projection_group
+        media_group,self.media_type_filter_label,self.media_type_filter=_labeled_filter(
+            "Media type",
+            (("All media","all"),("Images only","images"),("Videos only","videos")),
+            "Media type filter",
+            "Show still images, video clips, or both. Video clips keep their own review state and never enter still-image actions.",
+        )
+        self.media_type_filter_group=media_group
         self.record_filter=self.state_filter; self.caption_filter=self.projection_filter
         filters=GalleryFilters(self.stage_tabs,self.search,self.clear_filters)
         self.filter_panel=self.browse_filters=filters
@@ -1035,6 +1091,8 @@ class DatasetPage(QWidget):
         )
         filters.add_filter("Image Knowledge",state_group,self.state_filter)
         filters.add_filter("Training TXT",projection_group,self.projection_filter)
+        filters.add_filter("Media type",media_group,self.media_type_filter)
+        self.media_type_filter.currentIndexChanged.connect(self._media_type_filter_changed)
         self.search.textChanged.connect(lambda *_:self._search_timer.start())
         self.search.returnPressed.connect(self.apply_filters)
         self.state_filter.currentIndexChanged.connect(self._sync_dataset_filter_emphasis)
@@ -1060,6 +1118,33 @@ class DatasetPage(QWidget):
         retry_search_layout.addWidget(self.retry_search_button)
         self.retry_search_row.hide()
         browse_workflow_layout.addWidget(self.retry_search_row)
+        self.clip_listing_notice_row=QWidget()
+        self.clip_listing_notice_row.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Maximum)
+        clip_notice_layout=QHBoxLayout(self.clip_listing_notice_row)
+        clip_notice_layout.setContentsMargins(0,0,0,0)
+        self.clip_listing_notice_hint=QLabel()
+        self.clip_listing_notice_hint.setObjectName("warningLabel")
+        self.clip_listing_notice_hint.setWordWrap(True)
+        clip_notice_layout.addWidget(self.clip_listing_notice_hint,1)
+        self.retry_clip_listing_button=compact_button(QPushButton("Retry Clip Listing"))
+        self.retry_clip_listing_button.setAccessibleDescription(
+            "Scan the included libraries again for video clips without changing images, "
+            "filters, or the current page."
+        )
+        self.retry_clip_listing_button.clicked.connect(self.retry_library_clip_listing)
+        clip_notice_layout.addWidget(self.retry_clip_listing_button)
+        self.clip_listing_choose_button=compact_button(
+            QPushButton("Choose Libraries…"),primary=False,
+        )
+        self.clip_listing_choose_button.setAccessibleDescription(
+            "Choose a different or narrower included library, then list its video clips."
+        )
+        self.clip_listing_choose_button.clicked.connect(
+            lambda:self.change_library.emit()
+        )
+        clip_notice_layout.addWidget(self.clip_listing_choose_button)
+        self.clip_listing_notice_row.hide()
+        browse_workflow_layout.addWidget(self.clip_listing_notice_row)
         workflow_tabs.addTab(browse_workflow,"Browse library")
         batch_workflow=QWidget(); self.batch_workflow=batch_workflow; batch_workflow_layout=QVBoxLayout(batch_workflow); batch_workflow_layout.setContentsMargins(8,8,8,8); batch_workflow_layout.setAlignment(Qt.AlignTop)
         batch=QWidget(); self.batch_controls=batch; batch.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Maximum); batch_grid=QGridLayout(batch); batch_grid.setContentsMargins(0,0,0,0)
@@ -1801,6 +1886,16 @@ class DatasetPage(QWidget):
             root=getattr(dataset,"root",None)
             roots=[("Dataset",root)] if root is not None else []
         return open_media_library(self,roots,operation_owner="dataset")
+
+    def _protected_backup_admitted_source(self):
+        return _admitted_protected_backup_source(self)
+
+    def open_protected_backups(self):
+        from .backup_browser_dialog import open_backup_browser
+        admitted=_admitted_protected_backup_source(self)
+        if admitted is None:
+            return open_backup_browser(self,self.settings)
+        return open_backup_browser(self,self.settings,admitted_source=admitted)
 
     def _restore_persisted_workflow_states(self,*,current_context=None):
         managers=self._workflow_index_managers()
@@ -3195,6 +3290,165 @@ class DatasetPage(QWidget):
             self.render_page()
         self._notify_background_work_finished()
 
+    def media_type(self) -> str:
+        combo=getattr(self,"media_type_filter",None)
+        return str(combo.currentData() or "all") if combo is not None else "all"
+
+    def _media_type_filter_changed(self,*_):
+        if self.media_type()!="images":
+            self._ensure_library_clips()
+        self.page=0
+        self.render_page()
+
+    def _clip_roots(self):
+        dataset=self.dataset
+        roots=[]
+        managers=getattr(dataset,"scoped_managers",None)
+        for manager in managers() if callable(managers) else ():
+            root=getattr(manager,"root",None)
+            if root is not None:
+                roots.append(Path(root))
+        if not roots and getattr(dataset,"root",None) is not None:
+            roots.append(Path(dataset.root))
+        return tuple(dict.fromkeys(roots))
+
+    def _ensure_library_clips(self,*,force: bool=False) -> None:
+        """Refresh the bounded clip listing for the included roots once per dataset."""
+        if self.media_type()=="images":
+            self._library_clips=(); self._library_clip_issues=()
+            self._library_clips_complete=True
+            self._library_clips_token=None; self._clip_by_path={}
+            return
+        roots=self._clip_roots()
+        token=(id(self.dataset),tuple(str(root) for root in roots))
+        if not force and token==self._library_clips_token:
+            return
+        try:
+            inventory=discover_library_clips(roots)
+        except Exception as exc:
+            self._library_clips=(); self._library_clip_issues=(str(exc),)
+            self._library_clips_complete=False; self._library_clips_token=token
+            self._clip_by_path={}
+            return
+        self._library_clips=inventory.rows
+        self._library_clip_issues=inventory.issues
+        self._library_clips_complete=inventory.complete
+        self._clip_by_path=inventory.by_path()
+        self._library_clips_token=token
+
+    def _clip_listing_incomplete(self) -> bool:
+        """True when clips cannot be confirmed, never when the library is empty."""
+        return self.media_type()!="images" and not getattr(
+            self,"_library_clips_complete",True,
+        )
+
+    def _clip_listing_notice_text(self) -> str:
+        count=len(getattr(self,"_library_clips",()))
+        if count:
+            return (
+                f"The video clip listing did not finish. Showing the {count:,} clip(s) "
+                "found so far; some clips may be missing. Retry the clip listing or "
+                "choose a narrower library."
+            )
+        return (
+            "The video clip listing did not finish, so this is not a confirmed empty "
+            "library. An included library may be unavailable or too large to scan. "
+            "Retry the clip listing or choose a different library."
+        )
+
+    def _update_clip_listing_notice(self,*,hide: bool=False) -> None:
+        row=getattr(self,"clip_listing_notice_row",None)
+        if row is None:
+            return
+        incomplete=DatasetPage._clip_listing_incomplete(self)
+        hint=getattr(self,"clip_listing_notice_hint",None)
+        if hint is not None and incomplete:
+            hint.setText(DatasetPage._clip_listing_notice_text(self))
+        row.setVisible(incomplete and not hide)
+
+    def retry_library_clip_listing(self) -> None:
+        """Rescan the included libraries for clips; images and filters stay put."""
+        if self.media_type()=="images":
+            return
+        self._ensure_library_clips(force=True)
+        self.render_page()
+
+    def _clip_search_query(self) -> str:
+        """Return the filename query already applied to the visible image results."""
+        if getattr(self,"batch_mode",""):
+            # Batch review replaces the visible image scope; a remembered
+            # filename query must not silently hide the clip listing.
+            return ""
+        spec=getattr(self,"_dataset_search_accepted_spec",None)
+        return normalize_dataset_query(getattr(spec,"query","") or "")
+
+    def _filtered_library_clips(self):
+        """Narrow the clip listing by filename only; no tag or path matching."""
+        clips=list(getattr(self,"_library_clips",()))
+        query=DatasetPage._clip_search_query(self)
+        if not query:
+            return clips
+        return [
+            clip for clip in clips
+            if query in normalize_dataset_query(clip.path.name)
+        ]
+
+    def _compose_media_page_paths(self,image_paths):
+        mode=self.media_type()
+        if mode=="images":
+            return list(image_paths)
+        clips=DatasetPage._filtered_library_clips(self)
+        if mode=="videos":
+            return [clip.path for clip in clips]
+        # Keep the established still-image order and page membership intact;
+        # clips follow the image results instead of re-sorting the library.
+        return list(image_paths)+[clip.path for clip in clips]
+
+    @staticmethod
+    def _clip_card_detail(clip: LibraryClip) -> str:
+        detail=f"{clip.duration_label} · {clip.audio_label} · {clip.review_label}"
+        if not clip.supported:
+            detail+=f" · {clip.detail or 'Needs attention'}"
+        return detail
+
+    def open_library_clip(self,value: str|Path):
+        """Open the existing bounded video review for one clip; no decoding here."""
+        path=Path(value)
+        clip=self._clip_by_path.get(str(path))
+        if clip is None:
+            # A card can outlive a clip removal; refresh rather than guess.
+            self._ensure_library_clips(force=True)
+            clip=self._clip_by_path.get(str(path))
+        if clip is None:
+            self.header.set_status("This video clip is no longer in the included libraries.")
+            return None
+        current=getattr(self,"_library_clip_dialog",None)
+        if current is not None:
+            current.show(); current.raise_(); return current
+        if clip.supported:
+            from .video_ingest_dialog import VideoIngestDialog
+            dialog=VideoIngestDialog(
+                self.state,clip.path.parent,parent=self,operation_owner="dataset",
+                select_path=clip.path,
+            )
+        else:
+            # Unregistered or unreadable-clip rows stay reviewable through the
+            # existing header-only media inspection; nothing is decoded here.
+            from .media_library_dialog import MediaLibraryDialog
+            dialog=MediaLibraryDialog(
+                self.state,[("Dataset",clip.path.parent)],parent=self,
+                operation_owner="dataset",
+            )
+            dialog.filter_combo.setCurrentText("Videos")
+        self._library_clip_dialog=dialog
+        dialog.background_work_finished.connect(self._notify_background_work_finished)
+        def finished(_result):
+            self._library_clip_dialog=None
+            self._notify_background_work_finished()
+        dialog.finished.connect(finished)
+        dialog.show()
+        return dialog
+
     def apply_filters(self,*_,preserve_page: bool=False):
         requested_page=self.page if preserve_page else 0
         if not self.dataset or not DatasetPage._has_library_roots(self.dataset):
@@ -3927,7 +4181,10 @@ class DatasetPage(QWidget):
         filter_widget=getattr(self,"resolution_filter",None)
         if filter_widget is not None:filter_widget.observe_population(self.filtered)
         resolution_paths=DatasetPage._resolution_filtered_paths(self,self.filtered)
-        total=len(resolution_paths); pages=max(1,(total+page_size-1)//page_size); self.page=min(self.page,pages-1)
+        if self.media_type()!="images":
+            self._ensure_library_clips()
+        media_paths=self._compose_media_page_paths(resolution_paths)
+        total=len(media_paths); pages=max(1,(total+page_size-1)//page_size); self.page=min(self.page,pages-1)
         pending_text=DatasetPage._dataset_search_pending_text(self)
         DatasetPage._update_dataset_search_retry_action(self)
         no_library=(
@@ -3942,17 +4199,18 @@ class DatasetPage(QWidget):
         activity=getattr(self,"search_activity_status",None)
         if activity is not None:
             activity.setText(pending_text); activity.setVisible(bool(pending_text))
-        visible=resolution_paths[self.page*page_size:(self.page+1)*page_size]
+        visible=media_paths[self.page*page_size:(self.page+1)*page_size]
+        visible_stills=[path for path in visible if Path(path).suffix.casefold()!=".mp4"]
         policy=content_safety_policy(); missing_ratings=[]
         if self.dataset is not None and policy is not None and (
             self.settings.gallery_hidden_ratings or self.settings.gallery_content_level!="explicit"
             or getattr(self.settings,"gallery_blur_unknown",True)
         ):
             # Ratings affect only preview protection, never paging membership.
-            # Request the bounded visible page; startup validation will publish
-            # every other exact cached result without a gallery-wide rescan.
+            # Request the bounded visible still page; video clips keep their
+            # separate review state and never enter image rating checks.
             missing_ratings=policy.unclassified([
-                path for path in visible
+                path for path in visible_stills
                 if DatasetPage._storage_readable(self,path)
             ])
         # An exact image opened while the first status/search projection is
@@ -3966,7 +4224,32 @@ class DatasetPage(QWidget):
             and self.dataset is not None
             and self.current_path in self.dataset.images
         )
-        if self.current_path not in resolution_paths and not pending_exact_image:
+        media_mode=self.media_type()
+        clip_count=len(self._library_clips) if media_mode!="images" else 0
+        clip_matches=(
+            len(DatasetPage._filtered_library_clips(self))
+            if media_mode!="images" else 0
+        )
+        clip_listing_incomplete=DatasetPage._clip_listing_incomplete(self)
+        empty_text=(
+            "The video clip listing did not finish. Some clips may be missing. "
+            "Choose Retry Clip Listing above or narrow the included libraries."
+            if media_mode=="videos" and clip_listing_incomplete else
+            "No video clips in the included libraries. Add or review clips, or switch Media type to Images."
+            if media_mode=="videos" and not clip_count else
+            "No media matches this filter. Clear the filters or choose another workflow."
+            if media_mode=="videos" else
+            "No image results available yet." if pending_text else
+            "Unknown previews remain protected."
+            if missing_ratings else
+            "No images in the included libraries. Add images in Ingest or choose another library."
+            if self.dataset and DatasetPage._has_library_roots(self.dataset) and not self._has_dataset_images else
+            "No images match these filters. Clear the filters or choose another workflow."
+            if self.dataset and DatasetPage._has_library_roots(self.dataset) else
+            "Choose Libraries on Dashboard, then refresh the included image libraries."
+        )
+        if (media_mode!="videos" and self.current_path not in media_paths
+                and not pending_exact_image):
             self.current_path=None; self.current_record=None; self.inspector.hide()
             self._queue_responsive_layout()
         columns=self.gallery_columns(); self._last_gallery_columns=columns
@@ -3975,22 +4258,13 @@ class DatasetPage(QWidget):
             active=self.current_path,configure=self._configure_gallery_card,
             incremental=getattr(self,"_defer_expensive_initialization",False),
             batch_size=2,
-            empty_text=(
-                "No image results available yet." if pending_text else
-                "Unknown previews remain protected."
-                if missing_ratings else
-                "No images in the included libraries. Add images in Ingest or choose another library."
-                if self.dataset and DatasetPage._has_library_roots(self.dataset) and not self._has_dataset_images else
-                "No images match these filters. Clear the filters or choose another workflow."
-                if self.dataset and DatasetPage._has_library_roots(self.dataset) else
-                "Choose Libraries on Dashboard, then refresh the included image libraries."
-            ),
+            empty_text=empty_text,
         )
         self.cards=self.gallery.cards
         self._pending_content_rating_paths=tuple(missing_ratings)
         records=getattr(self,"_filter_records",{})
         missing_states=[
-            path for path in visible
+            path for path in visible_stills
             if DatasetPage._storage_readable(self,path)
             and bool(records.get(path) and records[path].sidecar_exists)
             and path not in self._readiness_cache
@@ -4003,24 +4277,36 @@ class DatasetPage(QWidget):
             if callable(resume):
                 resume()
         if total:
-            result=(
-                f"Showing {total:,} previous {'result' if total==1 else 'results'}; current search needs retry."
-                if DatasetPage._dataset_search_retry_available(self) else
-                f"{total:,} matching image(s)"
-            )
+            if DatasetPage._dataset_search_retry_available(self):
+                result=f"Showing {total:,} previous {'result' if total==1 else 'results'}; current search needs retry."
+            elif media_mode=="videos":
+                result=f"{total:,} matching video clip(s)"
+                if clip_listing_incomplete: result+=" · clip listing did not finish"
+            elif media_mode=="all" and clip_matches:
+                result=f"{total:,} matching media item(s) · {clip_matches:,} video clip(s)"
+                if clip_listing_incomplete: result+=" · clip listing did not finish"
+            elif media_mode=="all" and clip_listing_incomplete:
+                result=f"{total:,} matching image(s) · clip listing did not finish"
+            else:
+                result=f"{total:,} matching image(s)"
         elif not self.dataset or not DatasetPage._has_library_roots(self.dataset):
             result="No image library is open. Choose or refresh libraries to begin."
+        elif media_mode=="videos" and not clip_count:
+            result=("The video clip listing did not finish. Retry to list videos."
+                    if clip_listing_incomplete else
+                    "No video clips in the included libraries.")
         elif pending_text:
             result="No image results available yet."
         elif missing_ratings:
             result="Unknown previews remain protected."
         else:
-            result="No images match these filters. Clear the filters or choose another workflow."
+            result="No media match these filters. Clear the filters or choose another workflow."
         self.result_label.setText(result)
         update_stage_counts=getattr(self,"_update_stage_tab_counts",None)
         if callable(update_stage_counts):
             update_stage_counts()
-        self.page_label.setText(f"Page {self.page+1} of {pages}" if total else "No matching images")
+        no_match_label="No matching media" if media_mode!="images" else "No matching images"
+        self.page_label.setText(f"Page {self.page+1} of {pages}" if total else no_match_label)
         self.previous.setEnabled(self.page>0); self.next.setEnabled(self.page+1<pages)
         has_library=bool(
             (self.dataset and DatasetPage._has_library_roots(self.dataset)) or total
@@ -4032,7 +4318,8 @@ class DatasetPage(QWidget):
                 getattr(self,"training_caption_projection",None),
             ) if widget is not None
         )
-        empty_library=bool(has_library and not self._has_dataset_images and not pending_text)
+        empty_library=bool(has_library and not self._has_dataset_images and not pending_text
+                           and not (media_mode!="images" and clip_count))
         if empty_library:
             availability=tuple(
                 self.dataset.library_availability(profile.stable_id)
@@ -4062,7 +4349,8 @@ class DatasetPage(QWidget):
             self.open_ingest_button.setVisible(ready)
             self.refresh_empty_libraries_button.setVisible(not ready and not checking)
             self.empty_choose_libraries_button.setVisible(not checking)
-        empty_results=bool(has_library and self._has_dataset_images and not total
+        empty_results=bool(has_library and media_mode!="videos"
+                           and self._has_dataset_images and not total
                            and not full_workflow)
         if empty_results:
             self._configure_empty_results(pending_text)
@@ -4070,16 +4358,17 @@ class DatasetPage(QWidget):
         self.gallery_toolbar.setVisible(has_library and bool(total) and not full_workflow)
         self.result_label.setVisible(has_library and bool(total) and not full_workflow)
         self.gallery_density.setVisible(bool(total) and not full_workflow)
-        self.selection_header.setVisible(bool(total) and not full_workflow)
-        self.select_page_button.setText(f"Select Page ({len(visible):,})")
-        self.select_all_button.setText(f"Select All ({total:,})")
+        self.selection_header.setVisible(bool(resolution_paths) and not full_workflow)
+        self.select_page_button.setText(f"Select Page ({len(visible_stills):,})")
+        self.select_all_button.setText(f"Select All ({len(resolution_paths):,})")
         self.previous.setVisible(pages>1 and not full_workflow); self.next.setVisible(pages>1 and not full_workflow); self.page_label.setVisible(pages>1 and not full_workflow)
-        self.selection_group.setVisible(bool(total) and not full_workflow)
+        self.selection_group.setVisible(bool(resolution_paths) and not full_workflow)
         self.gallery_scroll.setVisible(not full_workflow and not no_library
                                        and not empty_library and not empty_results)
         self.empty_results_panel.setVisible(empty_results)
         self.no_library_panel.setVisible(not full_workflow and no_library)
         self.empty_library_panel.setVisible(not full_workflow and empty_library)
+        self._update_clip_listing_notice(hide=full_workflow or no_library)
         if full_workflow:
             self.batch_actions.hide()
             self.inspector.hide()
@@ -4227,6 +4516,10 @@ class DatasetPage(QWidget):
             self._last_gallery_columns=columns; self.gallery.set_columns(columns)
 
     def _configure_gallery_card(self,path,card):
+        clip=getattr(self,"_clip_by_path",{}).get(str(path))
+        if clip is not None:
+            card.set_clip(DatasetPage._clip_card_detail(clip))
+            return
         card.set_generation_actions(True)
         from core.image_workflow_state import image_knowledge_coverage
         card.set_compact_mode(True,problem_implied=DatasetPage.current_stage(self)=="partial")
@@ -4243,7 +4536,10 @@ class DatasetPage(QWidget):
             ("recycle","Move This Image to Recycle Bin…","Move Selected Images to Recycle Bin…"),
             ("ingest","Move This Image to Ingest…","Move Selected Images to Ingest…"),
             ("backup_metadata","Back Up Tags to Metadata…","Back Up Selected Tags to Metadata…"),
-        )+export_actions,read_only_actions=("add_to_collection",))
+            ("back_up_image","Back Up This Image…","Back Up This Image…"),
+            ("inspect_backup","Inspect This Image's Backup…","Inspect This Image's Backup…"),
+        )+export_actions,read_only_actions=("add_to_collection","back_up_image","inspect_backup"),
+            single_only_actions=("back_up_image","inspect_backup"))
         availability=DatasetPage._storage_availability(self,path)
         if availability is not None and str(
             getattr(availability.state,"value",availability.state)
@@ -4432,6 +4728,8 @@ class DatasetPage(QWidget):
         self.batch_mode=""; self.batch_search=None; self.batch_selected=set(); self.batch_actions.hide(); self.apply_filters()
 
     def mark_batch_image(self,path: str,selected: bool):
+        if Path(path).suffix.casefold()==".mp4":
+            return
         if selected: self.batch_selected.add(path)
         else: self.batch_selected.discard(path)
         DatasetPage._dataset_search_selection_changed(self)
@@ -6735,6 +7033,9 @@ class DatasetPage(QWidget):
             self.background_work_finished.emit()
 
     def select_page(self):
+        if self.media_type()=="videos":
+            self.header.set_status("Video clips use their own review; switch Media type to Images to select still images.")
+            return
         if not DatasetPage._dataset_search_results_ready(self):
             return
         for path in self._visible_batch_paths(): self.batch_selected.add(str(path))
@@ -6742,6 +7043,9 @@ class DatasetPage(QWidget):
         self.render_page()
 
     def select_all_results(self):
+        if self.media_type()=="videos":
+            self.header.set_status("Video clips use their own review; switch Media type to Images to select still images.")
+            return
         if not DatasetPage._dataset_search_results_ready(self):
             return
         available=DatasetPage._resolution_filtered_paths(self,self.filtered)
@@ -6962,12 +7266,14 @@ class DatasetPage(QWidget):
             return []
         if self.batch_mode or DatasetPage.current_stage(self)=="complete":
             return []
-        return [Path(path) for path in self.filtered if DatasetPage._storage_writable(self,path)]
+        return [Path(path) for path in DatasetPage._resolution_filtered_paths(self,self.filtered)
+                if DatasetPage._storage_writable(self,path)]
 
     def _visible_batch_paths(self):
         size=max(12,int(getattr(self.settings,"gallery_page_size",24)))
         paths=DatasetPage._resolution_filtered_paths(self,self.filtered)
-        return paths[self.page*size:(self.page+1)*size]
+        return [path for path in paths[self.page*size:(self.page+1)*size]
+                if Path(path).suffix.casefold()!=".mp4"]
 
     def apply_batch_page(self):
         if getattr(self,"_batch_task",None) is not None: return
@@ -7125,6 +7431,8 @@ class DatasetPage(QWidget):
         self._notify_background_work_finished()
 
     def inspect_image(self,value: str,record: ImageRecord|None=None):
+        if Path(value).suffix.casefold()==".mp4":
+            return self.open_library_clip(value)
         self._cancel_transient_inspection("_record_inspection_task")
         self._cancel_transient_inspection("_inspection_task")
         path=Path(value); self.current_path=path
@@ -8007,6 +8315,8 @@ class DatasetPage(QWidget):
         return result
 
     def edit_gallery_image(self,value: str):
+        if Path(value).suffix.casefold()==".mp4":
+            return self.open_library_clip(value)
         self._batch_conflict_context={}
         path=Path(value)
         current=getattr(self,"current_record",None)
@@ -9482,6 +9792,12 @@ class DatasetPage(QWidget):
         elif action_id=="reorganize":self._reorganize_paths(values)
         elif action_id=="library":self.move_selected_to_library(paths=values)
         elif action_id=="backup_metadata":self.sync_selected_data(values,preferred_targets=("metadata",))
+        elif action_id=="back_up_image":
+            from .image_backup_dialog import back_up_one_image
+            back_up_one_image(self,self.settings,values)
+        elif action_id=="inspect_backup":
+            from .image_backup_dialog import inspect_one_image_backup
+            inspect_one_image_backup(self,self.settings,values)
         elif action_id=="export_training":self._export_training_captions(values)
         elif action_id=="recycle":self._begin_organization_transfer_preview(values,"recycle")
         elif action_id=="ingest":self._begin_organization_transfer_preview(values,"ingest")

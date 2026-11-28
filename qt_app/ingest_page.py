@@ -416,6 +416,8 @@ class IngestPage(QWidget):
         self.add_image_folder_action.triggered.connect(self.choose_ingest_image_folder)
         self.add_manager_result_action=add_menu.addAction("Review Manager Result…")
         self.add_manager_result_action.triggered.connect(self.choose_manager_generation_result)
+        self.add_retained_backup_action=add_menu.addAction("Copy Protected Backup Version…")
+        self.add_retained_backup_action.triggered.connect(self.choose_retained_backup_for_ingest)
         add_images.setMenu(add_menu)
         compact_button(add_images)
         self._pending_add_images_request=None
@@ -992,6 +994,30 @@ class IngestPage(QWidget):
         if selected:
             self._start_ingest_import_preview("files",[Path(value) for value in selected],
                                               ordinary_user_selection=True)
+
+    def choose_retained_backup_for_ingest(self):
+        """Return one verified retained family as a new item via ordinary Add Images."""
+        if self._batch_task is not None:
+            return
+        from core.image_backup import RetainedIngestHandoff
+        from .backup_browser_dialog import open_backup_browser
+        ingest=_configured_ingest_folder(self.settings)
+        if ingest is None or not ingest.is_dir():
+            QMessageBox.information(
+                self,"Copy retained version into Ingest",
+                "Choose an available Ingest folder in Setup > Libraries & Storage "
+                "before adding a retained version. Nothing was copied.",
+            )
+            return
+        result=open_backup_browser(
+            self,self.settings,allow_ingest_recovery=True,ingest_target=ingest,
+        )
+        if not isinstance(result,RetainedIngestHandoff):
+            return
+        self._start_ingest_import_preview(
+            "files",[result.output],preserve_source=True,
+            verified_versions=(result,),ordinary_user_selection=True,
+        )
 
     def choose_manager_generation_result(self):
         if self._batch_task is not None:
