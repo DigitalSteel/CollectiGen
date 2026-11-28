@@ -5,11 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QHBoxLayout,
     QLabel,
     QTableWidget,
     QTableWidgetItem,
@@ -22,13 +24,21 @@ from core.image_backup import (
     ImageBackupPlan,
     ImageBackupRefusal,
     ImageBackupResult,
+    compare_current_image_bytes,
     execute_image_backup,
     find_source_backups,
     inspect_backup,
     preview_image_backup,
+    retained_image_bytes,
 )
 
 from .modal_feedback import FeedbackEnabledDialog
+from .retained_image_preview import (
+    RetainedPreviewUnavailable,
+    comparison_verdict_text,
+    decode_current_thumbnail,
+    decode_retained_thumbnail,
+)
 from .status_notifications import FooterMessageBox as QMessageBox
 
 
@@ -191,12 +201,18 @@ class ImageBackupInspectionDialog(FeedbackEnabledDialog):
 
     feedback_workflow = "Inspect Back Up Image"
 
-    def __init__(self, inspections, parent=None):
+    def __init__(self, inspections, parent=None, *, admitted_current=None):
         super().__init__(parent)
         self.inspections = tuple(inspections)
+        self.admitted_current = (
+            Path(admitted_current).expanduser().absolute()
+            if admitted_current is not None else None
+        )
         self.setWindowTitle("Inspect Back Up Image")
-        self.resize(820, 520)
+        self.resize(980, 720)
         self._building = False
+        self._retained_image = None
+        self._current_image = None
 
         layout = QVBoxLayout(self)
         heading = QLabel("Retained protected backup")
@@ -204,7 +220,9 @@ class ImageBackupInspectionDialog(FeedbackEnabledDialog):
         layout.addWidget(heading)
         intro = QLabel(
             "This is a read-only view of a backup that already exists in the saved "
-            "protected image backups folder. Nothing is copied, restored or deleted."
+            "protected image backups folder. The selected retained version is "
+            "previewed beside the current image. Nothing is copied, restored or "
+            "deleted."
         )
         intro.setWordWrap(True)
         intro.setObjectName("mutedLabel")
@@ -237,6 +255,62 @@ class ImageBackupInspectionDialog(FeedbackEnabledDialog):
         self.issue_label = QLabel()
         self.issue_label.setWordWrap(True)
         layout.addWidget(self.issue_label)
+
+        self.compare_label = QLabel(
+            "The selected retained version is shown beside the current image. "
+            "Nothing is copied, restored or written."
+        )
+        self.compare_label.setObjectName("mutedLabel")
+        self.compare_label.setWordWrap(True)
+        self.compare_label.setAccessibleName(
+            "Selected retained version and current image comparison"
+        )
+        layout.addWidget(self.compare_label)
+
+        compare_row = QHBoxLayout()
+        current_column = QVBoxLayout()
+        self.current_caption = QLabel("Current image")
+        self.current_caption.setObjectName("mutedLabel")
+        self.current_caption.setWordWrap(True)
+        current_column.addWidget(self.current_caption)
+        self.current_preview = QLabel("No current image selected.")
+        self.current_preview.setObjectName("currentImagePreview")
+        self.current_preview.setAlignment(Qt.AlignCenter)
+        self.current_preview.setMinimumSize(240, 160)
+        self.current_preview.setWordWrap(True)
+        self.current_preview.setAccessibleName("Current image preview")
+        current_column.addWidget(self.current_preview, 1)
+        self.current_status = QLabel()
+        self.current_status.setObjectName("mutedLabel")
+        self.current_status.setWordWrap(True)
+        self.current_status.setAccessibleName("Current image comparison status")
+        current_column.addWidget(self.current_status, 0)
+        compare_row.addLayout(current_column, 1)
+
+        retained_column = QVBoxLayout()
+        self.retained_caption = QLabel("Selected retained version")
+        self.retained_caption.setObjectName("mutedLabel")
+        self.retained_caption.setWordWrap(True)
+        self.retained_caption.setAccessibleName("Selected retained version identity")
+        retained_column.addWidget(self.retained_caption)
+        self.retained_preview = QLabel(
+            "Select a retained version to preview its own pixels."
+        )
+        self.retained_preview.setObjectName("retainedImagePreview")
+        self.retained_preview.setAlignment(Qt.AlignCenter)
+        self.retained_preview.setMinimumSize(240, 160)
+        self.retained_preview.setWordWrap(True)
+        self.retained_preview.setAccessibleName("Selected retained version preview")
+        retained_column.addWidget(self.retained_preview, 1)
+        self.retained_status = QLabel()
+        self.retained_status.setObjectName("mutedLabel")
+        self.retained_status.setWordWrap(True)
+        self.retained_status.setAccessibleName(
+            "Selected retained version preview status"
+        )
+        retained_column.addWidget(self.retained_status, 0)
+        compare_row.addLayout(retained_column, 1)
+        layout.addLayout(compare_row)
 
         self.family = QTableWidget(0, 5)
         self.family.setHorizontalHeaderLabels(
@@ -287,8 +361,178 @@ class ImageBackupInspectionDialog(FeedbackEnabledDialog):
                     else "Different bytes"
                 )
                 self.family.setItem(row, 4, QTableWidgetItem(current))
+            self._show_retained_preview(item)
+            current, refused = self._show_current_preview(item)
+            self._update_compare_label(item, current, refused)
         finally:
             self._building = False
+
+    # -- read-only selected-version versus current comparison ------------
+
+    @staticmethod
+    def _version_label(item: BackupInspection) -> str:
+        return f"{item.created_at or 'unknown time'} · {item.destination.name}"
+
+    @staticmethod
+    def _set_side_message(preview, status, headline: str, message: str) -> None:
+        preview.setPixmap(QPixmap())
+        preview.setText(headline)
+        status.setText(message)
+        preview.setAccessibleDescription(message)
+
+    def _show_retained_preview(self, item: BackupInspection) -> None:
+        """Decode only the selected verified retained image, on demand."""
+        label = self._version_label(item)
+        self.retained_caption.setText("Selected retained version · " + label)
+        self._retained_image = None
+        if not item.verified:
+            self._set_side_message(
+                self.retained_preview, self.retained_status, "Preview unavailable",
+                "Preview unavailable: this retained version is not verified.",
+            )
+            return
+        try:
+            retained = retained_image_bytes(item)
+        except ImageBackupRefusal as exc:
+            self._set_side_message(
+                self.retained_preview, self.retained_status, "Preview unavailable",
+                f"Preview unavailable: {exc}",
+            )
+            return
+        try:
+            image = decode_retained_thumbnail(retained.data)
+        except RetainedPreviewUnavailable as exc:
+            self._set_side_message(
+                self.retained_preview, self.retained_status, "Preview unavailable",
+                f"Preview unavailable: {exc}",
+            )
+            return
+        pixmap = QPixmap.fromImage(image)
+        if pixmap.isNull():
+            self._set_side_message(
+                self.retained_preview, self.retained_status, "Preview unavailable",
+                "Preview unavailable: the retained image could not be decoded.",
+            )
+            return
+        self.retained_preview.setPixmap(pixmap)
+        self.retained_preview.setText("")
+        self.retained_preview.setAccessibleDescription(
+            f"Thumbnail of retained version {label}, decoded from the protected "
+            "backup and never from the current file."
+        )
+        if item.source_state == "missing":
+            note = "the current source file is missing, so this is the only copy shown"
+        elif item.source_state == "changed":
+            note = "the current source file differs, so these are the saved pixels"
+        else:
+            note = "decoded from the backup, not from the current file"
+        self.retained_status.setText(f"Verified retained image · {note}.")
+        self._retained_image = image
+
+    def _show_current_preview(self, item: BackupInspection):
+        """Decode the explicitly admitted current file beside the retained pixels."""
+        self._current_image = None
+        if self.admitted_current is None:
+            self.current_caption.setText("Current image · not selected")
+            self._set_side_message(
+                self.current_preview, self.current_status, "No current image selected",
+                "No current image was admitted, so nothing is compared against "
+                "this retained version.",
+            )
+            return None, ""
+        self.current_caption.setText("Current image · " + self.admitted_current.name)
+        if not item.verified:
+            self._set_side_message(
+                self.current_preview, self.current_status, "Comparison unavailable",
+                "Current unavailable: this retained version is not verified, so "
+                "nothing is compared.",
+            )
+            return None, "the selected retained version is not verified."
+        try:
+            current = compare_current_image_bytes(
+                item, admitted_source=self.admitted_current,
+            )
+        except ImageBackupRefusal as exc:
+            self._set_side_message(
+                self.current_preview, self.current_status, "Current unavailable",
+                f"Current unavailable: {exc}",
+            )
+            return None, str(exc)
+        try:
+            image = decode_current_thumbnail(current.data)
+        except RetainedPreviewUnavailable as exc:
+            self._set_side_message(
+                self.current_preview, self.current_status, "Current unavailable",
+                f"Current unavailable: {exc}",
+            )
+            return None, str(exc)
+        pixmap = QPixmap.fromImage(image)
+        if pixmap.isNull():
+            reason = "the current image could not be decoded."
+            self._set_side_message(
+                self.current_preview, self.current_status, "Current unavailable",
+                f"Current unavailable: {reason}",
+            )
+            return None, reason
+        self.current_preview.setPixmap(pixmap)
+        self.current_preview.setText("")
+        relation = (
+            "same bytes as the retained version"
+            if current.identical_to_retained
+            else "different bytes from the retained version"
+        )
+        self.current_status.setText(f"Current image: {current.path.name} · {relation}.")
+        self.current_preview.setAccessibleDescription(
+            f"Thumbnail of the admitted current source image {current.path.name}."
+        )
+        self._current_image = image
+        return current, ""
+
+    def _update_compare_label(self, item: BackupInspection, current, refused: str) -> None:
+        if self._retained_image is None:
+            self.compare_label.setText(
+                "Comparison unavailable: the selected retained version cannot be "
+                "shown, so the current image is not substituted for it."
+            )
+            return
+        if refused:
+            self.compare_label.setText(f"Retained version shown alone · {refused}")
+            return
+        if current is None:
+            self.compare_label.setText(
+                "Current image not selected · the retained version is shown alone."
+            )
+            return
+        self.compare_label.setText(
+            comparison_verdict_text(
+                identical_to_retained=current.identical_to_retained,
+                retained_image=self._retained_image,
+                current_image=self._current_image,
+            )
+        )
+
+    # -- test helpers ----------------------------------------------------
+
+    def retained_preview_state(self) -> tuple[bool, str, str]:
+        pixmap = self.retained_preview.pixmap()
+        shown = pixmap is not None and not pixmap.isNull()
+        return shown, self.retained_caption.text(), self.retained_status.text()
+
+    def current_preview_state(self) -> tuple[bool, str, str]:
+        pixmap = self.current_preview.pixmap()
+        shown = pixmap is not None and not pixmap.isNull()
+        return shown, self.current_caption.text(), self.current_status.text()
+
+    def comparison_verdict(self) -> str:
+        return self.compare_label.text()
+
+    def retained_center_color(self) -> tuple[int, int, int]:
+        image = self.retained_preview.pixmap().toImage()
+        return image.pixelColor(image.width() // 2, image.height() // 2).getRgb()[:3]
+
+    def current_center_color(self) -> tuple[int, int, int]:
+        image = self.current_preview.pixmap().toImage()
+        return image.pixelColor(image.width() // 2, image.height() // 2).getRgb()[:3]
 
     @property
     def current_inspection(self) -> BackupInspection:
@@ -297,7 +541,12 @@ class ImageBackupInspectionDialog(FeedbackEnabledDialog):
 
 
 def open_image_backup_inspection(parent, settings, source):
-    """Reopen the backups whose receipts name this exact source image."""
+    """Reopen the backups whose receipts name this exact source image.
+
+    ``source`` is the image the user explicitly selected for this contextual
+    inspection, so it is also the admitted current side of the read-only
+    comparison. The current path is never taken from a backup receipt.
+    """
     policy, registry = _policy(settings)
     try:
         inspections = find_source_backups(source, policy, registry)
@@ -312,7 +561,9 @@ def open_image_backup_inspection(parent, settings, source):
             "protected image backups folder. Nothing was read or changed.",
         )
         return None
-    dialog = ImageBackupInspectionDialog(inspections, parent)
+    dialog = ImageBackupInspectionDialog(
+        inspections, parent, admitted_current=source,
+    )
     try:
         dialog.exec()
         return dialog.current_inspection

@@ -1,3 +1,24 @@
+# Media Organizer 0.7.0-alpha.6 (local unsigned candidate)
+
+2026-11-28 (America/New_York)
+
+- **Protected image versions can now be compared at the point of inspection.**
+  Dataset -> right-click one image -> Inspect Back Up Image now shows the selected
+  retained version's own pixels beside the current image, with the version's recorded
+  time and retained folder named above it, and one shared verdict line.
+- Switching the version chooser re-renders only the retained side, and reopening the
+  dialog from the saved root shows the same version identity again.
+- If a selected retained version is missing or unverifiable, the retained panel says
+  Preview unavailable and the current image is explicitly not substituted for it.
+
+Everything from 0.7.0-alpha.5 is retained: stale Knowledge save protection, protected
+image versions with browse, compare and verify, manual flip/square-crop/quarter-turn
+and centered 4:3 crop derivatives, and the video clip listing with recorded-audio
+status.
+
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
+
 # Media Organizer 0.7.0-alpha.5 (local unsigned candidate)
 
 2026-11-28 (America/New_York)

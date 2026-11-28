@@ -104,3 +104,27 @@ def decode_current_thumbnail(
 ) -> QImage:
     """Decode the admitted current image into a bounded thumbnail. Read-only."""
     return _decode_bounded(data, subject="current image", max_edge=max_edge)
+
+
+def comparison_verdict_text(
+    *,
+    identical_to_retained: bool,
+    retained_image: QImage | None = None,
+    current_image: QImage | None = None,
+) -> str:
+    """One shared caption for every read-only retained-versus-current comparison."""
+    verdict = (
+        "Same bytes: the current file matches this retained version."
+        if identical_to_retained else
+        "Different bytes: the current file differs from this retained version."
+    )
+    if (
+        retained_image is not None and current_image is not None
+        and not retained_image.isNull() and not current_image.isNull()
+    ):
+        verdict += (
+            " The two previews look identical at thumbnail size."
+            if retained_image == current_image else
+            " The two previews look different."
+        )
+    return verdict
