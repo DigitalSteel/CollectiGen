@@ -10,10 +10,10 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDou
     QRadioButton, QScrollArea, QTabWidget, QTextEdit, QVBoxLayout, QWidget)
 
 from core.image_derivatives import (DerivativeIngestHandoff, DerivativeStore, preview_resize,
-    LANDSCAPE_4_3_CROP_ADAPTER_ID,
+    LANDSCAPE_4_3_CROP_ADAPTER_ID, PNG_CONVERSION_ADAPTER_ID,
     preview_rotation, preview_counterclockwise_rotation,
     preview_horizontal_flip, preview_vertical_flip, preview_centered_square_crop,
-    preview_centered_landscape_4_3_crop)
+    preview_centered_landscape_4_3_crop, preview_png_conversion)
 from core.paths import CACHE_DIR, USER_DATA_DIR
 from core.resolution_policy import DimensionCache, ResolutionInspector, ResolutionPolicy, calculate_target_dimensions
 from core.resolution_workflow import load_resolution_settings, save_resolution_settings, execute_resize_batch, validate_resolution_access
@@ -369,6 +369,20 @@ class ResolutionDialog(QDialog):
         )
         self.crop_43_button.clicked.connect(self.preview_centered_landscape_4_3_crop)
         resize_layout.addWidget(self.crop_43_button, 0, Qt.AlignLeft)
+        self.convert_png_button = QPushButton("Convert to PNG Copy")
+        self.convert_png_button.setAccessibleDescription(
+            "Preview a lossless PNG copy of each selected non-PNG image. Dimensions stay the same, nothing "
+            "is resampled, cropped or rotated, and the original stays unchanged. Create PNG Copies makes "
+            "the new files."
+        )
+        self.convert_png_button.setToolTip(
+            "Re-encode each selected JPEG or WebP image as a separate lossless PNG at the same dimensions. "
+            "The preview names the source format and exact size; images that are already PNG, animated or "
+            "in an ambiguous color mode are skipped with a reason. The original and its sidecars stay "
+            "unchanged."
+        )
+        self.convert_png_button.clicked.connect(self.preview_png_conversion)
+        resize_layout.addWidget(self.convert_png_button, 0, Qt.AlignLeft)
         self.preview_text = QTextEdit()
         self.preview_text.setReadOnly(True)
         self.preview_text.setAccessibleName("Exact resolution and resize preview")
@@ -828,6 +842,13 @@ class ResolutionDialog(QDialog):
             plan.get("recipe", {}).get("adapter") == LANDSCAPE_4_3_CROP_ADAPTER_ID
             for plan in self.plans)
 
+    def _plans_are_conversions(self):
+        """True only when every previewed plan is one lossless PNG copy."""
+        return bool(self.plans) and all(
+            plan.get("recipe", {}).get("operation") == "convert"
+            and plan.get("recipe", {}).get("adapter") == PNG_CONVERSION_ADAPTER_ID
+            for plan in self.plans)
+
     def _execute_label(self):
         if self._plans_are_rotations():
             return "Create Rotated Versions"
@@ -835,6 +856,8 @@ class ResolutionDialog(QDialog):
             return "Create Flipped Versions"
         if self._plans_are_crops():
             return "Create 4:3 Crops" if self._plans_are_landscape_4_3_crops() else "Create Square Crops"
+        if self._plans_are_conversions():
+            return "Create PNG Copies"
         return "Create Resized Versions"
 
     def _update_actions(self):
@@ -853,13 +876,15 @@ class ResolutionDialog(QDialog):
         rotations = self._plans_are_rotations()
         mirrored = self._plans_are_flips()
         cropped = self._plans_are_crops()
-        self.execute_button.setEnabled(bool(self.plans) and (supported_method or rotations or mirrored or cropped) and not busy)
+        converted = self._plans_are_conversions()
+        self.execute_button.setEnabled(bool(self.plans) and (supported_method or rotations or mirrored or cropped or converted) and not busy)
         self.rotate_button.setEnabled(bool(self.paths) and not busy)
         self.rotate_counterclockwise_button.setEnabled(bool(self.paths) and not busy)
         self.flip_button.setEnabled(bool(self.paths) and not busy)
         self.flip_vertical_button.setEnabled(bool(self.paths) and not busy)
         self.crop_button.setEnabled(bool(self.paths) and not busy)
         self.crop_43_button.setEnabled(bool(self.paths) and not busy)
+        self.convert_png_button.setEnabled(bool(self.paths) and not busy)
         self.preview_button.setEnabled(bool(self.paths) and supported_method and not busy)
         self.preview_button.setToolTip("" if supported_method else "Generative upscale uses a separate Generate draft.")
         self.continue_generate_button.setEnabled(len(self.paths) == 1 and not busy
@@ -1248,6 +1273,34 @@ class ResolutionDialog(QDialog):
             return plans, skipped
         self._run("Preview centered 4:3 crop", work, self._show_plans)
 
+    def preview_png_conversion(self):
+        """Freeze one lossless PNG copy recipe for each selected non-PNG image."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed PNG conversion batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_png_conversion(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview lossless PNG copy", work, self._show_plans)
+
     def preview(self):
         if self.method.currentData() not in {"lanczos", "esrgan"}:
             self.status.setText("Use Continue in Generate for one image; this Resize preview creates no generative draft.")
@@ -1296,6 +1349,8 @@ class ResolutionDialog(QDialog):
                 change = f"{plan['recipe'].get('axis', 'horizontal')} mirror"
             elif operation == "rotate":
                 change = f"{plan['recipe'].get('direction', 'clockwise')} 90°"
+            elif operation == "convert":
+                change = (f"{plan['source_format']} → PNG · lossless copy, dimensions unchanged")
             else:
                 change = f"{plan['scale']:.4f}×"
             extra = ""
@@ -1332,7 +1387,8 @@ class ResolutionDialog(QDialog):
     def execute(self):
         if not self.plans:
             return
-        if not (self._plans_are_rotations() or self._plans_are_flips() or self._plans_are_crops()) and self.method.currentData() not in {"lanczos", "esrgan"}:
+        if not (self._plans_are_rotations() or self._plans_are_flips() or self._plans_are_crops()
+                or self._plans_are_conversions()) and self.method.currentData() not in {"lanczos", "esrgan"}:
             self.status.setText("Use Continue in Generate for one image; no generative job starts from Resize.")
             return
         plans, root = tuple(self.plans), self.output_root.text()
@@ -1344,6 +1400,7 @@ class ResolutionDialog(QDialog):
                 progress=job.update, guard=lambda: self.guard(self.paths, root))
         self._run(("Create rotated versions" if self._plans_are_rotations()
                    else "Create flipped versions" if self._plans_are_flips()
+                   else "Create PNG copies" if self._plans_are_conversions()
                    else "Create square crops" if self._plans_are_crops()
                    else "Create resized versions"), work, self._show_results,
             resource="gpu" if uses_ai else "io")

@@ -28,6 +28,8 @@ ROTATION_ADAPTER_ID = "collectigen.pillow.rotate.v1"
 MIRROR_ADAPTER_ID = "collectigen.pillow.mirror.v1"
 CROP_ADAPTER_ID = "collectigen.pillow.centersquarecrop.v1"
 LANDSCAPE_4_3_CROP_ADAPTER_ID = "collectigen.pillow.center4x3crop.v1"
+PNG_CONVERSION_ADAPTER_ID = "collectigen.pillow.pngcopy.v1"
+SUPPORTED_CONVERSION_FORMATS = ("JPEG", "WEBP")
 CROP_ASPECT_LANDSCAPE_4_3 = "4:3"
 CLOCKWISE_QUARTER_TURNS = 1
 COUNTERCLOCKWISE_QUARTER_TURNS = 1
@@ -51,7 +53,8 @@ def _digest(value):
 
 
 def _result_name(fingerprint, operation="resize"):
-    stem = {"rotate": "rotated-", "flip": "flipped-", "crop": "cropped-"}.get(operation, "resized-")
+    stem = {"rotate": "rotated-", "flip": "flipped-", "crop": "cropped-",
+            "convert": "converted-"}.get(operation, "resized-")
     return stem + fingerprint + ".png"
 
 
@@ -462,6 +465,65 @@ def preview_centered_landscape_4_3_crop(source, policy, *, force=False, allow_de
     return receipt
 
 
+def preview_png_conversion(source, policy, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one lossless PNG copy; no writes.
+
+    One manual action: the exact decoded pixels are re-encoded as PNG at the
+    same dimensions, with no resampling, crop, rotation or model. A source that
+    is already PNG would only duplicate itself, so it refuses instead of
+    publishing a no-op version. Formats and pixel modes the derivative decoder
+    cannot read unambiguously (animated or multi-frame files, palette, CMYK and
+    other exotic modes) are refused for the same reason.
+    """
+    source = Path(source).absolute()
+    family = _family(source)
+    if source.suffix not in family:
+        raise ValueError("Source image is unavailable.")
+    raw = family[source.suffix]["raw"]
+    image = _decode(raw)
+    annotation_raw = family.get(".tags.json", {}).get("raw")
+    annotation = json.loads(annotation_raw) if annotation_raw else {}
+    if (image.info.get("collectigen_derivative") or annotation.get("derivative_lineage")) and not allow_derivative:
+        raise ValueError("This is already a derivative. Explicitly allow a new reviewed version to convert it again.")
+    if image.format not in SUPPORTED_CONVERSION_FORMATS:
+        raise ValueError("This image is already PNG; a PNG copy would duplicate it instead of converting a format.")
+    display = ImageOps.exif_transpose(image)
+    size = display.size
+    if min(size) <= 0 or size[0] * size[1] > MAX_PIXELS:
+        raise ValueError("The manual adapter supports up to 40 megapixels per image.")
+    if display.mode != image.mode or display.mode not in {"RGB", "RGBA", "L", "LA"}:
+        raise ValueError(
+            "The PNG copy needs one unambiguous RGB, RGBA, grayscale or grayscale-alpha picture; "
+            "palette, CMYK and other converted modes are refused."
+        )
+    recipe = {"operation": "convert", "adapter": PNG_CONVERSION_ADAPTER_ID,
+              "revision": PILLOW_VERSION, "model": None,
+              "source_format": image.format, "source_mode": image.mode,
+              "target_size": list(size),
+              "policy": deepcopy(policy), "output_format": "PNG",
+              "review_policy": "new-image-unreviewed-v1"}
+    receipt = {
+        "schema_version": 1, "source": str(source), "source_family": _identities(family),
+        "source_size": list(size), "target_size": list(size),
+        "source_format": image.format, "source_mode": image.mode,
+        "recipe": recipe,
+        "scale": 1.0, "allow_derivative": bool(allow_derivative),
+        "force_token": uuid4().hex if force else "",
+        "effects": f"Lossless PNG output; every decoded pixel of the {image.format} source is re-encoded "
+                   "unchanged at the same dimensions. No resampling, crop, rotation or model is used, so this "
+                   "conversion cannot add detail and does not undo compression the source already carries. "
+                   "Alpha and ICC are retained; the source orientation is applied once and the new file is "
+                   "stored upright. Exact original bytes and sidecars remain protected and the original is "
+                   "never rewritten. Confirmed Image Knowledge and TXT are linked to the new version; "
+                   "projection checks become stale. External XMP stays source evidence in the retained family.",
+        "gpu": "Not used (local CPU)",
+        "time": "One bounded decode and one lossless PNG encode; not benchmarked.",
+        "estimated_bytes": sum(len(v["raw"]) for v in family.values()) + size[0] * size[1] * 8 + 65536,
+    }
+    receipt["fingerprint"] = _digest(receipt)
+    return receipt
+
+
 class DerivativeStore:
     """Contained immutable versions, exact read-back and reversible visibility."""
 
@@ -505,6 +567,8 @@ class DerivativeStore:
             allowed_names.add(_result_name(receipt["fingerprint"], "flip"))
         if plan.get("recipe", {}).get("operation") == "crop":
             allowed_names.add(_result_name(receipt["fingerprint"], "crop"))
+        if plan.get("recipe", {}).get("operation") == "convert":
+            allowed_names.add(_result_name(receipt["fingerprint"], "convert"))
         if result_name not in allowed_names:
             raise ValueError("Invalid derivative result name.")
         result_stem = Path(result_name).stem
@@ -582,6 +646,12 @@ class DerivativeStore:
                     or plan["recipe"].get("revision") != PILLOW_VERSION
                     or plan["recipe"].get("anchor") != CROP_ANCHOR):
                 raise ValueError("The centered crop adapter changed; preview again.")
+        elif plan["recipe"].get("operation", "resize") == "convert":
+            if (plan["recipe"].get("adapter") != PNG_CONVERSION_ADAPTER_ID
+                    or plan["recipe"].get("revision") != PILLOW_VERSION
+                    or plan["recipe"].get("output_format") != "PNG"
+                    or plan["recipe"].get("source_format") not in SUPPORTED_CONVERSION_FORMATS):
+                raise ValueError("The PNG conversion adapter changed; preview again.")
         elif plan["recipe"]["adapter"] != ADAPTER_ID or plan["recipe"]["revision"] != PILLOW_VERSION:
             raise ValueError("The resize adapter changed; preview again.")
         guard()
@@ -631,6 +701,13 @@ class DerivativeStore:
                 output = transformed.crop(box)
                 if list(output.size) != plan["target_size"]:
                     raise ValueError("The cropped dimensions changed; preview again.")
+            elif plan["recipe"].get("operation", "resize") == "convert":
+                # No geometry: the decoded pixels are re-encoded losslessly as PNG.
+                if image.format != plan["source_format"] or image.mode != plan["source_mode"]:
+                    raise ValueError("The source format or color mode changed; preview again.")
+                output = transformed.copy()
+                if list(output.size) != plan["target_size"] or output.mode != plan["source_mode"]:
+                    raise ValueError("The converted image changed; preview again.")
             elif "model_spec" in plan:
                 from .resolution_ai import resize_ai
                 output = resize_ai(transformed, tuple(plan["target_size"]), plan["model_spec"], cancelled=cancelled)

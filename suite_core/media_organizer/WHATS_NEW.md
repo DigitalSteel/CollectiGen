@@ -1,3 +1,24 @@
+# Media Organizer 0.7.0-alpha.7 (local unsigned candidate)
+
+2026-11-28 (America/New_York)
+
+- **Manual resize can now make a lossless PNG copy of a supported JPEG or WebP image.**
+  "Convert to PNG Copy" previews the source format, the unchanged pixel dimensions and
+  the lossless re-encode before anything is written.
+- Creating the copy publishes one separate, verified PNG version named
+  converted-<fingerprint>.png beside the original; the original family and stored
+  originals stay byte-identical, and ICC/EXIF metadata is carried through unchanged.
+- An already-PNG source, an animated or multi-frame source, and a palette or CMYK source
+  are refused with the reason instead of producing an ambiguous or lossy result.
+
+Everything from 0.7.0-alpha.6 is retained: contextual protected-version comparison, stale
+Knowledge save protection, protected image versions with browse, compare and verify, manual
+flip/square-crop/quarter-turn and centered 4:3 crop derivatives, and the video clip listing
+with recorded-audio status.
+
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
+
 # Media Organizer 0.7.0-alpha.6 (local unsigned candidate)
 
 2026-11-28 (America/New_York)
