@@ -3,6 +3,7 @@ from __future__ import annotations
 from .catalog_admission import native_store_api
 
 import colorsys
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 import re
@@ -397,6 +398,33 @@ class CategoryRegistry:
         })
         return payload
 
+    def _require_current_user_store(self) -> None:
+        current = self.user_path.read_bytes() if self.user_path.exists() else None
+        if current != getattr(self, "_loaded_user_bytes", None):
+            raise RuntimeError(
+                "Category knowledge changed after this Category store was opened. "
+                "Reload it and review the current record before saving again."
+            )
+
+    @contextmanager
+    def _plain_save_guard(self):
+        """Canonical store exclusion plus expected-state evidence for a plain save.
+
+        A stale store fails before the lock, directory, temporary file or
+        fingerprint update exists, so a refused save leaves newer user bytes and
+        recovery state untouched. A fresh save holds the shared Knowledge writer
+        lock for its root across the expected-state re-check and the write.
+        """
+        self._require_current_user_store()
+        from .knowledge_write_admission import KnowledgeWriteAdmission
+        root = Path(self.user_path.parent)
+        if not root.is_absolute() or ".." in root.parts:
+            root = root.resolve()
+        root.mkdir(parents=True, exist_ok=True)
+        with KnowledgeWriteAdmission(root).locked():
+            self._require_current_user_store()
+            yield
+
     @native_store_api("default_path", "user_path")
     def save_user(
         self, *, category_base_relationships: Iterable[Any] | None = None,
@@ -404,12 +432,13 @@ class CategoryRegistry:
         payload = self.user_payload(
             category_base_relationships=category_base_relationships,
         )
-        self.user_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.user_path.with_suffix(self.user_path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        saved_fingerprint=sha256(temporary.read_bytes()).digest()
-        temporary.replace(self.user_path)
+        with self._plain_save_guard():
+            temporary = self.user_path.with_suffix(self.user_path.suffix + ".tmp")
+            temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            temporary.replace(self.user_path)
+        saved_fingerprint=sha256(self.user_path.read_bytes()).digest()
         self._loaded_source_fingerprints[self.user_path]=saved_fingerprint
+        self._loaded_user_bytes=self.user_path.read_bytes()
 
     def get(self, category_id: str | None) -> CategoryRecord | None:
         return self.categories.get(category_id or "")

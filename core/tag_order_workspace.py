@@ -876,6 +876,10 @@ class TagOrderWorkspaceSession:
         source_snapshot=self.reload_source_snapshot()
         if source_snapshot!=tuple(expected):
             return None
+        # This process's verified record writer already published saved_bytes
+        # and the snapshot above proves the store holds exactly them, so adopt
+        # them as the live store's expected-state evidence for later saves.
+        self.live_tags._loaded_bytes=saved_bytes
         try:
             record=TagRecord.from_dict(json.loads(change.record_json))
         except (TypeError,ValueError,json.JSONDecodeError):

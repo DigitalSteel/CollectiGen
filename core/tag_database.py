@@ -8,7 +8,7 @@ import copy
 import hashlib
 import json
 import shutil
-from contextlib import nullcontext
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
@@ -670,17 +670,67 @@ class TagDatabase:
 
     @native_store_api("path")
     def save(self) -> None:
-        with (self.rule_pair_admission.admit() if self.rule_pair_admission else nullcontext()):
-            self._save_unadmitted()
+        with self._plain_save_guard() as payload:
+            self._save_unadmitted(payload)
 
-    def _save_unadmitted(self) -> None:
+    def _require_current_store(self) -> None:
+        current = self.path.read_bytes() if self.path.exists() else None
+        if current != getattr(self, "_loaded_bytes", None):
+            raise RuntimeError(
+                "System Knowledge changed after this Tag store was opened. "
+                "Reload it and review the current record before saving again."
+            )
+
+    def _payload_for_save(self) -> dict[str, Any]:
         self.invalidate_default_identity_context()
-        payload = self._payload()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        return self._payload()
+
+    @contextmanager
+    def _plain_save_guard(self):
+        """Canonical store exclusion plus expected-state evidence for a plain save.
+
+        Refusals stay read-only: a lifecycle hold or a stale store fails before
+        the lock, directory, temporary file, backup or receipt is created, so a
+        stale save leaves newer bytes and recovery state untouched. A fresh save
+        holds the canonical store lock across the expected-state re-check and
+        the write. The rule-pair admission already holds this store's lock;
+        otherwise the shared Knowledge writer lock is acquired for its root.
+        """
+        payload = self._payload_for_save()
+        self._require_current_store()
+        with self._writer_exclusion():
+            self._require_current_store()
+            yield payload
+
+    @contextmanager
+    def _writer_exclusion(self):
+        """Hold the canonical System Knowledge writer exclusion for this store."""
+        if self.rule_pair_admission is not None:
+            admission = self.rule_pair_admission.admit()
+        else:
+            from .knowledge_write_admission import KnowledgeWriteAdmission
+            root = Path(self.path.parent)
+            if not root.is_absolute() or ".." in root.parts:
+                root = root.resolve()
+            root.mkdir(parents=True, exist_ok=True)
+            admission = KnowledgeWriteAdmission(root).locked()
+        with admission:
+            yield
+
+    @staticmethod
+    def _payload_bytes(payload: dict[str, Any]) -> bytes:
+        return (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+    def _write_payload_bytes(self, content: bytes) -> None:
         temporary = self.path.with_suffix(self.path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+        temporary.write_bytes(content)
         temporary.replace(self.path)
-        self._loaded_bytes=self.path.read_bytes()
+        self._loaded_bytes = self.path.read_bytes()
+
+    def _save_unadmitted(self, payload: dict[str, Any] | None = None) -> None:
+        payload = self._payload_for_save() if payload is None else payload
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._write_payload_bytes(self._payload_bytes(payload))
 
     @staticmethod
     def _atomic_bytes(path: Path,content: bytes) -> None:
@@ -692,16 +742,39 @@ class TagDatabase:
 
     @native_store_api("path")
     def save_verified(self, *, backup_root: str | Path | None = None) -> Path:
-        """Save one tags-file transaction with stale guard, backup, read-back, and rollback."""
-        with (self.rule_pair_admission.admit() if self.rule_pair_admission else nullcontext()):
-            return self._save_verified_unadmitted(backup_root=backup_root)
+        """Save one tags-file transaction with stale guard, backup, read-back, and rollback.
 
-    def _save_verified_unadmitted(self, *, backup_root: str | Path | None = None) -> Path:
+        The whole transaction holds the canonical System Knowledge writer
+        exclusion: expected-state refusal, backup, save, read-back and any
+        rollback. A later cooperating writer therefore cannot land between the
+        backup and the save; it either waits for the exclusion or is refused as
+        stale and keeps its own edit after a reload. A failed save restores the
+        bytes this transaction started from. An unbound store refuses a stale
+        save before the lock, directory, backup or receipt exists.
+        """
+        expected = self._payload()
+        if self.rule_pair_admission is not None:
+            # The admission's own pending hold must stay the first refusal.
+            with self._writer_exclusion():
+                return self._save_verified_locked(expected, backup_root=backup_root)
+        self._require_verified_current_store()
+        with self._writer_exclusion():
+            return self._save_verified_locked(expected, backup_root=backup_root)
+
+    def _require_verified_current_store(self) -> bytes | None:
+        current = self.path.read_bytes() if self.path.exists() else None
+        if current != getattr(self, "_loaded_bytes", None):
+            raise RuntimeError(
+                "System Knowledge changed after this SDXL Tag was opened. "
+                "Reload it and review the current record before saving again."
+            )
+        return current
+
+    def _save_verified_locked(
+        self, expected: dict[str, Any], *, backup_root: str | Path | None = None,
+    ) -> Path:
         self.invalidate_default_identity_context()
-        expected=self._payload()
-        current=self.path.read_bytes() if self.path.exists() else None
-        if current!=getattr(self,"_loaded_bytes",None):
-            raise RuntimeError("System Knowledge changed after this SDXL Tag was opened. Reload it and review the current record before saving again.")
+        current=self._require_verified_current_store()
         stamp=datetime.now().strftime("%Y%m%d_%H%M%S"); root=Path(backup_root) if backup_root is not None else self.path.parent/"backups"/"tag-autosave"
         backup=root/f"{stamp}_{uuid4().hex[:8]}"; backup.mkdir(parents=True,exist_ok=False)
         backup_name=f"0_{self.path.name}"
@@ -709,16 +782,31 @@ class TagDatabase:
         manifest_path=backup/"recovery.json"; manifest={"status":"pending","created_at":_utc_now(),"files":[{"target":str(self.path.resolve()),"backup":backup_name,"existed":current is not None}]}
         self._atomic_json(manifest_path,manifest)
         try:
+            # The canonical exclusion is already held and reentrant, so the
+            # ordinary save keeps its own stale re-check without a second writer
+            # being able to slip in.
             self.save()
             actual=json.loads(self.path.read_text(encoding="utf-8"))
             if actual!=expected:raise RuntimeError("Saved SDXL Tag changes failed read-back verification.")
             manifest["status"]="complete"; self._atomic_json(manifest_path,manifest)
         except BaseException:
-            if current is None:
-                if self.path.exists():self.path.unlink()
-            else:self._atomic_bytes(self.path,current)
-            self.load(); manifest["status"]="restored"; self._atomic_json(manifest_path,manifest); raise
+            self._restore_failed_verified_write(current)
+            manifest["status"]="restored"; self._atomic_json(manifest_path,manifest)
+            raise
         return backup
+
+    def _restore_failed_verified_write(self, current: bytes | None) -> None:
+        """Restore this transaction's starting bytes while its exclusion is held.
+
+        A cooperating writer cannot have landed here: every canonical Tag write
+        takes the same store lock. A noncooperating writer is not protected by
+        the lock, so the backed-up start bytes and the restored receipt remain
+        the recovery authority.
+        """
+        if current is None:
+            if self.path.exists():self.path.unlink()
+        else:self._atomic_bytes(self.path,current)
+        self.load()
 
     @native_store_api("path")
     def delete_merge_rules_verified(self,rule_ids: Iterable[str]) -> tuple[str,...]:

@@ -1,4 +1,4 @@
-SOFTWARE_VERSION = "0.7.0-alpha.3"
+SOFTWARE_VERSION = "0.7.0-alpha.4"
 NUMERIC_VERSION = "0.7.0"
 MATURITY = "alpha"
 DISPLAY_VERSION = "a.0.7.0"  # Inert metadata; canonical identity parity is checked separately.

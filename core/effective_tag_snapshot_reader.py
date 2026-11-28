@@ -53,6 +53,10 @@ class _SnapshotTags(TagDatabase):
     """Native lookup methods on detached containers; not a persisted Tag store."""
     __init__ = _deny_write
     load = save = save_verified = _save_unadmitted = _save_verified_unadmitted = _deny_write
+    _save_verified_locked = _payload_for_save = _restore_failed_verified_write = _deny_write
+    _require_current_store = _require_verified_current_store = _deny_write
+    _plain_save_guard = _writer_exclusion = _write_payload_bytes = _deny_write
+    _payload_bytes = staticmethod(_deny_write)
     _payload = _deny_write  # Native write serializer must not promote this read view.
     _atomic_bytes = _atomic_json = staticmethod(_deny_write)
     add_known_tag = restore_removed_tag = ensure_tag = register_seen_tags = record_seen = _deny_write

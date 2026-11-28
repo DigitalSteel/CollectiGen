@@ -1,3 +1,22 @@
+# Media Organizer 0.7.0-alpha.4 (local unsigned candidate)
+
+2026-11-28 (America/New_York)
+
+- **Knowledge saves now refuse a stale edit instead of overwriting a newer one.** A Tag,
+  Category or Tag-order save first checks the canonical Knowledge bytes it was opened
+  against; if another window saved first, the stale save stops with a clear reload
+  message and leaves the newer record bytes untouched.
+- Plain Tag and Category saves and the verified Tag writer lock now share one writer
+  exclusion, so two cooperating editors serialize instead of racing.
+- After a reload the refused edit saves normally and both records survive.
+
+Everything from 0.7.0-alpha.3 is retained: protected image versions with browse,
+compare and verify, manual flip/square-crop/quarter-turn derivatives, and the video
+clip listing with recorded-audio status.
+
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
+
 # Media Organizer 0.7.0-alpha.3 (local unsigned candidate)
 
 2026-11-28 (America/New_York)
