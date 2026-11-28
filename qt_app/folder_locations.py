@@ -661,6 +661,11 @@ class FolderLocationsWidget(QWidget):
         self.overrides.changed.connect(self._model_draft_edited)
         self.reload()
         folder_events().changed.connect(self._external_change)
+        try:
+            from .resolution_dialog import resolution_events
+            resolution_events().policy_changed.connect(self._resolution_policy_changed)
+        except ImportError:
+            pass
 
     def _select_task_row(self, row):
         if row < 0 or not self.task_navigation:
@@ -808,6 +813,19 @@ class FolderLocationsWidget(QWidget):
         else:
             self.reload()
             self.saved.emit()
+
+    def _resolution_policy_changed(self):
+        """Show a saved protected version folder when Setup is reopened."""
+        if "resize" not in self.groups:
+            return
+        if "resize" in self.dirty_groups():
+            self._set_status(
+                "resize",
+                "Saved protected version folders changed elsewhere. "
+                "Your pending resize draft remains here; discard or save it before reloading.",
+            )
+            return
+        self.reload_group("resize")
 
     def _group_values(self, group):
         if group == "history":
@@ -967,6 +985,12 @@ class FolderLocationsWidget(QWidget):
                 self._model_save_failed = False
             self.saved.emit()
             folder_events().changed.emit(self)
+            if group == "resize":
+                try:
+                    from .resolution_dialog import resolution_events
+                    resolution_events().policy_changed.emit()
+                except ImportError:
+                    pass
             return True
         except (OSError, ValueError, RuntimeError) as exc:
             self._set_status(group, str(exc) + " Nothing was saved. Correct this task and try again, or Discard Changes.")

@@ -1,5 +1,5 @@
 {
-  "allowlisted_source_file_count": 894,
+  "allowlisted_source_file_count": 974,
   "component_ids": [
     "collectigen.media-organizer"
   ],
@@ -22,12 +22,12 @@
       "size_bytes": 2304
     },
     "README.md": {
-      "sha256": "c1b987d4fa947deb5adb9f303a25d01f852a9e5dda360767b107de3e59fff72b",
-      "size_bytes": 4703
+      "sha256": "fcae395f91eaf4ed4cca9ccfd18d4888fe06f7ed321f71f71a76002847b22749",
+      "size_bytes": 4620
     },
     "RELEASE_NOTES.md": {
-      "sha256": "d9b444d5fdb8acb7c1bbbf737ab596f7083c12fe7c1b7c6b2b4d1bd1c71d5bb9",
-      "size_bytes": 1205
+      "sha256": "3c78601b8a29da4f9669c02a8772d7603dee6e6642ebdbacb29bdee657830190",
+      "size_bytes": 2774
     },
     "SECURITY.md": {
       "sha256": "0e7c0bb00923fe76a8a7d7a402203b9f3371b216d4eb775032fd4cf23415d8e0",
@@ -478,8 +478,8 @@
       "size_bytes": 23545
     },
     "core/external_write_policy.py": {
-      "sha256": "f856ce23e12462baa09e1fdef35169ccbe21608f7983e01b59577495381e17b3",
-      "size_bytes": 7101
+      "sha256": "7f8e12e50275203f2630b23ecdbd790a3d9b119abd650d4c674a3d39b531b495",
+      "size_bytes": 7325
     },
     "core/external_write_transaction.py": {
       "sha256": "b1328d132bd5efd25782473ab1d1bdae8924f71ceb2d8a7a481dbf04dc38a640",
@@ -502,8 +502,8 @@
       "size_bytes": 4577
     },
     "core/folder_locations.py": {
-      "sha256": "b54e1b6ef303ef968f1f68fe35cbed249f07fffea68fbff31955e4291ace8244",
-      "size_bytes": 8132
+      "sha256": "71fa8997bccaf7e0bd6b0bbbc77356708bb559d73c23abe3484e35758d577453",
+      "size_bytes": 8257
     },
     "core/foundation_dependencies.py": {
       "sha256": "80c67c41b756a0ee0bf8050e4c5bfe84ae591f4ee177fdc9d910252eed628d3c",
@@ -649,13 +649,17 @@
       "sha256": "aae9a50198ddcba797b94aceed39b77501244658041a577a129ab26e3a5fe0dd",
       "size_bytes": 55333
     },
+    "core/image_backup.py": {
+      "sha256": "c1f148cead864499cdc738fb8a276e48aafa3c88ae6fc9d23731914ccc63f79b",
+      "size_bytes": 38425
+    },
     "core/image_contexts.py": {
       "sha256": "4c6b7287d1de1e7fddf2c4445802eb6cedb7a00c1f0f12428776df1582f786c2",
       "size_bytes": 8956
     },
     "core/image_derivatives.py": {
-      "sha256": "60e3d0e08b6f17dd1d16251c673fea61a3003e7374053c8d52daa9254cfe250b",
-      "size_bytes": 22809
+      "sha256": "76c789c4aa8cef4b02aae0d4d42573359b408b7d016b2ffdb7f463531f1b14eb",
+      "size_bytes": 39905
     },
     "core/image_fact_decisions.py": {
       "sha256": "5e2f812f3e4b7535d111b55ce3ad7e389a50ea4a1194697b2742c318c767dc27",
@@ -714,8 +718,8 @@
       "size_bytes": 16084
     },
     "core/ingest_add_batch.py": {
-      "sha256": "e811459f2dbe1ff1d06c62a34c759b8abe11d3cb49efaf39453ff9768e6a3cd1",
-      "size_bytes": 23143
+      "sha256": "6451599eed76321dd2d47102c350ca507b50f72e9831dc50d1ee1cb383e45a73",
+      "size_bytes": 23414
     },
     "core/ingest_add_execution.py": {
       "sha256": "35f0904fc60950ecb2eb9e5a4ca0f7ed4d6e5eff2aeb80b790be1b8e40dbfa97",
@@ -730,8 +734,8 @@
       "size_bytes": 2519
     },
     "core/ingest_import.py": {
-      "sha256": "b94071102493795ab811d0e4d4241c20abc7d1d9368d6d726ed258414d22e1a6",
-      "size_bytes": 22063
+      "sha256": "24a049d437663401cf1a8b8de5e64f067140b94e7407e317d7981da45da053de",
+      "size_bytes": 22178
     },
     "core/ingest_preparation_request.py": {
       "sha256": "5a44a9ac5c839e1b245358f3658bde0882b09bb6ebf14667b9fbd1a829339af5",
@@ -765,6 +769,10 @@
       "sha256": "2ed86b35af3fa85736026d15ed9322c35fd26dd4bc02ae7f15061e0f82b09ac3",
       "size_bytes": 13714
     },
+    "core/library_media.py": {
+      "sha256": "3308a9361322c7fc66528132cccd3e2855e92b43ea26e451e4637315c01f0286",
+      "size_bytes": 10229
+    },
     "core/library_move_plan.py": {
       "sha256": "706e2eafcee008f6d048083898577f304663923cc8751ec4a5d553fec5ed29ff",
       "size_bytes": 17368
@@ -780,6 +788,34 @@
     "core/library_storage.py": {
       "sha256": "8bc21ca6c21d23c4a12a06bb9104d381e495ef5d65107407d0c2a8a9eab0290a",
       "size_bytes": 13722
+    },
+    "core/lmstudio_backend.py": {
+      "sha256": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
+      "size_bytes": 9669
+    },
+    "core/lmstudio_connection_settings.py": {
+      "sha256": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
+      "size_bytes": 6763
+    },
+    "core/lmstudio_description.py": {
+      "sha256": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
+      "size_bytes": 6475
+    },
+    "core/lmstudio_description_transport.py": {
+      "sha256": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
+      "size_bytes": 9532
+    },
+    "core/lmstudio_discovery.py": {
+      "sha256": "61ab891f68ba40da642d203c8a9dbf08004c1a179d45bf61989ca4509d7250a0",
+      "size_bytes": 7826
+    },
+    "core/lmstudio_image_preparation.py": {
+      "sha256": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
+      "size_bytes": 5326
+    },
+    "core/lmstudio_transport.py": {
+      "sha256": "13b33fbb7d6832eae2c27ded5601ae333ea180b9a5338a1fe2e7de27ae5f2a0d",
+      "size_bytes": 9997
     },
     "core/logging_setup.py": {
       "sha256": "3dcf198a6a42253dfbb6e2ca5d2403821946c619cdecfd1d204d8269d569757e",
@@ -1085,6 +1121,10 @@
       "sha256": "923bd79eef27715ac2e07751d93a15ab055814ec4f4d519da408f8c8a0205c6f",
       "size_bytes": 1759
     },
+    "core/path_safety.py": {
+      "sha256": "064bb2dfc976e304269e6d097a491dd5b9c674a044c2659048bf254014615c3f",
+      "size_bytes": 882
+    },
     "core/paths.py": {
       "sha256": "e0d493177dd82e95fd5b35150b25291f44462eaa39c645fa44e669c233be2727",
       "size_bytes": 2592
@@ -1182,8 +1222,8 @@
       "size_bytes": 18286
     },
     "core/resolution_workflow.py": {
-      "sha256": "33c1c10456a7a4d7c90f6693db763faea9956847af342ffb83903429e84fb6f8",
-      "size_bytes": 6334
+      "sha256": "6dfc540adf9ca64ac0f55c497131c05ffcef4535cdf8246cf6969c3ff862af54",
+      "size_bytes": 6459
     },
     "core/resource_browser_view.py": {
       "sha256": "7a3cc8e36c2612404e754ae1960efbe5963ccdc3a2a4f9eb3e518bc74e14f676",
@@ -1917,6 +1957,158 @@
       "sha256": "3bae4aaedb4c4b8b0fe79e5063a4c6108f6b7af7cdb413e11616b374ef1bb194",
       "size_bytes": 2435
     },
+    "docs/releases/MediaOrganizer-0.4.10-SOURCE.md": {
+      "sha256": "93568db4c57b053fceca5c3f7cd4a41c392703d10977beeb9bbcc7d1500cb313",
+      "size_bytes": 1157
+    },
+    "docs/releases/MediaOrganizer-0.4.10.md": {
+      "sha256": "6a3bdf96ae1d5f0718717281964148a1b255861ed52e0b8129d31b68ffdf15b4",
+      "size_bytes": 1106
+    },
+    "docs/releases/MediaOrganizer-0.4.11-SOURCE.md": {
+      "sha256": "af7f3d09723e48f1323e92848c246c244d891f3a472f28ef8cd51203d1467346",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.11.md": {
+      "sha256": "7607925b6ee870767b9f25a8c288d08623ddaee1e7c58a2c9e9ef47530b4208f",
+      "size_bytes": 1064
+    },
+    "docs/releases/MediaOrganizer-0.4.12-SOURCE.md": {
+      "sha256": "ab897a040497e0ea4953c9855e7a16368df6eb6730211938cf07f620bdc84507",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.12.md": {
+      "sha256": "2aea60b1469190abbef827d63800d16667c1277aaf1acd867d2f992ad6382e5c",
+      "size_bytes": 815
+    },
+    "docs/releases/MediaOrganizer-0.4.13-SOURCE.md": {
+      "sha256": "6b12dbc7ba283a8697fe4d2ca62e43157dcaacb0c6a6c1f31dea2ec20efb80db",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.13.md": {
+      "sha256": "876375406c6d20653f977ebc1e19c8264885f8df6633d55c8c724309965a72f8",
+      "size_bytes": 1037
+    },
+    "docs/releases/MediaOrganizer-0.4.14-SOURCE.md": {
+      "sha256": "8da1570f4e3bde6b1cca1330788a75d85f4c27bae753b064d160efa9856e31c3",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.14.md": {
+      "sha256": "f83730e55d5effed6a3305a98dede04809647c6b73487af8eaf88fae33ddd1d2",
+      "size_bytes": 1118
+    },
+    "docs/releases/MediaOrganizer-0.4.15-SOURCE.md": {
+      "sha256": "551b457b85519ffe1c668b3cec811c85cb460c9360f6a32ecfca3b27c139efc0",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.15.md": {
+      "sha256": "3025e2036137f8a8aecda25e90d1399992311d44f55114ea5eb4096fd9a82926",
+      "size_bytes": 1096
+    },
+    "docs/releases/MediaOrganizer-0.4.16-SOURCE.md": {
+      "sha256": "c71113127e8d94e7aa1396dd2ffa85c8e569d06d92e962a0418d1418d091c567",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.16.md": {
+      "sha256": "51ef60ad8a8f13cfa48c98319a04ec290046c7f315bd690e3b3d6952bae3e134",
+      "size_bytes": 1237
+    },
+    "docs/releases/MediaOrganizer-0.4.17-SOURCE.md": {
+      "sha256": "44ef213ae97a78f6719127c6893cc3de0f5a43f157e9f0f43d5d20bc9b9f0d27",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.17.md": {
+      "sha256": "6fde16648892ab15954a04053fbfcccb361f64f5ed5e8784fe61caa97c70281c",
+      "size_bytes": 1083
+    },
+    "docs/releases/MediaOrganizer-0.4.18-SOURCE.md": {
+      "sha256": "49e546177d319aa8ea73d95ec0b1d8a6b11a100442e2fb6a06fd80774b372c6c",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.18.md": {
+      "sha256": "5777507c4ab3fd0d9847659d70a6a366d8278c5a58fec2bc4c6ae7cba9ad1420",
+      "size_bytes": 1001
+    },
+    "docs/releases/MediaOrganizer-0.4.19-SOURCE.md": {
+      "sha256": "0b9a0382595b0d422ca70778334caedc27a8bca47c7790a65d2dadf2f854c50b",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.19.md": {
+      "sha256": "72cfd2dccda12a0f11ac9aaeb138ace4e737b3e0fff71f2699960573679eb651",
+      "size_bytes": 1053
+    },
+    "docs/releases/MediaOrganizer-0.4.20-SOURCE.md": {
+      "sha256": "b1274151d091d903fe9f67eb808df0f6eb01d1fddc80a83923b61e3dcd27cd88",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.20.md": {
+      "sha256": "20075555a273185a49fa432e513342a69ec117485e8f794369646edf53857b6c",
+      "size_bytes": 1047
+    },
+    "docs/releases/MediaOrganizer-0.4.21-SOURCE.md": {
+      "sha256": "6deab93c271895c7dcee7e5fdff655d8d149523da58cd442f8797cc2a2debdc7",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.21.md": {
+      "sha256": "8e0cd18b6258467663d7819375d296e23935eb7bdbc0cc80c6710f30752fbd1d",
+      "size_bytes": 1245
+    },
+    "docs/releases/MediaOrganizer-0.4.22-SOURCE.md": {
+      "sha256": "b0a2854243575a56d10cde98e5a34b54aacd55c7425c2eec2f5d9340e95fac41",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.22.md": {
+      "sha256": "1d7a8fb0856c98123de9e4517c90ea15034edc84060f120d40ca025deea74aeb",
+      "size_bytes": 1289
+    },
+    "docs/releases/MediaOrganizer-0.4.23-SOURCE.md": {
+      "sha256": "7453965a8e5f2d229731a7a16c0ce6adf63d27f1d7c5f733d80357a36c3d7432",
+      "size_bytes": 1137
+    },
+    "docs/releases/MediaOrganizer-0.4.23.md": {
+      "sha256": "1e0470aadf02a75205fd96a51980fc2b4bf9411e797b9740fc421af20feaf89f",
+      "size_bytes": 1291
+    },
+    "docs/releases/MediaOrganizer-0.4.7-SOURCE.md": {
+      "sha256": "817161b58bccbe0f1c9845b9ce5b5317ecda89c9d1846f928597814bf84900d0",
+      "size_bytes": 1048
+    },
+    "docs/releases/MediaOrganizer-0.4.7.md": {
+      "sha256": "71b9cff73799e4c165b41b586804d57b46c0c16d6ef6a0975816dd491839a0d9",
+      "size_bytes": 814
+    },
+    "docs/releases/MediaOrganizer-0.4.8-SOURCE.md": {
+      "sha256": "c49d4c2887c046bf301a8abd058b506ed9978b1e0445b1336aac3ff8f04d0485",
+      "size_bytes": 1123
+    },
+    "docs/releases/MediaOrganizer-0.4.8.md": {
+      "sha256": "fef31121feeecdff4b0b1452a9b6f79c71f0dc8b63e209689c9a019757fca927",
+      "size_bytes": 756
+    },
+    "docs/releases/MediaOrganizer-0.4.9-SOURCE.md": {
+      "sha256": "c8a3f6735d12cf9b6878ed32247df9e8047362a7554c2f005a15ed19ab30c497",
+      "size_bytes": 1133
+    },
+    "docs/releases/MediaOrganizer-0.4.9.md": {
+      "sha256": "86bf09299511112d1534af5d6c17524de4fa8fb95f4e781be4a73fe6a9c8cbe8",
+      "size_bytes": 908
+    },
+    "docs/releases/MediaOrganizer-0.6.0.md": {
+      "sha256": "813ebe4de739e503fbca1ff4e76823fa77ffbc51c1678164589013991d4ac99f",
+      "size_bytes": 1388
+    },
+    "docs/releases/MediaOrganizer-0.7.0.md": {
+      "size_bytes": 1801,
+      "sha256": "bd3ae50854ca425e2c448dd7d257909d2075514b44f0f03359ccfc92c1e84561"
+    },
+    "docs/releases/collectigen.media-organizer-v0.5.7-alpha.1.md": {
+      "sha256": "55acd83cb15201a9ae142a159171c8b4af981cc2f9fd19883e67f01e640879fc",
+      "size_bytes": 599
+    },
+    "docs/releases/collectigen.media-organizer-v0.5.8-alpha.1.md": {
+      "sha256": "dc73d60ce14c33abed31bfc171d2899028427577edbb2aa44c65396a89cfcb76",
+      "size_bytes": 686
+    },
     "docs/releases/v0.4.5-alpha.1.md": {
       "sha256": "64924b26e62ba92657faa4941fcc32217b27b729f5bf1582e21c51c7c0267a28",
       "size_bytes": 2398
@@ -2001,6 +2193,10 @@
       "sha256": "0356258391e190dc1d44ea01565cfe627fe44e27dad693a0a54c2483a7b223e5",
       "size_bytes": 498
     },
+    "public-source.json": {
+      "sha256": "1be3f21f62c408ee54e1cc3a5e2a57e4f2d33e6fbf92465f292266b26d8888cf",
+      "size_bytes": 146040
+    },
     "qt_app/__init__.py": {
       "sha256": "364860fcb38397b7ee3f0eb64294ca3cf2e9bf20f8c0749cf97483e7c5c3edb1",
       "size_bytes": 387
@@ -2024,6 +2220,10 @@
     "qt_app/automation_page.py": {
       "sha256": "8da6883fff67f9026c0130640c770616c30a86ec8925475e1d6ce5daa9d9193f",
       "size_bytes": 292058
+    },
+    "qt_app/backup_browser_dialog.py": {
+      "sha256": "fd7016b4ed0e6aa492750d8a81f47388b9a91218c7d9aeb0e65d982a5a437819",
+      "size_bytes": 30799
     },
     "qt_app/brand.py": {
       "sha256": "a363af8f033131d0468c7fbc7a72c416e91c1b454a9e81c21c785f68d6785574",
@@ -2094,8 +2294,8 @@
       "size_bytes": 18258
     },
     "qt_app/dataset_page.py": {
-      "sha256": "21bd83a6b5c053d34a46c5740aa0ee7b8de6011a7c4c2aee90ab45d3b2bd6e2e",
-      "size_bytes": 503524
+      "sha256": "da64d4fad7f762e84ddc5c652009f7ecf09770d5203796f45d771c60717b7d3f",
+      "size_bytes": 519052
     },
     "qt_app/dataset_preparation_queue.py": {
       "sha256": "0978e5838b13bf1872a93b671af7021183a4ce79db32ea554d299c0c9ca4afff",
@@ -2142,12 +2342,12 @@
       "size_bytes": 18625
     },
     "qt_app/folder_locations.py": {
-      "sha256": "14a44a09a5e6e6a5aa66c790ef8c681e40a748d9890ded0832077be1df604101",
-      "size_bytes": 55512
+      "sha256": "bfd5befa32378bc233f70254fb8f347259748ed2068e6a118595ac70c3bf058e",
+      "size_bytes": 56479
     },
     "qt_app/gallery.py": {
-      "sha256": "8d767e72b2e6a26472a136309c4f079b9c6f5fc2b46026698b2ac23e4682717f",
-      "size_bytes": 82576
+      "sha256": "de891103a8d2b5813fc61898925c07685ceeaee3366873f866bc0a420a5b63be",
+      "size_bytes": 84330
     },
     "qt_app/gallery_filters.py": {
       "sha256": "2ba79d1fb895fcd38de8e90cbfbca00bf4324d8e72ce91bc37aeae24f3c2eafd",
@@ -2245,6 +2445,10 @@
       "sha256": "0917d96393f3fb2f399b4cb237d43e481458d5f313e74a8ce24db38865a82efb",
       "size_bytes": 5115
     },
+    "qt_app/image_backup_dialog.py": {
+      "sha256": "94e44b591dc397d70853d52e4a868631377def1608f6b39317ff87a04cbaac15",
+      "size_bytes": 12985
+    },
     "qt_app/image_change_goal_dialog.py": {
       "sha256": "9db3e30c2e268730cd30f6139bab9c8044084db6af2ecb1f66f6222818383ae1",
       "size_bytes": 4289
@@ -2282,8 +2486,8 @@
       "size_bytes": 15239
     },
     "qt_app/ingest_page.py": {
-      "sha256": "15d0d0bd834fe77febb2e21ab4a33d15f9f8b047b93a96fcf7cc456e65908f8d",
-      "size_bytes": 368713
+      "sha256": "b263f13f68e2d5cb9dd488332b750349e5fb7fd0460f9eb0f2a592d406697b5b",
+      "size_bytes": 370028
     },
     "qt_app/ingest_preparation_queue.py": {
       "sha256": "82870eaf359ff7108e51ca2d0bd91d95f422abb404d96c42f411f10cac2f6d6b",
@@ -2320,6 +2524,10 @@
     "qt_app/library_profile_dialog.py": {
       "sha256": "61556eb93f47b2c2b980706247067c1efa9be51139a2d3812eebd15cc472c88b",
       "size_bytes": 25151
+    },
+    "qt_app/lmstudio_connection_dialog.py": {
+      "sha256": "0831dc61fe4b71c407f81faa8f3223fdd11504e2c350e7dedadf6c991fd66687",
+      "size_bytes": 19961
     },
     "qt_app/main_window.py": {
       "sha256": "331e4aa0813a53d70e1a5bd6917aa61768504add0553c65cf741ce187554c534",
@@ -2458,8 +2666,8 @@
       "size_bytes": 90561
     },
     "qt_app/resolution_dialog.py": {
-      "sha256": "f9e1334e9a8d7679d8509256b6606d9896c797ccbb28ac361b8cbe26a3f50b7d",
-      "size_bytes": 69793
+      "sha256": "9507e85d6559a4240add6f8fe74cf6400fce514610964d9ece543747c3d62c3d",
+      "size_bytes": 83858
     },
     "qt_app/resolution_filter.py": {
       "sha256": "f46aa4f8e680f83e42cb356691ad98b39665992586f7dd6dc7b1ba5453e59c35",
@@ -2468,6 +2676,10 @@
     "qt_app/resolution_models_dialog.py": {
       "sha256": "fa3122e3affd0521cdd29f3ad99ece931d0b377fa23fa518c80d7470e2d07ccb",
       "size_bytes": 14864
+    },
+    "qt_app/retained_image_preview.py": {
+      "sha256": "321468644f1655a897d6239fa90790a0a74f7882b5ee3828bf3464d8c24bdec2",
+      "size_bytes": 4059
     },
     "qt_app/reusable_value_migration_dialog.py": {
       "sha256": "a3a3df051565a4b8f1cb1a2db8bbfa04f93c8ade95479513f0e26f3d94f81110",
@@ -2726,8 +2938,8 @@
       "size_bytes": 12699
     },
     "qt_app/video_ingest_dialog.py": {
-      "sha256": "b3867858385c4c593fb50025c693a406093f3e36de5d79278d9e6d5b93f16972",
-      "size_bytes": 18709
+      "sha256": "c2b2356f15bbbebfffece9f94f7a92cdee68b1d4ba2025b0a4ed90f87631c38d",
+      "size_bytes": 18930
     },
     "qt_app/video_preview_dialog.py": {
       "sha256": "4edec37ee75d68c1d5c34cb083de29bf883dc16c704aec8cdc1398b24e35620b",
@@ -2902,8 +3114,8 @@
       "size_bytes": 18710
     },
     "suite_core/encyclopedia/browser.py": {
-      "sha256": "58bb502a40635d31a204615c2b4e081c068efb17c5cf2de33e7dc5ccdea84496",
-      "size_bytes": 35078
+      "sha256": "79371e0d2c3c91930ada6e39668315e1ce80f8f0e1022c0791dd61c09e9c9796",
+      "size_bytes": 35942
     },
     "suite_core/encyclopedia/catalog_ui.py": {
       "sha256": "26725f6a5b05d4f735d3a99c1f903dce9e4f3afa5e2689593d4986ee037a8a4c",
@@ -3222,20 +3434,20 @@
       "size_bytes": 12400
     },
     "suite_core/media_organizer/MODULE_MANIFEST.json": {
-      "sha256": "2eb1d6918e16bf83d36f6c7e16c0faa42c83e4d28cb9a908f065de8ef8077bf5",
+      "sha256": "60ed67b183dc2e8d4974c55a7924179e2c95794bcb809223aff686bc3d513142",
       "size_bytes": 5491
     },
     "suite_core/media_organizer/RELEASE_HISTORY.json": {
-      "size_bytes": 20336,
-      "sha256": "9568c143fc73d4324b0ef3cb5593ac3b5630088fca031161ef70e1b46b36d477"
+      "sha256": "177d9e5188434c2930cba1be539f02a640cf378120511fa1e306842620caa2a9",
+      "size_bytes": 21432
     },
     "suite_core/media_organizer/RELEASE_PRESENTATION.json": {
-      "sha256": "8ee44408dd31fb4131ffc07c470986f48df1110a92cf582c13f8bbaafbd283f1",
+      "sha256": "f6497d7e9b4e0c8a5a59fd5a5fc5f2bd8cd8df148fddc2a9f108cd0e0b5a8d96",
       "size_bytes": 248
     },
     "suite_core/media_organizer/WHATS_NEW.md": {
-      "size_bytes": 34593,
-      "sha256": "2b001a262332ff2caefacf3e0660e8976cc117e84855b9e03c9a5788e6e969ab"
+      "sha256": "afcfb943f6eb2bef99c13aebc6ab5d5b14799d5c7659fe3de63774d5ec568bf3",
+      "size_bytes": 35844
     },
     "suite_core/media_organizer/__init__.py": {
       "sha256": "8c08bd3f2f2230ad36427ca1d1cd5d97f94ec3090b3b6bd9d663619f0b3b604f",
@@ -3294,7 +3506,7 @@
       "size_bytes": 3136
     },
     "suite_core/media_organizer/version.py": {
-      "sha256": "366942f3d5a7d79caec8476c8f7bac5c4ac40d30fb4ff03934947a28a86ebb01",
+      "sha256": "28d744ba3bafdb1bea6f842e338d78c1cce5e82a76dfb2526122fa9eadd57a0b",
       "size_bytes": 264
     },
     "suite_core/registry/__init__.py": {
@@ -3329,6 +3541,66 @@
       "sha256": "2235cee9c44d591ec185ba44b85acef2c8be3ba0a8305c7b0762bf603db9b847",
       "size_bytes": 190
     },
+    "tests/test_dataset_inspector_selection.py": {
+      "sha256": "dde1600735708aac27aa1267454836ef31d313930534f76b9668bab8969d0724",
+      "size_bytes": 2545
+    },
+    "tests/test_dataset_media_filter_ui.py": {
+      "sha256": "fc2f764b40b626b02b93b38f4526c8f28558192ffc9c00412445b1567e1cf0a1",
+      "size_bytes": 6513
+    },
+    "tests/test_edit01_back_up_image.py": {
+      "sha256": "f9ad721c8e8b64de5bc17bb8dce4a116ea18230357de04cd709309d941597944",
+      "size_bytes": 20447
+    },
+    "tests/test_edit01_backup_browser.py": {
+      "sha256": "b49905f53519bf1a1cd54d53cc75a529a41fea05b28ba0518046468d6a09480a",
+      "size_bytes": 9395
+    },
+    "tests/test_edit01_backup_compare.py": {
+      "sha256": "0972b9e4fac4f373816adb12412385bbf8e91a0151844417a8dd4a10bda1dc4e",
+      "size_bytes": 10408
+    },
+    "tests/test_edit01_backup_thumbnail.py": {
+      "sha256": "cd47f4b86cd5c8afffedf70e7485193c0e7250c5ad75200d18da3630d4be3af7",
+      "size_bytes": 8501
+    },
+    "tests/test_edit01_centered_square_crop_derivative.py": {
+      "sha256": "854dcd025e1b734a53fc1c2899913c29287d7faa029a41feccb43b71fe7ccd93",
+      "size_bytes": 17894
+    },
+    "tests/test_edit01_counterclockwise_quarter_turn_derivative.py": {
+      "sha256": "9ae230cdd52979cc45f38d4715b10f4530608561b9aa624385a26efd023de7ed",
+      "size_bytes": 17241
+    },
+    "tests/test_edit01_header_backup_compare.py": {
+      "sha256": "c1187ad3de472e80bb4f1d0455e082f74185c0415d6d0edd37b96eeba042e90b",
+      "size_bytes": 9422
+    },
+    "tests/test_edit01_horizontal_flip_derivative.py": {
+      "sha256": "9b0b6c44513da01110fbd0f3f6ac2e6834123378c13cb6f54a5f722ded760a51",
+      "size_bytes": 15069
+    },
+    "tests/test_edit01_ingest_recovery.py": {
+      "sha256": "0ec56089e6be9b3ed29d5c3c60a35833f908e410015d238fac10a75aa158c0e3",
+      "size_bytes": 11704
+    },
+    "tests/test_edit01_protected_version_location.py": {
+      "sha256": "bd38d10e8cc412a0aaeec52069dd4d425cfa57d82f39905bad0d371e798c59bd",
+      "size_bytes": 9504
+    },
+    "tests/test_edit01_quarter_turn_derivative.py": {
+      "sha256": "1dd2b51486a8d484fcccf99b3ef5f2b2886380c374ee758ce0fe261e303fc246",
+      "size_bytes": 14171
+    },
+    "tests/test_edit01_vertical_flip_derivative.py": {
+      "sha256": "24ad700c460240fe4ad92bc3f18b93e4c4292db537c8eb10ec3c0a1abf2de4fc",
+      "size_bytes": 17381
+    },
+    "tests/test_generation_integer_precision.py": {
+      "sha256": "02c7b19d59fdcb1ab07007ac8d9fd2712daa98990297203c23740ec6134e8d44",
+      "size_bytes": 2309
+    },
     "tests/test_generation_prompt_catalog.py": {
       "sha256": "1e1e8c1a84110be332813583d8ed7f6c75704cd10182252b837fba3e788d5b29",
       "size_bytes": 4190
@@ -3336,6 +3608,74 @@
     "tests/test_generation_prompt_catalog_export_ui.py": {
       "sha256": "cdc1a51b8567f36e4ecc1e5ee8a57de27aec96b30a56d8ba079c8b1072c0cd44",
       "size_bytes": 4651
+    },
+    "tests/test_library_media.py": {
+      "sha256": "3ac76c648db4476e8ae1a942417315a02db6b9cb22e5dc22242273d90bc37c89",
+      "size_bytes": 3752
+    },
+    "tests/test_lmstudio_backend.py": {
+      "sha256": "fd55fa79273acb712cb77f0bc0d520e60230672b415455b2c5c0bbd1a08ab029",
+      "size_bytes": 8988
+    },
+    "tests/test_lmstudio_connection_settings.py": {
+      "sha256": "7c907ff8d1ce494d4b0a772ce699c35982740cb5fc75302ad300cdc27d09912e",
+      "size_bytes": 13468
+    },
+    "tests/test_lmstudio_connection_ui.py": {
+      "sha256": "71be8d553e03fac41cc2496ab5edbe4c980d0bf803cda38493711e4050715b74",
+      "size_bytes": 12601
+    },
+    "tests/test_lmstudio_description.py": {
+      "sha256": "fff7cca5845d94cb01c65bc2b549dbf34db3c6a6e01b800357a77353e717ebac",
+      "size_bytes": 10733
+    },
+    "tests/test_lmstudio_description_transport.py": {
+      "sha256": "e9eadc4aa8b06e3d5864c6dc2a0d61c3e8ae8b917b34d5d93bdbb1c50a5d163e",
+      "size_bytes": 12210
+    },
+    "tests/test_lmstudio_description_transport_loopback.py": {
+      "sha256": "624900a7aa9dfee589e5989256cf8e7d28a5169f2b467d96478949f9e150371d",
+      "size_bytes": 6666
+    },
+    "tests/test_lmstudio_discovery.py": {
+      "sha256": "6844ebbf0002f937831413ce042651b799923e6553645c476e2648e7ba805b6b",
+      "size_bytes": 8316
+    },
+    "tests/test_lmstudio_discovery_auth.py": {
+      "sha256": "982de84c539e14ed3e2ecfbd573806d548ae47f6ebe5198dd4897373db5727dc",
+      "size_bytes": 4133
+    },
+    "tests/test_lmstudio_discovery_auth_ui.py": {
+      "sha256": "8c8dbb99acb27bc1b39d3f723ac04c0b4e9bed290cedc38a09d4f7feb15937ec",
+      "size_bytes": 10935
+    },
+    "tests/test_lmstudio_discovery_ui.py": {
+      "sha256": "f790a7585271b0451b91177e1225da67d210226b2f8fa6625f2786dbb0205be6",
+      "size_bytes": 6643
+    },
+    "tests/test_lmstudio_image_preparation.py": {
+      "sha256": "fb2549c93159a4216da96b00bcfaf83e8758f641b0b7740e472beb9e68af7ca2",
+      "size_bytes": 6958
+    },
+    "tests/test_lmstudio_loopback.py": {
+      "sha256": "afd222308e2340804cc7439dc8e5d472a9cd9e95f37849e80878831565d7d5a2",
+      "size_bytes": 8852
+    },
+    "tests/test_lmstudio_manual_consumer_ui.py": {
+      "sha256": "e6fbfa4ebc749e307137a1276d3ab6bf78ea68fc70e49ec6d1b146ebf2dd3026",
+      "size_bytes": 16440
+    },
+    "tests/test_lmstudio_service_review_join.py": {
+      "sha256": "1d85d958b2ee486ad889e8735f03582c92a3e1960c8614d663ee2f911353b5c9",
+      "size_bytes": 17350
+    },
+    "tests/test_lmstudio_settings_preservation.py": {
+      "sha256": "78f788084bdf33ae32efcdcb12dd3964814349852086c066fb5e9e498bc32955",
+      "size_bytes": 4613
+    },
+    "tests/test_lmstudio_transport.py": {
+      "sha256": "2d039519c69bb92f3e3544f8ec23b43c11a900b605f4d85e87fe1cb990106548",
+      "size_bytes": 15148
     },
     "tests/test_manager_result_ingest.py": {
       "sha256": "643951bcb83e17e7d1ebb3e6bf329f1caebb8aa14fa07bed69bd202d0a83abc2",
@@ -3381,6 +3721,14 @@
       "sha256": "8d6a19458cbe651c4fbd819421b8d30a20268bc680899c5475e2c660527bcc0f",
       "size_bytes": 8048
     },
+    "tests/test_projection_rule_repair_optional_defaults.py": {
+      "sha256": "a473e53a48e7111705f7c44dbf0f957927da0c6ed9d2ca7252cb00546eae7cc8",
+      "size_bytes": 3520
+    },
+    "tests/test_settings_publication_currentness.py": {
+      "sha256": "e104ff566678ee8510c839e160202577eb2bfec08bc49f06dfb821de8a76fd28",
+      "size_bytes": 9869
+    },
     "tests/test_training_draft_transfer.py": {
       "sha256": "de079a0749e5376b711bea54697b882b175713fcbe2cef83331e214b9007076d",
       "size_bytes": 18329
@@ -3388,6 +3736,10 @@
     "tests/test_training_package_context_compatibility.py": {
       "sha256": "86df88293d717f933107355077f5fd4541a9e05bf29b30334fcac6160c2e09ca",
       "size_bytes": 3636
+    },
+    "tests/test_vid08_partial_clip_listing.py": {
+      "sha256": "fc954cfa1795d8c1dcf4573a175a92f6bd813bec40a1a283b5af16af3358a477",
+      "size_bytes": 9827
     },
     "tests/test_video_admission_path_cost.py": {
       "sha256": "363b2963b799fa4813053aafe00291d85e5d0c1addbc59a33fb21cf4fba70d89",
@@ -3408,6 +3760,14 @@
     "tools/build_component_package.py": {
       "sha256": "d15cfc4a19b5da19ccc0f3590d24fdd5a74bfddb4b103b011ec089b78e7a0459",
       "size_bytes": 27445
+    },
+    "tools/duplicate_custody_test_support.py": {
+      "sha256": "6e99f93e77cc733c1cae7ef4eb34362451f84de20dfdf3d8b9c74f380073df32",
+      "size_bytes": 1105
+    },
+    "tools/generate_indicator_resources.py": {
+      "sha256": "ed90209c060b6e598f7bd89ae0db2e5c14df452155b0b5b1c5eb57fee538cf7e",
+      "size_bytes": 1542
     },
     "tools/optional-ai-profiles.json": {
       "sha256": "36444773c1b56e6061f189b405ca7c5d0453d3acc0acf5a3535d3054bdde62fc",
@@ -3437,13 +3797,101 @@
       "sha256": "9032b549bd8f5722791dacb9221bc13e7c4fa565933a14fe43ce9e0d25f0650a",
       "size_bytes": 20279
     },
+    "tools/public-source-manifest.json": {
+      "sha256": "a011540f058ccd8c7a72fcba3f7cbd0587a05c8342b825587ac05f9a4340db8c",
+      "size_bytes": 30789
+    },
+    "tools/qt_test_support.py": {
+      "sha256": "e130a37827c6ddb3bb8431a0b34190954f609946f9c1ae3a20983833689f7998",
+      "size_bytes": 6481
+    },
     "tools/runtime-pins.json": {
       "sha256": "10134b91d387b32c345f6af0f18941ee2abbad27a3b751a2ce3bbe807d5d9407",
       "size_bytes": 1017
     },
+    "tools/test_archive_destination.py": {
+      "sha256": "7184742aab3847792c7016714d22a205706116508567f604bca4fdf720d5a9fc",
+      "size_bytes": 6225
+    },
+    "tools/test_archive_discovery_responsiveness.py": {
+      "sha256": "2d6d75639ea23fafcefc95557aa9021d7185789bae5d3714a28b14c84154a5d5",
+      "size_bytes": 12253
+    },
+    "tools/test_archive_tracking_completion.py": {
+      "sha256": "be49d9283b7158f896c18b2a135b6d13c7d5bbc88cc487c413154419c1262bb1",
+      "size_bytes": 6526
+    },
+    "tools/test_archive_write_custody.py": {
+      "sha256": "b14cdcf9ac40bcb274a497775215a6cf28a964d79643c7e415ecaa5d0da86213",
+      "size_bytes": 15347
+    },
+    "tools/test_category_completion.py": {
+      "sha256": "dde620e7828485042d5198f2fe7e7790143529d4f5fa395aa3057b00566f1f82",
+      "size_bytes": 4696
+    },
+    "tools/test_close_drain_custody.py": {
+      "sha256": "14c0f32688f73fff9d7ca188d121ca294c64bc2b7c5f7f4d66368cfbd5231a92",
+      "size_bytes": 6739
+    },
+    "tools/test_duplicate_preflight_custody_ui.py": {
+      "sha256": "ba13161674e53febb607f1c8b94477b07f4f83cbcb94b5b7c446afc50f60d399",
+      "size_bytes": 5207
+    },
+    "tools/test_duplicate_recycle_accounting_ui.py": {
+      "sha256": "a5eb1ac37abfad3a23bd3c8a10e4290f431c3952194f913e40868fc72905d44c",
+      "size_bytes": 10402
+    },
+    "tools/test_duplicate_recycle_batch.py": {
+      "sha256": "67ab2d5642e6b590d312c35d0a89ecc779b5a2e0c61a0f350f44e410bcc02bc9",
+      "size_bytes": 3746
+    },
+    "tools/test_duplicate_refresh_caption.py": {
+      "sha256": "078bcee8e89f91badab6f159380298187bc538375d9eb5c8bd416070785d92ba",
+      "size_bytes": 2155
+    },
+    "tools/test_duplicate_review_write_custody_ui.py": {
+      "sha256": "555bb1c51e1d0b3fef229cc8b5b0bdc74f1fc9f7268baef917c05dee0ef5543e",
+      "size_bytes": 9682
+    },
+    "tools/test_history_custody.py": {
+      "sha256": "e883a1535a0780d6769bb735837df6ee38a45c282ae078f615e62c5cdb745353",
+      "size_bytes": 8581
+    },
+    "tools/test_indicator_states.py": {
+      "sha256": "5ed451d2ff08ebb2b08f88168f00d0c00af0d8a8ac031b3e3e51d25b362b7fa4",
+      "size_bytes": 4170
+    },
+    "tools/test_ingest_preflight_custody_ui.py": {
+      "sha256": "54c9a0cb940fc792bb0ff6df9e2dc4ba3db55f541b1bac4a836fdd2e79c85507",
+      "size_bytes": 5072
+    },
     "tools/test_profile_isolation.py": {
       "sha256": "e0449cbd578d19c1aeaea628b6d6af6a447386bb894bca21bc464f40d36942f8",
       "size_bytes": 2456
+    },
+    "tools/test_relationship_caller_identity.py": {
+      "sha256": "1399da6f8694c060848a2ec4ffa3dd1137b38988f97cc1e9456d2627631c6334",
+      "size_bytes": 5920
+    },
+    "tools/test_report_review_readiness.py": {
+      "sha256": "9325e17737ef4624d78272f653aa89947baba7c70708a8cd4b1c38330df0e0a3",
+      "size_bytes": 4798
+    },
+    "tools/test_report_wording.py": {
+      "sha256": "e8f84a89cdf8a2b474f377ca57a4c62e37c65e950705dd817e40dd7211f30baa",
+      "size_bytes": 5887
+    },
+    "tools/test_tag_batch_custody.py": {
+      "sha256": "957a03a85d88c21a33487f03e2e87742cc3f92db9281670668a21818471ef39d",
+      "size_bytes": 9696
+    },
+    "tools/test_tag_evidence_guards.py": {
+      "sha256": "61131e6a545edf4cfca13d391c07df7a3fc088106061f3415648ba3101a20064",
+      "size_bytes": 6407
+    },
+    "tools/test_tag_removal_custody.py": {
+      "sha256": "7b5536ed798a5ce8b807d438dce29b0650280455b1f11657c19675dcbab76644",
+      "size_bytes": 10992
     },
     "tools/trainer-sources/sd-scripts/LICENSE.md": {
       "sha256": "faeb63342ddf1231a3ed1abd8c64c98f5d9c24388ce9b931b081f8bb557d84d7",
@@ -3452,134 +3900,6 @@
     "version.py": {
       "sha256": "f119dad6a3bca2d0c6f2c95665a9c2a5f8642ead6614c13d88fc8afef7000b48",
       "size_bytes": 324
-    },
-    "tests/test_dataset_inspector_selection.py": {
-      "sha256": "dde1600735708aac27aa1267454836ef31d313930534f76b9668bab8969d0724",
-      "size_bytes": 2545
-    },
-    "docs/releases/collectigen.media-organizer-v0.5.7-alpha.1.md": {
-      "sha256": "55acd83cb15201a9ae142a159171c8b4af981cc2f9fd19883e67f01e640879fc",
-      "size_bytes": 599
-    },
-    "tests/test_projection_rule_repair_optional_defaults.py": {
-      "sha256": "a473e53a48e7111705f7c44dbf0f957927da0c6ed9d2ca7252cb00546eae7cc8",
-      "size_bytes": 3520
-    },
-    "docs/releases/collectigen.media-organizer-v0.5.8-alpha.1.md": {
-      "sha256": "dc73d60ce14c33abed31bfc171d2899028427577edbb2aa44c65396a89cfcb76",
-      "size_bytes": 686
-    },
-    "core/lmstudio_discovery.py": {
-      "sha256": "61ab891f68ba40da642d203c8a9dbf08004c1a179d45bf61989ca4509d7250a0",
-      "size_bytes": 7826
-    },
-    "core/lmstudio_transport.py": {
-      "sha256": "13b33fbb7d6832eae2c27ded5601ae333ea180b9a5338a1fe2e7de27ae5f2a0d",
-      "size_bytes": 9997
-    },
-    "core/lmstudio_connection_settings.py": {
-      "sha256": "f5418af8fe97e478291a6067c993b5e961b0c6bf2dd6547c667d5f1f9befc4b6",
-      "size_bytes": 6763
-    },
-    "qt_app/lmstudio_connection_dialog.py": {
-      "sha256": "0831dc61fe4b71c407f81faa8f3223fdd11504e2c350e7dedadf6c991fd66687",
-      "size_bytes": 19961
-    },
-    "tests/test_lmstudio_discovery.py": {
-      "sha256": "6844ebbf0002f937831413ce042651b799923e6553645c476e2648e7ba805b6b",
-      "size_bytes": 8316
-    },
-    "tests/test_lmstudio_transport.py": {
-      "sha256": "2d039519c69bb92f3e3544f8ec23b43c11a900b605f4d85e87fe1cb990106548",
-      "size_bytes": 15148
-    },
-    "tests/test_lmstudio_connection_settings.py": {
-      "sha256": "7c907ff8d1ce494d4b0a772ce699c35982740cb5fc75302ad300cdc27d09912e",
-      "size_bytes": 13468
-    },
-    "tests/test_lmstudio_settings_preservation.py": {
-      "sha256": "78f788084bdf33ae32efcdcb12dd3964814349852086c066fb5e9e498bc32955",
-      "size_bytes": 4613
-    },
-    "tests/test_lmstudio_connection_ui.py": {
-      "sha256": "71be8d553e03fac41cc2496ab5edbe4c980d0bf803cda38493711e4050715b74",
-      "size_bytes": 12601
-    },
-    "tests/test_lmstudio_discovery_ui.py": {
-      "sha256": "f790a7585271b0451b91177e1225da67d210226b2f8fa6625f2786dbb0205be6",
-      "size_bytes": 6643
-    },
-    "tests/test_lmstudio_loopback.py": {
-      "sha256": "afd222308e2340804cc7439dc8e5d472a9cd9e95f37849e80878831565d7d5a2",
-      "size_bytes": 8852
-    },
-    "tests/test_settings_publication_currentness.py": {
-      "sha256": "e104ff566678ee8510c839e160202577eb2bfec08bc49f06dfb821de8a76fd28",
-      "size_bytes": 9869
-    },
-    "docs/releases/MediaOrganizer-0.6.0.md": {
-      "sha256": "813ebe4de739e503fbca1ff4e76823fa77ffbc51c1678164589013991d4ac99f",
-      "size_bytes": 1388
-    },
-    "core/lmstudio_description.py": {
-      "sha256": "9c660232da666146839e386398cd178307a22220e8f9edce42f56bc014f8c101",
-      "size_bytes": 6475
-    },
-    "tests/test_lmstudio_description.py": {
-      "sha256": "fff7cca5845d94cb01c65bc2b549dbf34db3c6a6e01b800357a77353e717ebac",
-      "size_bytes": 10733
-    },
-    "core/lmstudio_description_transport.py": {
-      "sha256": "d6ab33ebe44f117d5472c36b0a9ca40775476ea976cd3368350a5809aec0c6fd",
-      "size_bytes": 9532
-    },
-    "tests/test_lmstudio_description_transport.py": {
-      "sha256": "e9eadc4aa8b06e3d5864c6dc2a0d61c3e8ae8b917b34d5d93bdbb1c50a5d163e",
-      "size_bytes": 12210
-    },
-    "tests/test_lmstudio_description_transport_loopback.py": {
-      "sha256": "624900a7aa9dfee589e5989256cf8e7d28a5169f2b467d96478949f9e150371d",
-      "size_bytes": 6666
-    },
-    "core/lmstudio_image_preparation.py": {
-      "sha256": "bf9a8305e0ae5a08a74cbb870a3a6da76fe480c20be60ed73e3febe8f93f17fe",
-      "size_bytes": 5326
-    },
-    "core/lmstudio_backend.py": {
-      "sha256": "3c5bed007fab678ccf48462b010840dfad59fd119fc74dbc21fff0183af118c5",
-      "size_bytes": 9669
-    },
-    "tests/test_lmstudio_image_preparation.py": {
-      "sha256": "fb2549c93159a4216da96b00bcfaf83e8758f641b0b7740e472beb9e68af7ca2",
-      "size_bytes": 6958
-    },
-    "tests/test_lmstudio_backend.py": {
-      "sha256": "fd55fa79273acb712cb77f0bc0d520e60230672b415455b2c5c0bbd1a08ab029",
-      "size_bytes": 8988
-    },
-    "tests/test_lmstudio_service_review_join.py": {
-      "sha256": "1d85d958b2ee486ad889e8735f03582c92a3e1960c8614d663ee2f911353b5c9",
-      "size_bytes": 17350
-    },
-    "tests/test_lmstudio_manual_consumer_ui.py": {
-      "sha256": "e6fbfa4ebc749e307137a1276d3ab6bf78ea68fc70e49ec6d1b146ebf2dd3026",
-      "size_bytes": 16440
-    },
-    "tests/test_lmstudio_discovery_auth.py": {
-      "sha256": "982de84c539e14ed3e2ecfbd573806d548ae47f6ebe5198dd4897373db5727dc",
-      "size_bytes": 4133
-    },
-    "tests/test_lmstudio_discovery_auth_ui.py": {
-      "sha256": "8c8dbb99acb27bc1b39d3f723ac04c0b4e9bed290cedc38a09d4f7feb15937ec",
-      "size_bytes": 10935
-    },
-    "docs/releases/MediaOrganizer-0.7.0.md": {
-      "size_bytes": 1801,
-      "sha256": "bd3ae50854ca425e2c448dd7d257909d2075514b44f0f03359ccfc92c1e84561"
-    },
-    "tests/test_generation_integer_precision.py": {
-      "sha256": "02c7b19d59fdcb1ab07007ac8d9fd2712daa98990297203c23740ec6134e8d44",
-      "size_bytes": 2309
     }
   },
   "fresh_history_required": true,

@@ -9,7 +9,9 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDou
     QFileDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QRadioButton, QScrollArea, QTabWidget, QTextEdit, QVBoxLayout, QWidget)
 
-from core.image_derivatives import DerivativeIngestHandoff, DerivativeStore, preview_resize
+from core.image_derivatives import (DerivativeIngestHandoff, DerivativeStore, preview_resize,
+    preview_rotation, preview_counterclockwise_rotation,
+    preview_horizontal_flip, preview_vertical_flip, preview_centered_square_crop)
 from core.paths import CACHE_DIR, USER_DATA_DIR
 from core.resolution_policy import DimensionCache, ResolutionInspector, ResolutionPolicy, calculate_target_dimensions
 from core.resolution_workflow import load_resolution_settings, save_resolution_settings, execute_resize_batch, validate_resolution_access
@@ -162,7 +164,13 @@ class ResolutionDialog(QDialog):
         resize_layout.addWidget(resize_title)
         resize_help = QLabel(
             "Create new image versions for this input scope. Preview the exact "
-            "destination and effects before creating them; originals stay unchanged."
+            "destination and effects before creating them; originals stay unchanged. "
+            "One manual quarter turn, clockwise or counterclockwise, uses the same scope, preview and "
+            "Ingest route; "
+            "it swaps the dimensions and never resamples. Flip Horizontal mirrors left to right "
+            "at the same size; Flip Vertical mirrors top to bottom at the same size. "
+            "Square Crop (Center) keeps the largest centered square and "
+            "previews exactly which rows and columns it retains."
         )
         resize_help.setWordWrap(True)
         resize_layout.addWidget(resize_help)
@@ -284,6 +292,64 @@ class ResolutionDialog(QDialog):
         self.preview_button = QPushButton("Preview Resize")
         self.preview_button.clicked.connect(self.preview)
         resize_layout.addWidget(self.preview_button, 0, Qt.AlignLeft)
+        self.rotate_button = QPushButton("Rotate 90° Clockwise")
+        self.rotate_button.setAccessibleDescription(
+            "Preview one clockwise quarter turn for the selected scope. Dimensions swap exactly, "
+            "nothing is resampled, and the original stays unchanged. Create Rotated Versions makes the new file."
+        )
+        self.rotate_button.setToolTip(
+            "Turn each selected image 90° clockwise. Preview shows the exact new dimensions and destination; "
+            "originals and their sidecars stay unchanged."
+        )
+        self.rotate_button.clicked.connect(self.preview_quarter_turn)
+        resize_layout.addWidget(self.rotate_button, 0, Qt.AlignLeft)
+        self.rotate_counterclockwise_button = QPushButton("Rotate 90° Counterclockwise")
+        self.rotate_counterclockwise_button.setAccessibleDescription(
+            "Preview one counterclockwise quarter turn for the selected scope. Dimensions swap exactly, "
+            "nothing is resampled, and the original stays unchanged. Create Rotated Versions makes the new file."
+        )
+        self.rotate_counterclockwise_button.setToolTip(
+            "Turn each selected image 90° counterclockwise. Preview shows the exact new dimensions and "
+            "destination; originals and their sidecars stay unchanged."
+        )
+        self.rotate_counterclockwise_button.clicked.connect(self.preview_counterclockwise_quarter_turn)
+        resize_layout.addWidget(self.rotate_counterclockwise_button, 0, Qt.AlignLeft)
+        self.flip_button = QPushButton("Flip Horizontal")
+        self.flip_button.setAccessibleDescription(
+            "Preview a horizontal mirror for the selected scope. Widths and heights stay the same, "
+            "nothing is resampled, and the original stays unchanged. Create Flipped Versions makes the new file."
+        )
+        self.flip_button.setToolTip(
+            "Mirror each selected image left to right. Preview shows the exact new dimensions and destination; "
+            "the result is a separate version, not the clockwise quarter turn. Originals and their sidecars stay unchanged."
+        )
+        self.flip_button.clicked.connect(self.preview_horizontal_flip)
+        resize_layout.addWidget(self.flip_button, 0, Qt.AlignLeft)
+        self.flip_vertical_button = QPushButton("Flip Vertical")
+        self.flip_vertical_button.setAccessibleDescription(
+            "Preview a vertical mirror for the selected scope. Widths and heights stay the same, "
+            "nothing is resampled, and the original stays unchanged. Create Flipped Versions makes the new file."
+        )
+        self.flip_vertical_button.setToolTip(
+            "Mirror each selected image top to bottom. Preview shows the exact new dimensions and destination; "
+            "the result is a separate version, not the horizontal mirror or the clockwise quarter turn. "
+            "Originals and their sidecars stay unchanged."
+        )
+        self.flip_vertical_button.clicked.connect(self.preview_vertical_flip)
+        resize_layout.addWidget(self.flip_vertical_button, 0, Qt.AlignLeft)
+        self.crop_button = QPushButton("Square Crop (Center)")
+        self.crop_button.setAccessibleDescription(
+            "Preview a centered square crop for the selected scope. The largest square that fits is kept "
+            "and the extra rows or columns are dropped from the new version only; nothing is resampled "
+            "and the original stays unchanged. Create Square Crops makes the new files."
+        )
+        self.crop_button.setToolTip(
+            "Keep the largest centered square of each selected image. The preview shows the exact retained "
+            "area and dimensions, plus how many pixels are dropped on each side. The result is a separate "
+            "version, not a resize, rotation or mirror; originals and their sidecars stay unchanged."
+        )
+        self.crop_button.clicked.connect(self.preview_centered_square_crop)
+        resize_layout.addWidget(self.crop_button, 0, Qt.AlignLeft)
         self.preview_text = QTextEdit()
         self.preview_text.setReadOnly(True)
         self.preview_text.setAccessibleName("Exact resolution and resize preview")
@@ -558,6 +624,9 @@ class ResolutionDialog(QDialog):
             selected.setChecked(True)
         self.preview_title.setVisible(not generative)
         self.preview_button.setVisible(not generative)
+        self.rotate_button.setVisible(not generative)
+        self.rotate_counterclockwise_button.setVisible(not generative)
+        self.crop_button.setVisible(not generative)
         self.resize_preview_host.setVisible(not generative)
         self.generative_guidance.setVisible(generative)
         self.create_title.setText("2. Continue with a separate draft" if generative else
@@ -683,7 +752,8 @@ class ResolutionDialog(QDialog):
             elif self._settings_error:
                 readiness, next_step = "Resolution settings need attention before a preview", "Review the settings error and correct it"
             elif self.plans and self.execute_button.isEnabled():
-                readiness, next_step = "Reviewed derivatives are ready; originals remain unchanged", "Create Resized Versions"
+                readiness, next_step = ("Reviewed derivatives are ready; originals remain unchanged",
+                                        self._execute_label())
             else:
                 readiness, next_step = "Ready to review resize options", "Preview Resize" if self.paths else "Choose an image scope"
         elif group == "Automatic Resizing":
@@ -717,6 +787,30 @@ class ResolutionDialog(QDialog):
         self.plans = []
         self._update_actions()
 
+    def _plans_are_rotations(self):
+        """True only when every previewed plan is one quarter turn in the recorded direction."""
+        return bool(self.plans) and all(
+            plan.get("recipe", {}).get("operation") == "rotate" for plan in self.plans)
+
+    def _plans_are_flips(self):
+        """True only when every previewed plan is one mirror, horizontal or vertical."""
+        return bool(self.plans) and all(
+            plan.get("recipe", {}).get("operation") == "flip" for plan in self.plans)
+
+    def _plans_are_crops(self):
+        """True only when every previewed plan is one centered square crop."""
+        return bool(self.plans) and all(
+            plan.get("recipe", {}).get("operation") == "crop" for plan in self.plans)
+
+    def _execute_label(self):
+        if self._plans_are_rotations():
+            return "Create Rotated Versions"
+        if self._plans_are_flips():
+            return "Create Flipped Versions"
+        if self._plans_are_crops():
+            return "Create Square Crops"
+        return "Create Resized Versions"
+
     def _update_actions(self):
         busy = self._task is not None
         supported_method = self.method.currentData() in {"lanczos", "esrgan"}
@@ -730,7 +824,15 @@ class ResolutionDialog(QDialog):
         self.cancel_button.setEnabled(busy)
         self.cancel_button.setVisible(busy)
         self.continue_resize_button.setEnabled(bool(self.paths) and not busy)
-        self.execute_button.setEnabled(bool(self.plans) and supported_method and not busy)
+        rotations = self._plans_are_rotations()
+        mirrored = self._plans_are_flips()
+        cropped = self._plans_are_crops()
+        self.execute_button.setEnabled(bool(self.plans) and (supported_method or rotations or mirrored or cropped) and not busy)
+        self.rotate_button.setEnabled(bool(self.paths) and not busy)
+        self.rotate_counterclockwise_button.setEnabled(bool(self.paths) and not busy)
+        self.flip_button.setEnabled(bool(self.paths) and not busy)
+        self.flip_vertical_button.setEnabled(bool(self.paths) and not busy)
+        self.crop_button.setEnabled(bool(self.paths) and not busy)
         self.preview_button.setEnabled(bool(self.paths) and supported_method and not busy)
         self.preview_button.setToolTip("" if supported_method else "Generative upscale uses a separate Generate draft.")
         self.continue_generate_button.setEnabled(len(self.paths) == 1 and not busy
@@ -752,6 +854,7 @@ class ResolutionDialog(QDialog):
         self.model_check.setEnabled(bool(self.model_path.text().strip()) and not busy)
         self.save_button.setEnabled(not busy and not self._settings_error)
         self.auto_save.setEnabled(not busy and not self._settings_error)
+        self.execute_button.setText(self._execute_label())
         self._update_result_action_labels()
         self._update_context_summary()
 
@@ -846,6 +949,8 @@ class ResolutionDialog(QDialog):
             value = dict(self.settings_value)
             value["policy"] = asdict(self.policy())
             value["output_root"] = self.output_root.text().strip()
+            if value["output_root"]:
+                self.guard((), value["output_root"])
             value["automatic_upscale_method"] = self.automatic_method.currentData()
             value["ai_model_path"] = self.model_path.text().strip()
             if self.automatic_upscale.isChecked() and value["automatic_upscale_method"] == "esrgan" and not value["ai_model_path"]:
@@ -948,6 +1053,146 @@ class ResolutionDialog(QDialog):
         self.command_controller.select_group("Inspect Dimensions")
         self._update_context_summary()
 
+    def preview_quarter_turn(self):
+        """Freeze one clockwise quarter-turn recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed quarter-turn batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_rotation(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview clockwise quarter turn", work, self._show_plans)
+
+    def preview_counterclockwise_quarter_turn(self):
+        """Freeze one counterclockwise quarter-turn recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed counterclockwise quarter-turn batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_counterclockwise_rotation(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview counterclockwise quarter turn", work, self._show_plans)
+
+    def preview_horizontal_flip(self):
+        """Freeze one horizontal mirror recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed horizontal flip batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_horizontal_flip(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview horizontal flip", work, self._show_plans)
+
+    def preview_vertical_flip(self):
+        """Freeze one vertical mirror recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed vertical flip batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_vertical_flip(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview vertical flip", work, self._show_plans)
+
+    def preview_centered_square_crop(self):
+        """Freeze one centered square crop recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed square crop batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_centered_square_crop(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview centered square crop", work, self._show_plans)
+
     def preview(self):
         if self.method.currentData() not in {"lanczos", "esrgan"}:
             self.status.setText("Use Continue in Generate for one image; this Resize preview creates no generative draft.")
@@ -991,21 +1236,40 @@ class ResolutionDialog(QDialog):
         store = DerivativeStore(self.output_root.text())
         text = []
         for plan in self.plans:
+            operation = plan["recipe"].get("operation", "resize")
+            if operation == "flip":
+                change = f"{plan['recipe'].get('axis', 'horizontal')} mirror"
+            elif operation == "rotate":
+                change = f"{plan['recipe'].get('direction', 'clockwise')} 90°"
+            else:
+                change = f"{plan['scale']:.4f}×"
+            extra = ""
+            if operation == "crop":
+                box = plan["recipe"]["box"]
+                margins = plan["recipe"]["discarded_margins"]
+                side = plan["recipe"]["retained_size"]
+                change = (f"centered square crop · retains x {box[0]}..{box[2]}, "
+                          f"y {box[1]}..{box[3]} ({side[0]} × {side[1]} px)")
+                extra = (f"Retained area is the centered {side[0]} × {side[1]} square; discards "
+                         f"{margins['left']} px left, {margins['right']} px right, "
+                         f"{margins['top']} px top, {margins['bottom']} px bottom. "
+                         f"Retained pixels are unchanged and the original family stays protected.\n")
             text.append(f"{Path(plan['source']).name}: {plan['source_size'][0]} × {plan['source_size'][1]} → "
-                        f"{plan['target_size'][0]} × {plan['target_size'][1]} · {plan['scale']:.4f}×\n"
+                        f"{plan['target_size'][0]} × {plan['target_size'][1]} · {change}\n"
                         f"{plan['recipe']['adapter']} / revision {plan['recipe']['revision']} · PNG\n"
-                        f"Destination: {store.destination(plan)}\n{plan['effects']}\n"
+                        f"Destination: {store.destination(plan)}\n{extra}{plan['effects']}\n"
                         f"Storage estimate: {plan['estimated_bytes']/1024**2:.1f} MiB. {plan['gpu']}. {plan['time']}\n")
         text.extend(skipped)
         self.preview_text.setPlainText("\n".join(text))
         self.status.setText(f"{len(self.plans)} ready; {len(skipped)} skipped. Identical verified versions can be reused. Collisions refuse overwrite. Cancel stops before publishing the next version; recovery verifies retained bytes.")
         self.command_controller.select_group("Resize Images")
+        self._update_actions()
 
     def execute(self):
-        if self.method.currentData() not in {"lanczos", "esrgan"}:
-            self.status.setText("Use Continue in Generate for one image; no generative job starts from Resize.")
-            return
         if not self.plans:
+            return
+        if not (self._plans_are_rotations() or self._plans_are_flips() or self._plans_are_crops()) and self.method.currentData() not in {"lanczos", "esrgan"}:
+            self.status.setText("Use Continue in Generate for one image; no generative job starts from Resize.")
             return
         plans, root = tuple(self.plans), self.output_root.text()
         uses_ai = any("model_spec" in p for p in plans)
@@ -1014,7 +1278,11 @@ class ResolutionDialog(QDialog):
                 self.jobs.prepare_ai_exclusive_work()
             return execute_resize_batch(plans, root, cancelled=lambda: not job.checkpoint(),
                 progress=job.update, guard=lambda: self.guard(self.paths, root))
-        self._run("Create resized versions", work, self._show_results, resource="gpu" if uses_ai else "io")
+        self._run(("Create rotated versions" if self._plans_are_rotations()
+                   else "Create flipped versions" if self._plans_are_flips()
+                   else "Create square crops" if self._plans_are_crops()
+                   else "Create resized versions"), work, self._show_results,
+            resource="gpu" if uses_ai else "io")
 
     def _show_results(self, results):
         self.results = results

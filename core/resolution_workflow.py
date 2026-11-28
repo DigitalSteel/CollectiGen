@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .external_write_transaction import atomic_verified_bytes
 from .image_derivatives import DerivativeStore, preview_resize
+from .path_safety import assert_machine_local_storage
 from .paths import USER_DATA_DIR
 from .training_source_io import _assert_unredirected
 
@@ -35,6 +36,7 @@ def validate_resolution_access(registry, paths, *, ingest_directory="", output_r
     if output_root:
         root = Path(os.path.abspath(Path(output_root).expanduser()))
         _assert_unredirected(root)
+        assert_machine_local_storage(root, "Protected version folder")
         bases = [Path(os.path.abspath(Path(profile.root).expanduser())) for profile in registry.profiles]
         if ingest is not None:
             bases.append(ingest)

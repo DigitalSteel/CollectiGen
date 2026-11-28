@@ -14,6 +14,7 @@ from .workers import AsyncCallTask
 
 _content_safety_policy=None
 _library_identity_resolver=None
+_CLIP_SUFFIXES=frozenset({".mp4"})
 IMAGE_BADGE_HELP="""
 
 ## Image badges
@@ -451,6 +452,10 @@ class ThumbnailTask(QRunnable):
         if availability is not None and not bool(getattr(availability,"readable",True)):
             self.signals.ready.emit(str(self.path),QImage(),self.generation)
             return
+        if self.path.suffix.casefold() in _CLIP_SUFFIXES:
+            # A clip card never asks Qt to open or decode the video container.
+            self.signals.ready.emit(str(self.path),QImage(),self.generation)
+            return
         image=QImage(str(self.path))
         if not image.isNull(): image=image.scaled(*self.size,Qt.KeepAspectRatio,Qt.SmoothTransformation)
         self.signals.ready.emit(str(self.path),image,self.generation)
@@ -583,10 +588,12 @@ class ImageCard(QFrame):
         self.storage_availability=None; self.storage_readable=True; self.storage_writable=True
         self._compact_mode=False; self._content_rating="general"; self._content_rating_basis=""; self._content_blur_reason=""; self._status_detail=""; self._note_text=""; self._context_note_text=""
         self.allow_generation_actions=False
+        self._clip_mode=False; self._clip_detail=""
         self._ai_scan_detail=""; self._safety_review_detail=""; self._knowledge_coverage_detail=""
         self.gallery_selection_count=0
         self._file_actions=()
         self._read_only_file_actions=frozenset()
+        self._single_only_file_actions=frozenset()
         self.allow_duplicate_check=False
         outer=QVBoxLayout(self); outer.setContentsMargins(3,3,3,3); outer.setSpacing(0)
         self.status_frame=QFrame(); self.status_frame.setObjectName("imageCardStatus"); outer.addWidget(self.status_frame)
@@ -713,19 +720,23 @@ class ImageCard(QFrame):
             ==self._availability_key(availability)
         )
 
-    def set_file_actions(self,actions,*,read_only_actions=()) -> None:
+    def set_file_actions(
+        self,actions,*,read_only_actions=(),single_only_actions=(),
+    ) -> None:
         """Add page-owned file actions to the shared mouse/keyboard context menu.
 
         Each entry is ``(stable_id, one_image_label, selected_images_label)``.
         The card reports only the stable action and exact active/selected scope;
         page controllers retain all storage and confirmation authority.
         Read-only actions need readable source images but do not modify them.
+        Single-only actions stay visible but disabled for a multi-image scope.
         """
         self._file_actions=tuple(
             (str(action_id),str(one_label),str(selected_label))
             for action_id,one_label,selected_label in actions
         )
         self._read_only_file_actions=frozenset(str(value) for value in read_only_actions)
+        self._single_only_file_actions=frozenset(str(value) for value in single_only_actions)
 
     def set_generation_actions(self,enabled: bool) -> None:
         """Expose image/video planning only where the owning gallery handles it."""
@@ -746,15 +757,47 @@ class ImageCard(QFrame):
         self.set_visual_status(self.visual_status,self._status_detail)
 
     def set_thumbnail(self,image: QImage):
+        if self._clip_mode:
+            # The clip placeholder is presentation only; no video frame is requested.
+            return
         if image.isNull(): self.preview.setText("Preview unavailable")
         else: self.preview.setPixmap(QPixmap.fromImage(image))
 
+    def set_clip(self,detail: str="") -> None:
+        """Present a bounded video clip card without decoding or image actions."""
+        self._clip_mode=True; self._clip_detail=str(detail or "")
+        self.preview.setPixmap(QPixmap())
+        self.preview.setText("Video clip" + (f"\n{self._clip_detail}" if self._clip_detail else ""))
+        self.preview.setToolTip(
+            "Video clip. Double-click or press Enter to open its bounded review; "
+            "no frame is decoded here."
+        )
+        self.allow_data_edit=False; self.allow_generation_actions=False
+        self.selection_enabled=False; self.allow_duplicate_check=False
+        self._file_actions=(); self._read_only_file_actions=frozenset()
+        self.mark.hide(); self.mark.setEnabled(False)
+        self.set_note("Video clip · still-image actions do not apply")
+        self.set_accessible_description_text()
+
+    def set_accessible_description_text(self) -> None:
+        self.setAccessibleDescription(
+            f"Video clip {self.path.name}. {self._clip_detail}".strip()
+        )
+
+    def is_clip(self) -> bool:
+        return bool(self._clip_mode)
+
     def set_content_protection_required(self,required: bool):
+        if self._clip_mode:
+            return
         self._content_protection_required=bool(required)
 
     def set_content_blurred(
         self,blurred: bool,rating: str="",*,protection_required=None
     ):
+        if self._clip_mode:
+            # Clip cards have no image content rating; their own review owns safety.
+            return
         if protection_required is not None:
             self._content_protection_required=bool(protection_required)
         elif blurred:
@@ -775,12 +818,16 @@ class ImageCard(QFrame):
             self.preview.setGraphicsEffect(None); self.preview.setToolTip("")
 
     def set_content_rating(self,rating: str,basis: str=""):
+        if self._clip_mode:
+            return
         normalized=rating if rating in {"general","sensitive","questionable","explicit","unknown"} else "unknown"
         self._content_rating=normalized; self._content_rating_basis=str(basis or "")
         self.set_visual_status(self.visual_status,self._status_detail)
 
     def set_safety_review(self,status: str="",detail: str="") -> None:
         """Show a safety-review signal without presenting it as a legal fact."""
+        if self._clip_mode:
+            return
         normalized=str(status or "").strip().casefold()
         self._safety_review_detail=str(detail or "")
         visible=normalized in {"suspected","confirmed"}
@@ -1018,6 +1065,9 @@ class ImageCard(QFrame):
 
     def activate_default(self,event=None):
         if event is not None and hasattr(event,"button") and event.button()!=Qt.LeftButton: return
+        if self._clip_mode:
+            self.interaction.emit(str(self.path),0)
+            return
         if self.allow_data_edit and self.storage_writable: self.edit_requested.emit(str(self.path))
         else: self.show_large_preview()
 
@@ -1048,6 +1098,19 @@ class ImageCard(QFrame):
         super().keyPressEvent(event)
 
     def _build_context_menu(self):
+        if self._clip_mode:
+            menu=QMenu(self)
+            open_clip=menu.addAction("Open Clip Review…")
+            menu.addSeparator()
+            file_location=menu.addAction("Show in Folder")
+            copy_path=menu.addAction("Copy Path")
+            return menu,{
+                "reveal":None,"hide_again":None,"inspect":open_clip,"edit":None,
+                "add_tag":None,"add_tag_scope":"this","ai_actions":{},
+                "duplicate_actions":{},"file_location":file_location,
+                "view_image":None,"remix":None,"image_setup":None,"animate":None,
+                "external":None,"copy_path":copy_path,"file_actions":{},
+            }
         menu=QMenu(self); reveal=menu.addAction("Reveal Blurred Image") if self._content_blurred else None
         hide_again=(
             menu.addAction("Hide Image Again")
@@ -1111,12 +1174,17 @@ class ImageCard(QFrame):
                         )
                         move_menu.setEnabled(self.storage_writable)
                     action=move_menu.addAction(move_destinations[action_id])
+                elif selected_scope and action_id in self._single_only_file_actions:
+                    action=menu.addAction(one_label + " (one image only)")
+                    action.setEnabled(False)
                 else:
                     action=menu.addAction(selected_label if selected_scope else one_label)
                 action.setEnabled(
                     self.storage_readable if action_id in self._read_only_file_actions
                     else self.storage_writable
                 )
+                if selected_scope and action_id in self._single_only_file_actions:
+                    action.setEnabled(False)
                 file_actions[action]=(action_id,scope)
         if not self.storage_writable:
             if edit is not None: edit.setEnabled(False)

@@ -24,6 +24,18 @@ from .training_source_io import _assert_unredirected, read_stable_training_sourc
 from .verified_transfer import VerifiedTransferEngine
 
 ADAPTER_ID = "collectigen.pillow.lanczos.v1"
+ROTATION_ADAPTER_ID = "collectigen.pillow.rotate.v1"
+MIRROR_ADAPTER_ID = "collectigen.pillow.mirror.v1"
+CROP_ADAPTER_ID = "collectigen.pillow.centersquarecrop.v1"
+CLOCKWISE_QUARTER_TURNS = 1
+COUNTERCLOCKWISE_QUARTER_TURNS = 1
+ROTATION_CLOCKWISE = "clockwise"
+ROTATION_COUNTERCLOCKWISE = "counterclockwise"
+ROTATION_DIRECTIONS = (ROTATION_CLOCKWISE, ROTATION_COUNTERCLOCKWISE)
+MIRROR_AXIS = "horizontal"
+MIRROR_VERTICAL_AXIS = "vertical"
+MIRROR_AXES = (MIRROR_AXIS, MIRROR_VERTICAL_AXIS)
+CROP_ANCHOR = "center"
 MAX_SOURCE_BYTES = 256 * 1024 * 1024
 MAX_PIXELS = 40_000_000
 
@@ -36,8 +48,29 @@ def _digest(value):
     return hashlib.sha256(_encoded(value)).hexdigest()
 
 
-def _result_name(fingerprint):
-    return "resized-" + fingerprint + ".png"
+def _result_name(fingerprint, operation="resize"):
+    stem = {"rotate": "rotated-", "flip": "flipped-", "crop": "cropped-"}.get(operation, "resized-")
+    return stem + fingerprint + ".png"
+
+
+def _centered_square_box(size):
+    """The one retained square: side = shorter edge, anchored at center.
+
+    Odd side differences split with the extra pixel going to the right/bottom,
+    because the left/top offset is floored. The exact box is stored in the
+    recipe, so the preview, the receipt and the write cannot disagree.
+    """
+    width, height = int(size[0]), int(size[1])
+    side = min(width, height)
+    left = (width - side) // 2
+    top = (height - side) // 2
+    return (left, top, left + side, top + side)
+
+
+def _crop_margins(size, box):
+    width, height = int(size[0]), int(size[1])
+    left, top, right, bottom = box
+    return {"left": left, "top": top, "right": width - right, "bottom": height - bottom}
 
 
 def _read(path):
@@ -47,13 +80,29 @@ def _read(path):
     return read_stable_training_source(path)
 
 
+PROTECTED_FAMILY_SUFFIXES = (".tags.json", ".txt", ".xmp")
+
+
+def protected_family_paths(source):
+    """Return one image and its owned sidecars, the exact protected family."""
+    source = Path(source)
+    paths = [source]
+    for suffix in PROTECTED_FAMILY_SUFFIXES:
+        path = source.with_suffix(suffix)
+        if path.exists():
+            paths.append(path)
+    return tuple(paths)
+
+
 def _family(source):
     result = {}
-    for suffix in (source.suffix, ".tags.json", ".txt", ".xmp"):
+    owned = set(protected_family_paths(source))
+    for suffix in (source.suffix, *PROTECTED_FAMILY_SUFFIXES):
         path = source if suffix == source.suffix else source.with_suffix(suffix)
-        if path.exists():
-            raw, identity = _read(path)
-            result[suffix] = {"raw": raw, "identity": identity}
+        if path not in owned:
+            continue
+        raw, identity = _read(path)
+        result[suffix] = {"raw": raw, "identity": identity}
     return result
 
 
@@ -134,6 +183,200 @@ def preview_resize(source, target_size, policy, *, force=False, allow_derivative
     return receipt
 
 
+def preview_rotation(source, policy, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one clockwise quarter turn; no writes."""
+    return _preview_rotation(source, policy, ROTATION_CLOCKWISE,
+                              force=force, allow_derivative=allow_derivative)
+
+
+def preview_counterclockwise_rotation(source, policy, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one counterclockwise quarter turn; no writes."""
+    return _preview_rotation(source, policy, ROTATION_COUNTERCLOCKWISE,
+                              force=force, allow_derivative=allow_derivative)
+
+
+def _preview_rotation(source, policy, direction, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one quarter turn in the named direction.
+
+    One manual action: the whole image turns 90 degrees clockwise or
+    counterclockwise, so width and height swap exactly. No resampling happens
+    and no model is involved. The direction is stored in the recipe and receipt
+    so the two turns keep distinct identities and destinations. The source
+    orientation is applied once and the new file is written upright, so it
+    never claims a second rotation.
+    """
+    if direction not in ROTATION_DIRECTIONS:
+        raise ValueError("The rotation direction must be clockwise or counterclockwise.")
+    source = Path(source).absolute()
+    family = _family(source)
+    if source.suffix not in family:
+        raise ValueError("Source image is unavailable.")
+    raw = family[source.suffix]["raw"]
+    image = _decode(raw)
+    annotation_raw = family.get(".tags.json", {}).get("raw")
+    annotation = json.loads(annotation_raw) if annotation_raw else {}
+    if (image.info.get("collectigen_derivative") or annotation.get("derivative_lineage")) and not allow_derivative:
+        raise ValueError("This is already a derivative. Explicitly allow a new reviewed version to rotate it again.")
+    display = ImageOps.exif_transpose(image)
+    size = (display.height, display.width)
+    if min(display.size) <= 0 or max(size) > MAX_PIXELS:
+        raise ValueError("The manual adapter supports up to 40 megapixels per image.")
+    recipe = {"operation": "rotate", "adapter": ROTATION_ADAPTER_ID,
+              "revision": PILLOW_VERSION, "model": None,
+              "quarter_turns": (CLOCKWISE_QUARTER_TURNS if direction == ROTATION_CLOCKWISE
+                                else COUNTERCLOCKWISE_QUARTER_TURNS), "direction": direction,
+              "target_size": list(size), "policy": deepcopy(policy), "output_format": "PNG",
+              "review_policy": "new-image-unreviewed-v1"}
+    receipt = {
+        "schema_version": 1, "source": str(source), "source_family": _identities(family),
+        "source_size": list(display.size), "target_size": list(size),
+        "source_format": image.format, "source_mode": image.mode,
+        "recipe": recipe,
+        "scale": 1.0, "allow_derivative": bool(allow_derivative),
+        "force_token": uuid4().hex if force else "",
+        "effects": f"Lossless PNG output; every pixel turns 90 degrees {direction} and the axes swap. "
+                   "No resampling or model is used. Alpha and ICC are retained; the source orientation is "
+                   "applied once and the new file is stored upright, so it does not assert a second rotation. "
+                   "EXIF pixel dimensions are updated to the turned size. Exact original bytes and sidecars "
+                   "remain protected. Confirmed Image Knowledge and TXT are linked to the new version; "
+                   "projection checks become stale. External XMP stays source evidence in the retained family.",
+        "gpu": "Not used (local CPU)",
+        "time": "One bounded decode and one quarter-turn transpose; not benchmarked.",
+        "estimated_bytes": sum(len(v["raw"]) for v in family.values()) + display.width * display.height * 8 + 65536,
+    }
+    receipt["fingerprint"] = _digest(receipt)
+    return receipt
+
+
+def _preview_mirror(source, policy, axis, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one mirror across the given axis; no writes.
+
+    One manual action: every pixel is reflected across the named axis. A
+    horizontal mirror reverses columns left-to-right; a vertical mirror
+    reverses rows top-to-bottom. Either way width and height are unchanged,
+    no resampling happens, and the axis is stored in the recipe and receipt so
+    the two mirrors keep distinct identities. Neither is the clockwise quarter
+    turn.
+    """
+    if axis not in MIRROR_AXES:
+        raise ValueError("The mirror axis must be horizontal or vertical.")
+    source = Path(source).absolute()
+    family = _family(source)
+    if source.suffix not in family:
+        raise ValueError("Source image is unavailable.")
+    raw = family[source.suffix]["raw"]
+    image = _decode(raw)
+    annotation_raw = family.get(".tags.json", {}).get("raw")
+    annotation = json.loads(annotation_raw) if annotation_raw else {}
+    if (image.info.get("collectigen_derivative") or annotation.get("derivative_lineage")) and not allow_derivative:
+        raise ValueError(f"This is already a derivative. Explicitly allow a new reviewed version to {axis}ly flip it again.")
+    display = ImageOps.exif_transpose(image)
+    size = display.size
+    if min(size) <= 0 or size[0] * size[1] > MAX_PIXELS:
+        raise ValueError("The manual adapter supports up to 40 megapixels per image.")
+    recipe = {"operation": "flip", "adapter": MIRROR_ADAPTER_ID,
+              "revision": PILLOW_VERSION, "model": None,
+              "axis": axis, "target_size": list(size),
+              "policy": deepcopy(policy), "output_format": "PNG",
+              "review_policy": "new-image-unreviewed-v1"}
+    if axis == MIRROR_AXIS:
+        pixel_change = "every column reverses left to right"
+        axis_note = "This is a horizontal mirror, not a quarter turn: widths and heights do not swap."
+    else:
+        pixel_change = "every row reverses top to bottom"
+        axis_note = "This is a vertical mirror, not a quarter turn: widths and heights do not swap."
+    receipt = {
+        "schema_version": 1, "source": str(source), "source_family": _identities(family),
+        "source_size": list(size), "target_size": list(size),
+        "source_format": image.format, "source_mode": image.mode,
+        "recipe": recipe,
+        "scale": 1.0, "allow_derivative": bool(allow_derivative),
+        "force_token": uuid4().hex if force else "",
+        "effects": f"Lossless PNG output; {pixel_change} and the dimensions stay "
+                   "exactly the same. No resampling or model is used. Alpha and ICC are retained; the "
+                   "source orientation is applied once and the new file is stored upright, so it does "
+                   f"not assert a second rotation. {axis_note} EXIF pixel dimensions keep the same size. Exact "
+                   "original bytes and sidecars remain protected. Confirmed Image Knowledge and TXT "
+                   "are linked to the new version; projection checks become stale. External XMP stays "
+                   "source evidence in the retained family.",
+        "gpu": "Not used (local CPU)",
+        "time": f"One bounded decode and one {axis} flip; not benchmarked.",
+        "estimated_bytes": sum(len(v["raw"]) for v in family.values()) + size[0] * size[1] * 8 + 65536,
+    }
+    receipt["fingerprint"] = _digest(receipt)
+    return receipt
+
+
+def preview_horizontal_flip(source, policy, *, force=False, allow_derivative=False):
+    """Freeze one left-to-right mirror plan; dimensions stay put."""
+    return _preview_mirror(source, policy, MIRROR_AXIS, force=force, allow_derivative=allow_derivative)
+
+
+def preview_vertical_flip(source, policy, *, force=False, allow_derivative=False):
+    """Freeze one top-to-bottom mirror plan; dimensions stay put."""
+    return _preview_mirror(source, policy, MIRROR_VERTICAL_AXIS, force=force, allow_derivative=allow_derivative)
+
+
+def preview_centered_square_crop(source, policy, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one centered square crop; no writes.
+
+    One manual action: the retained area is the largest square that fits,
+    anchored at the center, so the shorter edge is kept whole and the longer
+    edge loses its margins. No resampling happens and no model is involved.
+    An odd margin difference keeps the extra pixel on the right/bottom.
+    """
+    source = Path(source).absolute()
+    family = _family(source)
+    if source.suffix not in family:
+        raise ValueError("Source image is unavailable.")
+    raw = family[source.suffix]["raw"]
+    image = _decode(raw)
+    annotation_raw = family.get(".tags.json", {}).get("raw")
+    annotation = json.loads(annotation_raw) if annotation_raw else {}
+    if (image.info.get("collectigen_derivative") or annotation.get("derivative_lineage")) and not allow_derivative:
+        raise ValueError("This is already a derivative. Explicitly allow a new reviewed version to crop it again.")
+    display = ImageOps.exif_transpose(image)
+    size = display.size
+    if min(size) <= 0 or size[0] * size[1] > MAX_PIXELS:
+        raise ValueError("The manual adapter supports up to 40 megapixels per image.")
+    if size[0] == size[1]:
+        raise ValueError("This image is already square; a centered square crop would keep every pixel and change nothing.")
+    box = _centered_square_box(size)
+    side = box[2] - box[0]
+    margins = _crop_margins(size, box)
+    recipe = {"operation": "crop", "adapter": CROP_ADAPTER_ID,
+              "revision": PILLOW_VERSION, "model": None,
+              "anchor": CROP_ANCHOR, "box": list(box),
+              "retained_size": [side, side], "discarded_margins": margins,
+              "target_size": [side, side],
+              "policy": deepcopy(policy), "output_format": "PNG",
+              "review_policy": "new-image-unreviewed-v1"}
+    receipt = {
+        "schema_version": 1, "source": str(source), "source_family": _identities(family),
+        "source_size": list(size), "target_size": [side, side],
+        "source_format": image.format, "source_mode": image.mode,
+        "recipe": recipe,
+        "scale": 1.0, "allow_derivative": bool(allow_derivative),
+        "force_token": uuid4().hex if force else "",
+        "effects": f"Lossless PNG output; the retained area is the centered {side} × {side} square "
+                   f"x {box[0]}..{box[2]}, y {box[1]}..{box[3]} of the {size[0]} × {size[1]} source. "
+                   f"Pixel columns/rows outside it are discarded from this version only: "
+                   f"{margins['left']} px left, {margins['right']} px right, {margins['top']} px top, "
+                   f"{margins['bottom']} px bottom. No resampling or model is used, so every retained "
+                   "pixel is unchanged. Alpha and ICC are retained; the source orientation is applied "
+                   "once and the new file is stored upright. EXIF pixel dimensions are updated to the "
+                   "square size. Exact original bytes and sidecars remain protected and can be "
+                   "recovered; the original is never rewritten. Confirmed Image Knowledge and TXT are "
+                   "linked to the new version; projection checks become stale. External XMP stays "
+                   "source evidence in the retained family.",
+        "gpu": "Not used (local CPU)",
+        "time": "One bounded decode and one crop; not benchmarked.",
+        "estimated_bytes": sum(len(v["raw"]) for v in family.values()) + side * side * 8 + 65536,
+    }
+    receipt["fingerprint"] = _digest(receipt)
+    return receipt
+
+
 class DerivativeStore:
     """Contained immutable versions, exact read-back and reversible visibility."""
 
@@ -155,7 +398,8 @@ class DerivativeStore:
         return self.root / self._key(fingerprint)
 
     def destination(self, plan):
-        return self._version(plan["fingerprint"]) / _result_name(plan["fingerprint"])
+        operation = plan.get("recipe", {}).get("operation", "resize")
+        return self._version(plan["fingerprint"]) / _result_name(plan["fingerprint"], operation)
 
     def _verify(self, folder, *, expected=None):
         _assert_unredirected(folder)
@@ -169,7 +413,14 @@ class DerivativeStore:
         if _digest({k: v for k, v in plan.items() if k != "fingerprint"}) != receipt["fingerprint"]:
             raise ValueError("Retained resize plan fingerprint is invalid.")
         result_name = receipt.get("result_name", "result.png")
-        if result_name not in {"result.png", _result_name(receipt["fingerprint"])}:
+        allowed_names = {"result.png", _result_name(receipt["fingerprint"])}
+        if plan.get("recipe", {}).get("operation") == "rotate":
+            allowed_names.add(_result_name(receipt["fingerprint"], "rotate"))
+        if plan.get("recipe", {}).get("operation") == "flip":
+            allowed_names.add(_result_name(receipt["fingerprint"], "flip"))
+        if plan.get("recipe", {}).get("operation") == "crop":
+            allowed_names.add(_result_name(receipt["fingerprint"], "crop"))
+        if result_name not in allowed_names:
             raise ValueError("Invalid derivative result name.")
         result_stem = Path(result_name).stem
         expected_names = {result_name}
@@ -230,6 +481,22 @@ class DerivativeStore:
             from .resolution_ai import inspect_ai_model
             if inspect_ai_model(plan["model_spec"]["path"]) != plan["model_spec"]:
                 raise ValueError("The AI model or runtime changed; preview again.")
+        elif plan["recipe"].get("operation", "resize") == "rotate":
+            if (plan["recipe"]["adapter"] != ROTATION_ADAPTER_ID
+                    or plan["recipe"]["revision"] != PILLOW_VERSION
+                    or plan["recipe"].get("quarter_turns") not in (CLOCKWISE_QUARTER_TURNS, COUNTERCLOCKWISE_QUARTER_TURNS)
+                    or plan["recipe"].get("direction") not in ROTATION_DIRECTIONS):
+                raise ValueError("The rotation adapter changed; preview again.")
+        elif plan["recipe"].get("operation", "resize") == "flip":
+            if (plan["recipe"]["adapter"] != MIRROR_ADAPTER_ID
+                    or plan["recipe"]["revision"] != PILLOW_VERSION
+                    or plan["recipe"].get("axis") not in MIRROR_AXES):
+                raise ValueError("The mirror adapter changed; preview again.")
+        elif plan["recipe"].get("operation", "resize") == "crop":
+            if (plan["recipe"]["adapter"] != CROP_ADAPTER_ID
+                    or plan["recipe"]["revision"] != PILLOW_VERSION
+                    or plan["recipe"].get("anchor") != CROP_ANCHOR):
+                raise ValueError("The centered square crop adapter changed; preview again.")
         elif plan["recipe"]["adapter"] != ADAPTER_ID or plan["recipe"]["revision"] != PILLOW_VERSION:
             raise ValueError("The resize adapter changed; preview again.")
         guard()
@@ -251,11 +518,36 @@ class DerivativeStore:
             image = _decode(family[source.suffix]["raw"])
             info = dict(image.info)
             transformed = ImageOps.exif_transpose(image)
-            if "model_spec" in plan:
+            if plan["recipe"].get("operation", "resize") == "rotate":
+                # One quarter turn; the recorded direction decides which way, and
+                # the transpose never resamples. ROTATE_90 turns counterclockwise.
+                if plan["recipe"].get("direction") == ROTATION_COUNTERCLOCKWISE:
+                    output = transformed.transpose(Image.Transpose.ROTATE_90)
+                else:
+                    output = transformed.transpose(Image.Transpose.ROTATE_270)
+                if list(output.size) != plan["target_size"]:
+                    raise ValueError("The rotation dimensions changed; preview again.")
+            elif plan["recipe"].get("operation", "resize") == "flip":
+                # One mirror; the recorded axis decides which way the pixels reverse.
+                if plan["recipe"].get("axis") == MIRROR_VERTICAL_AXIS:
+                    output = transformed.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+                else:
+                    output = transformed.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                if list(output.size) != plan["target_size"] or output.size != transformed.size:
+                    raise ValueError("The mirrored dimensions changed; preview again.")
+            elif plan["recipe"].get("operation", "resize") == "crop":
+                # One centered square crop; the exact retained box is in the recipe.
+                box = tuple(int(v) for v in plan["recipe"]["box"])
+                if box != _centered_square_box(transformed.size):
+                    raise ValueError("The centered square crop area changed; preview again.")
+                output = transformed.crop(box)
+                if list(output.size) != plan["target_size"]:
+                    raise ValueError("The cropped dimensions changed; preview again.")
+            elif "model_spec" in plan:
                 from .resolution_ai import resize_ai
-                resized = resize_ai(transformed, tuple(plan["target_size"]), plan["model_spec"], cancelled=cancelled)
+                output = resize_ai(transformed, tuple(plan["target_size"]), plan["model_spec"], cancelled=cancelled)
             else:
-                resized = transformed.resize(tuple(plan["target_size"]), Image.Resampling.LANCZOS)
+                output = transformed.resize(tuple(plan["target_size"]), Image.Resampling.LANCZOS)
             lineage = {"schema_version": 1, "parent_sha256": plan["source_family"][source.suffix]["sha256"],
                        "fingerprint": plan["fingerprint"], "recipe": plan["recipe"],
                        "created_at": datetime.now(timezone.utc).isoformat()}
@@ -276,13 +568,13 @@ class DerivativeStore:
                 options["icc_profile"] = info["icc_profile"]
             exif = transformed.getexif()
             if exif:
-                exif[256], exif[257] = resized.size
-                exif[40962], exif[40963] = resized.size
+                exif[256], exif[257] = output.size
+                exif[40962], exif[40963] = output.size
                 exif[274] = 1
                 options["exif"] = exif.tobytes()
             payload = io.BytesIO()
-            resized.save(payload, format="PNG", **options)
-            result_name = _result_name(plan["fingerprint"])
+            output.save(payload, format="PNG", **options)
+            result_name = _result_name(plan["fingerprint"], plan["recipe"].get("operation", "resize"))
             result_stem = Path(result_name).stem
             files = {result_name: payload.getvalue()}
             for suffix, member in family.items():
@@ -311,7 +603,7 @@ class DerivativeStore:
             atomic_verified_bytes(stage / "receipt.json", _encoded(receipt), label="Resize receipt")
             with Image.open(stage / result_name) as check:
                 check.load()
-                if check.size != resized.size or check.mode != resized.mode or check.tobytes() != resized.tobytes():
+                if check.size != output.size or check.mode != output.mode or check.tobytes() != output.tobytes():
                     raise ValueError("Resize pixel read-back failed.")
                 if check.info.get("icc_profile") != info.get("icc_profile"):
                     raise ValueError("Resize color-profile read-back failed.")
@@ -389,8 +681,8 @@ class DerivativeIngestHandoff:
             if json.loads(raw).get("review_status") != "unreviewed":
                 raise ValueError(
                     "This saved version has an earlier review status and cannot return as a new "
-                    "unreviewed result. Its protected files are unchanged. Create a new resized "
-                    "version from the original."
+                    "unreviewed result. Its protected files are unchanged. Create a new "
+                    "reviewed version from the original."
                 )
 
     def verify(self):

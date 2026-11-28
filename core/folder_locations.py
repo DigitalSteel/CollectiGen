@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .external_write_policy import ExternalWritePolicy
 from .onboarding import validate_locations
+from .path_safety import assert_machine_local_storage
 from .resolution_workflow import load_resolution_settings, save_resolution_settings
 from .training_source_io import _assert_unredirected
 
@@ -52,6 +53,7 @@ def validate_version_folders(values, roots=()):
             if path == base or path in base.parents or base in path.parents:
                 raise ValueError("Keep resize versions separate from libraries, models and other storage roles.")
         _assert_unredirected(path)
+        assert_machine_local_storage(path, "Protected version folder")
         if path.exists() and not path.is_dir():
             raise ValueError("Choose a folder for protected resize versions, not a file.")
 
