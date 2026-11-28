@@ -10,8 +10,10 @@ from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDou
     QRadioButton, QScrollArea, QTabWidget, QTextEdit, QVBoxLayout, QWidget)
 
 from core.image_derivatives import (DerivativeIngestHandoff, DerivativeStore, preview_resize,
+    LANDSCAPE_4_3_CROP_ADAPTER_ID,
     preview_rotation, preview_counterclockwise_rotation,
-    preview_horizontal_flip, preview_vertical_flip, preview_centered_square_crop)
+    preview_horizontal_flip, preview_vertical_flip, preview_centered_square_crop,
+    preview_centered_landscape_4_3_crop)
 from core.paths import CACHE_DIR, USER_DATA_DIR
 from core.resolution_policy import DimensionCache, ResolutionInspector, ResolutionPolicy, calculate_target_dimensions
 from core.resolution_workflow import load_resolution_settings, save_resolution_settings, execute_resize_batch, validate_resolution_access
@@ -170,7 +172,9 @@ class ResolutionDialog(QDialog):
             "it swaps the dimensions and never resamples. Flip Horizontal mirrors left to right "
             "at the same size; Flip Vertical mirrors top to bottom at the same size. "
             "Square Crop (Center) keeps the largest centered square and "
-            "previews exactly which rows and columns it retains."
+            "previews exactly which rows and columns it retains. "
+            "4:3 Crop (Center) keeps the largest centered landscape 4:3 "
+            "rectangle instead, also without resampling."
         )
         resize_help.setWordWrap(True)
         resize_layout.addWidget(resize_help)
@@ -350,6 +354,21 @@ class ResolutionDialog(QDialog):
         )
         self.crop_button.clicked.connect(self.preview_centered_square_crop)
         resize_layout.addWidget(self.crop_button, 0, Qt.AlignLeft)
+        self.crop_43_button = QPushButton("4:3 Crop (Center)")
+        self.crop_43_button.setAccessibleDescription(
+            "Preview a centered landscape 4:3 crop for the selected scope. The largest exact 4:3 "
+            "rectangle that fits is kept and the extra rows or columns are dropped from the new "
+            "version only; nothing is resampled and the original stays unchanged. Create 4:3 Crops "
+            "makes the new files."
+        )
+        self.crop_43_button.setToolTip(
+            "Keep the largest centered landscape 4:3 rectangle of each selected image. The preview "
+            "shows the exact retained area and dimensions, plus how many pixels are dropped on each "
+            "side. The result is a separate version, not the square crop, a resize, rotation or "
+            "mirror; originals and their sidecars stay unchanged."
+        )
+        self.crop_43_button.clicked.connect(self.preview_centered_landscape_4_3_crop)
+        resize_layout.addWidget(self.crop_43_button, 0, Qt.AlignLeft)
         self.preview_text = QTextEdit()
         self.preview_text.setReadOnly(True)
         self.preview_text.setAccessibleName("Exact resolution and resize preview")
@@ -627,6 +646,7 @@ class ResolutionDialog(QDialog):
         self.rotate_button.setVisible(not generative)
         self.rotate_counterclockwise_button.setVisible(not generative)
         self.crop_button.setVisible(not generative)
+        self.crop_43_button.setVisible(not generative)
         self.resize_preview_host.setVisible(not generative)
         self.generative_guidance.setVisible(generative)
         self.create_title.setText("2. Continue with a separate draft" if generative else
@@ -802,13 +822,19 @@ class ResolutionDialog(QDialog):
         return bool(self.plans) and all(
             plan.get("recipe", {}).get("operation") == "crop" for plan in self.plans)
 
+    def _plans_are_landscape_4_3_crops(self):
+        """True only when every previewed plan is one centered landscape 4:3 crop."""
+        return self._plans_are_crops() and all(
+            plan.get("recipe", {}).get("adapter") == LANDSCAPE_4_3_CROP_ADAPTER_ID
+            for plan in self.plans)
+
     def _execute_label(self):
         if self._plans_are_rotations():
             return "Create Rotated Versions"
         if self._plans_are_flips():
             return "Create Flipped Versions"
         if self._plans_are_crops():
-            return "Create Square Crops"
+            return "Create 4:3 Crops" if self._plans_are_landscape_4_3_crops() else "Create Square Crops"
         return "Create Resized Versions"
 
     def _update_actions(self):
@@ -833,6 +859,7 @@ class ResolutionDialog(QDialog):
         self.flip_button.setEnabled(bool(self.paths) and not busy)
         self.flip_vertical_button.setEnabled(bool(self.paths) and not busy)
         self.crop_button.setEnabled(bool(self.paths) and not busy)
+        self.crop_43_button.setEnabled(bool(self.paths) and not busy)
         self.preview_button.setEnabled(bool(self.paths) and supported_method and not busy)
         self.preview_button.setToolTip("" if supported_method else "Generative upscale uses a separate Generate draft.")
         self.continue_generate_button.setEnabled(len(self.paths) == 1 and not busy
@@ -1193,6 +1220,34 @@ class ResolutionDialog(QDialog):
             return plans, skipped
         self._run("Preview centered square crop", work, self._show_plans)
 
+    def preview_centered_landscape_4_3_crop(self):
+        """Freeze one centered landscape 4:3 crop recipe for the selected scope."""
+        if self._task is not None or not self.paths:
+            return
+        try:
+            policy = self.policy()
+            root = self.output_root.text().strip()
+            if not root:
+                raise ValueError("Choose a protected version folder.")
+            self.guard(self.paths, root)
+            if len(self.paths) > 500:
+                raise ValueError("Choose up to 500 images for one reviewed 4:3 crop batch.")
+        except (ValueError, RuntimeError, OSError) as exc:
+            self.status.setText(str(exc))
+            return
+        force, allow = self.force.isChecked(), self.allow_derivative.isChecked()
+        def work(job):
+            plans, skipped = [], []
+            for path in self.paths:
+                if not job.checkpoint():
+                    break
+                try:
+                    plans.append(preview_centered_landscape_4_3_crop(path, asdict(policy), force=force, allow_derivative=allow))
+                except (ValueError, OSError, RuntimeError) as exc:
+                    skipped.append(f"{Path(path).name}: {exc}")
+            return plans, skipped
+        self._run("Preview centered 4:3 crop", work, self._show_plans)
+
     def preview(self):
         if self.method.currentData() not in {"lanczos", "esrgan"}:
             self.status.setText("Use Continue in Generate for one image; this Resize preview creates no generative draft.")
@@ -1248,12 +1303,21 @@ class ResolutionDialog(QDialog):
                 box = plan["recipe"]["box"]
                 margins = plan["recipe"]["discarded_margins"]
                 side = plan["recipe"]["retained_size"]
-                change = (f"centered square crop · retains x {box[0]}..{box[2]}, "
-                          f"y {box[1]}..{box[3]} ({side[0]} × {side[1]} px)")
-                extra = (f"Retained area is the centered {side[0]} × {side[1]} square; discards "
-                         f"{margins['left']} px left, {margins['right']} px right, "
-                         f"{margins['top']} px top, {margins['bottom']} px bottom. "
-                         f"Retained pixels are unchanged and the original family stays protected.\n")
+                if plan["recipe"].get("adapter") == LANDSCAPE_4_3_CROP_ADAPTER_ID:
+                    change = (f"centered 4:3 landscape crop · retains x {box[0]}..{box[2]}, "
+                              f"y {box[1]}..{box[3]} ({side[0]} × {side[1]} px)")
+                    extra = (f"Retained area is the centered landscape 4:3 {side[0]} × {side[1]} "
+                             f"rectangle; discards "
+                             f"{margins['left']} px left, {margins['right']} px right, "
+                             f"{margins['top']} px top, {margins['bottom']} px bottom. "
+                             f"Retained pixels are unchanged and the original family stays protected.\n")
+                else:
+                    change = (f"centered square crop · retains x {box[0]}..{box[2]}, "
+                              f"y {box[1]}..{box[3]} ({side[0]} × {side[1]} px)")
+                    extra = (f"Retained area is the centered {side[0]} × {side[1]} square; discards "
+                             f"{margins['left']} px left, {margins['right']} px right, "
+                             f"{margins['top']} px top, {margins['bottom']} px bottom. "
+                             f"Retained pixels are unchanged and the original family stays protected.\n")
             text.append(f"{Path(plan['source']).name}: {plan['source_size'][0]} × {plan['source_size'][1]} → "
                         f"{plan['target_size'][0]} × {plan['target_size'][1]} · {change}\n"
                         f"{plan['recipe']['adapter']} / revision {plan['recipe']['revision']} · PNG\n"

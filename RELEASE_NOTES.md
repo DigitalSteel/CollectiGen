@@ -1,3 +1,22 @@
+# Media Organizer 0.7.0-alpha.5 (local unsigned candidate)
+
+2026-11-28 (America/New_York)
+
+- **Manual resize now offers a centered landscape 4:3 crop.** "4:3 Crop (Center)"
+  previews the exact largest 4:3 box anchored at the image centre, with the retained
+  size and the margins on each side, before anything is written.
+- Creating the crop publishes one separate, verified image version whose pixels match
+  that box exactly; the original family and stored originals stay byte-identical.
+- A source that is already 4:3, or too small for the box, is refused with the reason
+  instead of producing an empty or duplicated version.
+
+Everything from 0.7.0-alpha.4 is retained: stale Knowledge save protection, protected
+image versions with browse, compare and verify, manual flip/square-crop/quarter-turn
+derivatives, and the video clip listing with recorded-audio status.
+
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
+
 # Media Organizer 0.7.0-alpha.4 (local unsigned candidate)
 
 2026-11-28 (America/New_York)

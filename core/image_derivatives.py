@@ -27,6 +27,8 @@ ADAPTER_ID = "collectigen.pillow.lanczos.v1"
 ROTATION_ADAPTER_ID = "collectigen.pillow.rotate.v1"
 MIRROR_ADAPTER_ID = "collectigen.pillow.mirror.v1"
 CROP_ADAPTER_ID = "collectigen.pillow.centersquarecrop.v1"
+LANDSCAPE_4_3_CROP_ADAPTER_ID = "collectigen.pillow.center4x3crop.v1"
+CROP_ASPECT_LANDSCAPE_4_3 = "4:3"
 CLOCKWISE_QUARTER_TURNS = 1
 COUNTERCLOCKWISE_QUARTER_TURNS = 1
 ROTATION_CLOCKWISE = "clockwise"
@@ -65,6 +67,24 @@ def _centered_square_box(size):
     left = (width - side) // 2
     top = (height - side) // 2
     return (left, top, left + side, top + side)
+
+
+def _centered_landscape_4_3_box(size):
+    """The largest exact 4:3 landscape box, anchored at the center.
+
+    The box is 4k × 3k pixels for the largest integer k that fits, so the
+    retained rectangle is exactly 4:3 rather than rounded. Residual margins
+    split with the extra pixel going to the right/bottom, because the left/top
+    offset is floored. The exact box is stored in the recipe, so the preview,
+    the receipt and the write cannot disagree.
+    """
+    width, height = int(size[0]), int(size[1])
+    scale = min(width // 4, height // 3)
+    if scale < 1:
+        raise ValueError("This image is too small for a centered 4:3 crop.")
+    left = (width - 4 * scale) // 2
+    top = (height - 3 * scale) // 2
+    return (left, top, left + 4 * scale, top + 3 * scale)
 
 
 def _crop_margins(size, box):
@@ -377,6 +397,71 @@ def preview_centered_square_crop(source, policy, *, force=False, allow_derivativ
     return receipt
 
 
+def preview_centered_landscape_4_3_crop(source, policy, *, force=False, allow_derivative=False):
+    """Freeze source/family bytes and one centered landscape 4:3 crop; no writes.
+
+    One manual action: the retained area is the largest exact 4:3 landscape
+    rectangle that fits, anchored at the center, so the shorter ratio is kept
+    whole and the longer one loses its margins. No resampling happens and no
+    model is involved. An odd margin difference keeps the extra pixel on the
+    right/bottom. A source that is already exactly 4:3 would keep every pixel,
+    and a source smaller than 4 × 3 pixels cannot hold the box; both refuse
+    instead of publishing a no-op version.
+    """
+    source = Path(source).absolute()
+    family = _family(source)
+    if source.suffix not in family:
+        raise ValueError("Source image is unavailable.")
+    raw = family[source.suffix]["raw"]
+    image = _decode(raw)
+    annotation_raw = family.get(".tags.json", {}).get("raw")
+    annotation = json.loads(annotation_raw) if annotation_raw else {}
+    if (image.info.get("collectigen_derivative") or annotation.get("derivative_lineage")) and not allow_derivative:
+        raise ValueError("This is already a derivative. Explicitly allow a new reviewed version to crop it again.")
+    display = ImageOps.exif_transpose(image)
+    size = display.size
+    if min(size) <= 0 or size[0] * size[1] > MAX_PIXELS:
+        raise ValueError("The manual adapter supports up to 40 megapixels per image.")
+    box = _centered_landscape_4_3_box(size)
+    retained_width, retained_height = box[2] - box[0], box[3] - box[1]
+    if box == (0, 0, size[0], size[1]):
+        raise ValueError("This image is already 4:3; a centered 4:3 crop would keep every pixel and change nothing.")
+    margins = _crop_margins(size, box)
+    recipe = {"operation": "crop", "adapter": LANDSCAPE_4_3_CROP_ADAPTER_ID,
+              "revision": PILLOW_VERSION, "model": None,
+              "anchor": CROP_ANCHOR, "aspect": CROP_ASPECT_LANDSCAPE_4_3,
+              "box": list(box),
+              "retained_size": [retained_width, retained_height], "discarded_margins": margins,
+              "target_size": [retained_width, retained_height],
+              "policy": deepcopy(policy), "output_format": "PNG",
+              "review_policy": "new-image-unreviewed-v1"}
+    receipt = {
+        "schema_version": 1, "source": str(source), "source_family": _identities(family),
+        "source_size": list(size), "target_size": [retained_width, retained_height],
+        "source_format": image.format, "source_mode": image.mode,
+        "recipe": recipe,
+        "scale": 1.0, "allow_derivative": bool(allow_derivative),
+        "force_token": uuid4().hex if force else "",
+        "effects": f"Lossless PNG output; the retained area is the centered landscape 4:3 "
+                   f"({retained_width} × {retained_height}) rectangle x {box[0]}..{box[2]}, "
+                   f"y {box[1]}..{box[3]} of the {size[0]} × {size[1]} source. No resampling or "
+                   "model is used, so every retained pixel is unchanged. Pixel columns/rows outside "
+                   f"it are discarded from this version only: {margins['left']} px left, "
+                   f"{margins['right']} px right, {margins['top']} px top, {margins['bottom']} px bottom. "
+                   "Alpha and ICC are retained; the source orientation is applied once and the new "
+                   "file is stored upright. EXIF pixel dimensions are updated to the cropped size. "
+                   "Exact original bytes and sidecars remain protected and can be recovered; the "
+                   "original is never rewritten. Confirmed Image Knowledge and TXT are linked to the "
+                   "new version; projection checks become stale. External XMP stays source evidence "
+                   "in the retained family.",
+        "gpu": "Not used (local CPU)",
+        "time": "One bounded decode and one crop; not benchmarked.",
+        "estimated_bytes": sum(len(v["raw"]) for v in family.values()) + retained_width * retained_height * 8 + 65536,
+    }
+    receipt["fingerprint"] = _digest(receipt)
+    return receipt
+
+
 class DerivativeStore:
     """Contained immutable versions, exact read-back and reversible visibility."""
 
@@ -493,10 +578,10 @@ class DerivativeStore:
                     or plan["recipe"].get("axis") not in MIRROR_AXES):
                 raise ValueError("The mirror adapter changed; preview again.")
         elif plan["recipe"].get("operation", "resize") == "crop":
-            if (plan["recipe"]["adapter"] != CROP_ADAPTER_ID
-                    or plan["recipe"]["revision"] != PILLOW_VERSION
+            if (plan["recipe"].get("adapter") not in (CROP_ADAPTER_ID, LANDSCAPE_4_3_CROP_ADAPTER_ID)
+                    or plan["recipe"].get("revision") != PILLOW_VERSION
                     or plan["recipe"].get("anchor") != CROP_ANCHOR):
-                raise ValueError("The centered square crop adapter changed; preview again.")
+                raise ValueError("The centered crop adapter changed; preview again.")
         elif plan["recipe"]["adapter"] != ADAPTER_ID or plan["recipe"]["revision"] != PILLOW_VERSION:
             raise ValueError("The resize adapter changed; preview again.")
         guard()
@@ -536,9 +621,12 @@ class DerivativeStore:
                 if list(output.size) != plan["target_size"] or output.size != transformed.size:
                     raise ValueError("The mirrored dimensions changed; preview again.")
             elif plan["recipe"].get("operation", "resize") == "crop":
-                # One centered square crop; the exact retained box is in the recipe.
+                # One centered crop; the exact retained box is in the recipe.
                 box = tuple(int(v) for v in plan["recipe"]["box"])
-                if box != _centered_square_box(transformed.size):
+                if plan["recipe"].get("adapter") == LANDSCAPE_4_3_CROP_ADAPTER_ID:
+                    if box != _centered_landscape_4_3_box(transformed.size):
+                        raise ValueError("The centered 4:3 crop area changed; preview again.")
+                elif box != _centered_square_box(transformed.size):
                     raise ValueError("The centered square crop area changed; preview again.")
                 output = transformed.crop(box)
                 if list(output.size) != plan["target_size"]:
