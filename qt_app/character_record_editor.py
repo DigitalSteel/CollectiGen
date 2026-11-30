@@ -517,6 +517,52 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             )
             self.part_of_confirm.toggled.connect(self._refresh_part_of_action)
             self.part_of_save.clicked.connect(self._save_part_of)
+            sequel_to_box = QGroupBox("Sequel To")
+            sequel_to_box.setAccessibleName("Reviewed Sequel To direction")
+            sequel_to_box.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+            sequel_to_form = QFormLayout(sequel_to_box)
+            _configure_form(sequel_to_form)
+            self.sequel_to_status = QLabel()
+            self.sequel_to_status.setWordWrap(True)
+            self.sequel_to_status.setObjectName("mutedLabel")
+            self.sequel_to_status.setAccessibleName("Sequel To link status")
+            self.sequel_to_actions = QWidget()
+            sequel_to_actions = QVBoxLayout(self.sequel_to_actions)
+            sequel_to_actions.setContentsMargins(0, 0, 0, 0)
+            self.sequel_to_choice = QComboBox()
+            self.sequel_to_choice.setAccessibleName("Earlier work for Sequel To")
+            self.sequel_to_direction = QLabel()
+            self.sequel_to_direction.setWordWrap(True)
+            self.sequel_to_direction.setObjectName("mutedLabel")
+            self.sequel_to_direction.setAccessibleName("Sequel To direction preview")
+            self.sequel_to_confirm = QCheckBox(
+                "Confirm this work follows the selected earlier work"
+            )
+            self.sequel_to_confirm.setAccessibleName("Confirm Sequel To direction")
+            sequel_to_buttons = QWidget()
+            sequel_to_buttons_layout = QHBoxLayout(sequel_to_buttons)
+            sequel_to_buttons_layout.setContentsMargins(0, 0, 0, 0)
+            self.sequel_to_save = QPushButton("Save Reviewed Sequel To")
+            self.sequel_to_save.setProperty("compact", True)
+            self.sequel_to_save.setEnabled(False)
+            self.sequel_to_cancel = QPushButton("Cancel")
+            self.sequel_to_cancel.setProperty("compact", True)
+            sequel_to_buttons_layout.addWidget(self.sequel_to_save)
+            sequel_to_buttons_layout.addWidget(self.sequel_to_cancel)
+            sequel_to_actions.addWidget(self.sequel_to_choice)
+            sequel_to_actions.addWidget(self.sequel_to_direction)
+            sequel_to_actions.addWidget(self.sequel_to_confirm)
+            sequel_to_actions.addWidget(sequel_to_buttons)
+            sequel_to_form.addRow(self.sequel_to_status)
+            sequel_to_form.addRow(self.sequel_to_actions)
+            relationships_form.addRow(sequel_to_box)
+            self.sequel_to_box = sequel_to_box
+            self.sequel_to_choice.currentIndexChanged.connect(
+                self._refresh_sequel_to_action
+            )
+            self.sequel_to_confirm.toggled.connect(self._refresh_sequel_to_action)
+            self.sequel_to_save.clicked.connect(self._save_sequel_to)
+            self.sequel_to_cancel.clicked.connect(self._cancel_sequel_to)
         if self.embedded:
             title = "Character Source details" if self.kind == "series" else "Relationships"
             self._add_embedded_section(layout, title, relationships)
@@ -688,6 +734,7 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
         else:
             self.style_tags.set_values(record.original_style_tags)
             self._load_part_of(record)
+            self._load_sequel_to(record)
 
     def _load_outfit_source(self,record) -> None:
         self._unlinked_series_id=""
@@ -972,6 +1019,147 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             "No image data changed."
         )
         self.record_saved.emit(self.kind, self.record_id)
+
+    def _sequel_to_targets(self):
+        return tuple(
+            source
+            for source in sorted(
+                self.database.series.values(),
+                key=lambda item: (item.name.casefold(), item.id),
+            )
+            if source.id != self.record_id
+            and source.effective_kind == "work"
+        )
+
+    def _sequel_would_cycle(self, target_id: str) -> bool:
+        record = self._record()
+        if record is None or not target_id:
+            return False
+        current = str(target_id)
+        seen: set[str] = set()
+        for _step in range(256):
+            if not current or current in seen:
+                return False
+            if current == record.id:
+                return True
+            seen.add(current)
+            current = str(self.database.sequel_to_target_id(current) or "")
+        return False
+
+    def _load_sequel_to(self, record) -> None:
+        if record is None or record.effective_kind != "work":
+            self.sequel_to_box.hide()
+            self.sequel_to_save.setEnabled(False)
+            return
+        self.sequel_to_box.show()
+        self.sequel_to_choice.blockSignals(True)
+        self.sequel_to_confirm.blockSignals(True)
+        try:
+            self.sequel_to_choice.clear()
+            target_id = str(self.database.sequel_to_target_id(record.id) or "")
+            target = self.database.series.get(target_id) if target_id else None
+            if target is not None:
+                self.sequel_to_status.setText(
+                    f'Saved Sequel To link: "{record.name}" follows '
+                    f'"{target.name}" (earlier work). The link stays personal '
+                    "and changes no image facts."
+                )
+                self.sequel_to_save.setEnabled(False)
+                self.sequel_to_actions.hide()
+                return
+            targets = self._sequel_to_targets()
+            self.sequel_to_choice.addItem(
+                "Choose the earlier work this work follows…", None
+            )
+            for source in targets:
+                self.sequel_to_choice.addItem(f"{source.name} (work)", source.id)
+            self.sequel_to_confirm.setChecked(False)
+            self.sequel_to_actions.show()
+            self.sequel_to_status.setText(
+                "No reviewed Sequel To link is saved for this work. "
+                "The direction is this work (the sequel) to one existing "
+                "earlier work."
+                if targets else
+                "This work has no other classified work to link to yet. "
+                "Classify another Character Source as work first."
+            )
+        finally:
+            self.sequel_to_choice.blockSignals(False)
+            self.sequel_to_confirm.blockSignals(False)
+        self._refresh_sequel_to_action()
+
+    def _refresh_sequel_to_action(self, *_args) -> None:
+        target_id = str(self.sequel_to_choice.currentData() or "")
+        record = self._record()
+        target = self.database.series.get(target_id) if target_id else None
+        this_work = (
+            self.name.text().strip() or record.name
+            if record is not None
+            else "This work"
+        )
+        if target is None:
+            self.sequel_to_direction.setText(
+                "Direction preview: this work is the sequel and the selected "
+                "work is the earlier work it follows."
+            )
+            self.sequel_to_save.setEnabled(False)
+            return
+        if self._sequel_would_cycle(target_id):
+            self.sequel_to_direction.setText(
+                f'Direction preview: "{this_work}" (sequel) comes after '
+                f'"{target.name}" (earlier work). This pairing would make a '
+                "loop in the reviewed sequence, so it cannot be saved."
+            )
+            self.sequel_to_save.setEnabled(False)
+            return
+        self.sequel_to_direction.setText(
+            f'Direction preview: "{this_work}" (sequel) comes after '
+            f'"{target.name}" (earlier work). Saving records only that '
+            "directed link."
+        )
+        self.sequel_to_save.setEnabled(self.sequel_to_confirm.isChecked())
+
+    def _save_sequel_to(self) -> None:
+        target_id = str(self.sequel_to_choice.currentData() or "")
+        if (
+            not target_id
+            or not self.sequel_to_confirm.isChecked()
+            or self._sequel_would_cycle(target_id)
+        ):
+            return
+        if not self.flush_pending():
+            return
+        record = self._record()
+        target = self.database.series.get(target_id)
+        try:
+            self.service.save_reviewed_sequel_to(self.record_id, target_id)
+        except (OSError, RuntimeError, ValueError) as error:
+            self._set_status(f"Sequel To not saved: {error}", error=True)
+            return
+        self.saved = True
+        self._load_sequel_to(self._record())
+        self._set_status(
+            f'Reviewed Sequel To saved: "{record.name if record else self.record_id}" '
+            f'follows "{target.name if target else target_id}". '
+            "No image data changed."
+        )
+        self.record_saved.emit(self.kind, self.record_id)
+
+    def _cancel_sequel_to(self) -> None:
+        self.sequel_to_choice.blockSignals(True)
+        self.sequel_to_confirm.blockSignals(True)
+        try:
+            self.sequel_to_choice.setCurrentIndex(0)
+            self.sequel_to_confirm.setChecked(False)
+        finally:
+            self.sequel_to_choice.blockSignals(False)
+            self.sequel_to_confirm.blockSignals(False)
+        self.sequel_to_status.setText(
+            "Sequel To cancelled. This work still has no reviewed Sequel To "
+            "link. Nothing was saved."
+        )
+        self._refresh_sequel_to_action()
+
 
     def _load_outfit_characters(self, character_ids) -> None:
         linked_tags = []

@@ -1,3 +1,28 @@
+# Media Organizer 0.7.0-alpha.9 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A work Character Source can now record that it is the sequel to one other work.**
+  In the focused Character Source editor, a source classified as a work shows a
+  **Sequel To** group beside the existing Part Of group. It offers only other
+  existing work sources, previews the direction ("this work follows that earlier
+  work"), and Save stays disabled until an explicit direction confirmation is
+  checked.
+- Cancel resets the choice and confirmation without writing anything. The
+  reviewed link is saved through the canonical relationship store, appears as a
+  read-only saved line when the editor reopens, and changes no image facts or Tags.
+- A pairing that would close a loop in the reviewed sequence is previewed as
+  refused and cannot be saved. A work with no other classified work explains the
+  missing prerequisite instead of guessing a target.
+
+Everything from 0.7.0-alpha.8 is retained: the reviewed Part Of membership link,
+lossless separate PNG copy, contextual protected-version comparison, stale
+Knowledge save protection, protected image versions with browse, compare and
+verify, manual flip/square-crop/quarter-turn and centered 4:3 crop derivatives,
+and the video clip listing with recorded-audio status.
+
+- Package, native-startup and installed-update qualification remain pending. No
+  signing, publication or installation is authorized by this source checkpoint.
 # Media Organizer 0.7.0-alpha.8 (local unsigned candidate)
 
 2026-11-29 (America/New_York)

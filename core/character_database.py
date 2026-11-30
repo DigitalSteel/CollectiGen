@@ -14,6 +14,8 @@ from .character_relationships import (
 from .character_source_relationships import (
     part_of_index,
     reviewed_part_of_target,
+    reviewed_sequel_target,
+    sequel_to_index,
 )
 from .character_projection_storage import (
     CHARACTER_STORAGE_SCHEMA_VERSION,
@@ -224,6 +226,8 @@ class CharacterDatabase:
         self._outfits_schema_version = self.OUTFITS_SCHEMA_VERSION
         self._entity_tag_index = {}
         self._character_relationship_index = {}
+        self._part_of_index = {}
+        self._sequel_to_index = {}
         self._default_relationships = ()
         self._user_relationships = ()
         self._default_entity_tag_index = {}
@@ -409,6 +413,7 @@ class CharacterDatabase:
             effective_relationships.values()
         )
         self._part_of_index = part_of_index(effective_relationships.values())
+        self._sequel_to_index = sequel_to_index(effective_relationships.values())
         self._default_relationships = tuple(default_relationships.values())
         self._user_relationships = tuple(user_relationships.values())
         self._default_entity_tag_index = entity_tag_relationship_index(
@@ -720,6 +725,17 @@ class CharacterDatabase:
         """
 
         return reviewed_part_of_target(self._part_of_index, str(work_id))
+
+    def sequel_to_target_id(self, work_id: str) -> str:
+        """Return one reviewed predecessor work for a work Character Source.
+
+        This is the only Sequel To reader: it is forward-only and fails closed
+        when the link is absent, disabled, unreviewed or ambiguous. It never
+        lists prequels or sequels, appearances, cast or image sources, and it
+        does not traverse a source graph.
+        """
+
+        return reviewed_sequel_target(self._sequel_to_index, str(work_id))
 
     def associated_character_ids(self, outfit_id: str) -> tuple[str, ...]:
         return self.character_relationship(
