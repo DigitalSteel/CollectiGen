@@ -180,9 +180,12 @@ class ImageRecordRecoveryDialog(QDialog):
     APPLY = QDialog.Accepted
     DISCARD_LOCAL = 2
 
-    def __init__(self, plan: ImageRecordRecoveryPlan, parent=None):
+    def __init__(
+        self, plan: ImageRecordRecoveryPlan, parent=None, *, identity_gap: str = "",
+    ):
         super().__init__(parent)
         self.plan = plan
+        self.identity_gap = str(identity_gap or "").strip()
         self.choice_boxes: dict[str, QComboBox] = {}
         self.setWindowTitle("Review newer image data")
         self.setModal(True)
@@ -195,19 +198,44 @@ class ImageRecordRecoveryDialog(QDialog):
         title = QLabel("This image changed after the editor opened")
         title.setObjectName("sectionTitle")
         layout.addWidget(title)
-        summary = QLabel(
-            "CollectiGen can combine changes that affect different image facts. "
-            +(
-                f"Choose which value to keep for {len(plan.conflicts):,} "
-                f"overlapping change{'s' if len(plan.conflicts) != 1 else ''}. "
-                if plan.conflicts else
-                "The Image Knowledge changes do not overlap and can be combined safely. "
+        if self.identity_gap:
+            summary = QLabel(
+                "Combining these changes would save a Tag that has no reusable "
+                "System Knowledge identity yet, so CollectiGen refuses to apply "
+                "them. Nothing has been written and your staged changes stay in "
+                "this editor."
             )
-            +"The newest Image Knowledge record is backed up and checked again "
-            "before anything is saved."
-        )
+        else:
+            summary = QLabel(
+                "CollectiGen can combine changes that affect different image facts. "
+                +(
+                    f"Choose which value to keep for {len(plan.conflicts):,} "
+                    f"overlapping change{'s' if len(plan.conflicts) != 1 else ''}. "
+                    if plan.conflicts else
+                    "The Image Knowledge changes do not overlap and can be combined safely. "
+                )
+                +"The newest Image Knowledge record is backed up and checked again "
+                "before anything is saved."
+            )
         summary.setWordWrap(True)
         layout.addWidget(summary)
+        if self.identity_gap:
+            blocker = QLabel(self.identity_gap)
+            blocker.setObjectName("warningLabel")
+            blocker.setWordWrap(True)
+            blocker.setTextInteractionFlags(Qt.TextSelectableByMouse)
+            blocker.setAccessibleName("Tag identity that blocks this recovery")
+            layout.addWidget(blocker)
+            guidance = QLabel(
+                "Review that Tag in System Knowledge, or ask the person who added "
+                "it to confirm its identity, then choose Save Changes again. "
+                "\"Keep Editing\" closes this review and keeps every staged change; "
+                "\"Reload and Discard My Changes\" loads the newest record without "
+                "this editor's changes."
+            )
+            guidance.setObjectName("mutedLabel")
+            guidance.setWordWrap(True)
+            layout.addWidget(guidance)
         if plan.caption_changed:
             caption = QLabel(
                 "The Training TXT also changed. Recovery leaves that TXT unchanged; "
@@ -285,14 +313,24 @@ class ImageRecordRecoveryDialog(QDialog):
                 "Choose My Change for every displayed conflict while preserving unrelated current changes."
             )
             self.use_local_all_button.clicked.connect(self._use_local_for_all)
+            if self.identity_gap:
+                self.use_local_all_button.setEnabled(False)
             actions.addWidget(self.use_local_all_button)
         self.apply_button = QPushButton("Apply Changes")
         self.apply_button.setProperty("primary", True)
         self.apply_button.setDefault(True)
         self.apply_button.clicked.connect(self.accept)
+        if self.identity_gap:
+            self.apply_button.setEnabled(False)
+            self.apply_button.setToolTip(
+                "Resolve the Tag identity shown above before applying this recovery."
+            )
+            self.keep_button.setDefault(True)
         actions.addWidget(self.apply_button)
         layout.addLayout(actions)
         self._update_apply_state()
+        if self.identity_gap:
+            self.keep_button.setFocus(Qt.OtherFocusReason)
 
     def choices(self) -> dict[str, str]:
         return {
@@ -302,10 +340,13 @@ class ImageRecordRecoveryDialog(QDialog):
 
     def _update_apply_state(self, *_):
         self.apply_button.setEnabled(
-            all(box.currentData() in {"current", "local"} for box in self.choice_boxes.values())
+            not self.identity_gap
+            and all(box.currentData() in {"current", "local"} for box in self.choice_boxes.values())
         )
 
     def _use_local_for_all(self):
+        if self.identity_gap:
+            return
         choice = QMessageBox.question(
             self,
             "Use my changes for every conflict?",
@@ -7673,6 +7714,43 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
         finally:
             self._source_autofill_ready=autofill_ready
 
+    def _library_unavailable_detail(self,exc: OSError) -> str:
+        """Describe an unreachable library with the existing availability words."""
+        from core.library_storage import LibraryFileState,LibraryStorageInspector
+        try:
+            availability=LibraryStorageInspector().inspect_image(self.record.image_path)
+        except OSError:
+            availability=None
+        if availability is not None and availability.state is not LibraryFileState.AVAILABLE:
+            return f"{availability.label}: {availability.detail} {availability.recovery}".strip()
+        return (
+            "The library could not be read before saving; nothing was written. "
+            f"Restore access to the library, then try again: {exc}"
+        )
+
+    def _recovery_identity_gap(self, plan: ImageRecordRecoveryPlan) -> str:
+        """Name the Tags that make this recovery unsavable, before Apply.
+
+        The refusal stays in the recovery service; this only reports it in the
+        review dialog so the reviewer sees why Apply cannot succeed.
+        """
+        if self.knowledge is None:
+            return ""
+        try:
+            annotation = ImageAnnotation.from_dict(
+                plan.materialize({}), plan.image.name
+            )
+            self._identity_service.require_existing(
+                annotation.all_structured_tags(),
+                stored_ids=getattr(annotation, "tag_identities", {}) or {},
+                confirmation=False,
+            )
+        except ConfirmedTagIdentityError as exc:
+            return " ".join(str(exc).split())
+        except Exception:
+            return ""
+        return ""
+
     def _recover_stale_record(self) -> bool:
         try:
             plan=self._recovery_service.plan(self._edit_snapshot,self.record)
@@ -7680,7 +7758,9 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             self._show_save_failure(str(exc))
             QMessageBox.warning(self,"Image data was not changed",str(exc))
             return False
-        dialog=ImageRecordRecoveryDialog(plan,self)
+        dialog=ImageRecordRecoveryDialog(
+            plan,self,identity_gap=self._recovery_identity_gap(plan),
+        )
         outcome=dialog.exec()
         if outcome==ImageRecordRecoveryDialog.DISCARD_LOCAL:
             try:
@@ -7713,6 +7793,19 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             result=self._recovery_service.apply(
                 plan,choices=dialog.choices(),knowledge=self.knowledge,
             )
+        except ConfirmedTagIdentityError as exc:
+            # Knowledge changed after the review opened: refuse exactly as the
+            # service did, but say why and keep the draft without looping.
+            self._show_save_failure(str(exc))
+            QMessageBox.warning(
+                self,
+                "Tag needs a System Knowledge identity",
+                "The recovery was not saved and nothing was overwritten.\n"
+                + str(exc)
+                + "\nReview that Tag in System Knowledge, then choose Save Changes "
+                "again, or choose Keep Editing to return to your staged changes.",
+            )
+            return False
         except Exception as exc:
             interrupted=self._hold_interrupted_history(exc)
             self._show_save_failure(str(exc))
@@ -8027,7 +8120,17 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
                 for generation_record in source.generation_records:
                     self.record.annotation.add_generation_record(generation_record)
         self.record.modified = True
-        assessment=self._edit_snapshot.assess(self.record)
+        try:
+            assessment=self._edit_snapshot.assess(self.record)
+        except OSError as exc:
+            # A disconnected or briefly unavailable library must not escape as
+            # an unhandled exception or a silent no-op: keep every staged edit
+            # and report the library state in the same words other writes use.
+            if self.record is saving_record:
+                saving_record.annotation=pre_save_annotation
+                saving_record.modified=pre_save_modified
+            self._show_save_failure(self._library_unavailable_detail(exc))
+            return False
         if not assessment.changed:
             self.record.modified=False
             self._mark_saved_state(tags,prose)
