@@ -1,3 +1,20 @@
+# Media Organizer 0.7.0-alpha.15 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **One library folder can be recognized as the same shared library on
+  another computer.** Setup offers an explicit **Recognize this as the same
+  shared library on other computers** opt-in for non-local library types.
+  Saving reads or creates a small `.collectigen-workspace.json` in the folder
+  (format version and a random workspace ID only) and keeps that ID as the
+  profile's stable library ID, so a second computer opening the same folder at
+  a different mount path resolves the same catalog key.
+- The opt-in is off by default. Browsing and validation never write, **Local
+  Only** and path-derived identities are unchanged, and malformed,
+  unsupported, unavailable or read-only uninitialized folders fail closed with
+  a message and untouched bytes.
+- This candidate also carries the retained training-restore explanation and
+  the reviewed caption projection from alpha.13/alpha.14.
 # Media Organizer 0.7.0-alpha.14 (local unsigned candidate)
 
 2026-11-30 (America/New_York)
