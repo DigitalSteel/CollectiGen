@@ -12,7 +12,9 @@ from .character_relationships import (
     effective_character_relationship,
 )
 from .character_source_relationships import (
+    adaptation_of_index,
     part_of_index,
+    reviewed_adaptation_target,
     reviewed_part_of_target,
     reviewed_sequel_target,
     sequel_to_index,
@@ -228,6 +230,7 @@ class CharacterDatabase:
         self._character_relationship_index = {}
         self._part_of_index = {}
         self._sequel_to_index = {}
+        self._adaptation_of_index = {}
         self._default_relationships = ()
         self._user_relationships = ()
         self._default_entity_tag_index = {}
@@ -414,6 +417,9 @@ class CharacterDatabase:
         )
         self._part_of_index = part_of_index(effective_relationships.values())
         self._sequel_to_index = sequel_to_index(effective_relationships.values())
+        self._adaptation_of_index = adaptation_of_index(
+            effective_relationships.values()
+        )
         self._default_relationships = tuple(default_relationships.values())
         self._user_relationships = tuple(user_relationships.values())
         self._default_entity_tag_index = entity_tag_relationship_index(
@@ -736,6 +742,17 @@ class CharacterDatabase:
         """
 
         return reviewed_sequel_target(self._sequel_to_index, str(work_id))
+
+    def adaptation_of_target_id(self, work_id: str) -> str:
+        """Return one reviewed source work for an adapting Character Source work.
+
+        This is the only Adaptation Of reader: it is forward-only and fails
+        closed when the link is absent, disabled, unreviewed or ambiguous. It
+        never lists adaptations, appearances, cast or image sources, and it does
+        not traverse a source graph.
+        """
+
+        return reviewed_adaptation_target(self._adaptation_of_index, str(work_id))
 
     def associated_character_ids(self, outfit_id: str) -> tuple[str, ...]:
         return self.character_relationship(

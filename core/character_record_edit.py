@@ -15,6 +15,7 @@ from .character_relationships import (
     stage_character_relationship_changes,
 )
 from .character_source_relationships import (
+    stage_reviewed_adaptation_of,
     stage_reviewed_part_of,
     stage_reviewed_sequel_to,
 )
@@ -1085,6 +1086,63 @@ class CharacterRecordEditService:
             kind="series",
             record_id=work.id,
             operation="link_sequel_to",
+            verify=verify,
+        )
+        return replace(result, relationship_id=relationship_id)
+
+    def save_reviewed_adaptation_of(
+        self, work_id: str, target_id: str,
+    ) -> CharacterRecordEditResult:
+        """Save one reviewed Adaptation Of link from a work to another work.
+
+        Only the exact typed pair is written; both Character Source records and
+        every unrelated relationship byte stay untouched. No cast, appearance,
+        caption or source classification is inferred. The canonical store is
+        re-read and the link re-resolved before the transaction completes.
+        """
+
+        self._assert_fresh()
+        work = self.database.series.get(str(work_id))
+        if work is None:
+            raise ValueError("The work Character Source is no longer available.")
+        target = self.database.series.get(str(target_id))
+        if target is None:
+            raise ValueError(
+                "The source work Character Source is no longer available."
+            )
+        payload, relationship_id = stage_reviewed_adaptation_of(
+            self.database.default_relationship_path,
+            self.database.relationship_path,
+            work_id=work.id,
+            work_name=work.name,
+            work_kind=work.effective_kind,
+            target_id=target.id,
+            target_name=target.name,
+            target_kind=target.effective_kind,
+        )
+
+        def verify(reloaded: CharacterDatabase) -> None:
+            if reloaded.adaptation_of_target_id(work.id) != target.id:
+                raise RuntimeError(
+                    "The reviewed Adaptation Of link failed read-back verification."
+                )
+            saved_work = reloaded.series.get(work.id)
+            saved_target = reloaded.series.get(target.id)
+            if (
+                saved_work is None
+                or saved_target is None
+                or saved_work.effective_kind != work.effective_kind
+                or saved_target.effective_kind != target.effective_kind
+            ):
+                raise RuntimeError(
+                    "Adaptation Of changed an unrelated Character Source kind."
+                )
+
+        result = self._commit_payloads(
+            {self.database.relationship_path: payload},
+            kind="series",
+            record_id=work.id,
+            operation="link_adaptation_of",
             verify=verify,
         )
         return replace(result, relationship_id=relationship_id)

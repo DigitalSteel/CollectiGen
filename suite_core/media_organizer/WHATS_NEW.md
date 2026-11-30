@@ -1,3 +1,31 @@
+# Media Organizer 0.7.0-alpha.10 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A work Character Source can now record that it is the adaptation of one other work.**
+  In the focused Character Source editor, a source classified as a work shows an
+  **Adaptation Of** group beside the existing Part Of and Sequel To groups. It
+  offers only other existing work sources, previews the direction without
+  implying anything ("this work is the adaptation, the selected work is the
+  source it adapts"), and Save stays disabled until an explicit direction
+  confirmation is checked.
+- Cancel resets the choice and confirmation without writing anything. The
+  reviewed link is saved through the canonical relationship store, appears as a
+  read-only saved line when the editor reopens, and changes no image facts, cast,
+  captions or Tags.
+- A pairing that would close a loop in the reviewed adaptations is previewed as
+  refused and cannot be saved. A work with no other classified work explains the
+  missing prerequisite instead of guessing a target.
+
+Everything from 0.7.0-alpha.9 is retained: the reviewed Sequel To direction and
+the reviewed Part Of membership link, lossless separate PNG copy, contextual
+protected-version comparison, stale Knowledge save protection, protected image
+versions with browse, compare and verify, manual flip/square-crop/quarter-turn
+and centered 4:3 crop derivatives, and the video clip listing with recorded-audio
+status.
+
+- Package, native-startup and installed-update qualification remain pending. No
+  signing, publication or installation is authorized by this source checkpoint.
 # Media Organizer 0.7.0-alpha.9 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

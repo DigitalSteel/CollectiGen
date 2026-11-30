@@ -563,6 +563,58 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             self.sequel_to_confirm.toggled.connect(self._refresh_sequel_to_action)
             self.sequel_to_save.clicked.connect(self._save_sequel_to)
             self.sequel_to_cancel.clicked.connect(self._cancel_sequel_to)
+            adaptation_of_box = QGroupBox("Adaptation Of")
+            adaptation_of_box.setAccessibleName("Reviewed Adaptation Of direction")
+            adaptation_of_box.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+            adaptation_of_form = QFormLayout(adaptation_of_box)
+            _configure_form(adaptation_of_form)
+            self.adaptation_of_status = QLabel()
+            self.adaptation_of_status.setWordWrap(True)
+            self.adaptation_of_status.setObjectName("mutedLabel")
+            self.adaptation_of_status.setAccessibleName("Adaptation Of link status")
+            self.adaptation_of_actions = QWidget()
+            adaptation_of_actions = QVBoxLayout(self.adaptation_of_actions)
+            adaptation_of_actions.setContentsMargins(0, 0, 0, 0)
+            self.adaptation_of_choice = QComboBox()
+            self.adaptation_of_choice.setAccessibleName("Source work for Adaptation Of")
+            self.adaptation_of_direction = QLabel()
+            self.adaptation_of_direction.setWordWrap(True)
+            self.adaptation_of_direction.setObjectName("mutedLabel")
+            self.adaptation_of_direction.setAccessibleName(
+                "Adaptation Of direction preview"
+            )
+            self.adaptation_of_confirm = QCheckBox(
+                "Confirm this work adapts the selected source work"
+            )
+            self.adaptation_of_confirm.setAccessibleName(
+                "Confirm Adaptation Of direction"
+            )
+            adaptation_of_buttons = QWidget()
+            adaptation_of_buttons_layout = QHBoxLayout(adaptation_of_buttons)
+            adaptation_of_buttons_layout.setContentsMargins(0, 0, 0, 0)
+            self.adaptation_of_save = QPushButton("Save Reviewed Adaptation Of")
+            self.adaptation_of_save.setProperty("compact", True)
+            self.adaptation_of_save.setEnabled(False)
+            self.adaptation_of_cancel = QPushButton("Cancel")
+            self.adaptation_of_cancel.setProperty("compact", True)
+            adaptation_of_buttons_layout.addWidget(self.adaptation_of_save)
+            adaptation_of_buttons_layout.addWidget(self.adaptation_of_cancel)
+            adaptation_of_actions.addWidget(self.adaptation_of_choice)
+            adaptation_of_actions.addWidget(self.adaptation_of_direction)
+            adaptation_of_actions.addWidget(self.adaptation_of_confirm)
+            adaptation_of_actions.addWidget(adaptation_of_buttons)
+            adaptation_of_form.addRow(self.adaptation_of_status)
+            adaptation_of_form.addRow(self.adaptation_of_actions)
+            relationships_form.addRow(adaptation_of_box)
+            self.adaptation_of_box = adaptation_of_box
+            self.adaptation_of_choice.currentIndexChanged.connect(
+                self._refresh_adaptation_of_action
+            )
+            self.adaptation_of_confirm.toggled.connect(
+                self._refresh_adaptation_of_action
+            )
+            self.adaptation_of_save.clicked.connect(self._save_adaptation_of)
+            self.adaptation_of_cancel.clicked.connect(self._cancel_adaptation_of)
         if self.embedded:
             title = "Character Source details" if self.kind == "series" else "Relationships"
             self._add_embedded_section(layout, title, relationships)
@@ -735,6 +787,7 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             self.style_tags.set_values(record.original_style_tags)
             self._load_part_of(record)
             self._load_sequel_to(record)
+            self._load_adaptation_of(record)
 
     def _load_outfit_source(self,record) -> None:
         self._unlinked_series_id=""
@@ -1087,6 +1140,147 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             self.sequel_to_choice.blockSignals(False)
             self.sequel_to_confirm.blockSignals(False)
         self._refresh_sequel_to_action()
+
+    def _adaptation_of_targets(self):
+        return tuple(
+            source
+            for source in sorted(
+                self.database.series.values(),
+                key=lambda item: (item.name.casefold(), item.id),
+            )
+            if source.id != self.record_id
+            and source.effective_kind == "work"
+        )
+
+    def _adaptation_would_cycle(self, target_id: str) -> bool:
+        record = self._record()
+        if record is None or not target_id:
+            return False
+        current = str(target_id)
+        seen: set[str] = set()
+        for _step in range(256):
+            if not current or current in seen:
+                return False
+            if current == record.id:
+                return True
+            seen.add(current)
+            current = str(self.database.adaptation_of_target_id(current) or "")
+        return False
+
+    def _load_adaptation_of(self, record) -> None:
+        if record is None or record.effective_kind != "work":
+            self.adaptation_of_box.hide()
+            self.adaptation_of_save.setEnabled(False)
+            return
+        self.adaptation_of_box.show()
+        self.adaptation_of_choice.blockSignals(True)
+        self.adaptation_of_confirm.blockSignals(True)
+        try:
+            self.adaptation_of_choice.clear()
+            target_id = str(self.database.adaptation_of_target_id(record.id) or "")
+            target = self.database.series.get(target_id) if target_id else None
+            if target is not None:
+                self.adaptation_of_status.setText(
+                    f'Saved Adaptation Of link: "{record.name}" is an adaptation '
+                    f'of "{target.name}" (source work). The link stays personal '
+                    "and changes no image facts."
+                )
+                self.adaptation_of_save.setEnabled(False)
+                self.adaptation_of_actions.hide()
+                return
+            targets = self._adaptation_of_targets()
+            self.adaptation_of_choice.addItem(
+                "Choose the source work this work adapts…", None
+            )
+            for source in targets:
+                self.adaptation_of_choice.addItem(f"{source.name} (work)", source.id)
+            self.adaptation_of_confirm.setChecked(False)
+            self.adaptation_of_actions.show()
+            self.adaptation_of_status.setText(
+                "No reviewed Adaptation Of link is saved for this work. "
+                "The direction is this work (the adaptation) to one existing "
+                "source work it adapts."
+                if targets else
+                "This work has no other classified work to link to yet. "
+                "Classify another Character Source as work first."
+            )
+        finally:
+            self.adaptation_of_choice.blockSignals(False)
+            self.adaptation_of_confirm.blockSignals(False)
+        self._refresh_adaptation_of_action()
+
+    def _refresh_adaptation_of_action(self, *_args) -> None:
+        target_id = str(self.adaptation_of_choice.currentData() or "")
+        record = self._record()
+        target = self.database.series.get(target_id) if target_id else None
+        this_work = (
+            self.name.text().strip() or record.name
+            if record is not None
+            else "This work"
+        )
+        if target is None:
+            self.adaptation_of_direction.setText(
+                "Direction preview: this work is the adaptation and the selected "
+                "work is the source it adapts."
+            )
+            self.adaptation_of_save.setEnabled(False)
+            return
+        if self._adaptation_would_cycle(target_id):
+            self.adaptation_of_direction.setText(
+                f'Direction preview: "{this_work}" (adaptation) adapts '
+                f'"{target.name}" (source work). This pairing would make a '
+                "loop in the reviewed adaptations, so it cannot be saved."
+            )
+            self.adaptation_of_save.setEnabled(False)
+            return
+        self.adaptation_of_direction.setText(
+            f'Direction preview: "{this_work}" (adaptation) adapts '
+            f'"{target.name}" (source work). Saving records only that '
+            "directed link."
+        )
+        self.adaptation_of_save.setEnabled(self.adaptation_of_confirm.isChecked())
+
+    def _save_adaptation_of(self) -> None:
+        target_id = str(self.adaptation_of_choice.currentData() or "")
+        if (
+            not target_id
+            or not self.adaptation_of_confirm.isChecked()
+            or self._adaptation_would_cycle(target_id)
+        ):
+            return
+        if not self.flush_pending():
+            return
+        record = self._record()
+        target = self.database.series.get(target_id)
+        try:
+            self.service.save_reviewed_adaptation_of(self.record_id, target_id)
+        except (OSError, RuntimeError, ValueError) as error:
+            self._set_status(f"Adaptation Of not saved: {error}", error=True)
+            return
+        self.saved = True
+        self._load_adaptation_of(self._record())
+        self._set_status(
+            f'Reviewed Adaptation Of saved: "{record.name if record else self.record_id}" '
+            f'is an adaptation of "{target.name if target else target_id}". '
+            "No image data changed."
+        )
+        self.record_saved.emit(self.kind, self.record_id)
+
+    def _cancel_adaptation_of(self) -> None:
+        self.adaptation_of_choice.blockSignals(True)
+        self.adaptation_of_confirm.blockSignals(True)
+        try:
+            self.adaptation_of_choice.setCurrentIndex(0)
+            self.adaptation_of_confirm.setChecked(False)
+        finally:
+            self.adaptation_of_choice.blockSignals(False)
+            self.adaptation_of_confirm.blockSignals(False)
+        self.adaptation_of_status.setText(
+            "Adaptation Of cancelled. This work still has no reviewed Adaptation "
+            "Of link. Nothing was saved."
+        )
+        self._refresh_adaptation_of_action()
+
 
     def _refresh_sequel_to_action(self, *_args) -> None:
         target_id = str(self.sequel_to_choice.currentData() or "")
