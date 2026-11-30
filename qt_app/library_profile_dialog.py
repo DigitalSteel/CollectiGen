@@ -13,6 +13,7 @@ from .status_notifications import FooterMessageBox as QMessageBox
 from core import (
     LIBRARY_NAMING_IMAGE_HASH,LIBRARY_NAMING_KEEP,LIBRARY_ROLE_DETAILS,
     SHARE_SAFETY_POLICY_LABELS,LibraryProfile,LibraryProfileRegistry,LibraryRole,
+    WorkspaceIdentityError,adopt_workspace_identity,inspect_workspace_identity,
     normalize_library_naming_policy,
 )
 from .components import DisclosureButton,compact_button
@@ -38,7 +39,8 @@ class LibraryProfileDialog(QDialog):
         layout = QVBoxLayout(self)
         self.intro = QLabel(
             "Set this library's identity and safeguards. Saving does not scan, move, copy, "
-            "upload, or rewrite files."
+            "upload, or rewrite files. Turning on shared-library recognition creates one "
+            "small identity file inside the library."
         )
         self.intro.setWordWrap(True)
         self.intro.setAccessibleName("Library type purpose")
@@ -94,7 +96,29 @@ class LibraryProfileDialog(QDialog):
         self._share_safety_touched=False
         self.share_safety_label=QLabel("Share safety")
         form.addRow(self.share_safety_label,self.share_safety)
+        self.recognize_shared=QCheckBox(
+            "Recognize this as the same shared library on other computers"
+        )
+        self.recognize_shared.setChecked(
+            profile.uses_workspace_identity if profile is not None else False
+        )
+        self.recognize_shared.setAccessibleName("Shared workspace identity opt-in")
+        self.recognize_shared.setAccessibleDescription(
+            "Off by default. When on, CollectiGen reads or creates one small identity file "
+            "inside this library so the same shared folder is recognized from another "
+            "computer or mount path. The file contains no machine path, user name, notes, "
+            "or catalog data."
+        )
+        self.recognize_shared_label=QLabel("Other computers")
+        self.recognize_shared_label.setToolTip(self.recognize_shared.accessibleDescription())
+        form.addRow(self.recognize_shared_label,self.recognize_shared)
         layout.addLayout(form)
+
+        self.shared_identity_status=QLabel()
+        self.shared_identity_status.setWordWrap(True)
+        self.shared_identity_status.setObjectName("mutedLabel")
+        self.shared_identity_status.setAccessibleName("Shared identity status")
+        layout.addWidget(self.shared_identity_status)
 
         self.guidance = QLabel()
         self.guidance.setWordWrap(True)
@@ -110,7 +134,11 @@ class LibraryProfileDialog(QDialog):
         self.role.currentIndexChanged.connect(self._role_changed)
         self.share_safety.activated.connect(self._share_safety_changed)
         self.share_safety.currentIndexChanged.connect(self._update_guidance)
+        self.role.currentIndexChanged.connect(self._update_shared_identity_status)
+        self.recognize_shared.toggled.connect(self._update_shared_identity_status)
+        self.root.editingFinished.connect(self._update_shared_identity_status)
         self._update_guidance()
+        self._update_shared_identity_status()
 
     def _share_safety_changed(self,*_args) -> None:
         self._share_safety_touched=True
@@ -168,6 +196,64 @@ class LibraryProfileDialog(QDialog):
         self.role.setAccessibleDescription(role_tooltip)
         self.share_safety.setAccessibleDescription(safety_tooltip)
 
+    def _shared_identity_applies(self) -> bool:
+        try:
+            role = LibraryRole(str(self.role.currentData()))
+        except ValueError:
+            return False
+        return role is not LibraryRole.LOCAL_ONLY
+
+    def _update_shared_identity_status(self, *_args) -> None:
+        applies = self._shared_identity_applies()
+        self.recognize_shared.setEnabled(applies)
+        root = self.root.text().strip()
+        if not applies:
+            text = (
+                "Shared recognition applies only to Network / Shared, Cloud Drive / "
+                "Synced Folder, or Removable / Archive libraries. Local Only libraries "
+                "keep this computer's own identity and are never recognized elsewhere."
+            )
+            if self.recognize_shared.isChecked():
+                text += " Turn it off or choose another type before saving."
+            self.shared_identity_status.setText(text)
+            self.shared_identity_status.setToolTip(text)
+            return
+        if not root:
+            text = "Choose the library folder to check for an existing shared identity."
+            self.shared_identity_status.setText(text)
+            self.shared_identity_status.setToolTip(text)
+            return
+        inspection = inspect_workspace_identity(root)
+        if inspection.valid:
+            short = inspection.workspace_id.rsplit("-", 1)[-1][:8]
+            text = (
+                f"This folder already holds a CollectiGen shared identity ending {short}. "
+                "Saving uses it, so no new file is written."
+            )
+            if not self.recognize_shared.isChecked():
+                text += " Turn on shared recognition to use the same identity on this computer."
+        elif inspection.absent:
+            text = (
+                "No shared identity in this folder yet. Turn this on and save to create "
+                "one small identity file. It holds only a format version and a random "
+                "workspace ID: no machine path, user name, notes, or catalog data."
+            )
+        elif inspection.state == "unavailable":
+            text = (
+                "The folder or its identity file cannot be checked right now. Shared "
+                "recognition cannot be saved until the folder is available."
+            )
+        else:
+            text = (
+                "This folder's identity file cannot be used safely by this version. "
+                "Shared recognition cannot be saved until it is fixed or removed in the "
+                "shared folder."
+            )
+        if self.recognize_shared.isChecked() and inspection.fail_closed:
+            text = "Saving with shared recognition on is blocked. " + text
+        self.shared_identity_status.setText(text)
+        self.shared_identity_status.setToolTip(text)
+
     def accept(self) -> None:
         stable_id = self.original.stable_id if self.original is not None else ""
         candidate = LibraryProfile.create(
@@ -183,6 +269,50 @@ class LibraryProfileDialog(QDialog):
             candidate=candidate.with_reviewed_image_knowledge_required(
                 self.original.require_reviewed_image_knowledge
             )
+        if self.recognize_shared.isChecked():
+            if not self._shared_identity_applies():
+                QMessageBox.warning(
+                    self, "Shared Identity Needs Attention",
+                    "Shared recognition applies only to Network / Shared, Cloud Drive / "
+                    "Synced Folder, or Removable / Archive libraries. Choose one of those "
+                    "types, or turn off shared recognition. No library was changed.",
+                )
+                return
+            previous_workspace_id = (
+                self.original.workspace_id if self.original is not None else ""
+            )
+            if previous_workspace_id:
+                inspection = inspect_workspace_identity(candidate.root)
+                if inspection.absent:
+                    QMessageBox.warning(
+                        self, "Shared Identity Needs Attention",
+                        "This library record already uses a shared identity, but the "
+                        "folder has no identity file. Make the shared folder available "
+                        "again, or turn off shared recognition. No identity was created "
+                        "and no library was changed.",
+                    )
+                    return
+                if inspection.valid and inspection.workspace_id != previous_workspace_id:
+                    QMessageBox.warning(
+                        self, "Shared Identity Needs Attention",
+                        "The shared identity in this folder is different from the one this "
+                        "library record already uses. No library was changed. Turn off "
+                        "shared recognition to keep this record, or inspect the shared "
+                        "folder before adopting a different identity.",
+                    )
+                    return
+            try:
+                identity = adopt_workspace_identity(candidate.root)
+            except WorkspaceIdentityError as error:
+                QMessageBox.warning(
+                    self, "Shared Identity Needs Attention", error.message,
+                )
+                return
+            candidate = candidate.with_workspace_identity(identity)
+        elif candidate.uses_workspace_identity:
+            # Turning recognition off keeps the shared file in the folder and
+            # returns this computer's record to a path-derived identity.
+            candidate = candidate.without_workspace_identity()
         issues = self.registry.validate(candidate, replacing_id=stable_id)
         if issues:
             QMessageBox.warning(

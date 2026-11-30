@@ -11,6 +11,7 @@ from .share_safety import (
     SHARE_SAFETY_REVIEWED_ONLY,SHARE_SAFETY_THROUGH_QUESTIONABLE,
     normalize_share_safety_policy,
 )
+from .shared_identity import WorkspaceIdentity,is_workspace_id
 
 
 LIBRARY_PROFILE_SCHEMA_VERSION = 1
@@ -217,6 +218,37 @@ class LibraryProfile:
             changes["role"] = changes["role"].value
         return replace(self, **changes)
 
+    @property
+    def workspace_id(self) -> str:
+        """The stable shared-workspace identity this record uses, if any.
+
+        It comes from the library's own identity file, never from the current
+        machine path, so the same shared folder keeps one identity when it is
+        opened from another mount path or computer.
+        """
+        value = self.extra.get("workspace_id")
+        return value.strip() if isinstance(value, str) else ""
+
+    @property
+    def uses_workspace_identity(self) -> bool:
+        return bool(self.workspace_id)
+
+    def with_workspace_identity(self, identity: WorkspaceIdentity) -> "LibraryProfile":
+        workspace_id = str(identity.workspace_id).strip()
+        if not workspace_id:
+            raise ValueError("A shared library identity needs a stable workspace ID.")
+        extra = dict(self.extra)
+        extra["workspace_id"] = workspace_id
+        return replace(self, stable_id=workspace_id, extra=extra)
+
+    def without_workspace_identity(self) -> "LibraryProfile":
+        extra = {key: value for key, value in self.extra.items() if key != "workspace_id"}
+        return replace(
+            self,
+            stable_id=_stable_library_id(self.root, self.name),
+            extra=extra,
+        )
+
 
 @dataclass(frozen=True)
 class LibraryProfileIssue:
@@ -293,6 +325,20 @@ class LibraryProfileRegistry:
             issues.append(LibraryProfileIssue("relative_root", "Choose an absolute library folder."))
         if profile.recognized_role is None:
             issues.append(LibraryProfileIssue("unknown_role", "Choose a supported library type."))
+        if profile.workspace_id and not is_workspace_id(profile.workspace_id):
+            issues.append(LibraryProfileIssue(
+                "invalid_workspace_id",
+                "This library's saved shared identity is not a valid stable ID. "
+                "Turn off shared recognition or choose the shared folder again.",
+                profile.stable_id,
+            ))
+        elif profile.workspace_id and profile.stable_id != profile.workspace_id:
+            issues.append(LibraryProfileIssue(
+                "workspace_id_conflict",
+                "This library's saved identity disagrees with its shared identity. "
+                "Turn off shared recognition or choose the shared folder again.",
+                profile.stable_id,
+            ))
 
         for existing in self._profiles:
             if existing.stable_id == replacing_id:
@@ -333,6 +379,32 @@ class LibraryProfileRegistry:
             profile if existing.stable_id == profile.stable_id else existing
             for existing in self._profiles
         ]
+
+    def upsert(self, profile: LibraryProfile, *, previous_id: str = "") -> None:
+        """Replace ``previous_id`` with ``profile``, allowing an identity change.
+
+        Opting an existing library into shared recognition legitimately changes
+        its stable ID. The old record is validated away and only removed after
+        the replacement passes validation, so a rejected draft leaves the
+        registry untouched.
+        """
+        previous_id = str(previous_id).strip()
+        previous = self.get(previous_id) if previous_id else None
+        issues = self.validate(profile, replacing_id=previous_id or profile.stable_id)
+        if issues:
+            raise ValueError(" ".join(issue.message for issue in issues))
+        if previous is not None and previous.stable_id != profile.stable_id:
+            self._profiles = [
+                profile if existing.stable_id == previous_id else existing
+                for existing in self._profiles
+            ]
+            return
+        self._profiles = [
+            profile if existing.stable_id == profile.stable_id else existing
+            for existing in self._profiles
+        ]
+        if previous is None and self.get(profile.stable_id) is None:
+            self._profiles.append(profile)
 
     def remove(self, stable_id: str) -> LibraryProfile:
         profile = self.get(stable_id)

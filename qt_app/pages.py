@@ -3355,6 +3355,7 @@ Use **Automatic** unless you need to choose the CPU or an NVIDIA GPU explicitly.
 
     def _persist_library_registry(
         self,*,active_library_id: str | None=None,select_id: str="",
+        replacing_id: str="",replacement_id: str="",
     ) -> bool:
         from copy import deepcopy
         from core.folder_locations import APP_FOLDERS, validate_model_folder_separation
@@ -3373,6 +3374,7 @@ Use **Automatic** unless you need to choose the CPU or an NVIDIA GPU explicitly.
             )
             self.settings.set_library_registry(
                 self.library_registry,active_library_id=active_library_id,
+                replacing_id=replacing_id,replacement_id=replacement_id,
             )
             self.settings.save()
         except (OSError,ValueError,RuntimeError) as exc:
@@ -3415,8 +3417,12 @@ Use **Automatic** unless you need to choose the CPU or an NVIDIA GPU explicitly.
         dialog=LibraryProfileDialog(self.library_registry,self,profile=current)
         if not dialog.exec() or dialog.profile is None:
             return
-        self.library_registry.replace(dialog.profile)
-        self._persist_library_registry(select_id=dialog.profile.stable_id)
+        previous_id=current.stable_id
+        self.library_registry.upsert(dialog.profile,previous_id=previous_id)
+        self._persist_library_registry(
+            select_id=dialog.profile.stable_id,
+            replacing_id=previous_id,replacement_id=dialog.profile.stable_id,
+        )
 
     def activate_library(self) -> None:
         profile=self._selected_library_profile()

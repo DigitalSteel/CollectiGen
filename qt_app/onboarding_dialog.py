@@ -1439,7 +1439,10 @@ class OnboardingDialog(FeedbackEnabledDialog):
         )
         if not dialog.exec() or dialog.profile is None:
             return
-        self.library_registry.replace(dialog.profile)
+        previous_id=current.stable_id
+        self.library_registry.upsert(dialog.profile,previous_id=previous_id)
+        if self._onboarding_active_library_id==previous_id:
+            self._onboarding_active_library_id=dialog.profile.stable_id
         self._refresh_library_profiles(dialog.profile.stable_id)
 
     def _make_default_library(self):

@@ -263,6 +263,15 @@ _EXPORT_GROUPS = (
         ('LibraryRole', 'LibraryRole'),
         ('LibraryRoleDetails', 'LibraryRoleDetails'),
     )),
+    ('.shared_identity', (
+        ('WORKSPACE_IDENTITY_FILENAME', 'WORKSPACE_IDENTITY_FILENAME'),
+        ('WorkspaceIdentity', 'WorkspaceIdentity'),
+        ('WorkspaceIdentityError', 'WorkspaceIdentityError'),
+        ('WorkspaceIdentityInspection', 'WorkspaceIdentityInspection'),
+        ('adopt_workspace_identity', 'adopt_workspace_identity'),
+        ('inspect_workspace_identity', 'inspect_workspace_identity'),
+        ('require_workspace_identity', 'require_workspace_identity'),
+    )),
     ('.library_storage', (
         ('LibraryFileAvailability', 'LibraryFileAvailability'),
         ('LibraryFileState', 'LibraryFileState'),

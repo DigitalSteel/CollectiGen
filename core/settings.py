@@ -1391,8 +1391,14 @@ class AppSettings:
         registry: LibraryProfileRegistry,
         *,
         active_library_id: str | None = None,
+        replacing_id: str = "",
+        replacement_id: str = "",
     ) -> None:
+        previous = str(replacing_id).strip()
+        successor = str(replacement_id).strip()
+        remap = {previous: successor} if previous and successor and previous != successor else {}
         requested = self.active_library_id if active_library_id is None else str(active_library_id)
+        requested = remap.get(requested, requested)
         active = registry.get(requested)
         if active is None and registry.profiles:
             active = registry.profiles[0]
@@ -1400,7 +1406,7 @@ class AppSettings:
         self.active_library_id = active.stable_id if active is not None else ""
         valid_ids={profile.stable_id for profile in registry.profiles}
         self.library_scope_ids=[
-            value for value in dict.fromkeys(self.library_scope_ids)
+            value for value in dict.fromkeys(remap.get(item, item) for item in self.library_scope_ids)
             if value in valid_ids
         ]
         self.working_directory = active.root if active is not None else ""
