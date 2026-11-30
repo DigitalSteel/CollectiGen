@@ -1,3 +1,23 @@
+# Media Organizer 0.7.0-alpha.18 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A Save on a dropped or denied shared library now fails honestly.** If the
+  library disappears or denies a write between your edit and Save Changes, the
+  editor keeps every staged change and reports the library's own availability
+  wording, so you can restore access and try again. Nothing is written and the
+  editor no longer throws an unhandled error or silently does nothing.
+- **Recovery from another writer's change no longer loops on an unresolvable
+  Tag.** When the other writer added a Tag this copy cannot reuse as a System
+  Knowledge identity, the review names that Tag, explains that Apply would
+  refuse, and disables Apply Changes and Use My Changes for All. Keep Editing is
+  the default, so you can return to your staged change and exit cleanly.
+- The refusal itself is unchanged: no identity is created, imported or bound, no
+  remote change is discarded, and a knowledge change that lands after the review
+  opened gets the same clear message instead of a repeated dialog.
+- This candidate carries the alpha.17 shared-image external-change notice, the
+  alpha.16 opt-in decision attribution, and the alpha.15/alpha.14/alpha.13 shared
+  library identity, training-restore explanation and caption projection.
 # Media Organizer 0.7.0-alpha.17 (local unsigned candidate)
 
 2026-11-30 (America/New_York)
