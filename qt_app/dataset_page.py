@@ -3406,7 +3406,10 @@ class DatasetPage(QWidget):
 
     @staticmethod
     def _clip_card_detail(clip: LibraryClip) -> str:
-        detail=f"{clip.duration_label} · {clip.audio_label} · {clip.review_label}"
+        detail=f"{clip.duration_label} · {clip.audio_label}"
+        if clip.supported:
+            detail+=f" · {clip.lineage_label}"
+            detail+=f" · {clip.review_label}"
         if not clip.supported:
             detail+=f" · {clip.detail or 'Needs attention'}"
         return detail

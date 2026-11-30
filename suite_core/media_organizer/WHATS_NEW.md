@@ -1,3 +1,20 @@
+# Media Organizer 0.7.0-alpha.19 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **Browse clip cards now show the lineage the clip's own temporal companion
+  recorded: Text-to-video, Image-to-video, and a recorded trim as
+  Image-to-video (trimmed) or Text-to-video (trimmed).** The cue sits between
+  the audio and review facts, e.g. `0:03 · Audio unknown · Image-to-video · Needs
+  review`. Only an explicit recorded source in the companion produces a claim;
+  a missing, empty, partial or unfamiliar source record, and derivative evidence
+  without its retained frame mapping, stay Lineage unknown.
+- Nothing about the clip is opened, altered or written: no clip bytes are
+  decoded, no filename or path is consulted, and no identifier is shown.
+- This candidate carries the alpha.18 honest Save failure and clean recovery
+  exit, the alpha.17 shared-image external-change notice, the alpha.16 opt-in
+  decision attribution, and the alpha.15/alpha.14/alpha.13 shared library
+  identity, training-restore explanation and caption projection.
 # Media Organizer 0.7.0-alpha.18 (local unsigned candidate)
 
 2026-11-30 (America/New_York)
