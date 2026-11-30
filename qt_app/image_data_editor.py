@@ -6,7 +6,7 @@ import copy
 import json
 from dataclasses import dataclass
 
-from PySide6.QtCore import QSize, QTimer, Qt, Signal
+from PySide6.QtCore import QEvent, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import QIcon, QImage, QKeySequence, QPalette, QPixmap, QShortcut, QTextCursor
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox, QHeaderView, QHBoxLayout, QInputDialog, QLabel, QLayout, QLineEdit, QMenu, QMessageBox, QProgressBar,
@@ -1080,6 +1080,16 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
         status_row.addWidget(self.save_status,1)
         status_row.addWidget(self.save_failure_details_button)
         layout.addLayout(status_row)
+
+        self.external_change_notice=QLabel()
+        self.external_change_notice.setObjectName("mutedLabel")
+        self.external_change_notice.setTextFormat(Qt.PlainText)
+        self.external_change_notice.setWordWrap(True)
+        self.external_change_notice.setAccessibleName(
+            "Shared image changed by another profile"
+        )
+        self.external_change_notice.hide()
+        layout.addWidget(self.external_change_notice)
 
         from .decision_attribution_controls import build_attribution_controls
         layout.addWidget(build_attribution_controls(self))
@@ -7722,6 +7732,62 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             self.save_status.show()
         else:
             self.save_status.hide()
+        return True
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if (
+            event.type() == QEvent.ActivationChange
+            and self.isActiveWindow()
+        ):
+            self.check_external_shared_change()
+
+    def check_external_shared_change(self) -> bool:
+        """Notice a changed shared sidecar on return, without saving or merging.
+
+        One comparison against this record's already-loaded sidecar path. No
+        folder scan, polling loop, network call off the UI thread, or cache is
+        added; an unreachable share reports ``unavailable`` and leaves the
+        editor exactly as it was.
+        """
+        from core.image_record import SidecarChangeState, sidecar_change_state
+        from .decision_attribution_controls import shared_editor_scope
+
+        try:
+            in_shared_scope = shared_editor_scope(
+                getattr(self, "settings", None), self.record.image_path
+            )
+        except Exception:
+            in_shared_scope = False
+        if not in_shared_scope:
+            self.external_change_notice.hide()
+            return False
+        state = sidecar_change_state(self.record)
+        if state != SidecarChangeState.CHANGED:
+            if state == SidecarChangeState.UNCHANGED:
+                self.external_change_notice.hide()
+            return False
+        if self.has_unsaved_changes():
+            message = (
+                "Another profile saved different Image Knowledge for this shared "
+                "image after you opened it. Your unsaved edits are still here. "
+                "Save Changes will ask you to review the newer data first."
+            )
+        else:
+            message = (
+                "Another profile saved different Image Knowledge for this shared "
+                "image after you opened it. Nothing was changed here. Close and "
+                "reopen the image to load the newer data, or Save Changes to "
+                "review it."
+            )
+        notice = self.external_change_notice
+        notice.setText(message)
+        notice.setAccessibleDescription(message)
+        notice.setToolTip(
+            "Bound to this image's active Image Knowledge sidecar only. "
+            "No automatic merge was performed and nothing was written."
+        )
+        notice.show()
         return True
 
     def reject(self):

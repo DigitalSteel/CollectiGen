@@ -1,3 +1,22 @@
+# Media Organizer 0.7.0-alpha.17 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **Coming back to a shared image now tells you when another profile changed it.**
+  In a declared Network / Shared or Cloud / Synced library, the Image Data editor
+  compares the record's already-loaded Image Knowledge fingerprint with one local
+  read of its own sidecar when the window becomes active again. If they differ,
+  an inline notice says another profile saved different Image Knowledge and names
+  what happened to your draft.
+- Your unsaved edits stay in the editor. Nothing is written, merged or reloaded
+  behind your back, and Save Changes still goes through the existing stale-write
+  guard, which asks you to review the newer data first.
+- An unreachable share is reported as unavailable rather than as a change. Local
+  Only libraries and the anonymous default never see the notice, and no folder
+  scan, polling loop or shared cache is added.
+- This candidate carries the opt-in decision attribution from alpha.16 and the
+  portable shared-library identity, training-restore explanation and caption
+  projection from alpha.15/alpha.14/alpha.13.
 # Media Organizer 0.7.0-alpha.16 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

@@ -123,6 +123,42 @@ class ImageRecordStaleWriteError(RuntimeError):
     """Image Knowledge changed after this record loaded and was not replaced."""
 
 
+class SidecarChangeState:
+    """Result of one local comparison against the record's active sidecar."""
+
+    CHANGED = "changed"
+    UNCHANGED = "unchanged"
+    UNAVAILABLE = "unavailable"
+
+
+def sidecar_change_state(record: "ImageRecord") -> str:
+    """Compare the loaded sidecar fingerprint with one local read.
+
+    Reads only the record's own active sidecar path. It never scans folders,
+    polls, contacts a network share, or writes anything, so a caller can use it
+    from the UI thread. An unreadable or unreachable path is reported as
+    ``UNAVAILABLE`` rather than as a change: this cannot prove shared content
+    changed when the share itself cannot be read.
+    """
+    expected = getattr(record, "_loaded_sidecar_fingerprint", None)
+    path = getattr(record, "sidecar_path", None)
+    if expected is None or path is None:
+        return SidecarChangeState.UNAVAILABLE
+    try:
+        if not path.parent.is_dir():
+            # The share itself is unreachable; a missing sidecar file inside a
+            # reachable folder still counts as a change below.
+            return SidecarChangeState.UNAVAILABLE
+        current = _path_fingerprint(path)
+    except OSError:
+        return SidecarChangeState.UNAVAILABLE
+    return (
+        SidecarChangeState.UNCHANGED
+        if current == expected
+        else SidecarChangeState.CHANGED
+    )
+
+
 @dataclass(frozen=True)
 class ImageRecordEditAssessment:
     """Describe whether one editor session can safely persist its record."""
