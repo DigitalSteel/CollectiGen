@@ -29,6 +29,8 @@ class LibraryClip:
     supported: bool
     detail: str = ""
     audio_status: str = "unknown"
+    source_lineage: str = "unknown"
+    timeline_lineage: str = "unknown"
 
     @property
     def duration_label(self) -> str:
@@ -60,6 +62,26 @@ class LibraryClip:
             "reviewed": "Reviewed",
             "rejected": "Rejected",
         }.get(self.review_status, self.review_status.replace("_", " ") or "Unknown")
+
+    @property
+    def lineage_label(self) -> str:
+        """Compact read-only summary of the lineage the companion recorded.
+
+        Only a supported temporal record with an explicit recorded source
+        contributes a claim. A derived clip keeps the recorded trim relation
+        visible. Anything absent, partial or unreadable stays unknown.
+        """
+        source = {
+            "text_to_video": "Text-to-video",
+            "image_to_video": "Image-to-video",
+        }.get(self.source_lineage)
+        if source is None:
+            return "Lineage unknown"
+        if self.timeline_lineage == "derivative":
+            return f"{source} (trimmed)"
+        if self.timeline_lineage == "original":
+            return source
+        return "Lineage unknown"
 
 
 @dataclass(frozen=True)
@@ -167,12 +189,56 @@ def _clip_row(path: Path, issues: list[str]) -> LibraryClip:
         if not record.supported:
             return LibraryClip(path, _seconds(duration), "unsupported", False,
                                "The temporal record version is not readable by this workflow.")
+        source_lineage, timeline_lineage = clip_lineage(record)
         return LibraryClip(path, _seconds(duration), status, True, "",
-                           clip_audio_status(record))
+                           clip_audio_status(record), source_lineage, timeline_lineage)
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as exc:
         issues.append(f"{companion.name}: {exc}")
         return LibraryClip(path, None, "invalid", False,
                            "The temporal companion needs attention; the clip was not read.")
+
+
+def clip_lineage(record: VideoAssetRecord) -> tuple[str, str]:
+    """Two recorded lineage facts from the companion already in hand.
+
+    Returns ``(source_lineage, timeline_lineage)``. The source is
+    ``text_to_video`` or ``image_to_video`` only when the companion carries
+    the explicit ``generation.source_image`` record Ingest requires; a missing,
+    empty or unfamiliar value stays ``unknown``. The timeline is ``derivative``
+    only with a retained derivation mapping, ``original`` for a record that
+    never gained one, and ``unknown`` when derivative evidence and its mapping
+    disagree. No clip bytes are opened, no filename is consulted and nothing is
+    written.
+    """
+    if not record.supported:
+        return "unknown", "unknown"
+    payload = record.payload
+    generation = payload.get("generation")
+    if not isinstance(generation, Mapping):
+        return "unknown", "unknown"
+    if "source_image" not in generation:
+        source_lineage = "unknown"
+    elif generation["source_image"] is None:
+        source_lineage = "text_to_video"
+    elif (
+        isinstance(generation["source_image"], Mapping)
+        and "original_lineage" in generation["source_image"]
+    ):
+        source_lineage = "image_to_video"
+    else:
+        # Absent, empty or unfamiliar source evidence is not a lineage claim.
+        source_lineage = "unknown"
+    derivatives = payload.get("temporal_derivations", [])
+    if not isinstance(derivatives, (list, tuple)):
+        timeline_lineage = "unknown"
+    elif len(derivatives):
+        timeline_lineage = "derivative"
+    elif generation.get("finishing") is not None or generation.get("native_output") is not None:
+        # Derivative evidence exists without its retained frame mapping.
+        timeline_lineage = "unknown"
+    else:
+        timeline_lineage = "original"
+    return source_lineage, timeline_lineage
 
 
 def clip_audio_status(record: VideoAssetRecord) -> str:
