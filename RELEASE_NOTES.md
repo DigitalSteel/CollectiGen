@@ -1,3 +1,17 @@
+# Media Organizer 0.7.0-alpha.14 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **Training handoff explains a settings change made during the saved-recommendation preview.**
+  If you edit a setting while the restore preview is open and accept it, the plan keeps
+  your edit and the hint under the restore button says to preview the restore again.
+  Restore is never applied over the newer draft.
+- The changed-draft check now runs before the preview dialog is dismissed. This is the
+  retained fix's ordering; the visible explanation and the preserved edit were already
+  present in alpha.13. This candidate is a structural port plus verification.
+- Alpha.13's format-8 crossover caption preview and format-7 boundary are retained
+  unchanged.
+
 # Media Organizer 0.7.0-alpha.13 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

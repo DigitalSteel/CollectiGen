@@ -809,13 +809,13 @@ class TrainingConfigurationDialog(FeedbackEnabledDialog):
         if restored==current: return
         dialog=TrainingRecommendationRestoreDialog(current,restored,self)
         result=dialog.exec()
+        if result==QDialog.Accepted and self.configuration()!=current:
+            self.recommendation_status.setText("Settings changed during review. Preview the restore again.")
+            return
         dialog.deleteLater()
         self.activateWindow()
         if result!=QDialog.Accepted:
             self.restore_recommendation_button.setFocus(Qt.OtherFocusReason)
-            return
-        if self.configuration()!=current:
-            self.recommendation_status.setText("Settings changed during review. Preview the restore again.")
             return
         blockers=[QSignalBlocker(control) for control in self._setting_controls.values()]
         self.original=restored
