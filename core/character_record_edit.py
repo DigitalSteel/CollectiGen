@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from .character_database import CharacterDatabase
+from .character_database import SERIES_RECORD_KINDS, CharacterDatabase
 from .character_projection_storage import (
     character_record_storage_payload,
 )
@@ -14,6 +14,7 @@ from .character_relationships import (
     CharacterRelationshipChange,
     stage_character_relationship_changes,
 )
+from .character_source_relationships import stage_reviewed_part_of
 from .character_storage_transaction import (
     atomic_bytes as _transaction_atomic_bytes,
     atomic_json as _transaction_atomic_json,
@@ -69,6 +70,7 @@ class CharacterRecordEditResult:
     kind: CharacterRecordKind
     record_id: str
     backup_directory: Path
+    relationship_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -950,6 +952,82 @@ class CharacterRecordEditService:
                 "original_style_tags": _clean_values(original_style_tags),
             },
         )
+
+    def update_series_kind(
+        self, record_id: str, kind: str,
+    ) -> CharacterRecordEditResult:
+        """Classify an existing Character Source without touching its other data.
+
+        Only the reviewed values are accepted, so a name, parenthetical or
+        legacy value never classifies a source on its own. One stored value this
+        slice does not recognize stays intact until this explicit edit replaces it.
+        """
+        record = self.database.series.get(record_id)
+        if record is None:
+            raise ValueError("The linked Character Source record is no longer available.")
+        kind = str(kind).strip()
+        if kind not in SERIES_RECORD_KINDS:
+            raise ValueError(
+                "Choose a reviewed Character Source kind: franchise, work, "
+                "world or unspecified."
+            )
+        return self._apply("series", record_id, {"kind": kind})
+
+    def save_reviewed_part_of(
+        self, work_id: str, target_id: str,
+    ) -> CharacterRecordEditResult:
+        """Save one reviewed Part Of link from a work to a franchise or world.
+
+        Only the exact typed pair is written; both Character Source records and
+        every unrelated relationship byte stay untouched. The canonical store is
+        re-read and the link re-resolved before the transaction completes.
+        """
+
+        self._assert_fresh()
+        work = self.database.series.get(str(work_id))
+        if work is None:
+            raise ValueError("The work Character Source is no longer available.")
+        target = self.database.series.get(str(target_id))
+        if target is None:
+            raise ValueError(
+                "The franchise or world Character Source is no longer available."
+            )
+        payload, relationship_id = stage_reviewed_part_of(
+            self.database.default_relationship_path,
+            self.database.relationship_path,
+            work_id=work.id,
+            work_name=work.name,
+            work_kind=work.effective_kind,
+            target_id=target.id,
+            target_name=target.name,
+            target_kind=target.effective_kind,
+        )
+
+        def verify(reloaded: CharacterDatabase) -> None:
+            if reloaded.part_of_target_id(work.id) != target.id:
+                raise RuntimeError(
+                    "The reviewed Part Of link failed read-back verification."
+                )
+            saved_work = reloaded.series.get(work.id)
+            saved_target = reloaded.series.get(target.id)
+            if (
+                saved_work is None
+                or saved_target is None
+                or saved_work.effective_kind != work.effective_kind
+                or saved_target.effective_kind != target.effective_kind
+            ):
+                raise RuntimeError(
+                    "Part Of changed an unrelated Character Source kind."
+                )
+
+        result = self._commit_payloads(
+            {self.database.relationship_path: payload},
+            kind="series",
+            record_id=work.id,
+            operation="link_part_of",
+            verify=verify,
+        )
+        return replace(result, relationship_id=relationship_id)
 
     def update_outfit(
         self, record_id: str, *, name: str, series_id: str | None,

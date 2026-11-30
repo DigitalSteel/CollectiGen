@@ -661,7 +661,7 @@ def _canonical_record(kind: str, item: dict[str, Any]) -> dict[str, Any]:
     if kind == "pattern":
         return PatternRecord.from_dict(item, source="comparison").to_dict()
     if kind == "series":
-        known = {"id", "name", "aliases", "original_style_tags", "knowledge_tag"}
+        known = {"id", "name", "aliases", "original_style_tags", "kind", "knowledge_tag"}
         return SeriesRecord(
             id=str(item.get("id") or ""),
             name=str(item.get("name") or item.get("id") or ""),
@@ -669,6 +669,8 @@ def _canonical_record(kind: str, item: dict[str, Any]) -> dict[str, Any]:
             original_style_tags=[
                 str(value) for value in item.get("original_style_tags", ())
             ],
+            kind=item.get("kind"),
+            kind_present="kind" in item,
             knowledge_tag=(
                 dict(item.get("knowledge_tag") or {})
                 if isinstance(item.get("knowledge_tag"), dict) else {}

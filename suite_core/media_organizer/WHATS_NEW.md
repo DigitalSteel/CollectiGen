@@ -1,3 +1,23 @@
+# Media Organizer 0.7.0-alpha.8 (local unsigned candidate)
+
+2026-11-29 (America/New_York)
+
+- **A Character Source can now record that one work is part of an existing franchise or world.**
+  In the focused Character Source editor, a source classified as a work shows a
+  **Part Of** group. It offers only existing franchise and world sources, and Save
+  stays disabled until an explicit membership confirmation is checked.
+- The reviewed link is saved through the canonical relationship store, appears as a
+  read-only saved line when the editor reopens, and changes no image facts or Tags.
+- A source with no classified franchise or world explains the missing prerequisite
+  instead of guessing a target. Unclassified sources are never accepted as a target.
+
+Everything from 0.7.0-alpha.7 is retained: lossless separate PNG copy, contextual
+protected-version comparison, stale Knowledge save protection, protected image versions
+with browse, compare and verify, manual flip/square-crop/quarter-turn and centered 4:3
+crop derivatives, and the video clip listing with recorded-audio status.
+
+- Package, native-startup and installed-update qualification remain pending. No signing,
+  publication or installation is authorized by this source checkpoint.
 # Media Organizer 0.7.0-alpha.7 (local unsigned candidate)
 
 2026-11-28 (America/New_York)
