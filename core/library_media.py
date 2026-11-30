@@ -64,6 +64,21 @@ class LibraryClip:
         }.get(self.review_status, self.review_status.replace("_", " ") or "Unknown")
 
     @property
+    def generation_source(self) -> str:
+        """Recorded generation source the lineage cue actually claims.
+
+        ``text_to_video`` or ``image_to_video`` only when the companion carries
+        an explicit recorded source and a timeline the cue can state; a derived
+        clip keeps its recorded source. Everything else is ``unknown``, so
+        filtering on this key returns exactly the clips whose card shows the cue.
+        """
+        if self.source_lineage not in ("text_to_video", "image_to_video"):
+            return "unknown"
+        if self.timeline_lineage not in ("original", "derivative"):
+            return "unknown"
+        return self.source_lineage
+
+    @property
     def lineage_label(self) -> str:
         """Compact read-only summary of the lineage the companion recorded.
 
@@ -74,14 +89,12 @@ class LibraryClip:
         source = {
             "text_to_video": "Text-to-video",
             "image_to_video": "Image-to-video",
-        }.get(self.source_lineage)
+        }.get(self.generation_source)
         if source is None:
             return "Lineage unknown"
         if self.timeline_lineage == "derivative":
             return f"{source} (trimmed)"
-        if self.timeline_lineage == "original":
-            return source
-        return "Lineage unknown"
+        return source
 
 
 @dataclass(frozen=True)
