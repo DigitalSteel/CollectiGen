@@ -91,6 +91,11 @@ class CharacterAnnotation:
     tags: dict[str, list[str]] = field(
         default_factory=lambda: {group: [] for group in CHARACTER_TAG_GROUPS}
     )
+    # None means this subject's depicted work has not been reviewed. "" is an
+    # explicit Unknown work decision. Any other value is a confirmed Character
+    # Source Tag ID chosen for this subject only; it is never inferred from the
+    # character's origin, a franchise, folder routing or another relationship.
+    work_tag_id: str | None = None
     extra_fields: dict[str, Any] = field(default_factory=dict, repr=False)
 
     @property
@@ -104,7 +109,7 @@ class CharacterAnnotation:
         return result.to_list()
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             **self.extra_fields,
             "id": self.id,
             "slot": self.slot,
@@ -113,15 +118,21 @@ class CharacterAnnotation:
             "outfit_ids": list(self.outfit_ids),
             "tags": {key: list(values) for key, values in self.tags.items()},
         }
+        # Omit an unreviewed choice so legacy character records keep their exact
+        # stored shape; an explicit Unknown work choice is the empty string.
+        if self.work_tag_id is not None:
+            payload["work_tag_id"] = self.work_tag_id
+        return payload
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any], fallback_slot: int) -> CharacterAnnotation:
+    def from_dict(cls, data: dict[str, Any], fallback_slot: int) -> "CharacterAnnotation":
         slot = data.get("slot", fallback_slot)
         try:
             slot = max(1, int(slot))
         except (TypeError, ValueError):
             slot = fallback_slot
 
+        raw_work = data.get("work_tag_id")
         return cls(
             id=_clean_string(data.get("id")) or f"char_{uuid4().hex[:10]}",
             slot=slot,
@@ -129,8 +140,15 @@ class CharacterAnnotation:
             role=_clean_string(data.get("role")),
             outfit_ids=_tag_list(data.get("outfit_ids", [])),
             tags=_group_dict(data.get("tags"), CHARACTER_TAG_GROUPS),
+            work_tag_id=(
+                None if raw_work is None else str(raw_work).strip()
+            ),
             extra_fields=_unknown_fields(
-                data, {"id", "slot", "character_id", "role", "outfit_ids", "tags"}
+                data,
+                {
+                    "id", "slot", "character_id", "role", "outfit_ids", "tags",
+                    "work_tag_id",
+                },
             ),
         )
 

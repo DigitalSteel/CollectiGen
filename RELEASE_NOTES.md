@@ -1,3 +1,18 @@
+# Media Organizer 0.7.0-alpha.12 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A crossover image can now record a different depicted work for each confirmed subject.**
+  In Image Data, **Review Subject Work…** lists every confirmed Character subject with
+  their own choice: Not reviewed, Unknown work, or one of the image's confirmed
+  Character Source Tags. Each subject keeps its own decision, and two heroes from
+  different works can be recorded separately on one image.
+- Nothing is inferred from character origin, franchise membership, Part Of/Sequel
+  To/Adaptation Of relationships or folder routing. An explicit Unknown work is
+  distinct from a subject that has not been reviewed at all.
+- Cancel writes nothing. Stage Subject Work only enables on a real change, the edit
+  uses the existing ownership Undo entry, and Save/reopen keeps the stable subject
+  and Tag IDs.
 # Media Organizer 0.7.0-alpha.11 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

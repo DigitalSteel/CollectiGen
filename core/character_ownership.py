@@ -45,6 +45,27 @@ class CharacterOwnerCompatibility:
 
 
 @dataclass(frozen=True)
+class SubjectWorkOption:
+    """One confirmed Character Source Tag selectable for a single subject."""
+
+    tag_id: str
+    display: str
+    kind: str = "unspecified"
+
+
+@dataclass(frozen=True)
+class SubjectWorkChoice:
+    """The reviewed depicted-work choice for one confirmed image subject."""
+
+    assignment_id: str
+    character_id: str
+    label: str
+    slot: int
+    current_tag_id: str | None
+    options: tuple[SubjectWorkOption, ...]
+
+
+@dataclass(frozen=True)
 class CharacterOwnershipFact:
     tag_id: str
     display: str
@@ -249,6 +270,138 @@ class CharacterOwnershipService:
                 choice.key, state, explanation,
             ))
         return tuple(results)
+
+    def _reviewed_source_index(self):
+        """Map each reviewed Character Source Tag to its series record."""
+
+        index = {}
+        for record in self.characters.series.values():
+            link = self.characters.effective_knowledge_tag("series", record.id)
+            if not isinstance(link, dict) or link.get("status") != "reviewed":
+                continue
+            tag_id = str(link.get("tag_id") or "")
+            if tag_id:
+                index.setdefault(tag_id, []).append(record)
+        return index
+
+    def _subject_work_options(self, annotation, values, source_index):
+        """Return only exact confirmed Character Source Tags on this image."""
+
+        options = []
+        seen = set()
+        for value in values:
+            tag = self.tags.find(value) if self.tags is not None else None
+            if tag is None or self._role(tag) != "character_source":
+                continue
+            if self._stable_id(annotation, value) != tag.id or tag.id in seen:
+                continue
+            seen.add(tag.id)
+            linked = tuple(source_index.get(tag.id, ()))
+            kind = linked[0].effective_kind if len(linked) == 1 else "unspecified"
+            options.append(SubjectWorkOption(tag.id, tag.display, kind))
+        options.sort(key=lambda item: (item.display.casefold(), item.tag_id))
+        return tuple(options)
+
+    def _confirmed_identity_tag_id(self, annotation, character_id, links, values):
+        for tag_id, records in links["character_identity"].items():
+            if len(records) != 1 or records[0].id != character_id:
+                continue
+            if any(
+                self._matches_tag(annotation, value, tag_id)
+                for value in values
+            ):
+                return tag_id
+        return ""
+
+    def subject_work_choices(
+        self, annotation, values: Iterable[str],
+    ) -> tuple[SubjectWorkChoice, ...]:
+        """Describe the reviewed depicted work for each confirmed image subject.
+
+        This is a review surface, not an inference. A subject starts unreviewed,
+        and the only selectable values are the image's own confirmed Character
+        Source Tags plus an explicit Unknown work decision. Character origin,
+        Part Of/Sequel To/Adaptation Of links, folder routing and franchise
+        membership never prefill a subject's work.
+        """
+
+        values = tuple(TagCollection(values))
+        links = self._reviewed_link_index()
+        options = self._subject_work_options(
+            annotation, values, self._reviewed_source_index(),
+        )
+        choices = []
+        for assignment in sorted(
+            annotation.characters, key=lambda item: (item.slot, item.id),
+        ):
+            character = (
+                self.characters.characters.get(assignment.character_id)
+                if assignment.character_id else None
+            )
+            if character is None:
+                continue
+            if not self._confirmed_identity_tag_id(
+                annotation, character.id, links, values,
+            ):
+                continue
+            choices.append(SubjectWorkChoice(
+                assignment_id=assignment.id,
+                character_id=character.id,
+                label=f"{character.name} — Character {assignment.slot}",
+                slot=assignment.slot,
+                current_tag_id=assignment.work_tag_id,
+                options=options,
+            ))
+        return tuple(choices)
+
+    def set_subject_work(
+        self, annotation, values: Iterable[str], *,
+        assignment_id: str, work_tag_id: str | None,
+    ) -> bool:
+        """Record one subject's depicted work without touching other subjects.
+
+        ``work_tag_id=None`` returns the subject to unreviewed, and the empty
+        string records an explicit Unknown work decision. A non-empty value must
+        be one of the image's confirmed Character Source Tags (or the choice
+        already stored for this subject), so the write cannot inherit a source
+        from the character's origin, a relationship or a franchise.
+        """
+
+        choice = next(
+            (
+                item for item in self.subject_work_choices(annotation, values)
+                if item.assignment_id == str(assignment_id)
+            ),
+            None,
+        )
+        if choice is None:
+            raise CharacterOwnershipError(
+                "The selected Character subject is no longer confirmed on this image."
+            )
+        selected = None if work_tag_id is None else str(work_tag_id).strip()
+        allowed = {option.tag_id for option in choice.options}
+        if (
+            selected
+            and selected not in allowed
+            and selected != choice.current_tag_id
+        ):
+            raise CharacterOwnershipError(
+                "The selected work is no longer confirmed on this image."
+            )
+        assignment = next(
+            (
+                item for item in annotation.characters
+                if item.id == choice.assignment_id
+            ),
+            None,
+        )
+        if assignment is None or assignment.character_id != choice.character_id:
+            raise CharacterOwnershipError(
+                "The selected Character subject is no longer current."
+            )
+        before = annotation.to_dict()
+        assignment.work_tag_id = selected
+        return annotation.to_dict() != before
 
     def analyze(
         self, annotation, values: Iterable[str],
