@@ -110,11 +110,22 @@ class CaptionProjection:
         return (*lines, *details)
 
 
+CONFIRMED_IMAGE_SOURCES_FORMAT = 7
+# Format 8 adds the opt-in projection of each confirmed subject's depicted work.
+# It stays off by default so the caption of an existing format-7 profile is
+# reproduced byte for byte.
+SUBJECT_WORK_PROJECTION_FORMAT = 8
+
+
 @dataclass
 class ExportProfile:
     name: str = "SDXL tags and descriptions"
     include_character_names: bool = True
     include_character_tags: bool = True
+    # Opt-in per-subject projection of the work each subject was explicitly
+    # confirmed to depict. Off by default and only active at format 8+, so
+    # historical profiles keep their exact rendered bytes.
+    include_subject_works: bool = False
     include_outfit_names: bool = False
     include_outfit_tags: bool = True
     include_outfit_prose: bool = False
@@ -195,6 +206,15 @@ class ExportProfile:
             ):
                 # Secondary contexts did not participate in historical
                 # projection formats or fingerprints.
+                continue
+            if (
+                self.effective_format_version < SUBJECT_WORK_PROJECTION_FORMAT
+                and definition.name == "include_subject_works"
+                and value is False
+            ):
+                # Per-subject work projection arrived with format 8. Omitting
+                # the disabled default keeps every historical profile snapshot
+                # and fingerprint reproducible.
                 continue
             if isinstance(value, set):
                 payload[definition.name] = sorted(value)
@@ -410,18 +430,79 @@ class ExportProfile:
                         included=self.include_character_names,
                         omitted_reason="Character names are disabled in the selected profile.",
                     )
-                    source_id = character_db.character_source_id("character", record.id)
-                    series = character_db.series.get(source_id) if source_id else None
-                    if series:
-                        add(
-                            series.name,
-                            "identity",
-                            character.slot,
-                            "series",
-                            source=f"Character {character.slot} / Source",
-                            included=self.include_character_names,
-                            omitted_reason="Character-source names are disabled in the selected profile.",
+                    if self.effective_format_version < CONFIRMED_IMAGE_SOURCES_FORMAT:
+                        source_id = character_db.character_source_id("character", record.id)
+                        series = character_db.series.get(source_id) if source_id else None
+                        if series:
+                            add(
+                                series.name,
+                                "identity",
+                                character.slot,
+                                "series",
+                                source=f"Character {character.slot} / Source",
+                                included=self.include_character_names,
+                                omitted_reason="Character-source names are disabled in the selected profile.",
+                            )
+            if (
+                self.effective_format_version >= SUBJECT_WORK_PROJECTION_FORMAT
+                and self.include_subject_works
+                and character.work_tag_id is not None
+            ):
+                # Only an explicit, subject-scoped review reaches this branch.
+                # Origin, franchise, folder routing and work relationships are
+                # never consulted, so an unreviewed subject contributes nothing.
+                work_source = f"Character {character.slot} / Confirmed work"
+                work_tag = (
+                    knowledge.tags.get(character.work_tag_id)
+                    if knowledge is not None and character.work_tag_id
+                    else None
+                )
+                if work_tag is not None:
+                    add(
+                        work_tag.display,
+                        "identity",
+                        character.slot,
+                        "work",
+                        source=work_source,
+                        included=self.include_character_names,
+                        omitted_reason=(
+                            "Character identities and sources are disabled in "
+                            "the selected profile."
+                        ),
+                        owner_kind="character",
+                        owner_id=str(character.slot),
+                    )
+                elif character.work_tag_id:
+                    decisions.append(
+                        ProjectionDecision(
+                            "sdxl_tag",
+                            "",
+                            work_source,
+                            "held",
+                            reason=(
+                                "This subject's confirmed work Tag is no longer "
+                                "in Tag Knowledge, so the projection did not "
+                                "invent a work name."
+                            ),
+                            owner_scope=f"Character {character.slot}",
+                            profile_policy="confirmed_subject_work",
                         )
+                    )
+                else:
+                    decisions.append(
+                        ProjectionDecision(
+                            "sdxl_tag",
+                            "",
+                            work_source,
+                            "omitted",
+                            reason=(
+                                "This subject's depicted work is explicitly "
+                                "Unknown, so no work value is projected."
+                            ),
+                            owner_scope=f"Character {character.slot}",
+                            profile_policy="confirmed_subject_work",
+                        )
+                    )
             character_hints = {
                 "appearance": "subject_traits",
                 "expression": "subject_traits",
@@ -1055,6 +1136,33 @@ def builtin_export_profiles() -> tuple[ExportProfile, ...]:
             ),
             caption_strategy="context_aware_sdxl_tags_then_plain_language",
             include_contexts=True,
+        ),
+        replace(
+            default,
+            profile_id="collectigen.sdxl.confirmed-image-sources",
+            version=CONFIRMED_IMAGE_SOURCES_FORMAT,
+            format_version=CONFIRMED_IMAGE_SOURCES_FORMAT,
+            name="SDXL tags and descriptions (confirmed image sources)",
+            description=(
+                "Use the image's confirmed source Tags without adding a character's "
+                "primary or additional Character Sources."
+            ),
+            hierarchy_policy=HIERARCHY_AS_CONFIRMED,
+            apply_automation_rules=False,
+        ),
+        replace(
+            default,
+            profile_id="collectigen.sdxl.confirmed-subject-works",
+            version=SUBJECT_WORK_PROJECTION_FORMAT,
+            format_version=SUBJECT_WORK_PROJECTION_FORMAT,
+            name="SDXL tags and descriptions (confirmed subject works)",
+            description=(
+                "Use the image's confirmed source Tags and, for each subject "
+                "explicitly reviewed in Image Data, the work that subject depicts."
+            ),
+            hierarchy_policy=HIERARCHY_AS_CONFIRMED,
+            apply_automation_rules=False,
+            include_subject_works=True,
         ),
     )
 
