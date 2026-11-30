@@ -403,6 +403,7 @@ _EXPORT_GROUPS = (
     ('.character_ownership', (
         ('CHARACTER_OWNERSHIP_GROUP_LABELS', 'CHARACTER_OWNERSHIP_GROUP_LABELS'),
         ('CharacterOwnerChoice', 'CharacterOwnerChoice'),
+        ('CharacterOwnerCompatibility', 'CharacterOwnerCompatibility'),
         ('CharacterOwnershipError', 'CharacterOwnershipError'),
         ('CharacterOwnershipFact', 'CharacterOwnershipFact'),
         ('CharacterOwnershipService', 'CharacterOwnershipService'),
@@ -1582,6 +1583,7 @@ __all__ = [
     'CharacterImageKnowledgeView',
     'CHARACTER_OWNERSHIP_GROUP_LABELS',
     'CharacterOwnerChoice',
+    'CharacterOwnerCompatibility',
     'CharacterOwnershipError',
     'CharacterOwnershipFact',
     'CharacterOwnershipService',

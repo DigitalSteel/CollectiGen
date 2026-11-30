@@ -32,6 +32,19 @@ class CharacterOwnerChoice:
 
 
 @dataclass(frozen=True)
+class CharacterOwnerCompatibility:
+    """Explain how confirmed appearance evidence relates one owner choice to a fact."""
+
+    owner_key: str
+    state: str
+    explanation: str
+
+    @property
+    def supported(self) -> bool:
+        return self.state == "supported"
+
+
+@dataclass(frozen=True)
 class CharacterOwnershipFact:
     tag_id: str
     display: str
@@ -40,6 +53,7 @@ class CharacterOwnershipFact:
     owner_keys: tuple[str, ...]
     owner_groups: tuple[str, ...]
     preserved_owner_count: int = 0
+    compatibility: tuple[CharacterOwnerCompatibility, ...] = ()
 
     @property
     def role_label(self) -> str:
@@ -174,6 +188,68 @@ class CharacterOwnershipService:
                 ))
         return tuple(identities)
 
+    def _character_source_name(self, source_id: str) -> str:
+        series = self.characters.series.get(source_id) if source_id else None
+        return str(getattr(series, "name", "") or "a different Character Source")
+
+    def _outfit_compatibility(self, owners, outfit):
+        """Relate each confirmed owner to one outfit using exact reviewed links only."""
+        associated = tuple(self.characters.associated_character_ids(outfit.id))
+        names = {
+            character_id: str(
+                getattr(self.characters.characters.get(character_id), "name", "")
+                or character_id
+            )
+            for character_id in associated
+        }
+        outfit_source = self.characters.character_source_id("outfit", outfit.id)
+        results = []
+        for choice in owners:
+            character = self.characters.characters.get(choice.character_id)
+            if character is None:
+                continue
+            owner_source = self.characters.character_source_id(
+                "character", character.id,
+            )
+            if outfit_source and owner_source and outfit_source != owner_source:
+                state = "source_mismatch"
+                explanation = (
+                    f"{outfit.name} belongs to "
+                    f"{self._character_source_name(outfit_source)}, while "
+                    f"{character.name} is confirmed under "
+                    f"{self._character_source_name(owner_source)}. A shared "
+                    "franchise or another relationship does not establish this outfit."
+                )
+            elif character.id in associated:
+                state = "supported"
+                explanation = (
+                    f"{outfit.name} is linked to {character.name} in System "
+                    "Knowledge, so the confirmed appearance evidence supports "
+                    "this owner."
+                )
+            elif associated:
+                linked_names = ", ".join(
+                    names[character_id]
+                    for character_id in associated if names.get(character_id)
+                )
+                state = "conflicting"
+                explanation = (
+                    f"Existing evidence links {outfit.name} to {linked_names}, "
+                    f"not {character.name}. Keeping this owner is your explicit "
+                    "override; a shared source or another relationship does not "
+                    "transfer the outfit."
+                )
+            else:
+                state = "unconfirmed"
+                explanation = (
+                    f"No reviewed link connects {outfit.name} to {character.name}. "
+                    "Keeping this owner is an explicit assignment, not an inference."
+                )
+            results.append(CharacterOwnerCompatibility(
+                choice.key, state, explanation,
+            ))
+        return tuple(results)
+
     def analyze(
         self, annotation, values: Iterable[str],
     ) -> CharacterOwnershipView:
@@ -196,11 +272,13 @@ class CharacterOwnershipService:
             if role in {"character_identity", "character_source"}:
                 continue
             linked_id = ""
+            outfit_record = None
             if role == "character_outfit":
                 linked = tuple(links[role].get(tag.id, ()))
                 if len(linked) != 1:
                     continue
                 linked_id = linked[0].id
+                outfit_record = linked[0]
             owner_keys = []
             owner_groups = []
             preserved_owner_count = 0
@@ -241,6 +319,10 @@ class CharacterOwnershipService:
                 owner_keys=tuple(dict.fromkeys(owner_keys)),
                 owner_groups=tuple(dict.fromkeys(owner_groups)),
                 preserved_owner_count=preserved_owner_count,
+                compatibility=(
+                    self._outfit_compatibility(owners, outfit_record)
+                    if outfit_record is not None else ()
+                ),
             ))
         facts.sort(key=lambda item: (
             0 if item.role == "character_outfit" else 1,
