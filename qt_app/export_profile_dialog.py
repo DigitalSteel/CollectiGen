@@ -29,6 +29,7 @@ from .components import bind_status_footer
 
 from core import (
     EXPORT_PROFILE_FORMAT_VERSION,
+    SUBJECT_WORK_PROJECTION_FORMAT,
     ExportProfile,
     ExportProfileStore,
     ExportProfileStoreError,
@@ -45,6 +46,7 @@ from .modal_feedback import FeedbackEnabledDialog
 _INCLUSION_FIELDS = (
     "include_character_names",
     "include_character_tags",
+    "include_subject_works",
     "include_outfit_names",
     "include_outfit_tags",
     "include_outfit_prose",
@@ -62,6 +64,7 @@ _INCLUSION_FIELDS = (
 _INCLUSION_LABELS = {
     "include_character_names": "Character identities and sources",
     "include_character_tags": "Character-owned SDXL Tags",
+    "include_subject_works": "Confirmed work for each reviewed subject",
     "include_outfit_names": "Outfit names",
     "include_outfit_tags": "Outfit identity and reviewed component SDXL Tags",
     "include_outfit_prose": "Outfit descriptions",
@@ -362,12 +365,21 @@ class ExportProfileManagerDialog(FeedbackEnabledDialog):
         self.delete_button.setEnabled(editable)
         self.duplicate_button.setEnabled(self.store.writable)
         legacy = profile.effective_format_version < EXPORT_PROFILE_FORMAT_VERSION
+        notes = []
+        if profile.effective_format_version < 6:
+            notes.append("assigned Outfit identity Tags are not emitted.")
+        if profile.effective_format_version < 7:
+            notes.append(
+                "A legacy character assignment can add its primary Character Source."
+            )
+        if profile.effective_format_version < SUBJECT_WORK_PROJECTION_FORMAT:
+            notes.append("A subject's reviewed depicted work is not emitted.")
         self.legacy_format_label.setText(
             (
-                f"Legacy projection format {profile.effective_format_version}: assigned "
-                "Outfit identity Tags are not emitted. Duplicate to the current "
-                f"format {EXPORT_PROFILE_FORMAT_VERSION} before using this profile "
-                "for new outfit training."
+                f"Legacy projection format {profile.effective_format_version}: "
+                + " ".join(notes)
+                + f" Duplicate to format {EXPORT_PROFILE_FORMAT_VERSION} to use "
+                "confirmed image sources instead."
             )
             if legacy
             else ""

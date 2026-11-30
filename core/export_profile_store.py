@@ -14,13 +14,14 @@ from uuid import uuid4
 from .content_sensitivity import RATING_ORDER
 from .export_profile import (
     HIERARCHY_POLICIES,
+    SUBJECT_WORK_PROJECTION_FORMAT,
     ExportProfile,
     builtin_export_profiles,
 )
 
 
 EXPORT_PROFILE_STORE_SCHEMA_VERSION = 1
-EXPORT_PROFILE_FORMAT_VERSION = 6
+EXPORT_PROFILE_FORMAT_VERSION = SUBJECT_WORK_PROJECTION_FORMAT
 USER_PROFILE_ID_PATTERN = re.compile(r"^user\.[a-z0-9][a-z0-9.-]{5,95}$")
 
 
@@ -135,6 +136,7 @@ def validate_export_profile(
     inclusion_fields = (
         "include_character_names",
         "include_character_tags",
+        "include_subject_works",
         "include_outfit_names",
         "include_outfit_tags",
         "include_outfit_prose",
@@ -339,10 +341,7 @@ class ExportProfileStore:
                 format_version=(
                     profile.format_version
                     or current.format_version
-                    or max(
-                        EXPORT_PROFILE_FORMAT_VERSION,
-                        current.effective_format_version,
-                    )
+                    or current.effective_format_version
                 ),
             )
             if candidate.fingerprint() == current.fingerprint():
