@@ -1083,6 +1083,13 @@ class DatasetPage(QWidget):
             "Show still images, video clips, or both. Video clips keep their own review state and never enter still-image actions.",
         )
         self.media_type_filter_group=media_group
+        clip_source_group,self.clip_source_filter_label,self.clip_source_filter=_labeled_filter(
+            "Video source",
+            (("All sources","all"),("Text-to-video","text_to_video"),("Image-to-video","image_to_video"),("Unknown source","unknown")),
+            "Recorded video source filter",
+            "Narrow video clips by the generation source their own temporal record already claims. Unknown source covers clips whose recorded source is absent or unreadable. Images are never filtered by this.",
+        )
+        self.clip_source_filter_group=clip_source_group
         self.record_filter=self.state_filter; self.caption_filter=self.projection_filter
         filters=GalleryFilters(self.stage_tabs,self.search,self.clear_filters)
         self.filter_panel=self.browse_filters=filters
@@ -1092,7 +1099,10 @@ class DatasetPage(QWidget):
         filters.add_filter("Image Knowledge",state_group,self.state_filter)
         filters.add_filter("Training TXT",projection_group,self.projection_filter)
         filters.add_filter("Media type",media_group,self.media_type_filter)
+        filters.add_filter("Video source",clip_source_group,self.clip_source_filter)
         self.media_type_filter.currentIndexChanged.connect(self._media_type_filter_changed)
+        self.clip_source_filter.currentIndexChanged.connect(self._sync_clip_source_filter_emphasis)
+        self.clip_source_filter.currentIndexChanged.connect(self.apply_filters)
         self.search.textChanged.connect(lambda *_:self._search_timer.start())
         self.search.returnPressed.connect(self.apply_filters)
         self.state_filter.currentIndexChanged.connect(self._sync_dataset_filter_emphasis)
@@ -3297,6 +3307,7 @@ class DatasetPage(QWidget):
     def _media_type_filter_changed(self,*_):
         if self.media_type()!="images":
             self._ensure_library_clips()
+        self._sync_clip_source_filter_emphasis()
         self.page=0
         self.render_page()
 
@@ -3383,15 +3394,48 @@ class DatasetPage(QWidget):
         return normalize_dataset_query(getattr(spec,"query","") or "")
 
     def _filtered_library_clips(self):
-        """Narrow the clip listing by filename only; no tag or path matching."""
+        """Narrow the clip listing by filename and recorded source only.
+
+        No tag or path matching happens here. The source narrows on the same
+        recorded fact the card already shows, so a filtered listing and its
+        cards never disagree. Clips are already listed; the filter opens no
+        media bytes and writes nothing.
+        """
         clips=list(getattr(self,"_library_clips",()))
         query=DatasetPage._clip_search_query(self)
-        if not query:
-            return clips
-        return [
-            clip for clip in clips
-            if query in normalize_dataset_query(clip.path.name)
-        ]
+        if query:
+            clips=[
+                clip for clip in clips
+                if query in normalize_dataset_query(clip.path.name)
+            ]
+        source=DatasetPage._clip_source_query(self)
+        if source!="all":
+            clips=[clip for clip in clips if clip.generation_source==source]
+        return clips
+
+    def _clip_source_query(self) -> str:
+        """Return the recorded-source choice, ignored while images only show."""
+        combo=getattr(self,"clip_source_filter",None)
+        if combo is None or self.media_type()=="images":
+            return "all"
+        return str(combo.currentData() or "all")
+
+    def _sync_clip_source_filter_emphasis(self,*_) -> None:
+        """Keep the recorded-source filter applicable to what is on screen."""
+        group=getattr(self,"clip_source_filter_group",None)
+        combo=getattr(self,"clip_source_filter",None)
+        if group is None:
+            return
+        applicable=self.media_type()!="images"
+        group.setVisible(applicable)
+        if not applicable and combo is not None and str(
+            combo.currentData() or "all"
+        )!="all":
+            # A hidden filter must not silently narrow the next clip listing.
+            blocker=QSignalBlocker(combo)
+            combo.setCurrentIndex(0)
+            del blocker
+
 
     def _compose_media_page_paths(self,image_paths):
         mode=self.media_type()

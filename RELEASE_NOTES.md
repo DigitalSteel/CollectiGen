@@ -1,3 +1,22 @@
+# Media Organizer 0.7.0-alpha.20 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **Browse in videos mode can now be filtered by the generation source the
+  clip's own temporal companion recorded: All sources, Text-to-video,
+  Image-to-video and Unknown source.** The choice flows through the existing
+  clip filter, so the result count, paging and the removable `Video source`
+  chip follow it, and **Clear All Filters** resets it.
+- The source filter composes with clip filename search and never touches
+  stills; the control hides and resets to **All sources** when Media type is
+  Images only, so a hidden filter cannot narrow the next clip listing. A
+  recorded trim keeps its origin: `Image-to-video (trimmed)` still matches
+  **Image-to-video**.
+- This candidate carries the alpha.19 clip lineage cue, the alpha.18 honest
+  Save failure and clean recovery exit, the alpha.17 shared-image
+  external-change notice, the alpha.16 opt-in decision attribution, and the
+  alpha.15/alpha.14/alpha.13 shared library identity, training-restore
+  explanation and caption projection.
 # Media Organizer 0.7.0-alpha.19 (local unsigned candidate)
 
 2026-11-30 (America/New_York)
