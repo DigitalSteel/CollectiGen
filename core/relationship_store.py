@@ -35,6 +35,7 @@ from .knowledge_relationships import (
     PART_OF,
     SCOPED_CONSTRAINT,
     SEQUEL_TO,
+    ADAPTATION_OF,
     SPECIES_TRAIT,
     SPECIFICITY,
     VERSION_OF,
@@ -250,6 +251,8 @@ def validate_relationships(
     part_of_pairs: set[tuple[str, str]] = set()
     sequel_to_edges: dict[str, set[str]] = {}
     sequel_to_pairs: set[tuple[str, str]] = set()
+    adaptation_of_edges: dict[str, set[str]] = {}
+    adaptation_of_pairs: set[tuple[str, str]] = set()
 
     for relationship in values:
         if not relationship.id:
@@ -520,6 +523,39 @@ def validate_relationships(
                 else:
                     sequel_to_pairs.add((source_id, target_id))
                     sequel_to_edges.setdefault(source_id, set()).add(target_id)
+        if relationship.kind == ADAPTATION_OF:
+            if (
+                not relationship.directed
+                or len(relationship.endpoints) != 2
+                or any(
+                    endpoint.kind != "character_source"
+                    for endpoint in relationship.endpoints
+                )
+                or relationship.endpoints[0].id == relationship.endpoints[1].id
+            ):
+                issues.append(
+                    RelationshipStoreIssue(
+                        "invalid_adaptation_of",
+                        relationship.id,
+                        "Adaptation Of must link one Character Source work to one "
+                        "different work Character Source.",
+                    )
+                )
+            elif relationship.reviewed and not relationship.disabled:
+                source_id = relationship.endpoints[0].id
+                target_id = relationship.endpoints[1].id
+                if (source_id, target_id) in adaptation_of_pairs:
+                    issues.append(
+                        RelationshipStoreIssue(
+                            "duplicate_adaptation_of",
+                            relationship.id,
+                            f"Character Source {source_id!r} already has an active "
+                            "Adaptation Of link to that work.",
+                        )
+                    )
+                else:
+                    adaptation_of_pairs.add((source_id, target_id))
+                    adaptation_of_edges.setdefault(source_id, set()).add(target_id)
         if relationship.kind == SPECIES_TRAIT:
             if (
                 not relationship.directed
@@ -808,6 +844,24 @@ def validate_relationships(
                 continue
             visited.add(current)
             pending.extend(sequel_to_edges.get(current, ()))
+    for root in sorted(adaptation_of_edges):
+        pending = list(adaptation_of_edges.get(root, ()))
+        visited: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current == root:
+                issues.append(
+                    RelationshipStoreIssue(
+                        "adaptation_of_cycle",
+                        "",
+                        f"Adaptation Of relationships contain a cycle through Character Source {root!r}.",
+                    )
+                )
+                break
+            if current in visited:
+                continue
+            visited.add(current)
+            pending.extend(adaptation_of_edges.get(current, ()))
     return tuple(issues)
 
 

@@ -30,6 +30,7 @@ OTHER_APPEARANCE = "other_appearance"
 VERSION_OF = "version_of"
 PART_OF = "part_of"
 SEQUEL_TO = "sequel_to"
+ADAPTATION_OF = "adaptation_of"
 SPECIES_TRAIT = "species_trait"
 
 
@@ -56,6 +57,7 @@ CURRENT_RELATIONSHIP_KINDS = frozenset(
         VERSION_OF,
         PART_OF,
         SEQUEL_TO,
+        ADAPTATION_OF,
         SPECIES_TRAIT,
     }
 )
