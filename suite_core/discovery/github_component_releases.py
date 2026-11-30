@@ -6,15 +6,23 @@ component envelope using a separately qualified production admission adapter.
 """
 from dataclasses import dataclass
 import json
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
 from release_contract import SemVer, ReleaseContractError
 from suite_core.installation import ComponentId
 
 ADAPTER_VERSION = "0.1.0-alpha.3"
 REPOSITORY = "DigitalSteel/CollectiGen"
+# Per-page transport bound. Each GitHub /releases page is fetched and admitted
+# against this limit before rows are merged.
 MAX_BYTES = 1024 * 1024
 MAX_RELEASES = 100
+# Completed-listing bound. The assembled listing is the compact re-serialization
+# of up to MAX_RELEASES rows merged from bounded pages, so it is necessarily
+# larger than any single page: 100 real release rows already exceed 1 MiB while
+# every page stays under MAX_BYTES. Kept separate from the per-page bound so the
+# transport limit is not weakened and the assembled listing still has a ceiling.
+MAX_LISTING_BYTES = 4 * 1024 * 1024
 MAX_ASSETS = 32
 
 
@@ -64,6 +72,41 @@ def _version(value):
     return parsed
 
 
+def release_asset_identity(url):
+    """Exact first-party component tag/basename, accepting both slash spellings.
+
+    GitHub returns browser_download_url with the tag's slash literal; the
+    percent-encoded form is also valid. Decode once to identify fields, then
+    require an explicitly reconstructed URL. Never normalize arbitrary paths,
+    encoded basename separators or redirect hosts.
+    """
+    _require(type(url) is str and 0 < len(url) <= 2048, "asset_origin_binding")
+    try:
+        parsed = urlsplit(url)
+        prefix = f"/{REPOSITORY}/releases/download/"
+        _require(parsed.scheme == "https" and parsed.netloc == "github.com"
+                 and not parsed.query and not parsed.fragment and parsed.path.startswith(prefix),
+                 "asset_origin_binding")
+        parts = parsed.path[len(prefix):].split("/")
+        _require(len(parts) in (2, 3) and all(parts), "asset_origin_binding")
+        tag = unquote("/".join(parts[:-1]), errors="strict")
+        name = unquote(parts[-1], errors="strict")
+        _require(tag.count("/v") == 1, "asset_origin_binding")
+        component, version = tag.split("/v")
+        ComponentId(component)
+        _version(version)
+        _require(0 < len(name) <= 255 and name not in (".", "..")
+                 and not any(c in name for c in "/\\%")
+                 and all(32 <= ord(c) < 127 for c in name), "asset_origin_binding")
+        encoded = f"https://github.com/{REPOSITORY}/releases/download/{quote(tag, safe='')}/{quote(name, safe='')}"
+        literal = f"https://github.com/{REPOSITORY}/releases/download/{quote(tag, safe='/')}/{quote(name, safe='')}"
+        # Percent-escape hex case is equivalent only for this validated delimiter.
+        _require(url in (encoded, encoded.replace("%2F", "%2f", 1), literal), "asset_origin_binding")
+        return tag, name
+    except (ValueError, UnicodeError) as exc:
+        raise DiscoveryHold("asset_origin_binding") from exc
+
+
 def _pairs(rows):
     result = {}
     for key, value in rows:
@@ -78,7 +121,7 @@ def _constant(_):
 
 def _listing(raw, complete):
     _require(complete is True, "complete_release_listing_required")
-    _require(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES, "metadata_size")
+    _require(type(raw) is bytes and 0 < len(raw) <= MAX_LISTING_BYTES, "metadata_size")
     try:
         releases = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
     except DiscoveryHold:
@@ -161,11 +204,11 @@ def discover_releases(raw, *, component_id, channel, current_version, complete):
                      and all(32 <= ord(c) < 127 for c in name), "asset_basename")
             _require(name not in names, "duplicate_asset")
             names.add(name)
-            expected = f"https://github.com/{REPOSITORY}/releases/download/{quote(tag, safe='')}/{quote(name, safe='')}"
-            _require(asset.get("browser_download_url") == expected, "asset_origin_binding")
+            url = asset.get("browser_download_url")
+            _require(release_asset_identity(url) == (tag, name), "asset_origin_binding")
             size = asset.get("size")
             _require(type(size) is int and 0 < size <= 2**40, "asset_size")
-            locators.append(AssetLocator(name, expected, size))
+            locators.append(AssetLocator(name, url, size))
         _require(bool(locators), "release_assets_missing")
         candidates.append((parsed, ReleaseLocator(component_id, version, channel, tag,
                           tuple(sorted(locators, key=lambda a: a.name)))))
