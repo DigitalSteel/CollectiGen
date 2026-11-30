@@ -1,3 +1,25 @@
+# Media Organizer 0.7.0-alpha.16 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A shared Image Data save can carry the name of the person who made the
+  decision.** When the active library is a declared Network / Shared or
+  Cloud / Synced library, the Image Data editor shows an optional display-name
+  control. A name typed and saved there is stored with that decision in the
+  image's portable `.tags.json`, so a colleague opening the same record sees
+  who last saved it. The field is a self-declared alias, not authenticated
+  identity, and it defaults to anonymous.
+- Anonymous stays the default. With no name, the attribution extension is
+  omitted entirely, existing schema-6 sidecars roundtrip unchanged, and Local
+  Only or unconfigured libraries never show the control or acquire the
+  preference. Clearing the local name stops attributing later saves without
+  rewriting shared history.
+- A record written by an attributed save is shown on reopen as the last
+  editor-save name, marked unverified. Older records keep their application
+  `created_by` value untouched.
+- This candidate carries the portable shared-library identity from alpha.15 and
+  the retained training-restore explanation and caption projection from
+  alpha.13/alpha.14.
 # Media Organizer 0.7.0-alpha.15 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

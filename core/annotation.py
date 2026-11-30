@@ -5,6 +5,7 @@ from typing import Any
 from uuid import uuid4
 
 from .ai_output import generated_completion_text
+from .decision_attribution import read_decision_attribution
 from .tag_collection import TagCollection,normalize_tag
 from version import APP_TITLE
 
@@ -784,6 +785,9 @@ class ImageAnnotation:
     standard_metadata: dict[str, Any] = field(default_factory=dict)
     file_identity: dict[str, Any] = field(default_factory=dict)
     projection_state: dict[str, Any] = field(default_factory=dict)
+    # Opt-in display name for the decisions this record's last shared write
+    # carried. Empty (the default) means anonymous; never sourced from the OS.
+    decision_attribution: dict[str, Any] = field(default_factory=dict)
     extra_fields: dict[str, Any] = field(default_factory=dict, repr=False)
 
     @property
@@ -903,7 +907,7 @@ class ImageAnnotation:
         return result.to_list()
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        result: dict[str, Any] = {
             **self.extra_fields,
             "schema_version": self.schema_version,
             "image": self.image,
@@ -931,6 +935,11 @@ class ImageAnnotation:
             "projection_state": dict(self.projection_state),
             "created_by": APP_TITLE,
         }
+        # Anonymous is the default: no attribution key is written at all, so a
+        # record that never opted in stays byte-identical to older releases.
+        if self.decision_attribution:
+            result["decision_attribution"] = dict(self.decision_attribution)
+        return result
 
     @classmethod
     def from_dict(cls, data: dict[str, Any], image_name: str) -> ImageAnnotation:
@@ -1005,6 +1014,9 @@ class ImageAnnotation:
             if isinstance(data.get("file_identity"), dict) else {},
             projection_state=data.get("projection_state", {})
             if isinstance(data.get("projection_state"), dict) else {},
+            decision_attribution=read_decision_attribution(
+                data.get("decision_attribution")
+            ),
             extra_fields=_unknown_fields(
                 data,
                 {
@@ -1013,6 +1025,7 @@ class ImageAnnotation:
                     "export_excluded", "excluded", "custom_groups", "review_status",
                     "source", "visual_style", "ai_evidence", "generation_records",
                     "standard_metadata", "file_identity", "projection_state", "created_by",
+                    "decision_attribution",
                 },
             ),
         )

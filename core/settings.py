@@ -25,6 +25,7 @@ from .fact_expansion_policy import (
     FACT_EXPANSION_RELATIONSHIPS,
     clean_fact_expansion_relationships,
 )
+from .decision_attribution import normalize_display_alias
 from .external_write_policy import normalize_external_write_backup_mode
 from .library_profiles import (
     LibraryProfile,LibraryProfileRegistry,LibraryRole,
@@ -296,6 +297,7 @@ def _validate_settings_payload_shape(payload: dict[str,Any]) -> None:
         "onboarding_step","onboarding_preset","onboarding_goal",
         "last_ingest_attention_fingerprint","window_geometry",
         "external_write_backup_mode","external_write_backup_directory",
+        "shared_decision_display_name",
     }
     bool_fields={
         "auto_merge_ai_tags","auto_run_wd_on_managed_images",
@@ -391,6 +393,7 @@ class AppSettings:
     active_library_id: str = ""
     library_scope_ids: list[str] = field(default_factory=list)
     library_move_naming_policy: str = LIBRARY_NAMING_IMAGE_HASH
+    shared_decision_display_name: str = ""
     problems_directory: str = ""
     recycle_directory: str = ""
     exiftool_path: str = ""
@@ -652,6 +655,7 @@ class AppSettings:
             library_move_naming_policy=normalize_library_naming_policy(
                 payload.get("library_move_naming_policy")
             ),
+            shared_decision_display_name=str(payload.get("shared_decision_display_name", "")),
             problems_directory=str(payload.get("problems_directory", "")),
             recycle_directory=str(payload.get("recycle_directory", "")),
             exiftool_path=str(payload.get("exiftool_path", "")),
@@ -1042,6 +1046,7 @@ class AppSettings:
             "library_move_naming_policy": normalize_library_naming_policy(
                 self.library_move_naming_policy
             ),
+            "shared_decision_display_name": normalize_display_alias(self.shared_decision_display_name),
             "problems_directory": self.problems_directory,
             "recycle_directory": self.recycle_directory,
             "exiftool_path": self.exiftool_path,

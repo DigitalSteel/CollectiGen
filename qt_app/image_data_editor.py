@@ -1081,6 +1081,9 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
         status_row.addWidget(self.save_failure_details_button)
         layout.addLayout(status_row)
 
+        from .decision_attribution_controls import build_attribution_controls
+        layout.addWidget(build_attribution_controls(self))
+
         buttons = QHBoxLayout(); cancel_button=QPushButton("Cancel"); cancel_button.clicked.connect(self.reject)
         self.pending_status=QLabel("Unsaved changes"); self.pending_status.setObjectName("mutedLabel"); self.pending_status.hide()
         self.save_button=QPushButton("Save Changes"); self.save_button.setProperty("primary",self.queue_count==1); self.save_button.clicked.connect(self.save)
@@ -7986,6 +7989,14 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
                     saving_record.modified=pre_save_modified
                 return False
         try:
+            from .decision_attribution_controls import shared_editor_scope
+            from core.decision_attribution import decision_attribution_payload, display_alias_of
+            if shared_editor_scope(self.settings, self.record.image_path):
+                if not self._save_decision_display_name():
+                    raise ValueError('The local display name could not be saved. Shared Image Knowledge was not changed.')
+                self.record.annotation.decision_attribution = decision_attribution_payload(
+                    display_alias_of(self.settings)
+                )
             self.record.save(
                 character_db=self.characters,knowledge=self.knowledge,
                 export_txt=not self.image_knowledge_only,force=False,
