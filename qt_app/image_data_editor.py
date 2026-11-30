@@ -683,6 +683,115 @@ class CharacterOwnershipDialog(QDialog):
         }
 
 
+_SUBJECT_WORK_UNREVIEWED = "__subject_work_unreviewed__"
+_SUBJECT_WORK_UNKNOWN = "__subject_work_unknown__"
+
+
+class SubjectWorkReviewDialog(QDialog):
+    """Review the depicted work for each confirmed subject on one image."""
+
+    def __init__(self, choices, parent=None):
+        super().__init__(parent)
+        self._choices=tuple(choices)
+        self._combos={}
+        self.setWindowTitle("Review Subject Work")
+        self.setModal(True)
+        self.resize(760,460)
+        layout=QVBoxLayout(self)
+        heading=QLabel("Review Subject Work")
+        layout.addWidget(heading)
+        intro=QLabel(
+            "Choose the work depicted for each confirmed subject on this image. "
+            "Every subject is recorded separately, so one subject's source is "
+            "never transferred to another. Choices come only from the Character "
+            "Source Tags already confirmed on this image. Character origin, a "
+            "franchise, a relationship or folder routing never fills this in. "
+            "Choose Unknown work when the installment is not known."
+        )
+        intro.setWordWrap(True); intro.setObjectName("mutedLabel")
+        layout.addWidget(intro)
+        self.subjects=QTreeWidget()
+        self.subjects.setHeaderLabels(("Character subject","Depicted work"))
+        self.subjects.setRootIsDecorated(False)
+        header=self.subjects.header()
+        header.setSectionResizeMode(0,QHeaderView.Stretch)
+        header.setSectionResizeMode(1,QHeaderView.Stretch)
+        self.subjects.setAccessibleName("Confirmed subjects and their work review")
+        for choice in self._choices:
+            item=QTreeWidgetItem((choice.label,""))
+            self.subjects.addTopLevelItem(item)
+            combo=QComboBox()
+            combo.setAccessibleName(
+                f"Depicted work for {choice.label}"
+            )
+            combo.addItem("Not reviewed",_SUBJECT_WORK_UNREVIEWED)
+            combo.addItem("Unknown work",_SUBJECT_WORK_UNKNOWN)
+            for option in choice.options:
+                label=option.display
+                if option.kind and option.kind!="unspecified":
+                    label=f"{label} — {option.kind.replace('_',' ').title()}"
+                combo.addItem(label,option.tag_id)
+            current=choice.current_tag_id
+            if current is None:
+                index=combo.findData(_SUBJECT_WORK_UNREVIEWED)
+            elif current=="":
+                index=combo.findData(_SUBJECT_WORK_UNKNOWN)
+            else:
+                index=combo.findData(current)
+                if index<0:
+                    combo.addItem(
+                        f"Current: {current} (not confirmed on this image)",
+                        current,
+                    )
+                    index=combo.count()-1
+            combo.setCurrentIndex(index)
+            combo.currentIndexChanged.connect(self._update_apply_state)
+            self.subjects.setItemWidget(item,1,combo)
+            self._combos[choice.assignment_id]=combo
+        layout.addWidget(self.subjects,1)
+        self.status=QLabel()
+        self.status.setWordWrap(True); self.status.setObjectName("mutedLabel")
+        self.status.setAccessibleName("Subject work review status")
+        layout.addWidget(self.status)
+        buttons=QDialogButtonBox(QDialogButtonBox.Cancel|QDialogButtonBox.Ok)
+        self.apply_button=buttons.button(QDialogButtonBox.Ok)
+        self.apply_button.setText("Stage Subject Work")
+        self.apply_button.setProperty("primary",True)
+        buttons.accepted.connect(self.accept); buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self._update_apply_state()
+
+    def selection(self):
+        changed=[]
+        for choice in self._choices:
+            combo=self._combos[choice.assignment_id]
+            data=combo.currentData()
+            if data==_SUBJECT_WORK_UNREVIEWED:
+                value=None
+            elif data==_SUBJECT_WORK_UNKNOWN:
+                value=""
+            else:
+                value=str(data)
+            if value!=choice.current_tag_id:
+                changed.append((choice.assignment_id,value))
+        return tuple(changed)
+
+    def _update_apply_state(self,*_):
+        changed=self.selection()
+        self.apply_button.setEnabled(bool(changed))
+        if changed:
+            self.status.setText(
+                f"{len(changed):,} subject work choice"
+                f"{'s' if len(changed)!=1 else ''} staged. Nothing is written "
+                "to the image until Save Changes."
+            )
+        else:
+            self.status.setText(
+                "No subject work choice is changed. Cancel leaves every subject "
+                "exactly as it was."
+            )
+
+
 class ImageDataEditor(FeedbackEnabledDialog):
     """Workflow-neutral editor used anywhere an image's organized data is edited."""
 
@@ -2054,9 +2163,22 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
         self.review_character_ownership_button.clicked.connect(
             self._review_character_ownership
         )
+        self.review_subject_work_button=compact_button(
+            QPushButton("Review Subject Work…")
+        )
+        self.review_subject_work_button.setVisible(False)
+        self.review_subject_work_button.setToolTip(
+            "Record the work depicted for each confirmed Character subject "
+            "separately, including Unknown work. Nothing is inferred from the "
+            "character's origin, a franchise, a relationship or folder routing."
+        )
+        self.review_subject_work_button.clicked.connect(
+            self._review_subject_work
+        )
         actions.addWidget(self.stage_legacy_character_tags_button)
         actions.addWidget(self.review_character_findings_button)
         actions.addWidget(self.review_character_ownership_button)
+        actions.addWidget(self.review_subject_work_button)
         actions.addStretch(1)
         actions.addWidget(self.clear_character_identity_button)
         layout.addLayout(actions)
@@ -2114,6 +2236,11 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             annotation,self.current_tags,
         )
         self._character_ownership_view=ownership_view
+        self._subject_work_choices=(
+            self._character_ownership_service.subject_work_choices(
+                annotation,self.current_tags,
+            )
+        )
         pending=self._pending_character_tag_values()
         review_count=len({
             normalize_tag(value)
@@ -2262,6 +2389,11 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             "Confirm at least one exact outfit or other fact before assigning "
             "ownership between the confirmed Character identities."
         )
+        subject_work_available=bool(
+            getattr(self,"_subject_work_choices",())
+        )
+        self.review_subject_work_button.setVisible(subject_work_available)
+        self.review_subject_work_button.setEnabled(subject_work_available)
         if hasattr(self,"tabs") and hasattr(self,"character_tab"):
             index=self.tabs.indexOf(self.character_tab)
             if index>=0:
@@ -2318,6 +2450,47 @@ Changes remain in this editor until you choose **Save Changes** or **Save and Ne
             "owned":bool(selection.get("owner_keys")),
             "role":fact.role,
         }
+        self._refresh_tag_lists(); self._refresh_suggestions()
+        self.tabs.setCurrentWidget(self.character_tab)
+
+    def _review_subject_work(self):
+        annotation=self._related_annotation_state()
+        choices=self._character_ownership_service.subject_work_choices(
+            annotation,self.current_tags,
+        )
+        if not choices:
+            return
+        dialog=SubjectWorkReviewDialog(choices,self)
+        if dialog.exec()!=QDialog.Accepted:
+            return
+        selection=dialog.selection()
+        if not selection:
+            return
+        previous=(
+            tuple(item.to_dict() for item in self._working_characters),
+            copy.deepcopy(self._character_ownership_changes),
+        )
+        changed=False
+        try:
+            for assignment_id,work_tag_id in selection:
+                changed=(
+                    self._character_ownership_service.set_subject_work(
+                        annotation,self.current_tags,
+                        assignment_id=assignment_id,
+                        work_tag_id=work_tag_id,
+                    ) or changed
+                )
+        except CharacterOwnershipError as exc:
+            QMessageBox.warning(
+                self,"Subject work was not changed",str(exc),
+            )
+            return
+        if not changed:
+            return
+        self._tag_history.append((
+            "character_ownership",previous,None,-1,
+        ))
+        self._working_characters=copy.deepcopy(annotation.characters)
         self._refresh_tag_lists(); self._refresh_suggestions()
         self.tabs.setCurrentWidget(self.character_tab)
 

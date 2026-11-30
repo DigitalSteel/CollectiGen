@@ -408,6 +408,8 @@ _EXPORT_GROUPS = (
         ('CharacterOwnershipFact', 'CharacterOwnershipFact'),
         ('CharacterOwnershipService', 'CharacterOwnershipService'),
         ('CharacterOwnershipView', 'CharacterOwnershipView'),
+        ('SubjectWorkChoice', 'SubjectWorkChoice'),
+        ('SubjectWorkOption', 'SubjectWorkOption'),
     )),
     ('.character_record_edit', (
         ('CharacterRecordEditResult', 'CharacterRecordEditResult'),
