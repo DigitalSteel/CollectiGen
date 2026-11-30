@@ -1,3 +1,19 @@
+# Media Organizer 0.7.0-alpha.13 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **A crossover image can preview the depicted work for each reviewed subject.**
+  A new format-8 profile, **SDXL tags and descriptions (confirmed subject
+  works)**, adds each subject's own reviewed work Tag in that subject's owner
+  scope. An explicit Unknown work and an unreviewed subject add nothing, and
+  origin, franchise, folder routing and work relationships are never read.
+- The setting is off by default and only active at format 8, so duplicating a
+  saved format-6 or format-7 profile renders exactly as before. The manager
+  offers **Confirmed work for each reviewed subject** on a format-8 profile.
+- This candidate also carries the reviewed format-7 boundary that the public
+  alpha line had not yet shipped: **SDXL tags and descriptions (confirmed
+  image sources)** uses confirmed image source Tags without adding a legacy
+  character's primary source.
 # Media Organizer 0.7.0-alpha.12 (local unsigned candidate)
 
 2026-11-30 (America/New_York)
