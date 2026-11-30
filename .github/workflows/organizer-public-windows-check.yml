@@ -1,0 +1,60 @@
+name: Organizer public Windows check
+
+# Focused, public-only check for the established Organizer source branch.
+# It runs two things on a clean Windows runner:
+#   1. the existing public source inventory (every allowlisted row's bytes),
+#   2. the existing shared-library identity regression (synthetic data only).
+# No secrets, no private refs, no release steps; contents are read-only.
+
+on:
+  pull_request:
+    branches:
+      - collectigen/organizer-alpha2-release-base
+    paths:
+      - "core/**"
+      - "qt_app/**"
+      - "suite_core/**"
+      - "tests/**"
+      - "tools/**"
+      - "public-source.json"
+      - "release_contract.py"
+      - "runtime_contract.py"
+      - "version.py"
+      - "requirements-organizer-image-runtime.lock"
+      - ".github/workflows/organizer-public-windows-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: organizer-public-windows-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-windows-check:
+    name: Organizer public Windows check
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - name: Check out the reviewed public tree
+        uses: actions/checkout@v4
+
+      - name: Set up CPython 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the reviewed image runtime (hash-pinned)
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-organizer-image-runtime.lock
+          python -m pip install --disable-pip-version-check "pytest==8.4.2"
+
+      - name: Public source inventory check
+        run: python -m pytest tests/test_public_source_inventory.py -q -p no:cacheprovider
+
+      - name: Shared-library identity regression
+        run: python -m pytest tests/test_shared_library_identity.py -q -p no:cacheprovider
