@@ -1,3 +1,28 @@
+# Media Organizer 0.7.0-alpha.11 (local unsigned candidate)
+
+2026-11-30 (America/New_York)
+
+- **Review Ownership now explains how confirmed appearance evidence relates to a Character Outfit owner.**
+  When a confirmed Character Outfit fact is selected in Image Data, each checked
+  owner shows whether a reviewed outfit-to-character link supports it, whether
+  existing appearance evidence links the outfit to a different character,
+  whether the recorded Character Source does not match the outfit's source, or
+  whether no reviewed owner link exists.
+- The explanation is advisory only. A conflicting or unconfirmed choice stays an
+  explicit user override, nothing is inferred from a franchise or another
+  relationship, and nothing is written until Stage Ownership and Save Changes.
+- Cancel writes nothing. Reopening the review keeps the same staged owner
+  selection and rebuilds the same compatibility explanation from reviewed links.
+
+Everything from 0.7.0-alpha.10 is retained: the reviewed Adaptation Of, Sequel To
+and Part Of source relationships, lossless separate PNG copy, contextual
+protected-version comparison, stale Knowledge save protection, protected image
+versions with browse, compare and verify, manual flip/square-crop/quarter-turn
+and centered 4:3 crop derivatives, and the video clip listing with recorded-audio
+status.
+
+- Package, native-startup and installed-update qualification remain pending. No
+  signing, publication or installation is authorized by this source checkpoint.
 # Media Organizer 0.7.0-alpha.10 (local unsigned candidate)
 
 2026-11-30 (America/New_York)

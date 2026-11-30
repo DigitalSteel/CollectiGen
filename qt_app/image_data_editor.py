@@ -545,6 +545,14 @@ class CharacterOwnershipDialog(QDialog):
             self.owners.addTopLevelItem(row)
         owner_layout.addWidget(self.owners,1)
         layout.addWidget(owner_group,1)
+        self.compatibility_status=QLabel()
+        self.compatibility_status.setTextFormat(Qt.PlainText)
+        self.compatibility_status.setWordWrap(True)
+        self.compatibility_status.setObjectName("mutedLabel")
+        self.compatibility_status.setAccessibleName(
+            "Outfit appearance compatibility review"
+        )
+        layout.addWidget(self.compatibility_status)
         self.status=QLabel()
         self.status.setWordWrap(True); self.status.setObjectName("mutedLabel")
         self.status.setAccessibleName("Character ownership review status")
@@ -628,7 +636,43 @@ class CharacterOwnershipDialog(QDialog):
             fact is not None
             and (fact.role=="character_outfit" or not selected or group)
         )
+        self._update_compatibility_status()
         self.apply_button.setEnabled(changed and complete)
+
+    def _update_compatibility_status(self):
+        label=getattr(self,"compatibility_status",None)
+        if label is None:
+            return
+        fact=self._current_fact()
+        if (
+            fact is None or fact.role!="character_outfit"
+            or not fact.compatibility
+        ):
+            label.clear()
+            return
+        selected=set(self._selected_owner_keys())
+        if not selected:
+            label.setText(
+                "No Character owner is checked; this outfit stays image-wide."
+            )
+            return
+        labels={
+            choice.key: choice.label for choice in getattr(self.view,"owners",())
+        }
+        prefixes={
+            "supported":"Supported by confirmed appearance evidence",
+            "conflicting":"Conflicts with existing appearance evidence",
+            "source_mismatch":"Character Source mismatch",
+            "unconfirmed":"No supporting appearance evidence",
+        }
+        lines=[]
+        for item in fact.compatibility:
+            if item.owner_key not in selected:
+                continue
+            prefix=prefixes.get(item.state,"Appearance evidence")
+            owner=labels.get(item.owner_key,"Selected Character")
+            lines.append(f"{prefix} for {owner}: {item.explanation}")
+        label.setText("\n".join(lines))
 
     def selection(self):
         fact=self._current_fact()
