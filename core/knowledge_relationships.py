@@ -28,6 +28,7 @@ CHARACTER_SOURCE = "character_source"
 ASSOCIATED_CHARACTER = "associated_character"
 OTHER_APPEARANCE = "other_appearance"
 VERSION_OF = "version_of"
+PART_OF = "part_of"
 SPECIES_TRAIT = "species_trait"
 
 
@@ -52,6 +53,7 @@ CURRENT_RELATIONSHIP_KINDS = frozenset(
         ASSOCIATED_CHARACTER,
         OTHER_APPEARANCE,
         VERSION_OF,
+        PART_OF,
         SPECIES_TRAIT,
     }
 )

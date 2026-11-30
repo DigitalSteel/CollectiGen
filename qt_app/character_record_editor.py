@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QEvent,QThreadPool,QTimer,Qt,Signal
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
-    QComboBox,QDialog,QDialogButtonBox,QFormLayout,QGroupBox,QHBoxLayout,QLabel,
+    QCheckBox,QComboBox,QDialog,QDialogButtonBox,QFormLayout,QGroupBox,QHBoxLayout,QLabel,
     QLineEdit,QMessageBox,QPushButton,QSizePolicy,QTabWidget,QTextEdit,QVBoxLayout,
     QWidget,
 )
@@ -484,6 +484,39 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             relationships_form.addRow("Original / style SDXL Tags", self.style_tags)
         elif self.kind == "series":
             relationships_form.addRow("Original / style SDXL Tags", self.style_tags)
+            part_of_box = QGroupBox("Part Of")
+            part_of_box.setAccessibleName("Reviewed Part Of membership")
+            part_of_box.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Maximum)
+            part_of_form = QFormLayout(part_of_box)
+            _configure_form(part_of_form)
+            self.part_of_status = QLabel()
+            self.part_of_status.setWordWrap(True)
+            self.part_of_status.setObjectName("mutedLabel")
+            self.part_of_status.setAccessibleName("Part Of membership status")
+            self.part_of_actions = QWidget()
+            part_of_actions = QVBoxLayout(self.part_of_actions)
+            part_of_actions.setContentsMargins(0, 0, 0, 0)
+            self.part_of_choice = QComboBox()
+            self.part_of_choice.setAccessibleName("Franchise or world for Part Of")
+            self.part_of_confirm = QCheckBox(
+                "Confirm this work is part of the selected franchise or world"
+            )
+            self.part_of_confirm.setAccessibleName("Confirm Part Of membership")
+            self.part_of_save = QPushButton("Save Reviewed Part Of")
+            self.part_of_save.setProperty("compact", True)
+            self.part_of_save.setEnabled(False)
+            part_of_actions.addWidget(self.part_of_choice)
+            part_of_actions.addWidget(self.part_of_confirm)
+            part_of_actions.addWidget(self.part_of_save)
+            part_of_form.addRow(self.part_of_status)
+            part_of_form.addRow(self.part_of_actions)
+            relationships_form.addRow(part_of_box)
+            self.part_of_box = part_of_box
+            self.part_of_choice.currentIndexChanged.connect(
+                self._refresh_part_of_action
+            )
+            self.part_of_confirm.toggled.connect(self._refresh_part_of_action)
+            self.part_of_save.clicked.connect(self._save_part_of)
         if self.embedded:
             title = "Character Source details" if self.kind == "series" else "Relationships"
             self._add_embedded_section(layout, title, relationships)
@@ -654,6 +687,7 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             self.notes.setPlainText(record.notes)
         else:
             self.style_tags.set_values(record.original_style_tags)
+            self._load_part_of(record)
 
     def _load_outfit_source(self,record) -> None:
         self._unlinked_series_id=""
@@ -857,6 +891,87 @@ class CharacterRecordEditorDialog(FeedbackEnabledDialog):
             self.outfit_link_status.setText(
                 "Potential outfits are reviewed Outfit SDXL Tags linked to this character; this does not assign an outfit to an image."
             )
+
+    def _part_of_targets(self):
+        return tuple(
+            source
+            for source in sorted(
+                self.database.series.values(),
+                key=lambda item: (item.name.casefold(), item.id),
+            )
+            if source.id != self.record_id
+            and source.effective_kind in {"franchise", "world"}
+        )
+
+    def _load_part_of(self, record) -> None:
+        if record is None or record.effective_kind != "work":
+            self.part_of_box.hide()
+            return
+        self.part_of_box.show()
+        self.part_of_choice.blockSignals(True)
+        self.part_of_confirm.blockSignals(True)
+        try:
+            self.part_of_choice.clear()
+            target_id = str(self.database.part_of_target_id(record.id) or "")
+            target = self.database.series.get(target_id) if target_id else None
+            if target is not None:
+                self.part_of_status.setText(
+                    f'Saved Part Of link: "{record.name}" is part of '
+                    f'"{target.name}" ({target.effective_kind}). '
+                    "The link stays personal and changes no image facts."
+                )
+                self.part_of_actions.hide()
+                return
+            targets = self._part_of_targets()
+            self.part_of_choice.addItem(
+                "Choose an existing franchise or world…", None
+            )
+            for source in targets:
+                self.part_of_choice.addItem(
+                    f"{source.name} ({source.effective_kind})", source.id
+                )
+            self.part_of_confirm.setChecked(False)
+            self.part_of_actions.show()
+            self.part_of_status.setText(
+                "No reviewed Part Of link is saved for this work. "
+                "Only an existing franchise or world that is already classified "
+                "can be chosen."
+                if targets else
+                "This work has no classified franchise or world to link to yet. "
+                "Classify an existing Character Source as franchise or world first."
+            )
+        finally:
+            self.part_of_choice.blockSignals(False)
+            self.part_of_confirm.blockSignals(False)
+        self._refresh_part_of_action()
+
+    def _refresh_part_of_action(self, *_args) -> None:
+        self.part_of_save.setEnabled(
+            bool(self.part_of_choice.currentData())
+            and self.part_of_confirm.isChecked()
+        )
+
+    def _save_part_of(self) -> None:
+        target_id = str(self.part_of_choice.currentData() or "")
+        if not target_id or not self.part_of_confirm.isChecked():
+            return
+        if not self.flush_pending():
+            return
+        record = self._record()
+        target = self.database.series.get(target_id)
+        try:
+            self.service.save_reviewed_part_of(self.record_id, target_id)
+        except (OSError, RuntimeError, ValueError) as error:
+            self._set_status(f"Part Of not saved: {error}", error=True)
+            return
+        self.saved = True
+        self._load_part_of(self._record())
+        self._set_status(
+            f'Reviewed Part Of saved: "{record.name if record else self.record_id}" '
+            f'is part of "{target.name if target else target_id}". '
+            "No image data changed."
+        )
+        self.record_saved.emit(self.kind, self.record_id)
 
     def _load_outfit_characters(self, character_ids) -> None:
         linked_tags = []

@@ -32,6 +32,7 @@ from .knowledge_relationships import (
     MODIFIER_ROLE_STATE,
     OTHER_APPEARANCE,
     ORDINARY_MODIFIER_ROLE,
+    PART_OF,
     SCOPED_CONSTRAINT,
     SPECIES_TRAIT,
     SPECIFICITY,
@@ -244,6 +245,8 @@ def validate_relationships(
     allowed_dimension_states: set[str] = set()
     alias_targets: dict[str, str] = {}
     category_base_sources: set[str] = set()
+    part_of_edges: dict[str, set[str]] = {}
+    part_of_pairs: set[tuple[str, str]] = set()
 
     for relationship in values:
         if not relationship.id:
@@ -448,6 +451,39 @@ def validate_relationships(
                         "Version Of must link one alternate character to one base character.",
                     )
                 )
+        if relationship.kind == PART_OF:
+            if (
+                not relationship.directed
+                or len(relationship.endpoints) != 2
+                or any(
+                    endpoint.kind != "character_source"
+                    for endpoint in relationship.endpoints
+                )
+                or relationship.endpoints[0].id == relationship.endpoints[1].id
+            ):
+                issues.append(
+                    RelationshipStoreIssue(
+                        "invalid_part_of",
+                        relationship.id,
+                        "Part Of must link one Character Source work to one different "
+                        "franchise or world Character Source.",
+                    )
+                )
+            elif relationship.reviewed and not relationship.disabled:
+                source_id = relationship.endpoints[0].id
+                target_id = relationship.endpoints[1].id
+                if (source_id, target_id) in part_of_pairs:
+                    issues.append(
+                        RelationshipStoreIssue(
+                            "duplicate_part_of",
+                            relationship.id,
+                            f"Character Source {source_id!r} already has an active "
+                            "Part Of link to that franchise or world.",
+                        )
+                    )
+                else:
+                    part_of_pairs.add((source_id, target_id))
+                    part_of_edges.setdefault(source_id, set()).add(target_id)
         if relationship.kind == SPECIES_TRAIT:
             if (
                 not relationship.directed
@@ -699,6 +735,25 @@ def validate_relationships(
                     continue
                 visited.add(current)
                 pending.extend(edges.get(current, ()))
+
+    for root in sorted(part_of_edges):
+        pending = list(part_of_edges.get(root, ()))
+        visited: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current == root:
+                issues.append(
+                    RelationshipStoreIssue(
+                        "part_of_cycle",
+                        "",
+                        f"Part Of relationships contain a cycle through Character Source {root!r}.",
+                    )
+                )
+                break
+            if current in visited:
+                continue
+            visited.add(current)
+            pending.extend(part_of_edges.get(current, ()))
     return tuple(issues)
 
 

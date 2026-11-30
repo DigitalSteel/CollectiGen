@@ -11,6 +11,10 @@ from .character_relationships import (
     character_relationship_index,
     effective_character_relationship,
 )
+from .character_source_relationships import (
+    part_of_index,
+    reviewed_part_of_target,
+)
 from .character_projection_storage import (
     CHARACTER_STORAGE_SCHEMA_VERSION,
     OUTFIT_STORAGE_SCHEMA_VERSION,
@@ -66,6 +70,22 @@ CHARACTER_IDENTITY_VARIANT_TYPE_LABELS = {
     "form": "Form / Version",
 }
 
+# Reviewed Character Source classifications. "unspecified" is the meaning of a
+# missing or unrecognized stored value; only these values carry source-kind
+# authority. See docs/CHARACTER_SOURCE_RELATIONSHIPS.md.
+SERIES_RECORD_KINDS = ("franchise", "work", "world", "unspecified")
+SERIES_RECORD_KIND_UNSPECIFIED = "unspecified"
+
+
+def series_record_kind(value: Any) -> str:
+    """Return the reviewed classification meaning of one stored kind value.
+
+    A missing value and any unrecognized stored value both mean an unspecified
+    source; they never grant franchise, work or world authority.
+    """
+
+    return value if isinstance(value, str) and value in SERIES_RECORD_KINDS else SERIES_RECORD_KIND_UNSPECIFIED
+
 
 @dataclass
 class SeriesRecord:
@@ -73,12 +93,25 @@ class SeriesRecord:
     name: str
     aliases: list[str] = field(default_factory=list)
     original_style_tags: list[str] = field(default_factory=list)
+    kind: Any = None
     knowledge_tag: dict[str, Any] = field(default_factory=dict)
     extras: dict[str, Any] = field(default_factory=dict, repr=False)
+    # Distinguishes an absent stored kind from an explicit unrecognized value
+    # such as null, so an unchanged save never rewrites either one.
+    kind_present: bool = field(default=False, repr=False, compare=False)
+
+    @property
+    def effective_kind(self) -> str:
+        """The reviewed classification; absent or unknown values are unspecified."""
+
+        return series_record_kind(self.kind)
 
     def to_dict(self) -> dict[str, Any]:
         payload = dict(self.extras)
         payload.update({"id": self.id, "name": self.name, "aliases": list(self.aliases), "original_style_tags": list(self.original_style_tags)})
+        payload.pop("kind", None)
+        if self.kind is not None or self.kind_present:
+            payload["kind"] = self.kind
         if self.knowledge_tag:
             payload["knowledge_tag"] = dict(self.knowledge_tag)
         else:
@@ -260,9 +293,11 @@ class CharacterDatabase:
                     name=str(item["name"]),
                     aliases=[str(value) for value in item.get("aliases", [])],
                     original_style_tags=[str(value) for value in item.get("original_style_tags", [])],
+                    kind=item.get("kind"),
+                    kind_present="kind" in item,
                     knowledge_tag=dict(item.get("knowledge_tag") or {}) if isinstance(item.get("knowledge_tag"), dict) else {},
                     extras={key: value for key, value in item.items() if key not in {
-                        "id", "name", "aliases", "original_style_tags", "knowledge_tag",
+                        "id", "name", "aliases", "original_style_tags", "kind", "knowledge_tag",
                     }},
                 )
                 self.series[record.id] = record
@@ -373,6 +408,7 @@ class CharacterDatabase:
         self._character_relationship_index = character_relationship_index(
             effective_relationships.values()
         )
+        self._part_of_index = part_of_index(effective_relationships.values())
         self._default_relationships = tuple(default_relationships.values())
         self._user_relationships = tuple(user_relationships.values())
         self._default_entity_tag_index = entity_tag_relationship_index(
@@ -674,6 +710,17 @@ class CharacterDatabase:
             CHARACTER_SOURCE, source_kind, source_id,
         ).target_id
 
+    def part_of_target_id(self, work_id: str) -> str:
+        """Return one reviewed franchise/world target for a work Character Source.
+
+        This is the only Part Of reader: it is forward-only and fails closed when
+        the link is absent, disabled, unreviewed or ambiguous. It never lists
+        members, appearances, cast or image sources, and it does not traverse a
+        source graph.
+        """
+
+        return reviewed_part_of_target(self._part_of_index, str(work_id))
+
     def associated_character_ids(self, outfit_id: str) -> tuple[str, ...]:
         return self.character_relationship(
             ASSOCIATED_CHARACTER, "outfit", outfit_id,
@@ -843,7 +890,7 @@ class CharacterDatabase:
 
         record = SeriesRecord(
             identifier, clean_name, aliases or [], original_style_tags or [],
-            dict(knowledge_tag or {}),
+            knowledge_tag=dict(knowledge_tag or {}),
         )
         self.series[identifier] = record
         self.save()
