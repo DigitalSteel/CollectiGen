@@ -17,6 +17,7 @@ source, checksums, and release notes.
 | **Media Organizer** | [a.0.7.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.7.0-alpha.1) | [Portable Windows ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.7.0-alpha.1/MediaOrganizer-a.0.7.0-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.7.0-alpha.1/MediaOrganizer-a.0.7.0-windows-x64.zip.sha256). Local image organization, Tags/Descriptions and JSON/TXT sidecars, plus Training dataset planning and offline image/video drafts. |
 | **Tag Encyclopedia** | [a.0.3.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1) | [Reader component ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256). View and edit tags. |
 | **Tag Database** | [a.0.2.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1) | [Data-package ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256). Catalog tag data for use with the Tag Encyclopedia. |
+| **AI Models** | [a.0.1.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.ai-models/v0.1.0-alpha.1) | [Signed locator](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json.sha256). Pins exact WD and JoyCaption upstream revisions and file digests. No model weights are bundled; acquire through Suite Manager 0.10.1-alpha.1 or newer. |
 
 Use the application ZIPs above to run the apps. Source and notices ZIPs are
 listed on each release page. [Browse all releases](https://github.com/DigitalSteel/CollectiGen/releases).
@@ -105,11 +106,13 @@ Launch **Train** from Manager's **Applications** to review transferred Training 
 
 ### Optional catalog data
 
-No Tag Database, snapshot, image library or model is bundled into these app
-downloads. The optional Tag Database is a separate download, and
-shared-consumer integration is experimental. Use a new empty test catalog;
-existing-catalog updates/merges remain unqualified. Downloading or verifying a
-data package does not apply it or authorize changing your normal catalog.
+No Tag Database, snapshot, image library or model weights are bundled into these app
+downloads. The optional Tag Database is a separate download, and the AI Models
+release is a signed locator that pins exact upstream revisions and file digests
+for acquisition through Suite Manager. Shared-consumer integration is
+experimental. Use a new empty test catalog; existing-catalog updates/merges
+remain unqualified. Downloading or verifying a data package does not apply it or
+authorize changing your normal catalog.
 
 ## Development and qualification status
 
