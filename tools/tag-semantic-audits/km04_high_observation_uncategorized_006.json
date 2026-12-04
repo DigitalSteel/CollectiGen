@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_006",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-12T01:25:00+00:00",
+  "selection": {
+    "description": "The next 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus 51 immediate semantic-family companions, 12 previously reviewed graph endpoints, and ten collision-free missing Tags with distinct reusable meanings.",
+    "effective_tag_count": 11689,
+    "effective_uncategorized_count": 2373,
+    "exact_wiki_match_count": 2301,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "bush",
+      "| |",
+      "limited palette",
+      "company name",
+      "toned male",
+      "controller",
+      "talking",
+      "scales",
+      "glass",
+      "disposable cup",
+      "gangbang",
+      "black border",
+      "school desk",
+      "pom pom (cheerleading)",
+      "white wrist cuffs",
+      "mechanical arms",
+      "nervous sweating",
+      "squiggle",
+      "reading",
+      "light frown",
+      "shibari",
+      "magic",
+      "emblem",
+      "silhouette",
+      "sleeveless turtleneck",
+      "jack-o'-lantern",
+      "gothic lolita",
+      "undercut",
+      "dancing",
+      "hand to own mouth",
+      "chinese zodiac",
+      "mechanical halo",
+      "watercolor (medium)",
+      "huge ahoge",
+      "bridal veil",
+      "wine glass",
+      "bench",
+      "open fly",
+      "rolling eyes",
+      "incest",
+      "gohei",
+      "key",
+      "stuffed rabbit",
+      "tatami",
+      "holster",
+      "pocky",
+      "scythe",
+      "partially colored",
+      "purple bowtie",
+      "imminent penetration"
+    ],
+    "family_companion_tags": [
+      "solid oval eyes",
+      "game controller",
+      "remote control",
+      "joystick",
+      "weighing scale",
+      "group sex",
+      "threesome",
+      "orgy",
+      "letterboxed",
+      "pillarboxed",
+      "pom pom (clothes)",
+      "wrist cuffs",
+      "mechanical hands",
+      "mechanical legs",
+      "single mechanical arm",
+      "sweat",
+      "spoken squiggle",
+      "frown",
+      "bondage",
+      "logo",
+      "shadow",
+      "lantern",
+      "goth fashion",
+      "sidecut",
+      "hand over own mouth",
+      "zodiac",
+      "ahoge",
+      "veil",
+      "upturned eyes",
+      "oonusa",
+      "scabbard",
+      "snack",
+      "sickle",
+      "imminent anal",
+      "imminent vaginal",
+      "bowtie",
+      "aqua bowtie",
+      "black bowtie",
+      "blue bowtie",
+      "brown bowtie",
+      "green bowtie",
+      "grey bowtie",
+      "orange bowtie",
+      "pink bowtie",
+      "red bowtie",
+      "white bowtie",
+      "yellow bowtie",
+      "striped bowtie",
+      "plaid bowtie",
+      "two-tone bowtie",
+      "glass bottle"
+    ],
+    "reviewed_graph_anchors": [
+      "plant",
+      "toned",
+      "muscular male",
+      "cup",
+      "border",
+      "desk",
+      "halo",
+      "painting (medium)",
+      "lolita fashion",
+      "drinking glass",
+      "stuffed animal",
+      "bottle"
+    ],
+    "missing_tag_additions": [
+      "toned female",
+      "foursome",
+      "crest",
+      "inseki",
+      "magic trick",
+      "parent and child",
+      "watercolor effect",
+      "watercolor background",
+      "washitsu",
+      "pretz"
+    ]
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "bush",
+      "category": "objects",
+      "notes": "A woody plant grows as several stems and remains shorter than a typical tree. Use hedge for a deliberately maintained boundary and topiary for a visibly shaped shrub."
+    },
+    {
+      "tag": "| |",
+      "category": "appearance_eyes",
+      "notes": "A stylized face uses two long vertical slits as its eyes. Apply it to the depicted eye shape, not to ordinary pupils or vertical bars appearing as text."
+    },
+    {
+      "tag": "limited palette",
+      "category": "color_theme",
+      "notes": "The image uses only a small set of distinct colors. It contains more color than monochrome and uses those colors more broadly than a small spot-color accent."
+    },
+    {
+      "tag": "company name",
+      "category": "text",
+      "notes": "A real or fictional company's written name or recognizable company logo is visible. Do not use it for an unrelated character, artist, circle, or copyright name."
+    },
+    {
+      "tag": "toned male",
+      "category": "appearance_body",
+      "notes": "A male character has a lean, athletic build with visible definition but not a bulky bodybuilding physique. Use muscular male when the overall build is substantially larger or heavier."
+    },
+    {
+      "tag": "controller",
+      "category": "objects",
+      "notes": "A handheld or mounted device operates a machine, appliance, vehicle, or game. Prefer game controller, remote control, or joystick when that more specific form is identifiable."
+    },
+    {
+      "tag": "talking",
+      "category": "action",
+      "notes": "A character is visibly speaking or exchanging spoken words. An open mouth alone does not establish talking when yawning, eating, breathing, or another action better explains it."
+    },
+    {
+      "tag": "scales",
+      "category": "appearance_skin",
+      "notes": "Visible skin is covered by overlapping reptile- or fish-like scales. Use weighing scale for the measuring device and do not infer a particular species from the texture alone."
+    },
+    {
+      "tag": "glass",
+      "category": "modifier_material",
+      "notes": "An object or surface is visibly made of manufactured glass material. Use drinking glass for the cup-shaped vessel; this Tag describes material rather than object type."
+    },
+    {
+      "tag": "disposable cup",
+      "category": "objects",
+      "notes": "A paper or plastic cup is designed for one-time use. Distinguish it from a durable ceramic mug, teacup, or reusable drinking glass."
+    },
+    {
+      "tag": "gangbang",
+      "category": "sex",
+      "notes": "At least three people engage sexually with one central person, for four or more total participants. A three-person scene is a threesome, while an orgy contains multiple distinct sexual groups."
+    },
+    {
+      "tag": "black border",
+      "category": "composition",
+      "notes": "A black border encloses the image along all four sides. Top-and-bottom bars are letterboxing and left-and-right bars are pillarboxing rather than this full border."
+    },
+    {
+      "tag": "school desk",
+      "category": "furniture",
+      "notes": "A student desk intended for a school classroom is visible, typically with a compact writing surface and matching classroom construction. Use desk for a non-school work surface."
+    },
+    {
+      "tag": "pom pom (cheerleading)",
+      "category": "objects",
+      "notes": "A large fluffy pom-pom is held or waved for cheerleading. Small fiber balls attached to garments or accessories use pom pom (clothes) instead."
+    },
+    {
+      "tag": "white wrist cuffs",
+      "category": "clothing_accessories",
+      "notes": "Detached shirt-style wrist cuffs are predominantly white. They are clothing accessories, not restraint cuffs, handcuffs, or shackles."
+    },
+    {
+      "tag": "mechanical arms",
+      "category": "anatomy",
+      "notes": "A human-like character has one or both arms replaced by visibly mechanical limbs. Do not apply it to a fully robotic or mecha character whose whole body is mechanical."
+    },
+    {
+      "tag": "nervous sweating",
+      "category": "appearance",
+      "notes": "Heavy visible sweating expresses nervousness, fear, or embarrassment. Use ordinary sweat for light perspiration from heat or exertion and sweatdrop for a single comedic symbol."
+    },
+    {
+      "tag": "squiggle",
+      "category": "emote",
+      "notes": "A round scribbled symbol near a character conveys vague annoyance, embarrassment, frustration, confusion, or dissatisfaction. When it appears inside a speech bubble, also use spoken squiggle."
+    },
+    {
+      "tag": "reading",
+      "category": "action",
+      "notes": "A character actively reads a book, scroll, newspaper, magazine, manga, or other written material. Merely holding or looking toward a closed book is not sufficient."
+    },
+    {
+      "tag": "light frown",
+      "category": "expression",
+      "notes": "A character shows a gentle or subtle frown rather than a strongly downturned, angry, or distressed expression."
+    },
+    {
+      "tag": "shibari",
+      "category": "sex",
+      "notes": "Elaborate Japanese-style rope bondage forms decorative crisscrossed body ties, often including breast or crotch ropes. Ordinary rope restraint without the stylized tying pattern is not necessarily shibari."
+    },
+    {
+      "tag": "magic",
+      "category": "effects",
+      "notes": "A character visibly uses supernatural power, or magical energy is present. Stage illusion and sleight-of-hand use magic trick instead, and a magical occupation alone does not prove active magic."
+    },
+    {
+      "tag": "emblem",
+      "category": "composition",
+      "notes": "A distinctive symbolic badge represents a nation, organization, faction, or family. A commercial trademark is a logo, while a crest is an especially intricate heraldic or noble emblem."
+    },
+    {
+      "tag": "silhouette",
+      "category": "composition",
+      "notes": "A person, object, or scene is shown as an outline with a featureless interior, usually against a contrasting background. A cast shadow remains separate from the object that creates it."
+    },
+    {
+      "tag": "sleeveless turtleneck",
+      "category": "clothing_2",
+      "notes": "A sleeveless garment has a high close-fitting turtleneck collar. It may be a shirt, sweater, or dress, so do not infer one garment type without visible evidence."
+    },
+    {
+      "tag": "jack-o'-lantern",
+      "category": "objects",
+      "notes": "A hollow vegetable lantern has a carved face or design illuminated from within, usually using a pumpkin for Halloween. Unconventional versions may use another vegetable or object."
+    },
+    {
+      "tag": "gothic lolita",
+      "category": "clothing_2",
+      "notes": "Lolita fashion is combined with dark Gothic colors, motifs, lace, and accessories. It describes a coordinated fashion style and does not establish the wearer's age."
+    },
+    {
+      "tag": "undercut",
+      "category": "hair_style",
+      "notes": "The sides or back of the head are shaved or buzzed while the hair on top remains substantially longer. A sidecut is the one-side-shaved subtype."
+    },
+    {
+      "tag": "dancing",
+      "category": "action",
+      "notes": "A character performs rhythmic dance movement, either freely or as a recognizable routine. A static standing pose or the presence of music alone does not establish dancing."
+    },
+    {
+      "tag": "hand to own mouth",
+      "category": "pose",
+      "notes": "A character holds one or both hands near their own mouth without covering it, such as while laughing, yawning, or whispering. Use hand over own mouth when the mouth is covered."
+    },
+    {
+      "tag": "chinese zodiac",
+      "category": "theme",
+      "notes": "The image references one or more animals or symbols from the East Asian twelve-year zodiac cycle. An ordinary animal depiction is insufficient without clear zodiac or calendar context."
+    },
+    {
+      "tag": "mechanical halo",
+      "category": "appearance",
+      "notes": "A technological or visibly mechanical halo floats above or behind a character's head, sometimes with lights or machine parts. It remains a halo rather than ordinary head-mounted hardware."
+    },
+    {
+      "tag": "watercolor (medium)",
+      "category": "artstyle",
+      "notes": "The image was physically painted with transparent water-soluble watercolor pigments. Simulated digital watercolor appearance uses watercolor effect instead."
+    },
+    {
+      "tag": "huge ahoge",
+      "category": "hair_style",
+      "notes": "A single ahoge strand is at least about as tall or long as the character's head. Smaller stray locks use ahoge without the huge-size qualifier."
+    },
+    {
+      "tag": "bridal veil",
+      "category": "clothing_accessories",
+      "notes": "A veil is worn as bridal attire, normally with a wedding dress or unmistakable wedding context. Use veil alone when the purpose is religious, funerary, concealing, or unclear."
+    },
+    {
+      "tag": "wine glass",
+      "category": "objects",
+      "notes": "A glass drinking vessel has a footed stem and a broad rounded bowl designed for wine. A tall narrow bowl is a champagne flute, while a metal ceremonial cup is a chalice."
+    },
+    {
+      "tag": "bench",
+      "category": "furniture",
+      "notes": "A long public or outdoor seat accommodates more than one person, with or without a backrest. Indoor upholstered seating is more likely a couch, booth, or ottoman."
+    },
+    {
+      "tag": "open fly",
+      "category": "modifications",
+      "notes": "The fly of pants or shorts is visibly unzipped or unbuttoned. Do not infer it merely from low-rise clothing, an exposed waistband, or an open jacket zipper."
+    },
+    {
+      "tag": "rolling eyes",
+      "category": "appearance_eyes",
+      "notes": "The eyes rotate upward or roll back without visibly focusing on something, often during extreme pleasure or an exaggerated expression. Upturned eyes instead look upward at a target."
+    },
+    {
+      "tag": "incest",
+      "category": "subject_relationship",
+      "notes": "Romantic or sexual activity occurs between blood-related family members. Adoptive, step-, and other non-blood family relations use inseki instead and require relationship context beyond appearance."
+    },
+    {
+      "tag": "gohei",
+      "category": "objects",
+      "notes": "A Shinto ritual wand bears one or a few zigzag or rectangular paper streamers for purification or blessing. An oonusa has substantially more streamers attached to a staff or branch."
+    },
+    {
+      "tag": "key",
+      "category": "objects",
+      "notes": "A physical key intended to open a lock is visible. Do not confuse it with a winding key, keyboard key, key-shaped ornament, or the company named Key."
+    },
+    {
+      "tag": "stuffed rabbit",
+      "category": "objects",
+      "notes": "A soft stuffed animal is made in the recognizable form of a rabbit. It is a toy, not a living rabbit or a non-animal character plush."
+    },
+    {
+      "tag": "tatami",
+      "category": "scene_background",
+      "notes": "Traditional Japanese woven straw mats form a floor surface or are visibly laid in a room. Tatami does not by itself establish a complete washitsu interior."
+    },
+    {
+      "tag": "holster",
+      "category": "objects",
+      "notes": "A body-worn container is designed to carry a gun, commonly on the hip, thigh, shoulder, arm, or back. Bladed weapons use a sheath or scabbard instead."
+    },
+    {
+      "tag": "pocky",
+      "category": "food",
+      "notes": "A long thin Japanese biscuit stick is coated with chocolate or another flavored coating. Similar uncoated Pretz sticks and filled Toppo sticks remain distinct products."
+    },
+    {
+      "tag": "scythe",
+      "category": "weapon",
+      "notes": "A long-handled tool has a broad curved blade set across the shaft, historically for harvesting and often depicted as a weapon. A sickle is the shorter one-handed harvesting tool."
+    },
+    {
+      "tag": "partially colored",
+      "category": "color_theme",
+      "notes": "Only some areas of an otherwise uncolored sketch or line drawing are filled with color. Spot color is deliberate emphasis with a few accents, not simply unfinished coloring."
+    },
+    {
+      "tag": "purple bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly purple. Use a neck ribbon when the tied fabric is thin and lacks the bowtie's fuller two-lobed volume."
+    },
+    {
+      "tag": "imminent penetration",
+      "category": "sex",
+      "notes": "Visible vaginal or anal penetration is immediately about to occur but has not begun. Circumstantial intent, clothed grinding, or a post-penetration pose is insufficient."
+    },
+    {
+      "tag": "solid oval eyes",
+      "category": "appearance_eyes",
+      "notes": "The eyes are drawn as solid black oval shapes, commonly on chibi characters. Vertical slit eyes and ordinary oval pupils are separate visual forms."
+    },
+    {
+      "tag": "game controller",
+      "category": "objects",
+      "notes": "A separate wired or wireless input device controls a computer or video game, including gamepads, arcade sticks, joysticks, and motion controllers. Built-in handheld-console controls alone do not qualify."
+    },
+    {
+      "tag": "remote control",
+      "category": "objects",
+      "notes": "A small handheld controller operates an electronic device from a distance. Wireless game controllers and wired control units use their more specific Tags instead."
+    },
+    {
+      "tag": "joystick",
+      "category": "objects",
+      "notes": "A controller uses a handgrip mounted on a base, often with buttons, for games, aircraft, or machinery. Analog thumbsticks on a modern gamepad are not separate joysticks."
+    },
+    {
+      "tag": "weighing scale",
+      "category": "objects",
+      "notes": "A device measures weight, including balance, bathroom, kitchen, and platform scales. Use scales for reptile- or fish-like skin texture."
+    },
+    {
+      "tag": "group sex",
+      "category": "sex",
+      "notes": "A sex act involves more than two participants at the same time, including threesomes, foursomes, gangbangs, and orgies. Merely sharing a scene without a joint sexual act is insufficient."
+    },
+    {
+      "tag": "threesome",
+      "category": "sex",
+      "notes": "Exactly three people participate in sex at the same time. Four or more participants require a larger count Tag, and this exact count is neither a gangbang nor an orgy by itself."
+    },
+    {
+      "tag": "orgy",
+      "category": "sex",
+      "notes": "Multiple couples or distinct groups engage in sex alongside one another. A group focused on one central person is a gangbang instead."
+    },
+    {
+      "tag": "letterboxed",
+      "category": "composition",
+      "notes": "Horizontal bars appear at the top and bottom of the image, often for a cinematic aspect ratio. These bars do not count as a full border."
+    },
+    {
+      "tag": "pillarboxed",
+      "category": "composition",
+      "notes": "Vertical bars appear along the left and right sides of the image. These bars do not count as a full border and are the orientation opposite of letterboxing."
+    },
+    {
+      "tag": "pom pom (clothes)",
+      "category": "clothing_accessories",
+      "notes": "A small fluffy fiber ball decorates clothing, shoes, headwear, jewelry, or another worn accessory. Large handheld cheerleading pom-poms use pom pom (cheerleading)."
+    },
+    {
+      "tag": "wrist cuffs",
+      "category": "clothing_accessories",
+      "notes": "Detached shirt-like cuffs are worn at the wrists and usually have frills, buttons, or sleeve-cuff construction. Restraint cuffs, handcuffs, and shackles are different objects."
+    },
+    {
+      "tag": "mechanical hands",
+      "category": "anatomy",
+      "notes": "A human-like character has visibly mechanical hands. Mechanical hands do not require the entire arms or body to be robotic."
+    },
+    {
+      "tag": "mechanical legs",
+      "category": "anatomy",
+      "notes": "A human-like character has one or both legs replaced by visibly mechanical limbs. Do not use it for a fully robotic or mecha body."
+    },
+    {
+      "tag": "single mechanical arm",
+      "category": "anatomy",
+      "notes": "Exactly one arm of a human-like character is visibly mechanical while the other is not. Use mechanical arms for the generic or two-arm case."
+    },
+    {
+      "tag": "sweat",
+      "category": "appearance",
+      "notes": "A few visible beads or drops of perspiration appear on the body, usually from heat or exertion. Heavy emotional sweating and single comedic sweat symbols use more specific Tags."
+    },
+    {
+      "tag": "spoken squiggle",
+      "category": "emote",
+      "notes": "A round squiggle symbol appears inside a speech bubble to convey annoyed, embarrassed, confused, or exasperated speech. A squiggle outside a speech bubble uses the generic Tag alone."
+    },
+    {
+      "tag": "frown",
+      "category": "expression",
+      "notes": "The mouth or brow forms a clear frown expressing displeasure, annoyance, disapproval, sadness, or unhappiness. Use light frown for a deliberately subtle version."
+    },
+    {
+      "tag": "bondage",
+      "category": "sex",
+      "notes": "A person is physically restrained with rope, cuffs, straps, or a similar method for sexual gratification. Nonsexual tying and accidental entanglement require different Tags."
+    },
+    {
+      "tag": "logo",
+      "category": "composition",
+      "notes": "A symbol functions as the trademark or identifying mark of a real or fictional company, organization, or copyright. An emblem may represent a faction or family without being a trademark."
+    },
+    {
+      "tag": "shadow",
+      "category": "shadow",
+      "notes": "A strong or visually important area of darkness is cast when an object blocks light. A silhouette depicts the object itself as a featureless shape rather than its cast shadow."
+    },
+    {
+      "tag": "lantern",
+      "category": "objects",
+      "notes": "A portable or hanging light source has an enclosure protecting a candle, oil flame, or electric light. Fixed stone lanterns and lampposts use their own Tags."
+    },
+    {
+      "tag": "goth fashion",
+      "category": "clothing_2",
+      "notes": "A dark fashion style uses black clothing, lace, Victorian or Elizabethan influence, dramatic makeup, and deep contrasting colors. Dark clothes alone do not establish the full style."
+    },
+    {
+      "tag": "sidecut",
+      "category": "hair_style",
+      "notes": "One side of the head is shaved while the rest of the hair remains at ordinary length. It is the asymmetric one-side subtype of an undercut."
+    },
+    {
+      "tag": "hand over own mouth",
+      "category": "pose",
+      "notes": "A character covers their own mouth with one or both hands. Use hand to own mouth when the hand is nearby but does not cover the mouth."
+    },
+    {
+      "tag": "zodiac",
+      "category": "theme",
+      "notes": "The image references the Western astrological zodiac, its twelve signs, or their symbols. The Chinese zodiac is a distinct calendar-animal system rather than a subtype."
+    },
+    {
+      "tag": "ahoge",
+      "category": "hair_style",
+      "notes": "One long thin lock of hair sticks prominently from the top of a character's head. A short thick tuft is a cowlick, while two or more thin locks are antenna hair."
+    },
+    {
+      "tag": "veil",
+      "category": "clothing_accessories",
+      "notes": "Thin, often sheer fabric covers part of the head or face for custom, ceremony, mourning, or concealment. Use bridal veil only when wedding purpose is evident."
+    },
+    {
+      "tag": "upturned eyes",
+      "category": "appearance_eyes",
+      "notes": "The eyes point upward relative to the face while actively focusing on something, often creating a coy or pleading expression. Rolled-back unfocused eyes use rolling eyes."
+    },
+    {
+      "tag": "oonusa",
+      "category": "objects",
+      "notes": "A Shinto purification staff or branch carries many paper streamers and is waved over a person, object, or offering. A gohei usually has only one or a few streamer strips."
+    },
+    {
+      "tag": "scabbard",
+      "category": "weapon",
+      "notes": "A rigid sheath is specifically made for a sword, dagger, bayonet, or similar bladed weapon. Gun containers use holster instead."
+    },
+    {
+      "tag": "snack",
+      "category": "food",
+      "notes": "A light finger food is eaten between larger meals, including chips, popcorn, crackers, and pretzels. Sweets and post-meal desserts retain their more specific meanings."
+    },
+    {
+      "tag": "sickle",
+      "category": "objects",
+      "notes": "A short-handled agricultural tool has a small curved blade for cutting grass or crops. A scythe uses a much longer handle and broad cross-mounted blade."
+    },
+    {
+      "tag": "imminent anal",
+      "category": "sex",
+      "notes": "Anal penetration is visibly about to occur but has not begun. Distinguish it from after anal, clothed grinding, and merely implied intent."
+    },
+    {
+      "tag": "imminent vaginal",
+      "category": "sex",
+      "notes": "Vaginal penetration is visibly about to occur but has not begun. Distinguish it from after vaginal, external rubbing, and merely implied intent."
+    },
+    {
+      "tag": "bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A full two-lobed bow is tied or attached at the neck, with or without loose ends. A thin neck ribbon lacks the bowtie's characteristic volume and construction."
+    },
+    {
+      "tag": "aqua bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly aqua. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "black bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly black. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "blue bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly blue. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "brown bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly brown. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "green bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly green. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "grey bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly grey. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "orange bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly orange. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "pink bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly pink. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "red bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly red. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "white bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly white. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "yellow bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie worn at the neck is predominantly yellow. Use a neck ribbon when the tied fabric is thin and lacks bowtie volume."
+    },
+    {
+      "tag": "striped bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie has a clearly striped pattern. Solid-colored, plaid, printed, and two-tone bowties retain their separate pattern or color descriptions."
+    },
+    {
+      "tag": "plaid bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie has a plaid pattern of crossing colored bands. Ordinary stripes or an unrelated printed motif do not establish plaid."
+    },
+    {
+      "tag": "two-tone bowtie",
+      "category": "clothing_accessories_neckwear",
+      "notes": "A bowtie visibly uses exactly two main colors. A single-color bowtie with shading or highlights is not two-tone."
+    },
+    {
+      "tag": "glass bottle",
+      "category": "objects",
+      "notes": "A narrow-necked bottle is visibly made of glass. The bottle form and glass material are both part of this exact reusable Tag."
+    },
+    {
+      "tag": "toned female",
+      "id": "toned_female",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_body",
+      "notes": "A female character has a lean athletic build with visible definition but not a bulky bodybuilding physique. Use muscular female for substantially heavier musculature."
+    },
+    {
+      "tag": "foursome",
+      "id": "foursome",
+      "add": true,
+      "aliases": ["4P"],
+      "category": "sex",
+      "notes": "Exactly four people participate in sex at the same time. It is a gangbang only when three participants focus sexually on the fourth person."
+    },
+    {
+      "tag": "crest",
+      "id": "crest",
+      "add": true,
+      "aliases": ["\u7d0b"],
+      "category": "composition",
+      "notes": "An intricate heraldic symbol represents nobility, a distinguished family, or a comparable lineage. It is a specific emblem rather than a commercial logo."
+    },
+    {
+      "tag": "inseki",
+      "id": "inseki",
+      "add": true,
+      "aliases": ["\u59fb\u621a"],
+      "category": "subject_relationship",
+      "notes": "Romantic or sexual activity occurs between non-blood relatives, such as step-, adoptive, or in-law family members. Blood relatives use incest instead."
+    },
+    {
+      "tag": "magic trick",
+      "id": "magic_trick",
+      "add": true,
+      "aliases": ["\u624b\u54c1", "\u5947\u8853", "\u9b54\u672f\u628a\u620f"],
+      "category": "action",
+      "notes": "A stage magician performs an illusion or sleight of hand that appears impossible, often using cards, hats, doves, or prepared props. Supernatural power uses magic instead."
+    },
+    {
+      "tag": "parent and child",
+      "id": "parent_and_child",
+      "add": true,
+      "aliases": [],
+      "category": "subject_relationship",
+      "notes": "A parent appears with their own child. The family relationship requires known context and should not be inferred from apparent age or resemblance alone; step- and adoptive-family relationships use their more specific tags."
+    },
+    {
+      "tag": "watercolor effect",
+      "id": "watercolor_effect",
+      "add": true,
+      "aliases": [],
+      "category": "artstyle",
+      "notes": "Digital art imitates the translucent washes, pigment blooms, and soft edges of traditional watercolor painting. Physical watercolor artwork uses watercolor (medium) instead."
+    },
+    {
+      "tag": "watercolor background",
+      "id": "watercolor_background",
+      "add": true,
+      "aliases": [],
+      "category": "scene_background",
+      "notes": "The image background uses a digital watercolor-like wash or texture while the main subject may use another rendering style. Use watercolor effect when the treatment applies more broadly."
+    },
+    {
+      "tag": "washitsu",
+      "id": "washitsu",
+      "add": true,
+      "aliases": ["\u548c\u5ba4", "\u65e5\u5f0f\u623f\u95f4(\u5ba4\u5185)", "\u548c\u98ce\u623f\u95f4"],
+      "category": "scene_location",
+      "notes": "A traditional Japanese room has tatami flooring and typically sliding fusuma or shouji, sometimes with a tokonoma alcove. One isolated tatami mat does not establish the complete room."
+    },
+    {
+      "tag": "pretz",
+      "id": "pretz",
+      "add": true,
+      "aliases": ["\u30d7\u30ea\u30c3\u30c4"],
+      "category": "food",
+      "notes": "A thin pretzel-like Japanese snack stick is covered with savory or other flavored seasoning. Pocky instead uses a sweet coating around the biscuit stick."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "bush", "targets": ["plant"], "reason": "A bush is the short multi-stemmed woody subtype of a living plant."},
+    {"kind": "specificity", "source": "toned male", "targets": ["toned"], "reason": "Toned male specializes the lean athletic body type to a male character."},
+    {"kind": "specificity", "source": "toned female", "targets": ["toned"], "reason": "Toned female specializes the lean athletic body type to a female character."},
+    {"kind": "specificity", "source": "game controller", "targets": ["controller"], "reason": "A game controller is a controller specialized for computer or video-game input."},
+    {"kind": "specificity", "source": "remote control", "targets": ["controller"], "reason": "A remote control is a handheld controller distinguished by operating another device from a distance."},
+    {"kind": "specificity", "source": "joystick", "targets": ["controller"], "reason": "A joystick is a controller distinguished by a mounted handgrip and directional movement."},
+    {"kind": "specificity", "source": "disposable cup", "targets": ["cup"], "reason": "A disposable cup is a cup distinguished by single-use paper or plastic construction."},
+    {"kind": "specificity", "source": "gangbang", "targets": ["group sex"], "reason": "A gangbang is group sex distinguished by at least three participants focusing on one person."},
+    {"kind": "specificity", "source": "threesome", "targets": ["group sex"], "reason": "A threesome is group sex distinguished by exactly three participants."},
+    {"kind": "specificity", "source": "foursome", "targets": ["group sex"], "reason": "A foursome is group sex distinguished by exactly four participants."},
+    {"kind": "specificity", "source": "orgy", "targets": ["group sex"], "reason": "An orgy is group sex distinguished by multiple couples or distinct sexual groups."},
+    {"kind": "specificity", "source": "black border", "targets": ["border"], "reason": "A black border is a full image border distinguished by its black color."},
+    {"kind": "specificity", "source": "school desk", "targets": ["desk"], "reason": "A school desk is a desk specialized for student use in a classroom."},
+    {"kind": "specificity", "source": "white wrist cuffs", "targets": ["wrist cuffs"], "reason": "White wrist cuffs are wrist cuffs distinguished by a reviewed visible color."},
+    {"kind": "specificity", "source": "single mechanical arm", "targets": ["mechanical arms"], "reason": "Single mechanical arm is the exactly-one-limb subtype of the generic mechanical-arms Tag."},
+    {"kind": "specificity", "source": "nervous sweating", "targets": ["sweat"], "reason": "Nervous sweating is visible sweat distinguished by an emotional cause and heavy presentation."},
+    {"kind": "specificity", "source": "spoken squiggle", "targets": ["squiggle"], "reason": "A spoken squiggle is a squiggle distinguished by placement inside a speech bubble."},
+    {"kind": "specificity", "source": "light frown", "targets": ["frown"], "reason": "A light frown is a frown distinguished by subtle intensity."},
+    {"kind": "specificity", "source": "shibari", "targets": ["bondage"], "reason": "Shibari is bondage distinguished by elaborate Japanese-style rope patterns."},
+    {"kind": "specificity", "source": "crest", "targets": ["emblem"], "reason": "A crest is an emblem specialized to intricate heraldic or noble representation."},
+    {"kind": "specificity", "source": "sleeveless turtleneck", "targets": ["turtleneck"], "reason": "A sleeveless turtleneck is a turtleneck garment distinguished by the absence of sleeves."},
+    {"kind": "specificity", "source": "jack-o'-lantern", "targets": ["lantern"], "reason": "A jack-o'-lantern is a lantern distinguished by an illuminated carved vegetable shell."},
+    {"kind": "specificity", "source": "gothic lolita", "targets": ["lolita fashion"], "reason": "Gothic Lolita is Lolita fashion distinguished by Gothic colors, motifs, and accessories."},
+    {"kind": "specificity", "source": "sidecut", "targets": ["undercut"], "reason": "A sidecut is an undercut distinguished by shaving only one side of the head."},
+    {"kind": "specificity", "source": "mechanical halo", "targets": ["halo"], "reason": "A mechanical halo is a halo distinguished by visible technological construction."},
+    {"kind": "specificity", "source": "watercolor (medium)", "targets": ["painting (medium)"], "reason": "Watercolor is a physical painting medium distinguished by transparent water-soluble pigment."},
+    {"kind": "specificity", "source": "watercolor background", "targets": ["watercolor effect"], "reason": "A watercolor background is a watercolor-like digital effect specialized to the background region."},
+    {"kind": "specificity", "source": "washitsu", "targets": ["indoors"], "reason": "A washitsu is an indoor location specialized to a traditional Japanese room."},
+    {"kind": "specificity", "source": "huge ahoge", "targets": ["ahoge"], "reason": "A huge ahoge is an ahoge distinguished by reaching at least roughly head length."},
+    {"kind": "specificity", "source": "bridal veil", "targets": ["veil"], "reason": "A bridal veil is a veil distinguished by its wedding purpose."},
+    {"kind": "specificity", "source": "wine glass", "targets": ["drinking glass"], "reason": "A wine glass is a drinking glass distinguished by its stem and rounded bowl."},
+    {"kind": "specificity", "source": "stuffed rabbit", "targets": ["stuffed animal"], "reason": "A stuffed rabbit is a stuffed animal distinguished by rabbit form."},
+    {"kind": "specificity", "source": "scabbard", "targets": ["sheath"], "reason": "A scabbard is a sheath specialized to swords, daggers, bayonets, and similar blades."},
+    {"kind": "specificity", "source": "pocky", "targets": ["snack"], "reason": "Pocky is a snack distinguished by its thin coated biscuit-stick form."},
+    {"kind": "specificity", "source": "pretz", "targets": ["snack"], "reason": "Pretz is a snack distinguished by its thin seasoned pretzel-like stick form."},
+    {"kind": "specificity", "source": "imminent anal", "targets": ["imminent penetration"], "reason": "Imminent anal is the anal subtype of visibly impending penetration."},
+    {"kind": "specificity", "source": "imminent vaginal", "targets": ["imminent penetration"], "reason": "Imminent vaginal is the vaginal subtype of visibly impending penetration."},
+    {"kind": "specificity", "source": "aqua bowtie", "targets": ["bowtie"], "reason": "An aqua bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "black bowtie", "targets": ["bowtie"], "reason": "A black bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "blue bowtie", "targets": ["bowtie"], "reason": "A blue bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "brown bowtie", "targets": ["bowtie"], "reason": "A brown bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "green bowtie", "targets": ["bowtie"], "reason": "A green bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "grey bowtie", "targets": ["bowtie"], "reason": "A grey bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "orange bowtie", "targets": ["bowtie"], "reason": "An orange bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "pink bowtie", "targets": ["bowtie"], "reason": "A pink bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "purple bowtie", "targets": ["bowtie"], "reason": "A purple bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "red bowtie", "targets": ["bowtie"], "reason": "A red bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "two-tone bowtie", "targets": ["bowtie"], "reason": "A two-tone bowtie is a bowtie distinguished by exactly two main colors."},
+    {"kind": "specificity", "source": "white bowtie", "targets": ["bowtie"], "reason": "A white bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "yellow bowtie", "targets": ["bowtie"], "reason": "A yellow bowtie is a bowtie distinguished by its reviewed visible color."},
+    {"kind": "specificity", "source": "striped bowtie", "targets": ["bowtie"], "reason": "A striped bowtie is a bowtie distinguished by a reviewed striped pattern."},
+    {"kind": "specificity", "source": "plaid bowtie", "targets": ["bowtie"], "reason": "A plaid bowtie is a bowtie distinguished by a reviewed plaid pattern."},
+    {"kind": "specificity", "source": "glass bottle", "targets": ["bottle"], "reason": "A glass bottle is a bottle distinguished by reviewed glass material."}
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "bowtie",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["aqua", "black", "blue", "brown", "green", "grey", "multicolored", "orange", "pink", "purple", "red", "two-tone", "white", "yellow"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-bowtie Tags for these visible values, including the broad two-or-more-color identity."
+    },
+    {
+      "tag": "bowtie",
+      "family": "modifier_pattern",
+      "mode": "only",
+      "values": ["camouflage", "plaid", "striped"],
+      "reason": "The shipped vocabulary contains exact reviewed camouflage-, plaid-, and striped-bowtie Tags with stable scoped pattern values."
+    },
+    {
+      "tag": "wrist cuffs",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["white"],
+      "reason": "The shipped vocabulary currently contains one exact reviewed color-plus-wrist-cuffs Tag."
+    },
+    {
+      "tag": "bottle",
+      "family": "modifier_material",
+      "mode": "only",
+      "values": ["glass"],
+      "reason": "The shipped vocabulary currently contains one exact reviewed material-plus-bottle Tag."
+    }
+  ],
+  "modifier_values": [
+    {"tag": "aqua bowtie", "base": "bowtie", "family": "modifier_color", "value": "aqua"},
+    {"tag": "black bowtie", "base": "bowtie", "family": "modifier_color", "value": "black"},
+    {"tag": "blue bowtie", "base": "bowtie", "family": "modifier_color", "value": "blue"},
+    {"tag": "brown bowtie", "base": "bowtie", "family": "modifier_color", "value": "brown"},
+    {"tag": "green bowtie", "base": "bowtie", "family": "modifier_color", "value": "green"},
+    {"tag": "grey bowtie", "base": "bowtie", "family": "modifier_color", "value": "grey"},
+    {"tag": "orange bowtie", "base": "bowtie", "family": "modifier_color", "value": "orange"},
+    {"tag": "pink bowtie", "base": "bowtie", "family": "modifier_color", "value": "pink"},
+    {"tag": "purple bowtie", "base": "bowtie", "family": "modifier_color", "value": "purple"},
+    {"tag": "red bowtie", "base": "bowtie", "family": "modifier_color", "value": "red"},
+    {"tag": "two-tone bowtie", "base": "bowtie", "family": "modifier_color", "value": "two-tone"},
+    {"tag": "white bowtie", "base": "bowtie", "family": "modifier_color", "value": "white"},
+    {"tag": "yellow bowtie", "base": "bowtie", "family": "modifier_color", "value": "yellow"},
+    {"tag": "multicolored bowtie", "base": "bowtie", "family": "modifier_color", "value": "multicolored"},
+    {"tag": "camouflage bowtie", "base": "bowtie", "family": "modifier_pattern", "value": "camouflage"},
+    {"tag": "plaid bowtie", "base": "bowtie", "family": "modifier_pattern", "value": "plaid"},
+    {"tag": "striped bowtie", "base": "bowtie", "family": "modifier_pattern", "value": "striped"},
+    {"tag": "white wrist cuffs", "base": "wrist cuffs", "family": "modifier_color", "value": "white"},
+    {"tag": "glass bottle", "base": "bottle", "family": "modifier_material", "value": "glass"}
+  ],
+  "holds": [
+    {"subject": "| |", "field": "Broader Tag", "candidates": ["solid oval eyes"], "reason": "Vertical slit eyes and solid black oval eyes are separate stylized shapes rather than a safe subtype chain."},
+    {"subject": "limited palette", "field": "Broader Tag", "candidates": ["monochrome", "spot color", "partially colored"], "reason": "Limited palette constrains the overall number of colors, while the candidates describe one-hue rendering, isolated emphasis, or incomplete/selective coloring."},
+    {"subject": "company name", "field": "Broader Tag", "candidates": ["logo"], "reason": "A company name may be plain written text without a logo, while a logo can be symbolic without spelling the company name."},
+    {"subject": "toned male", "field": "Broader Tag", "candidates": ["muscular male"], "reason": "Toned and muscular are deliberately different body-build ranges rather than a safe broad-to-specific chain."},
+    {"subject": "talking", "field": "Suggestion", "candidates": ["open mouth"], "reason": "Speaking can be depicted without a clearly open mouth, and an open mouth can indicate many unrelated actions or expressions."},
+    {"subject": "scales", "field": "Broader Tag", "candidates": ["weighing scale"], "reason": "The skin texture and weight-measuring device are homonyms with unrelated visible meanings."},
+    {"subject": "scales", "field": "Suggestion", "candidates": ["snake"], "reason": "Scaly skin can belong to fictional or mixed characters and does not establish a complete species identity such as snake."},
+    {"subject": "glass", "field": "Broader Tag", "candidates": ["drinking glass"], "reason": "Glass is material, while drinking glass is a vessel type that happens to use that material name."},
+    {"subject": "gangbang", "field": "Broader Tag", "candidates": ["threesome", "orgy"], "reason": "Gangbang requires four or more total participants focused on one person; threesome and multi-group orgy encode different participant structures."},
+    {"subject": "black border", "field": "Broader Tag", "candidates": ["letterboxed", "pillarboxed"], "reason": "A four-sided border is distinct from bars on only one opposing pair of image edges."},
+    {"subject": "pom pom (cheerleading)", "field": "Broader Tag", "candidates": ["pom pom (clothes)"], "reason": "Large handheld cheer props and small clothing decorations have different construction and use despite sharing a name."},
+    {"subject": "wrist cuffs", "field": "Suggestion", "candidates": ["cuffs", "handcuffs", "shackles"], "reason": "Detached shirt-style wrist cuffs are attire and must not imply restraint equipment."},
+    {"subject": "mechanical arms", "field": "Suggestion", "candidates": ["robot", "humanoid robot"], "reason": "Mechanical limbs on a human-like character do not establish that the entire character is robotic."},
+    {"subject": "magic", "field": "Broader Tag", "candidates": ["magic trick"], "reason": "Supernatural energy and stage illusion are separate meanings despite their shared ordinary-language name."},
+    {"subject": "magic", "field": "Suggestion", "candidates": ["fire", "electricity"], "reason": "Elemental effects may be technological or natural, and generic magic can be visible without either element."},
+    {"subject": "emblem", "field": "Broader Tag", "candidates": ["logo"], "reason": "Emblems identify nations, factions, or families, while logos function as trademarks; overlap does not make either a safe ancestor."},
+    {"subject": "silhouette", "field": "Broader Tag", "candidates": ["shadow", "black"], "reason": "A silhouette is the featureless rendering of the subject and may use colors other than black; a shadow is separately cast darkness."},
+    {"subject": "sleeveless turtleneck", "field": "Broader Tag", "candidates": ["shirt", "sweater", "dress"], "reason": "The compound describes sleeve and collar construction but may appear on several garment types."},
+    {"subject": "jack-o'-lantern", "field": "Suggestion", "candidates": ["pumpkin", "halloween"], "reason": "Unconventional jack-o'-lanterns may use other materials, and the object can appear outside an explicitly identifiable Halloween scene."},
+    {"subject": "gothic lolita", "field": "Suggestion", "candidates": ["loli"], "reason": "Gothic Lolita is a fashion style for wearers of any age, while loli is an age/body-presentation convention."},
+    {"subject": "hand to own mouth", "field": "Broader Tag", "candidates": ["hand over own mouth"], "reason": "Near-mouth and mouth-covering hand poses are mutually distinguishable states rather than a subtype chain."},
+    {"subject": "chinese zodiac", "field": "Broader Tag", "candidates": ["zodiac"], "reason": "The East Asian year-animal cycle and Western astrological constellation system are distinct cultural vocabularies."},
+    {"subject": "chinese zodiac", "field": "Suggestion", "candidates": ["animal"], "reason": "A normal animal depiction does not establish zodiac symbolism or calendar context."},
+    {"subject": "watercolor (medium)", "field": "Broader Tag", "candidates": ["watercolor effect", "watercolor background"], "reason": "Physical watercolor medium, simulated watercolor appearance, and a localized watercolor background are separate claims."},
+    {"subject": "bench", "field": "Broader Tag", "candidates": ["couch"], "reason": "A public or outdoor multi-person bench is not a subtype of indoor upholstered seating such as a couch."},
+    {"subject": "open fly", "field": "Broader Tag", "candidates": ["unzipped"], "reason": "An open fly may be unbuttoned instead of unzipped, while unzipped applies to many unrelated garment openings."},
+    {"subject": "rolling eyes", "field": "Broader Tag", "candidates": ["upturned eyes", "looking up"], "reason": "Rolled or unfocused eyes differ from eyes deliberately focusing upward at a target."},
+    {"subject": "incest", "field": "Broader Tag", "candidates": ["inseki"], "reason": "Incest requires blood relation, while inseki is reserved for step-, adoptive, in-law, and other non-blood family relations."},
+    {"subject": "incest", "field": "Suggestion", "candidates": ["siblings", "parent and child"], "reason": "Family relationship is contextual identity knowledge and cannot be inferred safely from apparent ages, resemblance, or pose alone."},
+    {"subject": "gohei", "field": "Broader Tag", "candidates": ["oonusa", "wand"], "reason": "Gohei, many-streamered oonusa, and generic magical wands have distinct ritual construction and use."},
+    {"subject": "holster", "field": "Broader Tag", "candidates": ["scabbard", "sheath"], "reason": "Holsters carry guns, while scabbards and sheaths carry bladed or other weapons."},
+    {"subject": "pocky", "field": "Broader Tag", "candidates": ["chocolate"], "reason": "Pocky may use strawberry or other coatings, so the product does not always establish chocolate."},
+    {"subject": "scythe", "field": "Broader Tag", "candidates": ["sickle"], "reason": "Long-handled scythes and short one-handed sickles are parallel agricultural blade forms rather than a subtype chain."},
+    {"subject": "scythe", "field": "Suggestion", "candidates": ["weapon"], "reason": "A scythe can be depicted as an agricultural tool, so weapon use requires separate context even though it is organized with weapons."},
+    {"subject": "partially colored", "field": "Broader Tag", "candidates": ["spot color", "limited palette"], "reason": "Selective or unfinished coloring differs from deliberate emphasis and from an overall small color vocabulary."},
+    {"subject": "imminent penetration", "field": "Broader Tag", "candidates": ["after vaginal", "after anal"], "reason": "Imminent penetration explicitly means penetration has not begun, unlike aftermath Tags; the ambiguous generic penetration Tag is deliberately excluded."},
+    {"subject": "imminent penetration", "field": "Suggestion", "candidates": ["imminent rape"], "reason": "Non-consent requires separate contextual evidence and cannot be inferred merely from visible positioning."},
+    {"subject": "tatami", "field": "Suggestion", "candidates": ["washitsu", "indoors"], "reason": "A tatami mat can appear alone, outdoors, or outside a complete traditional Japanese room."},
+    {"subject": "glass", "field": "Suggestion", "candidates": ["transparent object"], "reason": "Glass may be opaque, frosted, mirrored, stained, or visually blocked and therefore does not always establish transparency."}
+  ],
+  "identity_reviews": [
+    {"tags": ["bush", "tree"], "decision": "keep_separate", "reason": "Bushes are shorter multi-stemmed woody plants, while trees normally have a dominant trunk and taller form."},
+    {"tags": ["| |", "solid oval eyes"], "decision": "keep_separate", "reason": "One uses long vertical slits and the other solid black ovals; the visible shapes are promptably distinct."},
+    {"tags": ["limited palette", "partially colored"], "decision": "keep_separate", "reason": "Limited palette restricts the number of colors across a finished image, while partially colored leaves areas uncolored or selectively filled."},
+    {"tags": ["company name", "logo"], "decision": "keep_separate", "reason": "Company name may be plain written text, while logo is a trademark symbol that need not spell a name."},
+    {"tags": ["toned male", "muscular male"], "decision": "keep_separate", "reason": "Toned male is lean and athletic, while muscular male requires a substantially bulkier physique."},
+    {"tags": ["toned male", "toned female"], "decision": "keep_separate", "reason": "The Tags preserve male and female presentation while sharing the same athletic-build ancestor."},
+    {"tags": ["controller", "game controller"], "decision": "keep_separate", "reason": "Controller includes appliances, vehicles, and machinery, while game controller is restricted to game input."},
+    {"tags": ["scales", "weighing scale"], "decision": "keep_separate", "reason": "Scales is skin texture and weighing scale is a measuring device; the English homonym does not join their identities."},
+    {"tags": ["gangbang", "threesome"], "decision": "keep_separate", "reason": "Gangbang requires at least four total participants focused on one person, while threesome has exactly three total."},
+    {"tags": ["gangbang", "orgy"], "decision": "keep_separate", "reason": "Gangbang focuses several participants on one person, while an orgy contains multiple couples or distinct sexual groups."},
+    {"tags": ["black border", "letterboxed"], "decision": "keep_separate", "reason": "Black border encloses all four sides, while letterboxing adds only horizontal bars."},
+    {"tags": ["black border", "pillarboxed"], "decision": "keep_separate", "reason": "Black border encloses all four sides, while pillarboxing adds only vertical bars."},
+    {"tags": ["pom pom (cheerleading)", "pom pom (clothes)"], "decision": "keep_separate", "reason": "Large handheld cheer props and small attached clothing decorations have different visible scale and function."},
+    {"tags": ["mechanical arms", "mechanical hands"], "decision": "keep_separate", "reason": "A hand can be mechanical while the arm remains organic, so the body-part extents are separately meaningful."},
+    {"tags": ["mechanical arms", "mechanical legs"], "decision": "keep_separate", "reason": "Mechanical upper and lower limbs are separately identifiable anatomy facts."},
+    {"tags": ["squiggle", "spoken squiggle"], "decision": "keep_separate", "reason": "Spoken squiggle adds a visible speech-bubble context to the generic emotional symbol."},
+    {"tags": ["shibari", "bondage"], "decision": "keep_separate", "reason": "Shibari is the elaborate Japanese rope-tying subtype, while bondage includes many other restraint methods."},
+    {"tags": ["magic", "magic trick"], "decision": "keep_separate", "reason": "Magic denotes supernatural power, while magic trick denotes stage illusion or sleight of hand."},
+    {"tags": ["emblem", "logo"], "decision": "keep_separate", "reason": "Emblem represents a nation, faction, or family, while logo functions as a trademark."},
+    {"tags": ["emblem", "crest"], "decision": "keep_separate", "reason": "Crest is the intricate heraldic or noble subtype of the broader emblem concept."},
+    {"tags": ["silhouette", "shadow"], "decision": "keep_separate", "reason": "Silhouette renders the subject itself as featureless, while shadow is darkness cast separately by an object blocking light."},
+    {"tags": ["gothic lolita", "goth fashion"], "decision": "keep_separate", "reason": "Gothic Lolita is a coordinated Lolita substyle, while goth fashion also covers non-Lolita Western and Eastern goth clothing."},
+    {"tags": ["undercut", "sidecut"], "decision": "keep_separate", "reason": "Undercut includes shaved sides or back beneath longer top hair, while sidecut specifies only one shaved side."},
+    {"tags": ["hand to own mouth", "hand over own mouth"], "decision": "keep_separate", "reason": "One keeps the hand near the mouth and the other visibly covers it."},
+    {"tags": ["chinese zodiac", "zodiac"], "decision": "keep_separate", "reason": "Chinese zodiac uses a twelve-year animal cycle, while zodiac refers to Western astrological signs and constellations."},
+    {"tags": ["watercolor (medium)", "watercolor effect"], "decision": "keep_separate", "reason": "Watercolor medium records physical paint, while watercolor effect records a simulated visual appearance."},
+    {"tags": ["wine glass", "champagne flute"], "decision": "keep_separate", "reason": "Wine glass has a broad rounded bowl, while champagne flute has a tall narrow bowl."},
+    {"tags": ["wine glass", "chalice"], "decision": "keep_separate", "reason": "Wine glass is made of glass for drinking wine, while a chalice is generally a metal ceremonial goblet."},
+    {"tags": ["rolling eyes", "upturned eyes"], "decision": "keep_separate", "reason": "Rolling eyes are unfocused or rolled back, while upturned eyes actively focus upward."},
+    {"tags": ["incest", "inseki"], "decision": "keep_separate", "reason": "Incest requires blood relation, while inseki covers non-blood family relations."},
+    {"tags": ["gohei", "oonusa"], "decision": "keep_separate", "reason": "Gohei has one or a few paper streamers, while oonusa uses many streamers on a staff or branch."},
+    {"tags": ["stuffed rabbit", "rabbit"], "decision": "keep_separate", "reason": "Stuffed rabbit is a toy object, while rabbit identifies a living animal or creature form."},
+    {"tags": ["holster", "scabbard"], "decision": "keep_separate", "reason": "Holsters carry guns and scabbards carry swords or other blades."},
+    {"tags": ["pocky", "pretz"], "decision": "keep_separate", "reason": "Pocky is coated with a flavored layer, while Pretz is a seasoned uncoated biscuit stick."},
+    {"tags": ["scythe", "sickle"], "decision": "keep_separate", "reason": "Scythe has a long handle and broad cross-mounted blade, while sickle is a short one-handed tool."},
+    {"tags": ["bowtie", "neck ribbon"], "decision": "keep_separate", "reason": "Bowtie has full two-lobed volume, while a neck ribbon is thinner and tied in a ribbon-like knot."},
+    {"tags": ["glass bottle", "drinking glass"], "decision": "keep_separate", "reason": "Glass bottle is a narrow-necked storage container, while drinking glass is an open cup-shaped vessel."}
+  ]
+}

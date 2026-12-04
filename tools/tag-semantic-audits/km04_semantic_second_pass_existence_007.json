@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_007",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T21:00:00+00:00",
+  "research_source": {
+    "name": "CollectiGen Bra and Underwear existence reconciliation plus maintained community pages",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/bra",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed local concept analysis"
+  },
+  "selection": {
+    "description": "Resolves all 16 Bra/Underwear-family existence candidates. Four stable garment, construction, or calendar-theme concepts become canonical Tags; two exact maintained naming variants become Other Names of existing identities; nine deprecated, ambiguous, context-relative, undefined, or over-broad labels remain deliberately unshipped; and beltbra is already recoverably merged into belt bra without deleting historical evidence.",
+    "effective_tag_count": 13688,
+    "effective_family_count": 0,
+    "ranked_tags": [
+      "beltbra", "beige bra", "bra hat", "bra only", "clutching bra", "hair bra", "ribbon bra", "shell bra", "silver bra", "underwire bra", "edging underwear", "fundoshi day", "maternity underwear", "tentacle underwear", "unconventional male underwear", "wedding lingerie"
+    ],
+    "source_family_cohort": "km04_semantic_family_bra_underwear_001",
+    "missing_tag_additions": [
+      "clutching bra", "underwire bra", "fundoshi day", "maternity underwear"
+    ],
+    "retirement_candidates": [],
+    "deliberately_unshipped": [
+      "beige bra", "bra only", "hair bra", "ribbon bra", "shell bra", "silver bra", "edging underwear", "tentacle underwear", "unconventional male underwear"
+    ],
+    "existence_dispositions": [
+      {"candidate":"beltbra","action":"already_merged","target":"belt bra","reason":"Current maintained authority aliases the closed spelling to belt bra, and reviewed recoverable identity reconciliation already merges the historical name into that canonical identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/beltbra"},
+      {"candidate":"beige bra","action":"do_not_add","alternatives":["yellow bra","grey bra","brown bra"],"reason":"The maintained page deprecates the unstable beige color boundary and directs use of the closest visible supported color.","evidence_url":"https://safebooru.donmai.us/wiki_pages/beige_bra"},
+      {"candidate":"bra hat","action":"add_as_alias","target":"bra on head","reason":"The maintained page routes this informal name to the exact bra-on-head placement identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/bra_hat"},
+      {"candidate":"bra only","action":"do_not_add","alternatives":["bra","bottomless","underwear only"],"reason":"The phrase collapses two separable clothing facts and can also be misread as the broader underwear-only state. Exact garment and missing-clothing Tags preserve more useful identification and training semantics.","evidence_url":"https://safebooru.donmai.us/wiki_pages/bra_only"},
+      {"candidate":"clutching bra","action":"add_canonical","target":"clutching bra","reason":"The maintained page defines a bra whose cups resemble hands holding the breasts, a visually stable garment construction distinct from an actual hand interaction.","evidence_url":"https://safebooru.donmai.us/wiki_pages/clutching_bra"},
+      {"candidate":"hair bra","action":"do_not_add","alternatives":["hair over breasts","convenient hair"],"reason":"The maintained page deprecates this ambiguous label because it has mixed ordinary hair placement, censoring hair, and hair arranged as a garment-like design.","evidence_url":"https://safebooru.donmai.us/wiki_pages/hair_bra"},
+      {"candidate":"ribbon bra","action":"do_not_add","alternatives":["ribbon as bra","bow bra","ribbon-trimmed bra"],"reason":"The maintained page deprecates the phrase because it can mean ribbon functioning as the garment, attached bow decoration, or ribbon trim. The exact construction should be recorded instead.","evidence_url":"https://safebooru.donmai.us/wiki_pages/ribbon_bra"},
+      {"candidate":"shell bra","action":"do_not_add","alternatives":["shell bikini","bikini top","bra"],"reason":"Current maintained authority aliases this name to shell bikini, but CollectiGen's reviewed ontology distinguishes a complete bikini from an upper component and a breast-supporting undergarment. Preserve the raw name for review rather than manufacturing a complete-set fact.","evidence_url":"https://safebooru.donmai.us/wiki_pages/shell_bra"},
+      {"candidate":"silver bra","action":"do_not_add","alternatives":["grey bra","white bra"],"reason":"The maintained page deprecates the ambiguous silver color label and directs use of the closest visible supported color rather than inferring metallic material.","evidence_url":"https://safebooru.donmai.us/wiki_pages/silver_bra"},
+      {"candidate":"underwire bra","action":"add_canonical","target":"underwire bra","reason":"The maintained page defines a stable bra construction with a rigid semicircular support sewn beneath each cup.","evidence_url":"https://safebooru.donmai.us/wiki_pages/underwire_bra"},
+      {"candidate":"edging underwear","action":"do_not_add","reason":"The maintained tag has no definition, alias, or stable visual criterion. The wording can describe garment trim, edge placement, or a sexual context, so it cannot safely drive image identification or training output without example-grounded review.","evidence_url":"https://safebooru.donmai.us/wiki_pages/edging_underwear"},
+      {"candidate":"fundoshi day","action":"add_canonical","target":"fundoshi day","reason":"The maintained page defines a specific February 14 calendar theme referenced by visible artwork, text, or trusted commentary, distinct from merely depicting a fundoshi.","evidence_url":"https://safebooru.donmai.us/wiki_pages/fundoshi_day"},
+      {"candidate":"maternity underwear","action":"add_canonical","target":"maternity underwear","reason":"The maintained page defines high-waisted or shorts-style underwear visibly designed to support and accommodate pregnancy, a stable garment class independent of the wearer's depicted state.","evidence_url":"https://safebooru.donmai.us/wiki_pages/maternity_underwear"},
+      {"candidate":"tentacle underwear","action":"do_not_add","alternatives":["living clothes","tentacles under clothes","tentacles","underwear"],"reason":"The maintained page supplies no definition and its usage could describe underwear made from tentacles, a living garment, or tentacles interacting with ordinary underwear. Keep the scraped phrase as evidence until examples establish one stable visual identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/tentacle_underwear"},
+      {"candidate":"unconventional male underwear","action":"do_not_add","alternatives":["male underwear","panties","thong","jockstrap","fundoshi"],"reason":"The maintained definition is an open-ended remainder for underwear not covered by a changing list of conventional Tags. Exact garment identity plus independently supported wearer context is more stable for recognition, search, and generation.","evidence_url":"https://safebooru.donmai.us/wiki_pages/unconventional_male_underwear"},
+      {"candidate":"wedding lingerie","action":"add_as_alias","target":"bridal lingerie","reason":"The maintained page routes this naming variant to the established bridal-lingerie identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/wedding_lingerie"}
+    ]
+  },
+  "decisions": [
+    {"tag":"clutching bra","id":"clutching_bra","add":true,"aliases":[],"category":"bra","notes":"A bra has cups shaped or decorated like hands clutching or supporting the breasts. Actual hands covering or grabbing breasts, printed hand motifs, and an ordinary cupped bra are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Clutching Bra Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/clutching_bra","summary":"The maintained page defines a garment whose breast coverage resembles hands holding the breasts and excludes actual groping."}},
+    {"tag":"underwire bra","id":"underwire_bra","add":true,"aliases":["under-wire bra","underwired bra","under wire bra"],"category":"bra","notes":"A bra has a rigid semicircular support sewn beneath each cup, usually visible through the lower cup seam or garment construction. Decorative wire, ordinary cup seams, a shelf bra, and unsupported speculation about hidden structure are insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Underwire Bra Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/underwire_bra","summary":"The maintained page defines a bra supported by rigid semicircular strips fitted beneath the cups and records common spelling variants."}},
+    {"tag":"fundoshi day","id":"fundoshi_day","add":true,"aliases":["ふんどしの日"],"category":"time_theme","notes":"The image or trusted source context explicitly references Fundoshi Day on February 14, commonly through written date or celebration context. A visible fundoshi, Valentine's imagery, or a February date alone is insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Fundoshi Day Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/fundoshi_day","summary":"The maintained page defines a February 14 observance that may be referenced in artwork or commentary and may overlap Valentine's Day."}},
+    {"tag":"maternity underwear","id":"maternity_underwear","add":true,"aliases":["マタニティショーツ","マタニティ下着","妊婦ショーツ"],"category":"clothing_underwear","notes":"Underwear is visibly designed with a high, supportive, accommodating panel for pregnancy, in panties or shorts form. A pregnant wearer, ordinary high-waist panties, shapewear, and a loose waistband are insufficient without the maternity construction.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Maternity Underwear Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/maternity_underwear","summary":"The maintained page defines high-waist underwear made to support and accommodate pregnancy and shows panties and shorts styles."}}
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"clutching bra","targets":["bra"],"reason":"The hand-shaped garment construction remains a bra without establishing an actual hand interaction."},
+    {"kind":"specificity","source":"underwire bra","targets":["bra"],"reason":"The underwire construction specializes the broader bra identity while the support stays scoped to the garment."},
+    {"kind":"specificity","source":"maternity underwear","targets":["underwear"],"reason":"The maternity construction remains underwear without establishing a wearer state or exact lower-garment cut."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"clutching bra","field":"Automation","candidates":["covering breasts","groping","breast grab"],"reason":"A hand-shaped cup design does not establish actual hands, a character action, interpersonal contact, or sexual touching."},
+    {"subject":"underwire bra","field":"Automation","candidates":["wire","breast lift","large breasts"],"reason":"A support component remains scoped to the bra and does not establish a separate visible wire object, a lifting action, or breast size."},
+    {"subject":"fundoshi day","field":"Automation","candidates":["fundoshi","valentine"],"reason":"The calendar theme may be established by text or trusted context and does not automatically prove a visible garment or a separate Valentine's theme."},
+    {"subject":"maternity underwear","field":"Automation","candidates":["pregnant","high-waist panties","panties","lingerie"],"reason":"The garment class does not prove a visible pregnant wearer, one exact lower-garment cut, or an ornamental lingerie presentation."}
+  ],
+  "identity_reviews": [
+    {"tags":["clutching bra","covering breasts"],"decision":"keep_separate","reason":"Clutching bra describes a garment construction shaped like hands, while covering breasts describes an actual coverage action or pose."},
+    {"tags":["underwire bra","bra"],"decision":"keep_separate","reason":"Underwire bra preserves a visible support construction useful to recognition and generation, while bra remains the broader garment identity."},
+    {"tags":["fundoshi day","fundoshi"],"decision":"keep_separate","reason":"Fundoshi Day is a calendar or celebration theme that can be referenced without a visible fundoshi, while fundoshi is the garment itself."},
+    {"tags":["maternity underwear","high-waist panties"],"decision":"keep_separate","reason":"Maternity underwear is defined by pregnancy-accommodating support and may use shorts construction, while high-waist panties are defined only by waistband height."}
+  ],
+  "merge_candidates": []
+}

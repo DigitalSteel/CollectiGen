@@ -1,0 +1,1205 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_food_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-14T18:00:00-04:00",
+  "research_source": {
+    "name": "Danbooru community wiki export plus reviewed current Food Tags group and alias/status records",
+    "version": "2026-04-28 export / external review 2026-08-14",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The first already-categorized Food pass completes all 53 direct placeholder or blank-note records, adds six maintained missing identities exposed by their current definitions, and separates food items from living-animal, bitten-object, viewpoint-action, bubble-composition, medium, censorship, and contextual-theme meanings. Exact dish and portion relationships preserve only necessary food structure while containers, shapes, flavors, events, reactions, and suggestive associations remain scoped. A corrective multi-source review activates fruit cup as the ordinary visually specific serving of fruit in a cup while retaining separate fruit-bowl and hollowed-fruit-vessel identities.",
+    "effective_tag_count": 13030,
+    "effective_family_count": 53,
+    "exact_wiki_match_count": 57,
+    "ranked_tags": [
+      "bacon",
+      "bad food",
+      "bag of chips",
+      "bagged fish",
+      "baguette",
+      "banana",
+      "birthday cake",
+      "bread slice",
+      "burger",
+      "cake slice",
+      "checkerboard cookie",
+      "cheese",
+      "chips (food)",
+      "chocolate cake",
+      "cookie",
+      "cupcake",
+      "curry rice",
+      "fast food",
+      "fish (food)",
+      "food art",
+      "food bite",
+      "food in mouth",
+      "food on breasts",
+      "fried chicken",
+      "fried rice",
+      "fruit cup",
+      "heart-shaped chocolate",
+      "ice cream",
+      "ice cream cone",
+      "ice cream float",
+      "ice cube",
+      "incoming food",
+      "juice",
+      "juice box",
+      "kiwi (fruit)",
+      "lemon slice",
+      "milk",
+      "milk bottle",
+      "milk carton",
+      "omurice",
+      "orange (fruit)",
+      "orange slice",
+      "oversized food",
+      "pancake",
+      "pancake stack",
+      "parfait",
+      "pizza",
+      "pizza slice",
+      "rice bowl",
+      "shaved ice",
+      "soup",
+      "spoken food",
+      "strawberry shortcake"
+    ],
+    "corrective_companion_tags": [],
+    "family_companion_tags": [
+      "bad food",
+      "bite mark",
+      "bowl",
+      "bread",
+      "cake",
+      "censored",
+      "chicken (food)",
+      "chips (food)",
+      "chocolate",
+      "cup",
+      "curry",
+      "drink",
+      "feeding",
+      "feeding viewer",
+      "fish",
+      "food art",
+      "food on body",
+      "french fries",
+      "fruit",
+      "ice",
+      "lemon",
+      "omelet",
+      "orange (fruit)",
+      "pancake",
+      "photo (medium)",
+      "pizza",
+      "plastic bag",
+      "rice",
+      "sandwich",
+      "soft serve",
+      "soda",
+      "spoken object",
+      "strawberry",
+      "sundae",
+      "whipped cream"
+    ],
+    "reviewed_graph_anchors": [
+      "bad food",
+      "bowl",
+      "bread",
+      "cake",
+      "censored",
+      "chicken (food)",
+      "chips (food)",
+      "chocolate",
+      "cookie",
+      "cup",
+      "curry",
+      "drink",
+      "feeding",
+      "fish",
+      "food art",
+      "food on body",
+      "fruit",
+      "ice",
+      "ice cream",
+      "lemon",
+      "omelet",
+      "orange (fruit)",
+      "pancake",
+      "photo (medium)",
+      "pizza",
+      "plastic bag",
+      "rice",
+      "soda",
+      "spoken object",
+      "strawberry",
+      "whipped cream"
+    ],
+    "previously_reviewed_tags": [
+      "bad food",
+      "bite mark",
+      "bowl",
+      "bread",
+      "cake",
+      "censored",
+      "chicken (food)",
+      "chocolate",
+      "cup",
+      "curry",
+      "drink",
+      "feeding",
+      "fish",
+      "food art",
+      "food on body",
+      "french fries",
+      "fruit",
+      "ice",
+      "lemon",
+      "omelet",
+      "orange (fruit)",
+      "pancake",
+      "photo (medium)",
+      "pizza",
+      "plastic bag",
+      "rice",
+      "sandwich",
+      "soft serve",
+      "soda",
+      "spoken object",
+      "strawberry",
+      "sundae",
+      "whipped cream"
+    ],
+    "missing_tag_additions": [
+      "censored food",
+      "crimes against food",
+      "fed by viewer",
+      "food art (medium)",
+      "fruit as cup",
+      "fruit bowl"
+    ],
+    "source_less_tags": [
+      "fruit cup",
+      "incoming food"
+    ],
+    "existence_review_candidates": []
+  },
+  "decisions": [
+    {
+      "tag": "bacon",
+      "category": "food",
+      "notes": "Cured, smoked, or otherwise preserved meat is cut into recognizable bacon strips, rashers, or slabs, most commonly from pork. Raw pork, ham, an unidentified meat strip, bacon-pattern decoration, and a living pig are distinct."
+    },
+    {
+      "tag": "bad food",
+      "category": "food",
+      "notes": "Prepared food is visibly intended to be edible but appears dangerously inedible or revolting through unnatural color, censorship, fumes, texture, or strong contextual reactions. Unpopular but edible cuisine, spoiled ingredients without a prepared dish, and ordinary messy plating are distinct."
+    },
+    {
+      "tag": "bag of chips",
+      "category": "food",
+      "notes": "A flexible snack bag is visibly identified as containing potato, tortilla, vegetable, or another kind of crisp chip. An empty generic bag, loose chips without packaging, french fries, and an unrelated sealed pouch are distinct."
+    },
+    {
+      "tag": "bagged fish",
+      "category": "fish_animal",
+      "notes": "One or more living fish are visibly contained in a water-filled plastic bag, commonly as a festival prize or for transport. Fish prepared as food, vacuum-packed seafood, an empty water bag, and a fish printed on packaging are distinct."
+    },
+    {
+      "tag": "baguette",
+      "category": "food",
+      "notes": "A long narrow loaf of crusty bread has the characteristic baguette shape, commonly with diagonal scoring along the top. Breadsticks, ordinary short loaves, drumsticks, batons, and baguette-shaped props are distinct."
+    },
+    {
+      "tag": "banana",
+      "category": "food",
+      "notes": "An elongated curved fruit has a peel, commonly yellow when ripe, surrounding pale edible flesh. Banana-shaped props, a peel without the fruit, another curved fruit, and suggestive posing without a visible banana are distinct."
+    },
+    {
+      "tag": "birthday cake",
+      "category": "food",
+      "notes": "A cake is clearly prepared to celebrate a birthday through candles, a birthday message, named decoration, or reliable event context. An ordinary decorated cake, wedding cake, anniversary cake, and a cake-shaped prop are distinct."
+    },
+    {
+      "tag": "bread slice",
+      "category": "food",
+      "notes": "One cut slice of bread is visibly present, toasted or untoasted. A whole loaf, bread roll, cake slice, sandwich whose bread cannot be separately resolved, and bread-shaped props are distinct."
+    },
+    {
+      "tag": "burger",
+      "add_aliases": [
+        "hamburger"
+      ],
+      "category": "food",
+      "notes": "A cooked ground-meat or comparable patty is served between two halves of a bread bun, with optional cheese, vegetables, sauce, or additional patties. Ordinary sandwiches, hamburger steak without a bun, sliders when distinctly miniature, and bun-shaped props are distinct."
+    },
+    {
+      "tag": "cake slice",
+      "category": "food",
+      "notes": "A single serving has been cut from a larger cake and retains a recognizable cake structure such as layers, crumb, icing, or filling. Pie slices, bread, cheesecake-shaped props, and an intact small individual cake are distinct."
+    },
+    {
+      "tag": "checkerboard cookie",
+      "category": "food",
+      "notes": "A cookie combines contrasting dough colors in a repeated square checkerboard cross-section or surface pattern. Checkered icing on another dessert, chessboard-shaped cake, plain cookies, and non-food checkerboards are distinct."
+    },
+    {
+      "tag": "cheese",
+      "category": "food",
+      "notes": "A dairy or comparable food product is visibly identifiable as cheese in a block, wedge, wheel, slice, shred, melt, or prepared ingredient. Butter, tofu, custard, an unlabeled yellow block, and cheese-shaped props are distinct."
+    },
+    {
+      "tag": "chips (food)",
+      "add_aliases": [
+        "crisps"
+      ],
+      "category": "food",
+      "notes": "Thin crisp savory snack pieces are made from potato, corn tortilla, vegetables, or another food and are commonly fried or baked. French fries, crackers, poker chips, computer chips, and an unopened ambiguous bag are distinct."
+    },
+    {
+      "tag": "chocolate cake",
+      "category": "food",
+      "notes": "A recognizable cake is made with chocolate or cocoa or is unmistakably chocolate-flavored through its crumb, coating, filling, or context. Brown-colored cake without chocolate evidence, brownies, chocolate bars, and non-food replicas are distinct."
+    },
+    {
+      "tag": "cookie",
+      "category": "food",
+      "notes": "A small baked sweet is formed from dough, commonly flat or individually portioned and sometimes containing chips, nuts, icing, or filling. Crackers, biscuits that are bread-like, cake slices, and cookie-shaped props are distinct."
+    },
+    {
+      "tag": "cupcake",
+      "category": "food",
+      "notes": "A small individual cake is baked in a cup-shaped liner or mold and commonly topped with frosting or decoration. Muffins when identifiable, cake slices, cups filled with cake, and cupcake-shaped objects are distinct."
+    },
+    {
+      "tag": "curry rice",
+      "category": "food",
+      "notes": "Cooked rice is served with a recognizable curry sauce or stew, commonly in Japanese-style presentation. Curry without rice, fried rice, another brown sauce over rice, and curry-colored food without spice context are distinct."
+    },
+    {
+      "tag": "fast food",
+      "category": "food",
+      "notes": "Food is recognizably prepared and packaged for rapid counter service or takeaway, such as burgers, fries, pizza, fried chicken, or similar standardized meals. Homemade versions, a restaurant setting alone, and any quickly eaten snack are insufficient."
+    },
+    {
+      "tag": "fish (food)",
+      "category": "food",
+      "notes": "Fish is visibly prepared, cooked, cut, plated, or otherwise presented as food. A living fish, fish-shaped pastry, unidentified meat, and a fish printed on packaging are distinct."
+    },
+    {
+      "tag": "food art",
+      "category": "food",
+      "notes": "Edible ingredients are deliberately arranged, shaped, carved, or decorated to form a recognizable picture, character, object, or artistic composition. Ordinary careful plating, food-shaped props, a printed food image, and a photograph whose medium is the relevant distinction are separate."
+    },
+    {
+      "tag": "food bite",
+      "category": "effects",
+      "notes": "A visible portion has been bitten away from food or another object, leaving a missing crescent, tooth-shaped edge, or comparable bite result. Active biting, tooth marks on skin, an intact mouth-sized object, and ordinary breakage are distinct."
+    },
+    {
+      "tag": "food in mouth",
+      "category": "food",
+      "notes": "Recognizable food is visibly held in, between, or hanging from the lips or mouth without the hand necessarily supporting it. A mouth merely near food, a full mouth with no identifiable item, active biting, and non-food mouth holds are distinct."
+    },
+    {
+      "tag": "food on breasts",
+      "category": "food",
+      "notes": "Recognizable food visibly rests on, smears across, drips over, or is served from one or both breasts. Food merely held nearby, printed food motifs, body paint, non-food fluid, and breasts near a plate are distinct."
+    },
+    {
+      "tag": "fried chicken",
+      "category": "food",
+      "notes": "Chicken pieces are visibly cooked by frying, commonly with a browned crisp batter, breading, or skin. Roasted or grilled chicken, fried food of unknown meat, living chickens, and chicken-shaped props are distinct."
+    },
+    {
+      "tag": "fried rice",
+      "category": "food",
+      "notes": "Cooked rice is stir-fried and visibly combined with oil, seasoning, egg, vegetables, meat, or other ingredients. Plain steamed rice, risotto, rice porridge, and noodles stir-fried in a similar presentation are distinct."
+    },
+    {
+      "tag": "fruit cup",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Ordinary fruit-cup meaning, current community record, and generation-probe review",
+        "version": "reviewed 2026-08-14",
+        "url": "https://www.merriam-webster.com/dictionary/fruit%20cup",
+        "summary": "Dictionary and food-service usage consistently define a fruit cup as a small serving of mixed or cut fruit in a cup. User-reviewed image examples match that observable construction, while generation probes show that the bare phrase is not yet a reliable prompt for many models. The source-less community record therefore receives a precise training identity without treating current generator behavior as semantic authority."
+      },
+      "category": "food",
+      "notes": "A small individual serving of prepared fruit, usually assorted whole berries or grapes and cut fruit pieces, is visibly contained in a cup or drinking glass, optionally with juice, syrup, a lid, or utensils. Fruit served in a bowl, an intact whole fruit placed in a cup, a hollow fruit used as the vessel, layered parfaits, fruit drinks, and an empty fruit-labeled cup are distinct. The bare tag is suitable for reviewed training labels but may require a descriptive generation phrase such as 'clear cup filled with assorted cut fruit' on models that have not learned it."
+    },
+    {
+      "tag": "heart-shaped chocolate",
+      "category": "food",
+      "notes": "A piece or portion of chocolate is visibly formed as a heart. A heart-shaped box with unknown contents, ordinary chocolate beside a heart symbol, brown heart-shaped non-food objects, and implied Valentine's context are distinct."
+    },
+    {
+      "tag": "ice cream",
+      "add_aliases": [
+        "icecream"
+      ],
+      "category": "food",
+      "notes": "A frozen dessert made from dairy or a comparable base is visibly served as scoops, blocks, bars, or another recognizable ice-cream form. Soft serve may be specified separately; whipped cream, frosting, shaved ice, and ice-cream-shaped props are distinct."
+    },
+    {
+      "tag": "ice cream cone",
+      "category": "food",
+      "notes": "An edible wafer or waffle cone is visibly intended to hold ice cream, whether filled or empty. Ice cream in a cup, traffic cones, cone-shaped pastries, and an ice-cream image printed on another object are distinct."
+    },
+    {
+      "tag": "ice cream float",
+      "category": "food",
+      "notes": "One or more scoops of ice cream are visibly served floating in a carbonated soft drink. Plain soda, milkshakes, ice cream beside a drink, Japanese cream soda without ice cream, and whipped cream toppings alone are distinct."
+    },
+    {
+      "tag": "ice cube",
+      "category": "food",
+      "notes": "A small roughly square or rectangular piece of frozen water is visibly present, commonly chilling a drink or food. Sugar cubes, glass blocks, dice, tofu, generic ice masses, and cube-shaped props are distinct."
+    },
+    {
+      "tag": "incoming food",
+      "canonical_name": "feeding viewer",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current incoming-food alias and feeding-viewer definition",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/feeding_viewer",
+        "summary": "Incoming food is an active alias of the maintained feeding viewer identity, which includes both feeding and offering food toward the viewpoint."
+      },
+      "category": "action",
+      "notes": "A character offers or directs recognizable food toward the viewer from a first-person viewpoint, whether or not the viewer has begun eating it. Food merely held toward another visible character, the viewer feeding someone else, and food flying accidentally toward the camera are distinct."
+    },
+    {
+      "tag": "juice",
+      "category": "food",
+      "notes": "A drink is visibly made from liquid extracted from fruit or vegetables, supported by color, pulp, packaging, garnish, or context. Soda, flavored water, nectar-like fantasy liquids, whole fruit, and an unlabeled colored drink are insufficient."
+    },
+    {
+      "tag": "juice box",
+      "category": "food",
+      "notes": "A small portable drink carton, usually rectangular and often used with a straw, is visibly identified as juice or another packaged beverage. A generic carton with unknown contents, milk cartons, disposable cups, and a loose straw are distinct."
+    },
+    {
+      "tag": "kiwi (fruit)",
+      "add_aliases": [
+        "kiwifruit"
+      ],
+      "category": "food",
+      "notes": "A kiwifruit is visibly identifiable by fuzzy brown skin and green or golden flesh with a ring of small dark seeds. Kiwi birds, generic green fruit, kiwi slices when only a cut portion is shown, and kiwi-shaped props are distinct."
+    },
+    {
+      "tag": "lemon slice",
+      "category": "food",
+      "notes": "A cut round, wedge, or segment of lemon visibly shows yellow rind and pale acidic flesh, commonly as garnish. Whole lemons, orange or lime slices, crescent decorations, and lemon-shaped props are distinct."
+    },
+    {
+      "tag": "milk",
+      "category": "food",
+      "notes": "Non-human mammalian milk is visibly present as a pale liquid, ingredient, spill, or identified packaged product. Human breast milk, cream, yogurt, plant drinks when distinguishable, and an unlabeled white liquid are distinct."
+    },
+    {
+      "tag": "milk bottle",
+      "category": "food",
+      "notes": "A bottle is visibly designed, labeled, or filled as milk packaging, commonly a small glass dairy bottle. Baby bottles, generic white-liquid bottles, empty unlabeled bottles, and milk cartons are distinct."
+    },
+    {
+      "tag": "milk carton",
+      "category": "food",
+      "notes": "A paperboard drink carton is visibly designed, labeled, or filled for milk, commonly with a gable-shaped top. Juice boxes, generic cartons, bottles, and unlabeled white packages are distinct."
+    },
+    {
+      "tag": "omurice",
+      "category": "food",
+      "notes": "A Japanese Western-style dish wraps or covers seasoned rice with an omelet and commonly adds ketchup or sauce. Plain omelets, fried rice without egg covering, tamagoyaki, and yellow rice-shaped props are distinct."
+    },
+    {
+      "tag": "orange (fruit)",
+      "category": "food",
+      "notes": "A round citrus fruit has orange or yellow-orange rind and segmented flesh. The color orange, mandarins when identifiable, grapefruit, orange-shaped props, and juice without visible fruit are distinct."
+    },
+    {
+      "tag": "orange slice",
+      "category": "food",
+      "notes": "A cut round, wedge, or natural segment of an orange visibly shows orange rind and segmented flesh. Whole oranges, lemon or grapefruit slices, generic citrus garnish, and orange-colored disks are distinct."
+    },
+    {
+      "tag": "oversized food",
+      "category": "food",
+      "notes": "Food is intentionally depicted at least an order of magnitude larger than its normal scale relative to characters or reliable objects. Close perspective, a large ordinary serving, giant food-shaped structures, and miniature characters beside normal food are distinct."
+    },
+    {
+      "tag": "pancake",
+      "category": "food",
+      "notes": "A flat round cake of batter is cooked on a griddle or pan and commonly served with butter, syrup, fruit, or other toppings. Crepes, waffles, okonomiyaki, bread, and pancake-shaped props are distinct."
+    },
+    {
+      "tag": "pancake stack",
+      "category": "food",
+      "notes": "Two or more pancakes are visibly piled into a vertical stack. One pancake, overlapping pancakes spread across a plate, layered cake, waffles, and round cushions are distinct."
+    },
+    {
+      "tag": "parfait",
+      "category": "food",
+      "notes": "A tall transparent serving glass displays visible layers of ice cream or cream with fruit, gelatin, cereal, cake, or other dessert components. Sundaes, trifles, yogurt cups, drinks with foam, and non-food layered containers are distinct."
+    },
+    {
+      "tag": "pizza",
+      "category": "food",
+      "notes": "A baked flatbread base carries sauce, cheese, and optional toppings in a recognizable pizza form, commonly round and cut into wedges. Unbaked dough, open-faced toast, pies, flatbread without pizza identity, and pizza-shaped props are distinct."
+    },
+    {
+      "tag": "pizza slice",
+      "category": "food",
+      "notes": "One wedge or cut serving of pizza is visibly separated or individually presented. A whole uncut pizza, triangular toast, cake slices, and pizza-shaped accessories are distinct."
+    },
+    {
+      "tag": "rice bowl",
+      "category": "food",
+      "notes": "A small rounded bowl is visibly designed or used for an individual serving of rice, whether filled or identifiable by context. Generic bowls, large serving basins, rice without a bowl, and bowl-shaped props are distinct."
+    },
+    {
+      "tag": "shaved ice",
+      "add_aliases": [
+        "kakigoori",
+        "kakigori"
+      ],
+      "category": "food",
+      "notes": "Finely shaved ice is piled into a cup or bowl and served as a dessert with syrup, condensed milk, fruit, beans, or similar toppings. Snow, crushed drink ice, ice cream, granita when identifiable, and shaved-ice-shaped props are distinct."
+    },
+    {
+      "tag": "soup",
+      "category": "food",
+      "notes": "A prepared liquid food combines broth, water, milk, or another base with seasonings and optional meat, noodles, vegetables, or other ingredients. Drinks, sauce, stew with little liquid, bath water, and an unidentified liquid in a bowl are distinct."
+    },
+    {
+      "tag": "spoken food",
+      "category": "text",
+      "notes": "A speech or thought bubble contains a pictured food item instead of words to show what a character says, wants, or thinks about. Actual food outside the bubble, text naming food, hunger without a pictured item, and decorative food icons are distinct."
+    },
+    {
+      "tag": "strawberry shortcake",
+      "category": "food",
+      "notes": "A layered shortcake or sponge cake visibly combines strawberries with whipped cream, commonly in multiple cake layers. Generic strawberry cake, plain shortcake, parfaits, and cake-shaped props are distinct."
+    },
+    {
+      "tag": "fed by viewer",
+      "id": "fed_by_viewer",
+      "add": true,
+      "aliases": [],
+      "category": "action",
+      "notes": "The first-person viewer visibly feeds a character, usually through a viewer-owned hand, utensil, or food entering the frame. A character feeding the viewer, self-feeding, ordinary POV food holding, and food merely near the mouth are distinct."
+    },
+    {
+      "tag": "crimes against food",
+      "id": "crimes_against_food",
+      "add": true,
+      "aliases": [],
+      "category": "theme",
+      "notes": "Characters or presentation frame an edible food choice or preparation as culturally, aesthetically, or culinarily unacceptable, often through horror or disgust. Truly inedible bad food, ordinary dislikes, spoiled food, and uncertain unconventional recipes are distinct."
+    },
+    {
+      "tag": "censored food",
+      "id": "censored_food",
+      "add": true,
+      "aliases": [],
+      "category": "censor",
+      "notes": "Food is deliberately obscured by censor bars, mosaics, blur, or another censorship device because it is presented as revolting or indecent. Ordinary steam, occlusion, spoiled food without censorship, and explicit content merely near food are distinct."
+    },
+    {
+      "tag": "food art (medium)",
+      "id": "food_art_medium",
+      "add": true,
+      "aliases": [],
+      "category": "artstyle",
+      "notes": "A photograph documents real edible food deliberately arranged or prepared as art. Illustrated food art, ordinary food photography, sculpted non-food replicas, and artistic plating without a recognizable design are distinct."
+    },
+    {
+      "tag": "fruit bowl",
+      "id": "fruit_bowl",
+      "add": true,
+      "aliases": [],
+      "category": "food",
+      "notes": "A bowl visibly contains an assortment of whole or cut fruit. An empty decorative bowl, one fruit beside a bowl, fruit used as the container, fruit baskets, and painted fruit motifs are distinct."
+    },
+    {
+      "tag": "fruit as cup",
+      "id": "fruit_as_cup",
+      "add": true,
+      "aliases": [],
+      "category": "food",
+      "notes": "A hollowed coconut, pineapple, watermelon, or other fruit is visibly used as a drinking vessel or serving bowl, commonly with a straw or contents inside. A cup filled with fruit pieces, ordinary fruit bowls, decorative fruit-shaped cups, and intact fruit are distinct."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "bag of chips",
+      "targets": [
+        "chips (food)"
+      ],
+      "reason": "A bag of chips is a packaged serving of the chip snack."
+    },
+    {
+      "kind": "entailment",
+      "source": "bagged fish",
+      "targets": [
+        "fish",
+        "plastic bag"
+      ],
+      "reason": "The maintained identity requires a living fish inside a water-filled plastic bag."
+    },
+    {
+      "kind": "specificity",
+      "source": "baguette",
+      "targets": [
+        "bread"
+      ],
+      "reason": "A baguette is a specific long narrow bread loaf."
+    },
+    {
+      "kind": "specificity",
+      "source": "birthday cake",
+      "targets": [
+        "cake"
+      ],
+      "reason": "A birthday cake is an event-specific cake."
+    },
+    {
+      "kind": "specificity",
+      "source": "bread slice",
+      "targets": [
+        "bread"
+      ],
+      "reason": "A cut bread slice remains bread."
+    },
+    {
+      "kind": "specificity",
+      "source": "cake slice",
+      "targets": [
+        "cake"
+      ],
+      "reason": "A cut serving remains cake."
+    },
+    {
+      "kind": "specificity",
+      "source": "checkerboard cookie",
+      "targets": [
+        "cookie"
+      ],
+      "reason": "The checkerboard dough arrangement specializes a cookie."
+    },
+    {
+      "kind": "entailment",
+      "source": "chocolate cake",
+      "targets": [
+        "cake",
+        "chocolate"
+      ],
+      "reason": "Chocolate cake necessarily combines the cake identity with chocolate or chocolate flavor."
+    },
+    {
+      "kind": "specificity",
+      "source": "cupcake",
+      "targets": [
+        "cake"
+      ],
+      "reason": "A cupcake is an individually baked small cake."
+    },
+    {
+      "kind": "entailment",
+      "source": "curry rice",
+      "targets": [
+        "curry",
+        "rice"
+      ],
+      "reason": "The dish necessarily contains recognizable curry and rice."
+    },
+    {
+      "kind": "specificity",
+      "source": "food on breasts",
+      "targets": [
+        "food on body"
+      ],
+      "reason": "Food on the breasts is a body-location specialization of food on body."
+    },
+    {
+      "kind": "specificity",
+      "source": "fried chicken",
+      "targets": [
+        "chicken (food)"
+      ],
+      "reason": "Fried chicken remains prepared chicken food."
+    },
+    {
+      "kind": "specificity",
+      "source": "fried rice",
+      "targets": [
+        "rice"
+      ],
+      "reason": "The stir-fried dish necessarily contains rice."
+    },
+    {
+      "kind": "entailment",
+      "source": "fruit cup",
+      "targets": [
+        "fruit",
+        "cup"
+      ],
+      "reason": "The reviewed identity necessarily depicts a serving of fruit contained in a cup or glass."
+    },
+    {
+      "kind": "specificity",
+      "source": "heart-shaped chocolate",
+      "targets": [
+        "chocolate"
+      ],
+      "reason": "The heart shape specializes a piece or portion of chocolate."
+    },
+    {
+      "kind": "entailment",
+      "source": "ice cream float",
+      "targets": [
+        "ice cream",
+        "soda"
+      ],
+      "reason": "An ice cream float necessarily combines ice cream with a carbonated soft drink."
+    },
+    {
+      "kind": "specificity",
+      "source": "ice cube",
+      "targets": [
+        "ice"
+      ],
+      "reason": "An ice cube is a formed piece of frozen water."
+    },
+    {
+      "kind": "specificity",
+      "source": "juice",
+      "targets": [
+        "drink"
+      ],
+      "reason": "Juice is a fruit- or vegetable-derived drink."
+    },
+    {
+      "kind": "specificity",
+      "source": "lemon slice",
+      "targets": [
+        "lemon"
+      ],
+      "reason": "A cut lemon slice remains lemon fruit."
+    },
+    {
+      "kind": "entailment",
+      "source": "omurice",
+      "targets": [
+        "omelet",
+        "rice"
+      ],
+      "reason": "Omurice necessarily combines an omelet covering with seasoned rice."
+    },
+    {
+      "kind": "specificity",
+      "source": "orange (fruit)",
+      "targets": [
+        "fruit"
+      ],
+      "reason": "An orange is a specific citrus fruit."
+    },
+    {
+      "kind": "specificity",
+      "source": "orange slice",
+      "targets": [
+        "orange (fruit)"
+      ],
+      "reason": "A cut orange slice remains orange fruit."
+    },
+    {
+      "kind": "specificity",
+      "source": "pancake stack",
+      "targets": [
+        "pancake"
+      ],
+      "reason": "A stack necessarily contains multiple pancakes."
+    },
+    {
+      "kind": "specificity",
+      "source": "pizza slice",
+      "targets": [
+        "pizza"
+      ],
+      "reason": "A cut pizza slice remains pizza."
+    },
+    {
+      "kind": "specificity",
+      "source": "spoken food",
+      "targets": [
+        "spoken object"
+      ],
+      "reason": "A pictured food item inside a speech or thought bubble is a food-specific spoken object."
+    },
+    {
+      "kind": "entailment",
+      "source": "strawberry shortcake",
+      "targets": [
+        "cake",
+        "strawberry",
+        "whipped cream"
+      ],
+      "reason": "The maintained dessert necessarily combines cake layers, strawberries, and whipped cream."
+    },
+    {
+      "kind": "specificity",
+      "source": "fed by viewer",
+      "targets": [
+        "feeding"
+      ],
+      "reason": "The viewer-to-character interaction is a viewpoint-specific feeding action."
+    },
+    {
+      "kind": "entailment",
+      "source": "censored food",
+      "targets": [
+        "bad food",
+        "censored"
+      ],
+      "reason": "Correct use requires food presented as bad and a visible censorship treatment."
+    },
+    {
+      "kind": "entailment",
+      "source": "food art (medium)",
+      "targets": [
+        "food art",
+        "photo (medium)"
+      ],
+      "reason": "The identity requires real food art documented through photographic medium."
+    },
+    {
+      "kind": "specificity",
+      "source": "fruit as cup",
+      "targets": [
+        "fruit"
+      ],
+      "reason": "The makeshift vessel remains visibly constructed from real fruit."
+    },
+    {
+      "kind": "entailment",
+      "source": "fruit bowl",
+      "targets": [
+        "fruit",
+        "bowl"
+      ],
+      "reason": "A fruit bowl necessarily shows fruit contained in a bowl."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "bacon",
+      "field": "relationships",
+      "candidates": [
+        "pig"
+      ],
+      "reason": "Bacon is commonly pork but can come from other animals, so the prepared meat does not establish a pig subject or exact source animal."
+    },
+    {
+      "subject": "bad food",
+      "field": "relationships",
+      "candidates": [
+        "sick",
+        "disgust"
+      ],
+      "reason": "Revolting presentation does not establish actual poisoning, illness, taste, smell, or any character's reaction unless independently shown."
+    },
+    {
+      "subject": "bagged fish",
+      "field": "relationships",
+      "candidates": [
+        "goldfish",
+        "summer festival"
+      ],
+      "reason": "A living fish in a transport bag does not guarantee species, prize status, festival setting, or ownership."
+    },
+    {
+      "subject": "banana",
+      "field": "relationships",
+      "candidates": [
+        "penis"
+      ],
+      "reason": "A banana's shape does not establish sexual context, anatomy, suggestive use, or a character association."
+    },
+    {
+      "subject": "birthday cake",
+      "field": "relationships",
+      "candidates": [
+        "birthday",
+        "candle",
+        "party"
+      ],
+      "reason": "The cake can carry reliable birthday meaning without guaranteeing visible candles, a party scene, or the celebrated person's identity."
+    },
+    {
+      "subject": "burger",
+      "field": "relationships",
+      "candidates": [
+        "sandwich",
+        "fast food"
+      ],
+      "reason": "A patty-in-bun construction remains distinct from the maintained sandwich identity and may be homemade rather than fast food."
+    },
+    {
+      "subject": "cheese",
+      "field": "relationships",
+      "candidates": [
+        "milk",
+        "cow"
+      ],
+      "reason": "Cheese does not establish visible milk, a dairy source animal, a cow subject, or a particular production method."
+    },
+    {
+      "subject": "fast food",
+      "field": "relationships",
+      "candidates": [
+        "restaurant"
+      ],
+      "reason": "The food class does not establish location, service method, occupation, packaging, or current eating."
+    },
+    {
+      "subject": "fish (food)",
+      "field": "relationships",
+      "candidates": [
+        "fish"
+      ],
+      "reason": "Prepared seafood must not suggest a living animal when the maintained identities deliberately separate fish as food from fish as a subject."
+    },
+    {
+      "subject": "food art",
+      "field": "relationships",
+      "candidates": [
+        "photo (medium)"
+      ],
+      "reason": "Edible arrangement does not establish a visible artist or photographic source; the medium-specific identity requires independent evidence."
+    },
+    {
+      "subject": "food bite",
+      "field": "relationships",
+      "candidates": [
+        "food",
+        "biting",
+        "bite mark"
+      ],
+      "reason": "The bitten result may affect a non-food object and does not prove an active bite or tooth impressions on skin."
+    },
+    {
+      "subject": "food in mouth",
+      "field": "relationships",
+      "candidates": [
+        "eating",
+        "mouth hold"
+      ],
+      "reason": "Visible food placement does not always establish active eating, a mouth full of chewed food, or deliberate unsupported carrying."
+    },
+    {
+      "subject": "food on breasts",
+      "field": "relationships",
+      "candidates": [
+        "sex",
+        "nude"
+      ],
+      "reason": "Food placement does not establish sexual activity, nudity, consent, serving intent, or the cause of the contact."
+    },
+    {
+      "subject": "fruit cup",
+      "field": "relationships",
+      "candidates": [
+        "fruit as cup",
+        "fruit bowl"
+      ],
+      "reason": "A cup containing fruit does not become a hollowed-fruit vessel or a bowl presentation; those remain distinct container constructions."
+    },
+    {
+      "subject": "heart-shaped chocolate",
+      "field": "relationships",
+      "candidates": [
+        "heart",
+        "valentine"
+      ],
+      "reason": "A food's shape does not establish a detached heart object, holiday, relationship, affection, or gift context."
+    },
+    {
+      "subject": "ice cream cone",
+      "field": "relationships",
+      "candidates": [
+        "ice cream"
+      ],
+      "reason": "The edible cone may be empty, so it does not establish that ice cream is currently visible or present."
+    },
+    {
+      "subject": "juice box",
+      "field": "relationships",
+      "candidates": [
+        "juice",
+        "drink"
+      ],
+      "reason": "The carton may contain another beverage or be empty, and packaging alone should not manufacture a visible liquid fact."
+    },
+    {
+      "subject": "milk",
+      "field": "relationships",
+      "candidates": [
+        "lactation",
+        "breasts"
+      ],
+      "reason": "The food identity explicitly excludes human breast milk and does not establish anatomy, nursing, production, or a source animal."
+    },
+    {
+      "subject": "milk bottle",
+      "field": "relationships",
+      "candidates": [
+        "milk"
+      ],
+      "reason": "Recognizable milk packaging may be empty or opaque, so the container does not always establish visible milk liquid."
+    },
+    {
+      "subject": "milk carton",
+      "field": "relationships",
+      "candidates": [
+        "milk"
+      ],
+      "reason": "Recognizable milk packaging may be empty or opaque, so the container does not always establish visible milk liquid."
+    },
+    {
+      "subject": "oversized food",
+      "field": "relationships",
+      "candidates": [
+        "giant",
+        "oversized object"
+      ],
+      "reason": "Unusual food scale does not establish a giant character, miniature subject, forced perspective, or the generic interaction required by oversized object."
+    },
+    {
+      "subject": "parfait",
+      "field": "relationships",
+      "candidates": [
+        "sundae"
+      ],
+      "reason": "Layered parfait construction and topping-focused sundae presentation overlap visually but remain distinct dessert identities."
+    },
+    {
+      "subject": "rice bowl",
+      "field": "relationships",
+      "candidates": [
+        "rice",
+        "bowl"
+      ],
+      "reason": "The specialized vessel may be empty and should not automatically add visible rice or a redundant generic bowl suggestion."
+    },
+    {
+      "subject": "spoken food",
+      "field": "relationships",
+      "candidates": [
+        "food",
+        "hungry"
+      ],
+      "reason": "A pictogram inside a bubble does not establish actual food in the scene, hunger, eating, or that the pictured item exists physically."
+    },
+    {
+      "subject": "strawberry shortcake",
+      "field": "relationships",
+      "candidates": [
+        "birthday"
+      ],
+      "reason": "The dessert identity does not establish an event, occasion, recipient, candles, or party context."
+    },
+    {
+      "subject": "incoming food",
+      "field": "relationships",
+      "candidates": [
+        "feeding",
+        "eating"
+      ],
+      "reason": "The maintained identity includes offering food before consumption begins, so it does not always satisfy the narrower active-feeding or eating state."
+    },
+    {
+      "subject": "fed by viewer",
+      "field": "relationships",
+      "candidates": [
+        "food in mouth",
+        "eating"
+      ],
+      "reason": "Viewer-to-character feeding does not guarantee that food has entered the mouth or that swallowing has begun."
+    },
+    {
+      "subject": "crimes against food",
+      "field": "relationships",
+      "candidates": [
+        "bad food",
+        "disgust"
+      ],
+      "reason": "Cultural or aesthetic disapproval can concern edible food and does not establish inedibility or any one visible emotional reaction."
+    },
+    {
+      "subject": "censored food",
+      "field": "relationships",
+      "candidates": [
+        "sexually suggestive"
+      ],
+      "reason": "Food censorship is ordinarily a comedic bad-food treatment and does not by itself establish sexual content or intent."
+    },
+    {
+      "subject": "fruit as cup",
+      "field": "relationships",
+      "candidates": [
+        "cup",
+        "drink"
+      ],
+      "reason": "A fruit vessel need not be a manufactured cup or contain a drink; retain the exact fruit-container identity without detached container or contents guesses."
+    },
+    {
+      "subject": "fruit bowl",
+      "field": "relationships",
+      "candidates": [
+        "still life",
+        "eating"
+      ],
+      "reason": "A bowl of fruit does not establish artistic genre, meal activity, health context, or a person consuming it."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "fruit cup",
+        "fruit as cup"
+      ],
+      "decision": "keep_separate",
+      "reason": "A deleted historical alias and the absence of a maintained fruit-cup definition require the stable compatibility record to remain separate from the well-defined hollowed-fruit vessel."
+    },
+    {
+      "tags": [
+        "fruit bowl",
+        "fruit as cup"
+      ],
+      "decision": "keep_separate",
+      "reason": "Fruit bowl places fruit inside a separate bowl, while fruit as cup hollows the fruit itself into the container."
+    },
+    {
+      "tags": [
+        "fruit cup",
+        "fruit bowl"
+      ],
+      "decision": "keep_separate",
+      "reason": "Fruit cup requires an individual cup or glass serving, while fruit bowl uses a bowl and may be a larger shared presentation."
+    },
+    {
+      "tags": [
+        "bagged fish",
+        "fish (food)"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bagged fish requires a living fish in water, while fish food requires prepared seafood and must not create an animal subject."
+    },
+    {
+      "tags": [
+        "food bite",
+        "bite mark"
+      ],
+      "decision": "keep_separate",
+      "reason": "Food bite records material missing from an object after a bite, while bite mark records tooth impressions or injury on skin or another surface."
+    },
+    {
+      "tags": [
+        "feeding viewer",
+        "fed by viewer"
+      ],
+      "decision": "keep_separate",
+      "reason": "Feeding viewer directs food from a visible character toward the viewpoint, while fed by viewer reverses agency so the viewpoint feeds the character."
+    },
+    {
+      "tags": [
+        "chips (food)",
+        "french fries"
+      ],
+      "decision": "keep_separate",
+      "reason": "Chips are thin crisp snack pieces in this vocabulary, while french fries are elongated fried potato strips despite regional English ambiguity."
+    },
+    {
+      "tags": [
+        "ice cream",
+        "soft serve"
+      ],
+      "decision": "keep_separate",
+      "reason": "Soft serve preserves a machine-dispensed spiral texture and presentation, while ice cream covers the broader frozen-dessert family."
+    },
+    {
+      "tags": [
+        "parfait",
+        "sundae"
+      ],
+      "decision": "keep_separate",
+      "reason": "Parfait emphasizes visibly layered components in a tall glass, while sundae emphasizes ice cream with toppings and need not be layered."
+    },
+    {
+      "tags": [
+        "food art",
+        "food art (medium)"
+      ],
+      "decision": "keep_separate",
+      "reason": "Food art records the edible arrangement itself, while food art medium additionally asserts that the complete image is a photograph of real food art."
+    },
+    {
+      "tags": [
+        "milk bottle",
+        "milk carton"
+      ],
+      "decision": "keep_separate",
+      "reason": "The rigid bottle and folded paperboard carton are visually different packaging forms useful for identification and generation."
+    },
+    {
+      "tags": [
+        "juice box",
+        "milk carton"
+      ],
+      "decision": "keep_separate",
+      "reason": "A small straw-oriented drink carton and a typically larger gable-top milk carton remain distinct packaging identities even when both are paperboard."
+    },
+    {
+      "tags": [
+        "rice bowl",
+        "bowl"
+      ],
+      "decision": "keep_separate",
+      "reason": "Rice bowl identifies a specific individual-serving vessel form or use, while bowl covers the broader open rounded container family."
+    },
+    {
+      "tags": [
+        "bad food",
+        "crimes against food"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bad food appears genuinely inedible or revolting, while crimes against food records culturally or aesthetically condemned but potentially edible preparation."
+    },
+    {
+      "tags": [
+        "bad food",
+        "censored food"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bad food can remain fully visible, while censored food requires an explicit visual censorship treatment."
+    },
+    {
+      "tags": [
+        "ice cream cone",
+        "ice cream"
+      ],
+      "decision": "keep_separate",
+      "reason": "The cone is an edible container that may be empty, while ice cream records the frozen dessert itself."
+    }
+  ]
+}

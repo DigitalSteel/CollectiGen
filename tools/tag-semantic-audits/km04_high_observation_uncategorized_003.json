@@ -1,0 +1,1017 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_003",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-11T21:13:31+00:00",
+  "selection": {
+    "description": "The next 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus 34 immediate semantic-family companions and nine categorized anchors needed to review count distinctions, prompt-safe suggestion boundaries, broader relationships, and exact modifier composition.",
+    "effective_tag_count": 11681,
+    "effective_uncategorized_count": 2585,
+    "exact_wiki_match_count": 2513,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "tsurime",
+      "veins",
+      "spot color",
+      "dual persona",
+      "clenched hands",
+      "toned",
+      "large pectorals",
+      "smoke",
+      "half updo",
+      "tareme",
+      "doll",
+      "drinking glass",
+      "gift",
+      "snow",
+      "desk",
+      "reflection",
+      "mecha",
+      "white outline",
+      "wading",
+      "crossdressing",
+      "thought bubble",
+      "rifle",
+      "crying with eyes open",
+      "blue halo",
+      "colored eyelashes",
+      "front-tie top",
+      "spoken ellipsis",
+      "straight-on",
+      "wide-eyed",
+      "tray",
+      "copyright notice",
+      "notice lines",
+      "faceless male",
+      "pink halo",
+      "jitome",
+      "cigarette",
+      "fins",
+      "swim ring",
+      "sound effects",
+      "rain",
+      "one-hour drawing challenge",
+      "rape",
+      "mature male",
+      "condom",
+      "halloween",
+      "personification",
+      "bubble",
+      "mouth mask",
+      "red rose",
+      "cuffs"
+    ],
+    "family_companion_tags": [
+      "black halo",
+      "green halo",
+      "grey halo",
+      "purple halo",
+      "red halo",
+      "white halo",
+      "yellow halo",
+      "black rose",
+      "blue rose",
+      "green rose",
+      "orange rose",
+      "pink rose",
+      "purple rose",
+      "white rose",
+      "yellow rose",
+      "black outline",
+      "blue outline",
+      "long eyelashes",
+      "thick eyelashes",
+      "multiple persona",
+      "clenched hand",
+      "character doll",
+      "snowing",
+      "faceless female",
+      "mature female",
+      "air bubble",
+      "front-tie bikini top",
+      "tied shirt",
+      "gift box",
+      "handcuffs",
+      "ankle cuffs",
+      "innertube",
+      "lifebuoy",
+      "humanization"
+    ],
+    "anchor_tags": [
+      "pectorals",
+      "toy",
+      "outline",
+      "crying",
+      "gun",
+      "eyelashes",
+      "...",
+      "mask",
+      "sex"
+    ],
+    "foundation_tags_sha256": "fc1c4e93eb30a9e577c163cfd213426df07a873bc03bc036219ee363285ac468",
+    "community_tags_sha256": "128a63cd71a7974b5757da6e5abe16c177867f0a0d8eae498565f4e249df46d1",
+    "promoted_tags_sha256": "2eadd697805f2bae5ded75ffc6e1f4cd73fd09cb65f57cf69413311f3de3d165"
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "tsurime",
+      "category": "appearance_eyes",
+      "notes": "Eyes whose upper eyelids rise toward pointed outer corners, creating an upward slant. Apply it from the depicted eye shape, not an assumed forceful personality."
+    },
+    {
+      "tag": "veins",
+      "category": "appearance_skin",
+      "notes": "Large blood vessels visibly bulge beneath the skin. Do not use it for the stylized anger-vein symbol or infer exertion when the vessels are not shown."
+    },
+    {
+      "tag": "spot color",
+      "category": "color_theme",
+      "notes": "A mostly monochrome, muted, or dark image uses a few vivid colors for emphasis. Distinguish this deliberate contrast from unfinished or partially colored artwork."
+    },
+    {
+      "tag": "dual persona",
+      "category": "composition",
+      "notes": "Exactly two distinct versions of the same known character appear together in one scene. Identical duplicates are clones, while three or more versions use multiple persona."
+    },
+    {
+      "tag": "clenched hands",
+      "category": "pose",
+      "notes": "Both hands are tightly closed into fist-like shapes. Use clenched hand when exactly one hand is visibly clenched."
+    },
+    {
+      "tag": "toned",
+      "category": "appearance_body",
+      "notes": "A lean athletic build has visible definition without the bulky proportions of a muscular physique. Do not use toned and muscular as interchangeable body types."
+    },
+    {
+      "tag": "large pectorals",
+      "category": "appearance_body",
+      "notes": "Pectoral muscles are notably enlarged, roughly comparable to or wider than the character's face. This can occur on an otherwise lean or toned build."
+    },
+    {
+      "tag": "smoke",
+      "category": "effects",
+      "notes": "Visible airborne particles and gases result from combustion or another chemical reaction. Distinguish smoke from water vapor, steam, clouds, and dust."
+    },
+    {
+      "tag": "half updo",
+      "category": "hair_style",
+      "notes": "Hair at the temples is pulled back into a bun, short ponytail, bow, or braid while the remaining hair hangs loose."
+    },
+    {
+      "tag": "tareme",
+      "category": "appearance_eyes",
+      "notes": "Eyes whose upper eyelids slope down toward lower outer corners. Apply it from the depicted eye shape, not an assumed gentle or weak personality."
+    },
+    {
+      "tag": "doll",
+      "category": "objects",
+      "notes": "A small toy representation of a person intended for play or display, usually with less realistic proportions than a figure. Living doll-like characters use separate body-trait Tags."
+    },
+    {
+      "tag": "drinking glass",
+      "category": "objects",
+      "notes": "A glass cup made for drinking cold beverages, including stemmed and stemless forms. Do not confuse the vessel with the separate glass-material Tag."
+    },
+    {
+      "tag": "gift",
+      "category": "objects",
+      "notes": "A gift box, bag, or other container is visibly wrapped or decorated for giving. Use giving for ordinary unwrapped items and separate Tags for a person wrapped as a present."
+    },
+    {
+      "tag": "snow",
+      "category": "weather",
+      "notes": "Snow is visibly accumulated on the ground or another surface. Use snowing alone when flakes are falling but no settled snow is depicted."
+    },
+    {
+      "tag": "desk",
+      "category": "furniture",
+      "notes": "A table-like piece of furniture provides a work or writing surface, often with drawers or storage. Prefer a more specific desk type when identifiable."
+    },
+    {
+      "tag": "reflection",
+      "category": "composition",
+      "notes": "An image of a subject appears on a reflective surface such as a mirror, glass, polished floor, or liquid. The reflective surface itself should be tagged separately when useful."
+    },
+    {
+      "tag": "mecha",
+      "category": "objects",
+      "notes": "A piloted and/or giant robot machine, including large robotic vehicles and walkers. Do not use it for every robot, power suit, or small autonomous machine."
+    },
+    {
+      "tag": "white outline",
+      "category": "composition",
+      "notes": "A white outline visibly separates or highlights a character, object, or text from the background."
+    },
+    {
+      "tag": "wading",
+      "category": "action",
+      "notes": "A subject stands or walks in water that remains below the waist. Distinguish it from sitting with only the feet immersed and from deeper partial submersion."
+    },
+    {
+      "tag": "crossdressing",
+      "category": "clothing_2",
+      "notes": "A person wears clothing culturally associated with another gender. Record the depicted presentation without treating it as evidence of the person's gender identity."
+    },
+    {
+      "tag": "thought bubble",
+      "category": "text",
+      "notes": "A rounded bubble followed by smaller trailing bubbles shows a character's thoughts, imagination, or dream. Use speech bubble for spoken dialogue."
+    },
+    {
+      "tag": "rifle",
+      "category": "gun",
+      "notes": "A long firearm designed to be fired from the shoulder, including shorter carbines. Prefer a specific rifle type when its construction is identifiable."
+    },
+    {
+      "tag": "crying with eyes open",
+      "category": "expression",
+      "notes": "Tears are actively shed from one or both visibly open eyes. Use tearing up when tears are only pooling and not yet falling."
+    },
+    {
+      "tag": "blue halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily blue."
+    },
+    {
+      "tag": "colored eyelashes",
+      "category": "appearance_eyes",
+      "notes": "Eyelashes have a conspicuous nonstandard color rather than ordinary black or brown. Distinguish colored lashes from eyeshadow around the eyes."
+    },
+    {
+      "tag": "front-tie top",
+      "category": "clothing_tops",
+      "notes": "A top closes or is gathered by tying two front ends into a knot between or below the breasts. This includes front-tie bikini tops and tied shirts."
+    },
+    {
+      "tag": "spoken ellipsis",
+      "category": "text",
+      "notes": "An ellipsis appears inside a speech or thought bubble to show silence or being at a loss for words."
+    },
+    {
+      "tag": "straight-on",
+      "category": "pose",
+      "notes": "The subject's visible head, torso, and hips face the viewer at a direct zero-degree angle without turning to either side."
+    },
+    {
+      "tag": "wide-eyed",
+      "category": "appearance_eyes",
+      "notes": "The eyes are opened far enough that sclera is visible around the entire iris. Do not automatically infer surprise, fear, or another emotion from this shape alone."
+    },
+    {
+      "tag": "tray",
+      "category": "objects",
+      "notes": "A small flat platform is used to place or carry items, especially food, drinks, or dishes. Distinguish it from a plate, tabletop, and tiered stand."
+    },
+    {
+      "tag": "copyright notice",
+      "category": "text",
+      "notes": "A visible copyright or trademark notice, commonly using the © or ® symbol, identifies protected ownership in the image. This is distinct from a written franchise title."
+    },
+    {
+      "tag": "notice lines",
+      "category": "composition",
+      "notes": "Short lines around a head or object indicate that something has been noticed or draw attention to it. They do not imply motion."
+    },
+    {
+      "tag": "faceless male",
+      "category": "appearance_face",
+      "notes": "A male character's head is in frame but major facial features are hidden or omitted. Do not use it when the entire head is outside the frame."
+    },
+    {
+      "tag": "pink halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily pink."
+    },
+    {
+      "tag": "jitome",
+      "category": "appearance_eyes",
+      "notes": "Eyes whose upper eyelids are drawn as nearly flat horizontal lines. Tag the visible eye shape without assuming boredom, scorn, smugness, or another emotion."
+    },
+    {
+      "tag": "cigarette",
+      "category": "objects",
+      "notes": "A small paper-wrapped cylinder containing tobacco for smoking. Record smoking separately only when the act or its immediate evidence is visible."
+    },
+    {
+      "tag": "fins",
+      "category": "appearance_body",
+      "notes": "Thin appendages attached to a body help generate or control movement, often on fish or aquatic creatures. Distinguish them from broad flippers and swim-fin footwear."
+    },
+    {
+      "tag": "swim ring",
+      "category": "objects",
+      "notes": "A ring-shaped flotation aid, covering both recreational air-filled innertubes and solid emergency lifebuoys. Use the specific subtype when identifiable."
+    },
+    {
+      "tag": "sound effects",
+      "category": "text",
+      "notes": "Written or drawn text represents a sound within the image. Do not use it merely because the depicted scene would produce an audible sound."
+    },
+    {
+      "tag": "rain",
+      "category": "weather",
+      "notes": "Water droplets are visibly falling from clouds or the sky. Do not infer rain solely from wet surfaces or a carried umbrella."
+    },
+    {
+      "tag": "one-hour drawing challenge",
+      "category": "theme",
+      "notes": "Artwork is identified as an entry in a timed one-hour drawing challenge or its associated prompt event. This requires source or inscription evidence and is not visually inferable from finish quality."
+    },
+    {
+      "tag": "rape",
+      "category": "sex",
+      "notes": "Within CollectiGen's fictional-AI domain, a fantasy or consensual-non-consent (CNC) scene clearly depicts sexual penetration or another sexual act imposed on a character against their expressed will. Require decisive fictional scene or narrative evidence; distress, restraint, rough sex, or uncertain framing alone is insufficient. This Tag never asserts a real person, real event, crime, or actual consent state.",
+      "content_sensitivity": {
+        "minimum_rating": "explicit",
+        "content_flags": ["sexual activity", "non-consensual content"]
+      }
+    },
+    {
+      "tag": "mature male",
+      "category": "age",
+      "notes": "A male character visibly appears middle-aged or older. Facial hair, body hair, muscularity, or being a father does not establish the age range by itself."
+    },
+    {
+      "tag": "condom",
+      "category": "sexual",
+      "notes": "A sheath intended to be worn over a penis during sexual activity. Related packaging, wrappers, used condoms, and condom-shaped objects use their more specific Tags."
+    },
+    {
+      "tag": "halloween",
+      "category": "holiday_theme",
+      "notes": "The image has a recognizable Halloween holiday theme, commonly supported by costumes, trick-or-treating, jack-o'-lanterns, or explicit Halloween text."
+    },
+    {
+      "tag": "personification",
+      "category": "appearance_form",
+      "notes": "A normally nonhuman entity such as an animal, object, vehicle, or concept is depicted as a human or humanoid. This requires knowledge of the source entity's normal form."
+    },
+    {
+      "tag": "bubble",
+      "category": "effects",
+      "notes": "A visible spherical bubble is formed by a thin film or gas, including soap, chewing-gum, and underwater air bubbles. This does not include speech or thought bubbles."
+    },
+    {
+      "tag": "mouth mask",
+      "category": "clothing_accessories",
+      "notes": "A mask covers the nose and mouth while leaving most of the upper face visible, including surgical and ninja-style masks."
+    },
+    {
+      "tag": "red rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily red. Do not infer romance or another symbolic meaning unless the scene supports it."
+    },
+    {
+      "tag": "cuffs",
+      "category": "objects",
+      "notes": "Restraint bands are worn around wrists, arms, legs, or ankles and may be linked together or anchored. Decorative wrist cuffs and garment sleeve cuffs are separate Tags."
+    },
+    {
+      "tag": "black halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily black."
+    },
+    {
+      "tag": "green halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily green."
+    },
+    {
+      "tag": "grey halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily grey."
+    },
+    {
+      "tag": "purple halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily purple."
+    },
+    {
+      "tag": "red halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily red."
+    },
+    {
+      "tag": "white halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily white."
+    },
+    {
+      "tag": "yellow halo",
+      "category": "appearance",
+      "notes": "A halo whose visible ring, light, or main body is primarily yellow."
+    },
+    {
+      "tag": "black rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily black. Do not infer death, tragedy, or another symbolic meaning unless the scene supports it."
+    },
+    {
+      "tag": "blue rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily blue, whether naturally stylized, dyed, or fictional."
+    },
+    {
+      "tag": "green rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily green, whether naturally tinted, dyed, or fictional."
+    },
+    {
+      "tag": "orange rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily orange."
+    },
+    {
+      "tag": "pink rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily pink."
+    },
+    {
+      "tag": "purple rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily purple or lilac."
+    },
+    {
+      "tag": "white rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily white. Do not infer purity or another symbolic meaning unless the scene supports it."
+    },
+    {
+      "tag": "yellow rose",
+      "category": "objects",
+      "notes": "A rose whose visible petals or bloom are primarily yellow. Do not infer friendship or another symbolic meaning unless the scene supports it."
+    },
+    {
+      "tag": "black outline",
+      "category": "composition",
+      "notes": "A black outline visibly separates or highlights a character, object, or text from the background."
+    },
+    {
+      "tag": "blue outline",
+      "category": "composition",
+      "notes": "A blue outline visibly separates or highlights a character, object, or text from the background."
+    },
+    {
+      "tag": "long eyelashes",
+      "category": "appearance_eyes",
+      "notes": "Eyelashes are visibly longer than ordinary lashes, often through deliberate exaggeration."
+    },
+    {
+      "tag": "thick eyelashes",
+      "category": "appearance_eyes",
+      "notes": "Eyelashes are much thicker, heavier, or more clumped than ordinary lashes and remain visually prominent."
+    },
+    {
+      "tag": "multiple persona",
+      "category": "composition",
+      "notes": "Three or more distinct versions of the same known character appear together in one scene. Identical duplicates are clones, while exactly two versions use dual persona."
+    },
+    {
+      "tag": "clenched hand",
+      "category": "pose",
+      "notes": "Exactly one visible hand is tightly closed into a fist-like shape. Use clenched hands when both hands are visibly clenched."
+    },
+    {
+      "tag": "character doll",
+      "category": "objects",
+      "notes": "A doll represents a known human or humanoid character. Do not use it for a living doll-sized character or for an animal-shaped stuffed toy."
+    },
+    {
+      "tag": "snowing",
+      "category": "weather",
+      "notes": "Snowflakes are visibly falling from the sky. Add snow separately only when settled snow is also visible on the ground or another surface."
+    },
+    {
+      "tag": "faceless female",
+      "category": "appearance_face",
+      "notes": "A female character's head is in frame but major facial features are hidden or omitted. Do not use it when the entire head is outside the frame."
+    },
+    {
+      "tag": "mature female",
+      "category": "age",
+      "notes": "A female character visibly appears middle-aged or older. Curves, motherhood, wrinkles, or another single cue does not establish the age range by itself."
+    },
+    {
+      "tag": "air bubble",
+      "category": "effects",
+      "notes": "A pocket of air forms a visible bubble within liquid or another soft or frozen material, commonly underwater."
+    },
+    {
+      "tag": "front-tie bikini top",
+      "category": "bikini",
+      "notes": "A bikini top closes by tying two ends together at the front. Distinguish it from front-tie bras and side-tie bikini bottoms."
+    },
+    {
+      "tag": "tied shirt",
+      "category": "shirt",
+      "notes": "The lower ends or hem of a shirt are tied into a knot, usually at the front and often exposing the midriff."
+    },
+    {
+      "tag": "gift box",
+      "category": "objects",
+      "notes": "A box intended to hold a gift is visibly wrapped, decorated, or presented as a gift container."
+    },
+    {
+      "tag": "handcuffs",
+      "category": "objects",
+      "notes": "A pair of metal law-enforcement-style cuffs is linked to restrain the hands or wrists. Other restraint bands use cuffs, while decorative bands use wrist cuffs."
+    },
+    {
+      "tag": "ankle cuffs",
+      "category": "clothing_accessories",
+      "notes": "Cuff-like bands are worn around the ankles. Distinguish restraint cuffs from frilled ankle garters and ordinary anklets."
+    },
+    {
+      "tag": "innertube",
+      "category": "objects",
+      "notes": "An air-filled recreational swim ring, often colorful or transparent, supports a person in water. Distinguish it from a solid emergency lifebuoy."
+    },
+    {
+      "tag": "lifebuoy",
+      "category": "objects",
+      "notes": "A solid, highly visible rescue ring is designed to be thrown to someone in water, often with an attached line. Distinguish it from a recreational innertube."
+    },
+    {
+      "tag": "humanization",
+      "category": "appearance_form",
+      "notes": "A normally humanoid nonhuman character is depicted as an ordinary human by removing defining nonhuman traits. This requires knowledge of the character's normal form."
+    },
+    {
+      "tag": "pectorals",
+      "category": "appearance_body",
+      "notes": "The chest's pectoral muscles are visibly defined. Use large pectorals only when their size is notably enlarged rather than merely visible."
+    },
+    {
+      "tag": "toy",
+      "category": "objects",
+      "notes": "An object is designed primarily for play or amusement, including dolls, stuffed toys, toy vehicles, games, and similar playthings."
+    },
+    {
+      "tag": "outline",
+      "category": "composition",
+      "notes": "A distinct outer line surrounds a person, object, or text and visibly separates it from the background rather than serving as ordinary internal line art."
+    },
+    {
+      "tag": "crying",
+      "category": "expression",
+      "notes": "A subject is actively shedding tears. Use tearing up when tears only pool in the eyes and a more specific crying Tag when its visible form is clear."
+    },
+    {
+      "tag": "gun",
+      "category": "gun",
+      "notes": "A weapon fires physical projectiles through a barrel using explosive propellant. This excludes fictional energy guns that do not fire bullets."
+    },
+    {
+      "tag": "eyelashes",
+      "category": "appearance_eyes",
+      "notes": "Eyelashes are especially noticeable or drawn with deliberate detail. Add a specific color, length, or thickness Tag only when that attribute is visible."
+    },
+    {
+      "tag": "...",
+      "category": "emote",
+      "notes": "A visible ellipsis of three or more dots conveys silence, hesitation, or being at a loss for words. Use spoken ellipsis when it appears inside a dialogue or thought bubble."
+    },
+    {
+      "tag": "mask",
+      "category": "clothing_accessories",
+      "notes": "A wearable covering conceals or protects some or all of the face. Prefer a specific mask type or covered area when it is visually identifiable."
+    },
+    {
+      "tag": "sex",
+      "category": "sex",
+      "notes": "Vaginal or anal intercourse involving penile or strap-on penetration is visibly depicted. Use narrower act or position Tags when supported, and do not use it for non-penetrative acts alone."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "large pectorals", "targets": ["pectorals"], "reason": "Large pectorals are pectoral muscles distinguished by a reviewed visible size threshold."},
+    {"kind": "specificity", "source": "half updo", "targets": ["hair"], "reason": "A half updo is hair distinguished by a reviewed partly tied and partly loose style."},
+    {"kind": "specificity", "source": "doll", "targets": ["toy"], "reason": "A doll is a toy made as a small representation of a person."},
+    {"kind": "specificity", "source": "character doll", "targets": ["doll"], "reason": "A character doll is the known-character representation branch of dolls."},
+    {"kind": "specificity", "source": "drinking glass", "targets": ["cup"], "reason": "A drinking glass is a cup made of glass for cold beverages."},
+    {"kind": "specificity", "source": "gift box", "targets": ["gift"], "reason": "A gift box is the box-container form of a wrapped or decorated gift."},
+    {"kind": "specificity", "source": "mecha", "targets": ["robot"], "reason": "The reviewed mecha vocabulary is the piloted and/or giant robot-machine branch."},
+    {"kind": "specificity", "source": "white outline", "targets": ["outline"], "reason": "A white outline is an outline distinguished by a reviewed visible color."},
+    {"kind": "specificity", "source": "black outline", "targets": ["outline"], "reason": "A black outline is an outline distinguished by a reviewed visible color."},
+    {"kind": "specificity", "source": "blue outline", "targets": ["outline"], "reason": "A blue outline is an outline distinguished by a reviewed visible color."},
+    {"kind": "specificity", "source": "rifle", "targets": ["gun"], "reason": "A rifle is a shoulder-fired long gun."},
+    {"kind": "specificity", "source": "gun", "targets": ["weapon"], "reason": "A gun is a weapon that fires physical projectiles through a barrel."},
+    {"kind": "specificity", "source": "crying with eyes open", "targets": ["crying"], "reason": "Crying with eyes open is crying distinguished by visible open eyes."},
+    {"kind": "specificity", "source": "blue halo", "targets": ["halo"], "reason": "A blue halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "pink halo", "targets": ["halo"], "reason": "A pink halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "black halo", "targets": ["halo"], "reason": "A black halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "green halo", "targets": ["halo"], "reason": "A green halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "grey halo", "targets": ["halo"], "reason": "A grey halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "purple halo", "targets": ["halo"], "reason": "A purple halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "red halo", "targets": ["halo"], "reason": "A red halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "white halo", "targets": ["halo"], "reason": "A white halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "yellow halo", "targets": ["halo"], "reason": "A yellow halo is a halo with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "colored eyelashes", "targets": ["eyelashes"], "reason": "Colored eyelashes are eyelashes distinguished by a conspicuous nonstandard color."},
+    {"kind": "specificity", "source": "long eyelashes", "targets": ["eyelashes"], "reason": "Long eyelashes are eyelashes distinguished by reviewed visible length."},
+    {"kind": "specificity", "source": "thick eyelashes", "targets": ["eyelashes"], "reason": "Thick eyelashes are eyelashes distinguished by reviewed visible thickness."},
+    {"kind": "specificity", "source": "front-tie bikini top", "targets": ["front-tie top"], "reason": "A front-tie bikini top is the bikini branch of tops that tie closed at the front."},
+    {"kind": "specificity", "source": "tied shirt", "targets": ["front-tie top"], "reason": "A tied shirt is the shirt branch of tops gathered by tying their front ends or hem."},
+    {"kind": "specificity", "source": "spoken ellipsis", "targets": ["..."], "reason": "A spoken ellipsis is an ellipsis distinguished by placement in a speech or thought bubble."},
+    {"kind": "specificity", "source": "straight-on", "targets": ["facing viewer"], "reason": "Straight-on is the zero-degree full-orientation form of facing the viewer."},
+    {"kind": "specificity", "source": "faceless male", "targets": ["faceless"], "reason": "Faceless male is the male-subject form of a face whose features are hidden or omitted."},
+    {"kind": "specificity", "source": "faceless female", "targets": ["faceless"], "reason": "Faceless female is the female-subject form of a face whose features are hidden or omitted."},
+    {"kind": "specificity", "source": "innertube", "targets": ["swim ring"], "reason": "An innertube is the air-filled recreational subtype of swim ring."},
+    {"kind": "specificity", "source": "lifebuoy", "targets": ["swim ring"], "reason": "A lifebuoy is the solid emergency-rescue subtype of swim ring."},
+    {"kind": "specificity", "source": "air bubble", "targets": ["bubble"], "reason": "An air bubble is the gas-within-liquid or material subtype of visible bubble."},
+    {"kind": "specificity", "source": "mouth mask", "targets": ["mask"], "reason": "A mouth mask is a mask distinguished by covering the nose and mouth."},
+    {"kind": "specificity", "source": "red rose", "targets": ["rose"], "reason": "A red rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "black rose", "targets": ["rose"], "reason": "A black rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "blue rose", "targets": ["rose"], "reason": "A blue rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "green rose", "targets": ["rose"], "reason": "A green rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "orange rose", "targets": ["rose"], "reason": "An orange rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "pink rose", "targets": ["rose"], "reason": "A pink rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "purple rose", "targets": ["rose"], "reason": "A purple rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "white rose", "targets": ["rose"], "reason": "A white rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "yellow rose", "targets": ["rose"], "reason": "A yellow rose is a rose with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "handcuffs", "targets": ["cuffs"], "reason": "Handcuffs are the linked metal law-enforcement form of restraint cuffs."},
+    {"kind": "specificity", "source": "ankle cuffs", "targets": ["cuffs"], "reason": "Ankle cuffs are cuffs distinguished by their placement around the ankles."}
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "halo",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "white", "red", "blue", "green", "grey", "yellow", "pink", "purple"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-halo Tags for these values, including the previously omitted grey compound."
+    },
+    {
+      "tag": "pectorals",
+      "family": "size",
+      "mode": "only",
+      "values": ["large"],
+      "reason": "The shipped vocabulary currently contains one exact reviewed size-plus-pectorals Tag."
+    },
+    {
+      "tag": "outline",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "blue", "white"],
+      "reason": "The shipped vocabulary currently contains these exact reviewed color-plus-outline Tags."
+    },
+    {
+      "tag": "rose",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "blue", "green", "orange", "pink", "purple", "red", "white", "yellow"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-rose Tags for these values."
+    },
+    {
+      "tag": "eyelashes",
+      "family": "length",
+      "mode": "only",
+      "values": ["long"],
+      "reason": "The shipped vocabulary currently contains one exact reviewed reusable length-plus-eyelashes Tag."
+    }
+  ],
+  "modifier_values": [
+    {"tag": "large pectorals", "base": "pectorals", "family": "size", "value": "large"},
+    {"tag": "white outline", "base": "outline", "family": "modifier_color", "value": "white"},
+    {"tag": "black outline", "base": "outline", "family": "modifier_color", "value": "black"},
+    {"tag": "blue outline", "base": "outline", "family": "modifier_color", "value": "blue"},
+    {"tag": "blue halo", "base": "halo", "family": "modifier_color", "value": "blue"},
+    {"tag": "pink halo", "base": "halo", "family": "modifier_color", "value": "pink"},
+    {"tag": "black halo", "base": "halo", "family": "modifier_color", "value": "black"},
+    {"tag": "green halo", "base": "halo", "family": "modifier_color", "value": "green"},
+    {"tag": "grey halo", "base": "halo", "family": "modifier_color", "value": "grey"},
+    {"tag": "purple halo", "base": "halo", "family": "modifier_color", "value": "purple"},
+    {"tag": "red halo", "base": "halo", "family": "modifier_color", "value": "red"},
+    {"tag": "white halo", "base": "halo", "family": "modifier_color", "value": "white"},
+    {"tag": "yellow halo", "base": "halo", "family": "modifier_color", "value": "yellow"},
+    {"tag": "red rose", "base": "rose", "family": "modifier_color", "value": "red"},
+    {"tag": "black rose", "base": "rose", "family": "modifier_color", "value": "black"},
+    {"tag": "blue rose", "base": "rose", "family": "modifier_color", "value": "blue"},
+    {"tag": "green rose", "base": "rose", "family": "modifier_color", "value": "green"},
+    {"tag": "orange rose", "base": "rose", "family": "modifier_color", "value": "orange"},
+    {"tag": "pink rose", "base": "rose", "family": "modifier_color", "value": "pink"},
+    {"tag": "purple rose", "base": "rose", "family": "modifier_color", "value": "purple"},
+    {"tag": "white rose", "base": "rose", "family": "modifier_color", "value": "white"},
+    {"tag": "yellow rose", "base": "rose", "family": "modifier_color", "value": "yellow"},
+    {"tag": "long eyelashes", "base": "eyelashes", "family": "length", "value": "long"}
+  ],
+  "holds": [
+    {
+      "subject": "veins",
+      "field": "Also Means",
+      "candidates": ["anger vein"],
+      "reason": "Bulging anatomical blood vessels and the stylized anger-vein symbol are different visible concepts and must not be projected as equivalents."
+    },
+    {
+      "subject": "spot color",
+      "field": "Broader Tag",
+      "candidates": ["monochrome", "partially colored"],
+      "reason": "Spot color may coexist with monochrome but does not require it, while partially colored describes unfinished or selectively uncolored regions rather than deliberate color contrast."
+    },
+    {
+      "subject": "dual persona",
+      "field": "Suggestion",
+      "candidates": ["multiple characters", "multiple views", "clone"],
+      "reason": "Subject count, repeated views, and identical duplicates do not establish that exactly two distinct versions of the same known character share one scene."
+    },
+    {
+      "subject": "toned",
+      "field": "Broader Tag",
+      "candidates": ["muscular"],
+      "reason": "Toned and muscular deliberately separate lean athletic definition from bulky bodybuilding proportions for identification, training, and prompt output."
+    },
+    {
+      "subject": "smoke",
+      "field": "Also Means",
+      "candidates": ["steam"],
+      "reason": "Combustion particles and water vapor can look similar but encode different depicted substances and must not become interchangeable labels."
+    },
+    {
+      "subject": "gift",
+      "field": "Related Tags",
+      "candidates": ["giving"],
+      "reason": "A wrapped gift object does not prove that the act of giving is occurring, and ordinary items being given do not automatically qualify as wrapped gifts."
+    },
+    {
+      "subject": "snow",
+      "field": "Related Tags",
+      "candidates": ["snowing"],
+      "reason": "Settled snow and actively falling snow are independent visible facts; either may occur without the other and both should be retained only when depicted."
+    },
+    {
+      "subject": "reflection",
+      "field": "Also Means",
+      "candidates": ["mirror", "refraction"],
+      "reason": "A reflection may appear on many surfaces, while a mirror is an object and refraction is a different optical effect."
+    },
+    {
+      "subject": "mecha",
+      "field": "Broader Tag",
+      "candidates": ["android", "cyborg"],
+      "reason": "Mecha, human-looking robots, and biological beings with mechanical parts are distinct branches even though mecha is safely a robot subtype."
+    },
+    {
+      "subject": "crossdressing",
+      "field": "Suggestion",
+      "candidates": ["clothes"],
+      "reason": "Ordinary visible clothing cannot establish the culturally contextual comparison needed for crossdressing or the wearer's gender identity."
+    },
+    {
+      "subject": "thought bubble",
+      "field": "Also Means",
+      "candidates": ["speech bubble", "bubble"],
+      "reason": "Thought, spoken-dialogue, and physical film-or-gas bubbles are separate visual concepts despite sharing the word bubble."
+    },
+    {
+      "subject": "colored eyelashes",
+      "field": "Also Means",
+      "candidates": ["eyeshadow"],
+      "reason": "Pigment on the eyelashes and makeup applied around the eyelids are different visible facts and should produce different training or prompt labels."
+    },
+    {
+      "subject": "wide-eyed",
+      "field": "Suggestion",
+      "candidates": ["surprised", "scared"],
+      "reason": "The fully open eye shape can accompany multiple emotions or a neutral design and does not independently establish surprise or fear."
+    },
+    {
+      "subject": "notice lines",
+      "field": "Also Means",
+      "candidates": ["motion lines", "emphasis lines"],
+      "reason": "Notice marks, movement indicators, and general focus lines have different visual functions even when their linework looks related."
+    },
+    {
+      "subject": "cigarette",
+      "field": "Related Tags",
+      "candidates": ["smoking"],
+      "reason": "A visible cigarette can be unlit, discarded, or merely held, so the object does not unconditionally establish the act of smoking."
+    },
+    {
+      "subject": "fins",
+      "field": "Also Means",
+      "candidates": ["flippers"],
+      "reason": "Thin fins and broad aquatic flippers or swim-fin footwear are visually and anatomically distinct concepts."
+    },
+    {
+      "subject": "sound effects",
+      "field": "Also Means",
+      "candidates": ["music"],
+      "reason": "Written sound-effect text does not establish audible music, performance, or even an actually occurring sound in the depicted scene."
+    },
+    {
+      "subject": "one-hour drawing challenge",
+      "field": "Suggestion",
+      "candidates": ["sketch"],
+      "reason": "A timed challenge entry may be fully rendered, while an ordinary sketch need not come from the named event; source evidence is required."
+    },
+    {
+      "subject": "rape",
+      "field": "Related Tags",
+      "candidates": ["sex", "crying", "scared", "rough sex"],
+      "reason": "The Tag can cover penetrative or other forced sexual acts, and neither a particular sex act nor distress or roughness alone proves non-consent."
+    },
+    {
+      "subject": "mature male",
+      "field": "Suggestion",
+      "candidates": ["facial hair", "body hair"],
+      "reason": "Hair traits may occur at many adult ages and cannot independently establish that a depicted man is middle-aged or older."
+    },
+    {
+      "subject": "halloween",
+      "field": "Suggestion",
+      "candidates": ["pumpkin", "witch", "candy"],
+      "reason": "Each motif occurs outside Halloween; the holiday Tag requires a recognizable combination, costume, event, or explicit textual context."
+    },
+    {
+      "subject": "personification",
+      "field": "Also Means",
+      "candidates": ["humanization"],
+      "reason": "Personification starts from a nonhumanoid entity, while humanization removes nonhuman traits from an already-humanoid character."
+    },
+    {
+      "subject": "bubble",
+      "field": "Also Means",
+      "candidates": ["thought bubble", "speech bubble"],
+      "reason": "Physical film or gas bubbles and graphic containers for thoughts or dialogue are different concepts despite the shared word."
+    },
+    {
+      "subject": "cuffs",
+      "field": "Also Means",
+      "candidates": ["wrist cuffs", "sleeve cuffs"],
+      "reason": "Restraint cuffs must remain distinct from decorative detached wrist accessories and the fabric ends of garment sleeves."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": ["tsurime", "tareme"],
+      "decision": "keep_separate",
+      "reason": "The eye shapes use opposite upper-eyelid slopes and can drive meaningfully different identification, training, and generation labels."
+    },
+    {
+      "tags": ["tsurime", "jitome"],
+      "decision": "keep_separate",
+      "reason": "Tsurime has upward-pointing outer corners, while jitome has a flat upper eyelid; neither name is an alias of the other."
+    },
+    {
+      "tags": ["tareme", "jitome"],
+      "decision": "keep_separate",
+      "reason": "Tareme slopes downward toward the outer corner, while jitome is defined by a flat upper eyelid."
+    },
+    {
+      "tags": ["spot color", "partially colored"],
+      "decision": "keep_separate",
+      "reason": "Spot color is deliberate contrast in a mostly subdued palette; partially colored leaves regions uncolored or unfinished."
+    },
+    {
+      "tags": ["dual persona", "multiple persona"],
+      "decision": "keep_separate",
+      "reason": "The Tags intentionally preserve an exact count boundary: two distinct versions versus three or more versions of one character."
+    },
+    {
+      "tags": ["clenched hand", "clenched hands"],
+      "decision": "keep_separate",
+      "reason": "The singular and plural Tags intentionally distinguish exactly one clenched hand from both hands being clenched."
+    },
+    {
+      "tags": ["toned", "muscular"],
+      "decision": "keep_separate",
+      "reason": "Toned records lean athletic definition, while muscular records a visibly bulky bodybuilding-level physique."
+    },
+    {
+      "tags": ["smoke", "steam"],
+      "decision": "keep_separate",
+      "reason": "Smoke is airborne combustion or reaction material, while steam is visible water vapor."
+    },
+    {
+      "tags": ["doll", "figure"],
+      "decision": "keep_separate",
+      "reason": "Dolls are toys commonly designed for play and less realistic proportions, while figures are display models with different construction and use."
+    },
+    {
+      "tags": ["doll", "stuffed toy"],
+      "decision": "keep_separate",
+      "reason": "Some soft character dolls may overlap with stuffed toys, but either vocabulary can describe objects outside the other's scope."
+    },
+    {
+      "tags": ["drinking glass", "glass"],
+      "decision": "keep_separate",
+      "reason": "Drinking glass names a vessel, while glass names the material used in windows, containers, art, and many other objects."
+    },
+    {
+      "tags": ["gift", "giving"],
+      "decision": "keep_separate",
+      "reason": "Gift identifies a wrapped or decorated object, while giving identifies an action that may involve an ordinary unwrapped item."
+    },
+    {
+      "tags": ["snow", "snowing"],
+      "decision": "keep_separate",
+      "reason": "Snow records visible accumulation and snowing records falling flakes; images may contain either or both facts."
+    },
+    {
+      "tags": ["reflection", "refraction"],
+      "decision": "keep_separate",
+      "reason": "Reflection returns an image from a surface, while refraction bends light as it passes through a transparent medium."
+    },
+    {
+      "tags": ["reflection", "mirror"],
+      "decision": "keep_separate",
+      "reason": "Reflection identifies the visible optical image and mirror identifies one possible reflecting object; either can appear without the other."
+    },
+    {
+      "tags": ["mecha", "robot"],
+      "decision": "keep_separate",
+      "reason": "Mecha is a useful piloted or giant robot subtype, while robot also covers small, autonomous, and non-mecha machines."
+    },
+    {
+      "tags": ["thought bubble", "speech bubble"],
+      "decision": "keep_separate",
+      "reason": "The bubble shapes and meanings intentionally distinguish internal thought or imagination from spoken dialogue."
+    },
+    {
+      "tags": ["thought bubble", "bubble"],
+      "decision": "keep_separate",
+      "reason": "Thought bubble is a graphic text convention, while bubble identifies a physical film or gas sphere."
+    },
+    {
+      "tags": ["colored eyelashes", "long eyelashes"],
+      "decision": "keep_separate",
+      "reason": "Color and length are independent eyelash attributes and an image may validly contain either or both."
+    },
+    {
+      "tags": ["straight-on", "facing viewer"],
+      "decision": "keep_separate",
+      "reason": "Facing viewer allows partial body turns, while straight-on requires the visible head, torso, and hips to share a direct zero-degree orientation."
+    },
+    {
+      "tags": ["copyright notice", "copyright name"],
+      "decision": "keep_separate",
+      "reason": "A legal ownership notice or symbol is different from a written franchise title, even when both text types appear together."
+    },
+    {
+      "tags": ["notice lines", "motion lines"],
+      "decision": "keep_separate",
+      "reason": "Notice lines mark attention or realization, while motion lines visually indicate movement or speed."
+    },
+    {
+      "tags": ["faceless male", "faceless female"],
+      "decision": "keep_separate",
+      "reason": "The shared faceless condition is preserved through Broader Tag relationships while the two Tags retain reviewed subject-gender distinctions."
+    },
+    {
+      "tags": ["cigarette", "smoking"],
+      "decision": "keep_separate",
+      "reason": "Cigarette identifies an object, while smoking identifies an action that may use a cigarette, cigar, pipe, or another device."
+    },
+    {
+      "tags": ["fins", "flippers"],
+      "decision": "keep_separate",
+      "reason": "Fins are thin control appendages, while flippers are broad aquatic limbs or similarly shaped swim footwear."
+    },
+    {
+      "tags": ["swim ring", "innertube"],
+      "decision": "keep_separate",
+      "reason": "Swim ring is the useful generic concept and innertube preserves the recreational air-filled subtype."
+    },
+    {
+      "tags": ["swim ring", "lifebuoy"],
+      "decision": "keep_separate",
+      "reason": "Swim ring is the useful generic concept and lifebuoy preserves the solid emergency-rescue subtype."
+    },
+    {
+      "tags": ["sound effects", "music"],
+      "decision": "keep_separate",
+      "reason": "Sound effects identifies visible representational text, while music identifies depicted musical activity or content."
+    },
+    {
+      "tags": ["mature male", "mature female"],
+      "decision": "keep_separate",
+      "reason": "Both share an age range but preserve different subject-gender facts needed for precise identification and prompt generation."
+    },
+    {
+      "tags": ["personification", "humanization"],
+      "decision": "keep_separate",
+      "reason": "Personification humanizes a nonhumanoid entity, while humanization makes an already-humanoid nonhuman character ordinary human."
+    },
+    {
+      "tags": ["cuffs", "handcuffs"],
+      "decision": "keep_separate",
+      "reason": "Cuffs covers general restraint bands, while handcuffs is the narrower linked metal law-enforcement form."
+    },
+    {
+      "tags": ["cuffs", "wrist cuffs"],
+      "decision": "keep_separate",
+      "reason": "Cuffs identifies restraints, while wrist cuffs identifies decorative detached sleeve-like accessories."
+    },
+    {
+      "tags": ["cuffs", "sleeve cuffs"],
+      "decision": "keep_separate",
+      "reason": "Cuffs identifies restraints, while sleeve cuffs identifies notable fabric at the ends of garment sleeves."
+    }
+  ]
+}

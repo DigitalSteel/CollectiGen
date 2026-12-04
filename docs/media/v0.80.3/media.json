@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "application_version": "0.80.3",
+  "visual_report_started_at": "2026-08-11T23:28:45+00:00",
+  "visual_report_captures": 175,
+  "visual_report_issue_count": 0,
+  "source": "qt_visual_test.py --full",
+  "assets": [
+    {
+      "source": "1080p_ingest_grouped_gallery.png",
+      "file": "ingest-workflow.png",
+      "alt": "CollectiGen Ingest page with synthetic image cards grouped by review state and controls for evidence, local AI, and safe automatic changes.",
+      "caption": "Ingest keeps source evidence, optional local AI, review state, and preparation scope together without changing the synthetic images.",
+      "theme": "light",
+      "width": 3840,
+      "height": 2080,
+      "sha256": "f603036fe70eee5cc200cdfedcdf8ab5cc595912d605ef9ccf842f1d74f1dddb",
+      "synthetic_fixture": true,
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "source": "1080p_dataset_training_preview.png",
+      "file": "dataset-training.png",
+      "alt": "CollectiGen Dataset page showing three synthetic image cards and the selected image's training-profile projection decisions.",
+      "caption": "Dataset previews which confirmed SDXL Tags and descriptions a selected training profile will emit before Training TXT is written.",
+      "theme": "light",
+      "width": 3840,
+      "height": 2080,
+      "sha256": "1f0b446ce0cc78d7b96faba1274ed9fb6c612e7601e895ae1a20bff048cc0d15",
+      "synthetic_fixture": true,
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "source": "1080p_dark_dataset.png",
+      "file": "dataset-dark.png",
+      "alt": "Dark-theme CollectiGen Dataset page with synthetic image cards and an Issues panel separating Image Knowledge, Training TXT, and Metadata health.",
+      "caption": "The dark theme retains the same labelled workflow states; color is not the only indicator of review, selection, or health.",
+      "theme": "dark",
+      "width": 3840,
+      "height": 2080,
+      "sha256": "8837b473b60663071ce5e76ff70f0964daecb10ff2c638ce3c8f3c0f5bb649ca",
+      "synthetic_fixture": true,
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "source": "1080p_about_dark.png",
+      "file": "about-dark.png",
+      "alt": "About CollectiGen dialog for version 0.80.3 in dark theme with the application logo, schema versions, license summary, and optional-model terms.",
+      "caption": "About reports the installed application, Knowledge, and data-schema versions together with the public license and optional-model disclosures.",
+      "theme": "dark",
+      "width": 1000,
+      "height": 672,
+      "sha256": "041071f220a1dd1d370d4fcebdd0c978e822ef04159fc83f6318d2095e87dc27",
+      "synthetic_fixture": true,
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

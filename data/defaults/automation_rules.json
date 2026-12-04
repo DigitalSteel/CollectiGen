@@ -1,0 +1,526 @@
+{
+  "combine_rules": [
+    {
+      "confidence": 0.85,
+      "remove": [
+        "{color} shirt",
+        "striped shirt"
+      ],
+      "replace": "{color} striped shirt",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.75,
+      "remove": [
+        "{color} shirt",
+        "crop top"
+      ],
+      "replace": "{color} crop top",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "{color} dress",
+        "lace dress"
+      ],
+      "replace": "{color} lace dress",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "{color} dress",
+        "floral dress"
+      ],
+      "replace": "{color} floral dress",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "{color} skirt",
+        "pleated skirt"
+      ],
+      "replace": "{color} pleated skirt",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.8,
+      "remove": [
+        "{color} skirt",
+        "mini skirt"
+      ],
+      "replace": "{color} mini skirt",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.98,
+      "remove": [
+        "{animal} ears",
+        "animal ears"
+      ],
+      "replace": "{animal} ears"
+    },
+    {
+      "confidence": 0.98,
+      "remove": [
+        "{animal} tail",
+        "animal tail"
+      ],
+      "replace": "{animal} tail"
+    },
+    {
+      "confidence": 0.85,
+      "content_rating": "questionable",
+      "remove": [
+        "{color} panties",
+        "striped panties"
+      ],
+      "replace": "{color} striped panties",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.8,
+      "content_rating": "questionable",
+      "remove": [
+        "{color} panties",
+        "lace panties"
+      ],
+      "replace": "{color} lace panties",
+      "requires_review": true
+    },
+    {
+      "confidence": 0.75,
+      "content_rating": "questionable",
+      "remove": [
+        "{color} panties",
+        "frilled panties"
+      ],
+      "replace": "{color} frilled panties",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.75,
+      "remove": [
+        "{color} jacket",
+        "leather jacket"
+      ],
+      "replace": "{color} leather jacket",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.75,
+      "remove": [
+        "{color} boots",
+        "knee boots"
+      ],
+      "replace": "{color} knee boots",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.75,
+      "remove": [
+        "{color} socks",
+        "thigh high socks"
+      ],
+      "replace": "{color} thigh high socks",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.75,
+      "remove": [
+        "{color} thighhighs",
+        "striped thighhighs"
+      ],
+      "replace": "{color} striped thighhighs",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    }
+  ],
+  "merge_rules": [
+    {
+      "confidence": 1.0,
+      "remove": [
+        "tongue",
+        "tongue out"
+      ],
+      "replace": "tongue out"
+    },
+    {
+      "confidence": 1.0,
+      "remove": [
+        "photorealistic",
+        "realistic"
+      ],
+      "replace": "photorealistic"
+    },
+    {
+      "confidence": 1.0,
+      "remove": [
+        "thighs",
+        "thick thighs"
+      ],
+      "replace": "thick thighs"
+    },
+    {
+      "confidence": 1.0,
+      "remove": [
+        "teeth",
+        "sharp teeth"
+      ],
+      "replace": "sharp teeth"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "explicit",
+      "remove": [
+        "nude",
+        "completely nude"
+      ],
+      "replace": "completely nude"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "explicit",
+      "remove": [
+        "masturbation",
+        "female masturbation"
+      ],
+      "replace": "female masturbation"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "explicit",
+      "remove": [
+        "pubic hair",
+        "female pubic hair"
+      ],
+      "replace": "female pubic hair"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "explicit",
+      "remove": [
+        "pussy",
+        "spread pussy"
+      ],
+      "replace": "spread pussy"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "questionable",
+      "remove": [
+        "breasts",
+        "small breasts"
+      ],
+      "replace": "small breasts"
+    },
+    {
+      "confidence": 1.0,
+      "content_rating": "questionable",
+      "remove": [
+        "breasts",
+        "large breasts"
+      ],
+      "replace": "large breasts"
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "furry",
+        "furry female"
+      ],
+      "replace": "furry female",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "tanlines",
+        "bikini tan"
+      ],
+      "replace": "bikini tan",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "thighhighs",
+        "{color} thighhighs"
+      ],
+      "replace": "{color} thighhighs",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.85,
+      "remove": [
+        "thighhighs",
+        "striped thighhighs"
+      ],
+      "replace": "striped thighhighs",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "confidence": 0.85,
+      "content_rating": "questionable",
+      "remove": [
+        "see-through",
+        "see-through dress"
+      ],
+      "replace": "see-through dress",
+      "requires_review": true,
+      "source": "maintainer_promoted"
+    },
+    {
+      "intent": "training_projection",
+      "overlap_repair": {
+        "operation_id": "op_36d578b449004595b57fd15a33bcad27",
+        "removed_redundant_sources": [
+          "shirt"
+        ],
+        "repaired_at": "2026-07-24T18:34:54+00:00",
+        "schema_version": 1
+      },
+      "remove": [
+        "striped shirt",
+        "{color} shirt"
+      ],
+      "replace": "{color} striped shirt"
+    },
+    {
+      "intent": "training_projection",
+      "overlap_repair": {
+        "operation_id": "op_36d578b449004595b57fd15a33bcad27",
+        "removed_redundant_sources": [
+          "thighhighs"
+        ],
+        "repaired_at": "2026-07-24T18:34:54+00:00",
+        "schema_version": 1
+      },
+      "remove": [
+        "striped thighhighs",
+        "{color} thighhighs"
+      ],
+      "replace": "{color} striped thighhighs"
+    }
+  ],
+  "variables": {
+    "animal": [
+      "cat",
+      "dog",
+      "fox",
+      "wolf",
+      "rabbit",
+      "mouse",
+      "horse"
+    ],
+    "color": [
+      "black",
+      "white",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "orange",
+      "purple",
+      "pink",
+      "brown",
+      "gray",
+      "grey",
+      "silver",
+      "gold",
+      "cyan",
+      "teal",
+      "navy",
+      "beige",
+      "cream"
+    ],
+    "height": [
+      "tall",
+      "short"
+    ],
+    "held_item": [
+      "gun",
+      "pen",
+      "pencil",
+      "sword",
+      "weapon",
+      "phone",
+      "book"
+    ],
+    "length": [
+      "long",
+      "medium",
+      "short"
+    ],
+    "material": [
+      "denim",
+      "leather",
+      "latex",
+      "cotton",
+      "silk",
+      "wool",
+      "velvet"
+    ],
+    "size": [
+      "large",
+      "medium",
+      "small"
+    ]
+  },
+  "wildcard_rules": [
+    {
+      "confidence": 0.98,
+      "pattern": "{color} shirt",
+      "remove": "shirt"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} pants",
+      "remove": "pants"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} hoodie",
+      "remove": "hoodie"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} dress",
+      "remove": "dress"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} skirt",
+      "remove": "skirt"
+    },
+    {
+      "confidence": 0.98,
+      "content_rating": "sensitive",
+      "pattern": "{color} bikini",
+      "remove": "bikini"
+    },
+    {
+      "confidence": 0.98,
+      "content_rating": "sensitive",
+      "pattern": "{color} swimsuit",
+      "remove": "swimsuit"
+    },
+    {
+      "confidence": 0.98,
+      "content_rating": "questionable",
+      "pattern": "{color} bra",
+      "remove": "bra"
+    },
+    {
+      "confidence": 0.98,
+      "content_rating": "questionable",
+      "pattern": "{color} panties",
+      "remove": "panties"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} sweater",
+      "remove": "sweater"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} bodysuit",
+      "remove": "bodysuit"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} leggings",
+      "remove": "leggings"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} uniform",
+      "remove": "uniform"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} jacket",
+      "remove": "jacket"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{material} jacket",
+      "remove": "jacket"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} coat",
+      "remove": "coat"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} gloves",
+      "remove": "gloves"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} boots",
+      "remove": "boots"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} socks",
+      "remove": "socks"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} scarf",
+      "remove": "scarf"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} shoes",
+      "remove": "shoes"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} cape",
+      "remove": "cape"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} cloak",
+      "remove": "cloak"
+    },
+    {
+      "confidence": 0.99,
+      "pattern": "{animal} ears",
+      "remove": "animal ears"
+    },
+    {
+      "confidence": 0.99,
+      "pattern": "{animal} tail",
+      "remove": "animal tail"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "holding {held_item}",
+      "remove": "holding"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} skin",
+      "remove": "skin"
+    },
+    {
+      "confidence": 0.98,
+      "pattern": "{color} skin",
+      "remove": "colored skin"
+    }
+  ]
+}

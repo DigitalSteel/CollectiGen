@@ -1,0 +1,1636 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_print_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-15T05:00:00+00:00",
+  "research_source": {
+    "name": "Danbooru community wiki export plus reviewed current Prints and Patterns groups",
+    "version": "2026-04-28 export / external review 2026-08-15",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The first already-categorized Print pass completes all 58 direct placeholder or blank-note records, adds 20 maintained missing visual identities, and corrects 11 previously reviewed abstract-pattern companions through their original audit authority. It separates motifs printed on a surface from reusable abstract patterns and stripe constructions, retains only scope-preserving print-family paths, and prevents printed motifs from manufacturing detached objects, animals, symbols, scenes, roles, or wearer identities.",
+    "effective_tag_count": 13010,
+    "effective_family_count": 58,
+    "exact_wiki_match_count": 76,
+    "ranked_tags": [
+      "american flag print",
+      "anchor print",
+      "animal print",
+      "argyle",
+      "bat print",
+      "bear print",
+      "bird print",
+      "bunny print",
+      "butterfly print",
+      "camouflage",
+      "cat print",
+      "character print",
+      "cherry blossom print",
+      "cloud print",
+      "clover print",
+      "constellation print",
+      "cow print",
+      "crescent print",
+      "cross print",
+      "double horizontal stripe",
+      "double vertical stripe",
+      "dragon print",
+      "fish print",
+      "flag print",
+      "flame print",
+      "floral print",
+      "food print",
+      "frog print",
+      "heart print",
+      "hexagon print",
+      "hitodama print",
+      "honeycomb (pattern)",
+      "jaguar print",
+      "leaf print",
+      "leopard print",
+      "lightning bolt print",
+      "maple leaf print",
+      "musical note print",
+      "paw print pattern",
+      "pinstriped",
+      "plaid",
+      "poke ball print",
+      "rabbit print",
+      "rose print",
+      "serval print",
+      "single horizontal stripe",
+      "single stripe",
+      "single vertical stripe",
+      "skeleton print",
+      "skull print",
+      "sky print",
+      "snowflake print",
+      "sparkle print",
+      "star print",
+      "starry sky print",
+      "strawberry print",
+      "tiger print",
+      "triangle print"
+    ],
+    "corrective_companion_tags": [
+      "asa no ha (pattern)",
+      "egasumi",
+      "gingham",
+      "houndstooth",
+      "meandros",
+      "patterned",
+      "polka dot",
+      "sayagata",
+      "seigaiha",
+      "shippou (pattern)",
+      "yagasuri"
+    ],
+    "family_companion_tags": [
+      "animal",
+      "camouflage",
+      "flag print",
+      "floral print",
+      "food print",
+      "leaf print",
+      "leopard print",
+      "patterned",
+      "pinstripe pattern",
+      "rabbit print",
+      "sky print",
+      "spider web print",
+      "starry sky",
+      "tiger print"
+    ],
+    "reviewed_graph_anchors": [
+      "animal print",
+      "camouflage",
+      "flag print",
+      "floral print",
+      "food print",
+      "leaf print",
+      "patterned",
+      "sky print",
+      "tiger print"
+    ],
+    "previously_reviewed_tags": [
+      "asa no ha (pattern)",
+      "egasumi",
+      "gingham",
+      "houndstooth",
+      "meandros",
+      "patterned",
+      "polka dot",
+      "sayagata",
+      "seigaiha",
+      "shippou (pattern)",
+      "spider web print",
+      "yagasuri",
+      "yin yang print"
+    ],
+    "missing_tag_additions": [
+      "crane print",
+      "dazzle paint",
+      "dog print",
+      "fireworks print",
+      "fox print",
+      "game controller print",
+      "giraffe print",
+      "goldfish print",
+      "grid print",
+      "moon print",
+      "panda print",
+      "peacock print",
+      "piano print",
+      "shark print",
+      "snake print",
+      "spider print",
+      "watermelon print",
+      "whale print",
+      "white tiger print",
+      "zebra print"
+    ],
+    "source_less_tags": [
+      "bunny print",
+      "pinstriped"
+    ],
+    "existence_review_candidates": [
+      "serval print"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "american flag print",
+      "category": "print",
+      "notes": "A surface carries the United States flag design as a printed or decorative motif. A real flag, an American setting or nationality, generic red-white-blue stripes, and other national flags are separate facts."
+    },
+    {
+      "tag": "anchor print",
+      "category": "print",
+      "notes": "A surface carries one or more printed anchor symbols. A physical anchor, nautical setting, sailor role, and unrelated cross-like shapes are distinct."
+    },
+    {
+      "tag": "animal print",
+      "category": "print",
+      "notes": "Clothing or another surface carries an animal body, face, skin, fur, scale, or feather motif. A living animal, animal-shaped object, species identity, and generic texture without a recognizable animal design are distinct."
+    },
+    {
+      "tag": "argyle",
+      "category": "modifier_pattern",
+      "notes": "A repeating pattern forms diagonally oriented diamonds, commonly crossed by thin diagonal lines. Plaid, ordinary checkerboards, harlequin diamonds, and isolated diamond symbols are distinct."
+    },
+    {
+      "tag": "bat print",
+      "category": "print",
+      "notes": "A surface carries printed bat bodies, silhouettes, or faces. A living bat, bat wings on a character, bat-shaped objects, and unrelated dark wing motifs are distinct."
+    },
+    {
+      "tag": "bear print",
+      "category": "print",
+      "notes": "A surface carries printed bear bodies or faces, including stylized bear motifs. A living bear, teddy bear object, bear ears, and paw prints alone are distinct."
+    },
+    {
+      "tag": "bird print",
+      "category": "print",
+      "notes": "A surface carries printed bird bodies, silhouettes, or recognizable bird forms. Living birds, feathers alone, bird-shaped objects, and wing anatomy are distinct."
+    },
+    {
+      "tag": "bunny print",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current bunny-print alias review",
+        "version": "reviewed 2026-08-15",
+        "url": "https://safebooru.donmai.us/tag_aliases?search%5Bantecedent_name%5D=bunny_print",
+        "summary": "The maintained vocabulary treats bunny print as an active alias of rabbit print rather than a distinct visual construction."
+      },
+      "category": "print",
+      "notes": "Compatibility wording for the same rabbit-motif surface identity as rabbit print. Retain it for search and import, but do not suggest or export it as a second fact until the two stable records are merged recoverably."
+    },
+    {
+      "tag": "butterfly print",
+      "category": "print",
+      "notes": "A surface carries printed butterfly bodies, silhouettes, or winged motifs. A living butterfly, butterfly-shaped accessory, detached wings, and generic floral decoration are distinct."
+    },
+    {
+      "tag": "camouflage",
+      "category": "modifier_pattern",
+      "notes": "A subject or surface uses disruptive coloration or irregular shapes intended to conceal, disguise, or visually break up its form. Military clothing, natural animal camouflage, ordinary mottling, and one green-brown color scheme require sufficient visible pattern or concealment context."
+    },
+    {
+      "tag": "cat print",
+      "category": "print",
+      "notes": "A surface carries printed cat bodies, faces, silhouettes, or cat-like fur motifs. A living cat, cat ears, paw prints alone, and cat-shaped objects are distinct."
+    },
+    {
+      "tag": "character print",
+      "category": "print",
+      "notes": "A surface visibly reproduces a recognizable fictional character as printed artwork or a decorative image. The actual character present in the scene, a generic face pattern, text-only branding, and a physical figurine are distinct."
+    },
+    {
+      "tag": "cherry blossom print",
+      "category": "print",
+      "notes": "A surface carries printed cherry blossoms or recognizable sakura motifs. Real blossoms, generic five-petal flowers, falling petals, and another floral species are distinct."
+    },
+    {
+      "tag": "cloud print",
+      "category": "print",
+      "notes": "A surface carries printed or decorative cloud shapes. Actual clouds in a sky, smoke, cloud-shaped objects, and a broader sky scene printed on the surface are distinct."
+    },
+    {
+      "tag": "clover print",
+      "category": "print",
+      "notes": "A surface carries printed clover leaves, commonly three- or four-leaf motifs. Real clover plants, generic leaf print, club-suit symbols, and unrelated floral decoration are distinct."
+    },
+    {
+      "tag": "constellation print",
+      "category": "print",
+      "notes": "A surface carries a star pattern connected by lines to resemble one or more constellations, whether real or invented. An actual night sky, isolated star motifs, astrology symbols, and plain dots are distinct."
+    },
+    {
+      "tag": "cow print",
+      "category": "print",
+      "notes": "A surface uses irregular contrasting patches resembling Holstein cattle hide, or less commonly printed cow bodies or faces. A living cow, generic black-and-white color blocking, leopard spots, and cow anatomy are distinct."
+    },
+    {
+      "tag": "crescent print",
+      "category": "print",
+      "notes": "A surface carries one or more printed crescent shapes. A visible moon, crescent-shaped object, curved highlight, and full moon print are distinct unless independently shown."
+    },
+    {
+      "tag": "cross print",
+      "category": "print",
+      "notes": "A surface carries repeated or prominent printed cross or plus-sign shapes. A physical cross, religious affiliation, medical role, and intersecting seams are separate facts."
+    },
+    {
+      "tag": "double horizontal stripe",
+      "category": "striped",
+      "notes": "A surface or design has exactly two prominent narrow stripes running horizontally. Repeated horizontal stripes, one stripe, borders, seams, and two unrelated color blocks are distinct."
+    },
+    {
+      "tag": "double vertical stripe",
+      "category": "striped",
+      "notes": "A surface or design has exactly two prominent narrow stripes running vertically. Repeated vertical stripes, one stripe, borders, seams, and two unrelated color blocks are distinct."
+    },
+    {
+      "tag": "dragon print",
+      "category": "print",
+      "notes": "A surface carries printed dragons, dragon silhouettes, or recognizable dragon motifs. A living dragon, dragon-shaped object, scales without a clear motif, and character dragon anatomy are distinct."
+    },
+    {
+      "tag": "fish print",
+      "category": "print",
+      "notes": "A surface carries printed fish bodies, silhouettes, or recognizable fish motifs. Living fish, fish-shaped objects, scales alone, and generic underwater scenery are distinct."
+    },
+    {
+      "tag": "flag print",
+      "category": "print",
+      "notes": "A surface reproduces a recognizable flag design as print or decoration. A physical flag, nationality, location, heraldic color blocks, and stripes without a flag identity are distinct."
+    },
+    {
+      "tag": "flame print",
+      "category": "print",
+      "notes": "A surface carries printed or decorative flame shapes. Actual fire, glowing heat, flame-shaped hair, and scorch damage are distinct."
+    },
+    {
+      "tag": "floral print",
+      "category": "print",
+      "notes": "A surface carries one or more printed flower motifs, abstract or realistic. Real flowers, floral-shaped objects, leaf-only patterns, and random organic texture are distinct."
+    },
+    {
+      "tag": "food print",
+      "category": "print",
+      "notes": "A surface carries printed food, drink, ingredient, or dish motifs. Real edible items, food-shaped objects, stains, and a dining setting are distinct."
+    },
+    {
+      "tag": "frog print",
+      "category": "print",
+      "notes": "A surface carries printed frog bodies, faces, or silhouettes. A living frog, frog-shaped object, amphibian anatomy, and generic green spots are distinct."
+    },
+    {
+      "tag": "heart print",
+      "category": "print",
+      "notes": "A surface carries one or more printed heart symbols. An anatomical heart, heart-shaped object, love or romance context, and an isolated hand gesture are distinct."
+    },
+    {
+      "tag": "hexagon print",
+      "category": "print",
+      "notes": "A surface carries one or more printed hexagonal shapes. A repeating connected honeycomb, three-dimensional hexagonal object, and isolated six-sided framing element are distinct."
+    },
+    {
+      "tag": "hitodama print",
+      "category": "print",
+      "notes": "A surface carries printed hitodama or stylized floating spirit-flame motifs. An actual supernatural flame, ordinary fire, teardrop shapes, and character identity are distinct."
+    },
+    {
+      "tag": "honeycomb (pattern)",
+      "category": "modifier_pattern",
+      "notes": "A repeating pattern of connected hexagonal cells resembles a honeycomb. One isolated hexagon, beehive structure, ordinary grid lines, and hexagons separated from one another are distinct."
+    },
+    {
+      "tag": "jaguar print",
+      "category": "print",
+      "notes": "A surface imitates jaguar coat markings, typically large rosettes with one or more dark spots inside them. Leopard print usually has smaller, more densely packed rosettes with fewer internal spots; cheetah spots, living cat species, and generic polka dots remain distinct."
+    },
+    {
+      "tag": "leaf print",
+      "category": "print",
+      "notes": "A surface carries printed leaves or leaf silhouettes. Real foliage, a single attached leaf object, floral print without visible leaves, and generic branching lines are distinct."
+    },
+    {
+      "tag": "leopard print",
+      "category": "print",
+      "notes": "A surface uses clustered dark rosettes or spots resembling leopard fur, or less commonly printed leopard bodies or faces. A living leopard, jaguar identity, cheetah spots, and generic polka dots are distinct."
+    },
+    {
+      "tag": "lightning bolt print",
+      "category": "print",
+      "notes": "A surface carries one or more printed angular lightning-bolt symbols. Actual lightning, electrical effects, zigzag seams, and generic chevrons are distinct."
+    },
+    {
+      "tag": "maple leaf print",
+      "category": "print",
+      "notes": "A surface carries printed maple leaves or recognizable maple-leaf silhouettes. Real leaves, other leaf species, the Canadian flag as a whole, and generic star-like shapes are distinct."
+    },
+    {
+      "tag": "musical note print",
+      "category": "print",
+      "notes": "A surface carries printed musical-note symbols or staff notation. Audible music, a physical score, instrument presence, and decorative curves without recognizable notation are distinct."
+    },
+    {
+      "tag": "paw print pattern",
+      "category": "modifier_pattern",
+      "notes": "A surface carries repeated decorative paw-print shapes. One actual footprint, visible paws, an animal subject, and isolated paw-shaped jewelry are distinct."
+    },
+    {
+      "tag": "pinstriped",
+      "canonical_name": "pinstripe pattern",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current pinstripe-pattern identity review",
+        "version": "reviewed 2026-08-15",
+        "url": "https://safebooru.donmai.us/wiki_pages/pinstripe_pattern",
+        "summary": "The maintained exact identity is pinstripe pattern; the shipped pinstriped label is retained as a compatibility alias while the stable record is corrected."
+      },
+      "category": "striped",
+      "notes": "A surface uses alternating very thin pin lines and wider intervening bands, typically running in one direction. Equal-width stripes, one isolated line, seams, and plaid are distinct."
+    },
+    {
+      "tag": "plaid",
+      "category": "modifier_pattern",
+      "notes": "A pattern uses perpendicular crossing bands of differing widths or colors to form an irregular check structure. Gingham, a uniform grid, checkerboards, and diagonal argyle diamonds are distinct."
+    },
+    {
+      "tag": "poke ball print",
+      "category": "print",
+      "notes": "A surface carries printed Poké Ball designs or recognizable Poké Ball symbols. A physical Poké Ball, Pokémon character identity, generic red-white circles, and unrelated ball motifs are distinct."
+    },
+    {
+      "tag": "rabbit print",
+      "category": "print",
+      "notes": "A surface carries printed rabbit bodies, faces, or silhouettes. A living rabbit, rabbit-shaped object, rabbit ears on a character, and paw prints alone are distinct."
+    },
+    {
+      "tag": "rose print",
+      "category": "print",
+      "notes": "A surface carries printed roses or recognizable rose blossoms. Real roses, generic floral print without a resolvable species, rose-shaped objects, and thorn-only motifs are distinct."
+    },
+    {
+      "tag": "serval print",
+      "category": "uncategorized",
+      "notes": "Deprecated legacy label historically redirected to Serval from Kemono Friends rather than a maintained reusable surface pattern. Preserve exact-string lookup compatibility, but do not assign, suggest, or export it as a confirmed image or training fact; use the exact character identity when supported, and require a separately evidenced name for any future serval-coat pattern concept.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current Serval Print deprecation and cross-kind compatibility review",
+        "version": "reviewed 2026-08-18",
+        "url": "https://safebooru.donmai.us/wiki_pages/serval_print",
+        "summary": "The deprecated public identity redirects across kinds to the Serval character and provides no maintained reusable surface-pattern boundary. CollectiGen preserves the legacy spelling for lookup without merging or repurposing it."
+      }
+    },
+    {
+      "tag": "single horizontal stripe",
+      "category": "striped",
+      "notes": "A surface or design has one prominent narrow stripe running horizontally. Repeated horizontal stripes, wide color blocks, borders, seams, and a stripe created only by lighting are distinct."
+    },
+    {
+      "tag": "single stripe",
+      "category": "striped",
+      "notes": "A surface or design has exactly one prominent narrow stripe whose direction is not more specifically resolved. Repeated stripes, wide color blocks, borders, seams, and an incidental line are distinct."
+    },
+    {
+      "tag": "single vertical stripe",
+      "category": "striped",
+      "notes": "A surface or design has one prominent narrow stripe running vertically. Repeated vertical stripes, wide color blocks, borders, seams, and a stripe created only by lighting are distinct."
+    },
+    {
+      "tag": "skeleton print",
+      "category": "print",
+      "notes": "A surface carries a printed full skeleton or multiple recognizable bones arranged as a skeleton motif. A visible real skeleton, x-ray view, isolated skull, bone-shaped object, and skeletal anatomy are distinct."
+    },
+    {
+      "tag": "skull print",
+      "category": "print",
+      "notes": "A surface carries one or more printed skull motifs. A visible skull object, full skeleton print, skull-shaped accessory, and character skull anatomy are distinct."
+    },
+    {
+      "tag": "sky print",
+      "category": "print",
+      "notes": "A surface depicts a recognizable sky scene through clouds, celestial bodies, birds, gradients, or similar context. An actual sky background, cloud print alone, plain blue material, and star symbols without sky context are distinct."
+    },
+    {
+      "tag": "snowflake print",
+      "category": "print",
+      "notes": "A surface carries printed snowflake symbols or crystalline snow motifs. Falling snow, frost, snowflake-shaped objects, and generic starbursts are distinct."
+    },
+    {
+      "tag": "sparkle print",
+      "category": "print",
+      "notes": "A surface carries printed sparkle or glint symbols, commonly four-pointed. Actual reflected highlights, glitter material, star print, and magical particles floating in space are distinct."
+    },
+    {
+      "tag": "star print",
+      "category": "print",
+      "notes": "A surface carries one or more printed star symbols. Actual stars in a sky, star-shaped objects, sparkle marks, and a complete starry-sky scene are distinct."
+    },
+    {
+      "tag": "starry sky print",
+      "category": "print",
+      "notes": "A surface depicts a recognizable star-filled night sky rather than isolated decorative star symbols. An actual sky background, ordinary star print, galaxy imagery without sky context, and sparkle motifs are distinct."
+    },
+    {
+      "tag": "strawberry print",
+      "category": "print",
+      "notes": "A surface carries printed strawberries, strawberry slices, or recognizable strawberry motifs. Real fruit, strawberry-shaped objects, generic red dots, and other berry prints are distinct."
+    },
+    {
+      "tag": "tiger print",
+      "category": "print",
+      "notes": "A surface uses irregular dark stripes resembling tiger fur, or less commonly printed tiger bodies or faces. A living tiger, zebra stripes, ordinary parallel stripes, and leopard spots are distinct."
+    },
+    {
+      "tag": "triangle print",
+      "category": "print",
+      "notes": "A surface carries one or more printed triangle shapes. Three-dimensional pyramids, chevrons, isolated composition guides, and triangular cutouts are distinct."
+    },
+    {
+      "tag": "crane print",
+      "id": "crane_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed crane birds, silhouettes, or recognizable crane motifs. Living cranes, origami cranes, feathers alone, and generic long-legged bird shapes are distinct."
+    },
+    {
+      "tag": "dazzle paint",
+      "id": "dazzle_paint",
+      "add": true,
+      "aliases": [],
+      "category": "modifier_pattern",
+      "notes": "A ship or vessel carries high-contrast irregular bands and angular shapes intended to disrupt recognition or range estimation. Zebra stripes, ordinary camouflage clothing, reflections, and simple geometric paint are distinct."
+    },
+    {
+      "tag": "dog print",
+      "id": "dog_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed dog bodies, faces, silhouettes, or dog-like fur motifs. A living dog, dog ears, paw prints alone, and dog-shaped objects are distinct."
+    },
+    {
+      "tag": "fireworks print",
+      "id": "fireworks_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed bursting-firework motifs. Actual fireworks in a sky, sparkle print, starbursts, and explosion effects are distinct."
+    },
+    {
+      "tag": "fox print",
+      "id": "fox_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed fox bodies, faces, silhouettes, or fox-like fur motifs. A living fox, fox ears or tail, and fox-shaped objects are distinct."
+    },
+    {
+      "tag": "game controller print",
+      "id": "game_controller_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed game controllers, directional pads, or recognizable controller motifs. A physical controller, gameplay, interface buttons, and unrelated cross-shaped symbols are distinct."
+    },
+    {
+      "tag": "giraffe print",
+      "id": "giraffe_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface uses irregular polygonal patches resembling giraffe hide, or printed giraffe bodies or faces. A living giraffe, leopard spots, cow patches, and generic mosaic texture are distinct."
+    },
+    {
+      "tag": "goldfish print",
+      "id": "goldfish_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed goldfish bodies or silhouettes. Living goldfish, fish-shaped objects, koi motifs, and generic underwater scenery are distinct."
+    },
+    {
+      "tag": "grid print",
+      "id": "grid_print",
+      "add": true,
+      "aliases": [],
+      "category": "modifier_pattern",
+      "notes": "A surface uses uniformly spaced thin horizontal and vertical lines to form a regular grid. Plaid, gingham, checkerboards, perspective grids, and isolated framing lines are distinct."
+    },
+    {
+      "tag": "moon print",
+      "id": "moon_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed moon discs or recognizable lunar motifs. An actual moon in the sky, crescent symbols not clearly lunar, moon-shaped objects, and generic circles are distinct."
+    },
+    {
+      "tag": "panda print",
+      "id": "panda_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed panda bodies or faces, or a recognizable panda fur motif. A living panda, panda ears, bear print without panda features, and generic black-white patches are distinct."
+    },
+    {
+      "tag": "peacock print",
+      "id": "peacock_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed peacocks or recognizable peacock-feather eye motifs. A living peacock, detached real feathers, generic bird print, and ordinary eye-shaped spots are distinct."
+    },
+    {
+      "tag": "piano print",
+      "id": "piano_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries a printed piano keyboard or repeating black-and-white key motif. A physical piano, musical-note print, generic black-white stripes, and audible music are distinct."
+    },
+    {
+      "tag": "shark print",
+      "id": "shark_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed sharks, shark silhouettes, or shark-like skin motifs. A living shark, shark teeth alone, fins on a character, and generic fish print are distinct."
+    },
+    {
+      "tag": "snake print",
+      "id": "snake_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface uses a printed snakeskin scale motif or carries printed snake bodies. A living snake, visible scales on anatomy, snake-shaped objects, and generic reptile texture are distinct."
+    },
+    {
+      "tag": "spider print",
+      "id": "spider_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed spider bodies or silhouettes. A living spider, spider-web print, spider-shaped objects, and unrelated radial line motifs are distinct."
+    },
+    {
+      "tag": "watermelon print",
+      "id": "watermelon_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed watermelons, slices, rinds, or recognizable watermelon motifs. Real fruit, watermelon-shaped objects, generic red-green color blocks, and other melon prints are distinct."
+    },
+    {
+      "tag": "whale print",
+      "id": "whale_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface carries printed whales, whale silhouettes, or recognizable whale motifs. A living whale, whale-shaped objects, dolphins, and generic ocean scenery are distinct."
+    },
+    {
+      "tag": "white tiger print",
+      "id": "white_tiger_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface uses irregular dark tiger stripes over a white or pale base, or carries recognizable white-tiger motifs. Ordinary tiger print, zebra stripes, a living white tiger, and generic black-white bands are distinct."
+    },
+    {
+      "tag": "zebra print",
+      "id": "zebra_print",
+      "add": true,
+      "aliases": [],
+      "category": "print",
+      "notes": "A surface uses irregular black-and-white stripes resembling zebra hide, or carries printed zebra bodies or faces. A living zebra, tiger print, ordinary parallel stripes, and generic black-white color blocking are distinct."
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"jaguar print","targets":["animal print"],"reason":"The jaguar-rosette surface is a species-specific animal print."},
+    {
+      "kind": "specificity",
+      "source": "american flag print",
+      "targets": [
+        "flag print"
+      ],
+      "reason": "The United States flag design is a specific flag print."
+    },
+    {
+      "kind": "specificity",
+      "source": "bat print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A bat motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "bear print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A bear motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "bird print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A bird motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "butterfly print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A butterfly motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "cat print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A cat motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "fish print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A fish motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "frog print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A frog motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "rabbit print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A rabbit motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "cow print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "Cow-hide patches or cow imagery form a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "leopard print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "Leopard rosettes or imagery form a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "tiger print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "Tiger stripes or imagery form a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "cherry blossom print",
+      "targets": [
+        "floral print"
+      ],
+      "reason": "Cherry blossoms are a specific floral motif."
+    },
+    {
+      "kind": "specificity",
+      "source": "rose print",
+      "targets": [
+        "floral print"
+      ],
+      "reason": "Roses are a specific floral motif."
+    },
+    {
+      "kind": "specificity",
+      "source": "maple leaf print",
+      "targets": [
+        "leaf print"
+      ],
+      "reason": "A maple-leaf motif is a specific leaf print."
+    },
+    {
+      "kind": "specificity",
+      "source": "starry sky print",
+      "targets": [
+        "sky print"
+      ],
+      "reason": "A printed star-filled sky is a specific sky print."
+    },
+    {
+      "kind": "specificity",
+      "source": "strawberry print",
+      "targets": [
+        "food print"
+      ],
+      "reason": "A strawberry motif is a specific food print."
+    },
+    {
+      "kind": "specificity",
+      "source": "argyle",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Argyle is a specific repeating geometric pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "camouflage",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Visible disruptive coloration is a specific structured surface pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "honeycomb (pattern)",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Connected repeating hexagonal cells form a specific pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "paw print pattern",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Repeated paw symbols form a specific decorative pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "pinstripe pattern",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Alternating pin lines form a specific stripe pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "plaid",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "Crossing bands form a specific structured pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "dazzle paint",
+      "targets": [
+        "camouflage"
+      ],
+      "reason": "Dazzle paint is a vessel-specific disruptive camouflage design."
+    },
+    {
+      "kind": "specificity",
+      "source": "crane print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A crane motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "dog print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A dog motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "fox print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A fox motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "giraffe print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A giraffe motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "goldfish print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A goldfish motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "panda print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A panda motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "peacock print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A peacock motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "shark print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A shark motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "snake print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A snake motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "spider print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A spider motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "whale print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A whale motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "zebra print",
+      "targets": [
+        "animal print"
+      ],
+      "reason": "A zebra motif is a specific animal print."
+    },
+    {
+      "kind": "specificity",
+      "source": "grid print",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "A uniform repeating line grid is a specific pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "piano print",
+      "targets": [
+        "patterned"
+      ],
+      "reason": "A repeated piano-key surface design is a specific pattern."
+    },
+    {
+      "kind": "specificity",
+      "source": "watermelon print",
+      "targets": [
+        "food print"
+      ],
+      "reason": "A watermelon motif is a specific food print."
+    },
+    {
+      "kind": "specificity",
+      "source": "white tiger print",
+      "targets": [
+        "tiger print"
+      ],
+      "reason": "The pale base specializes the broader tiger-print identity."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "animal print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "bat print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "bear print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "bird print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "butterfly print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "cat print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "cow print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "fish print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "frog print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "leopard print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "rabbit print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "tiger print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "crane print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "dog print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "fox print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "giraffe print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "goldfish print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "panda print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "peacock print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "shark print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "snake print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "spider print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "whale print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "white tiger print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "zebra print",
+      "field": "relationships",
+      "candidates": [
+        "animal"
+      ],
+      "reason": "A scoped surface motif or hide-like design does not establish a living animal, species subject, anatomy, or animal-shaped object."
+    },
+    {
+      "subject": "american flag print",
+      "field": "relationships",
+      "candidates": [
+        "american flag"
+      ],
+      "reason": "A printed national design does not establish a physical flag, country, location, nationality, or political context."
+    },
+    {
+      "subject": "anchor print",
+      "field": "relationships",
+      "candidates": [
+        "anchor"
+      ],
+      "reason": "A printed motif does not establish a physical anchor, vessel, sailor role, or maritime setting."
+    },
+    {
+      "subject": "bunny print",
+      "field": "relationships",
+      "candidates": [
+        "rabbit print"
+      ],
+      "reason": "The alias-equivalent record must remain non-projecting until stable histories can be merged recoverably."
+    },
+    {
+      "subject": "cherry blossom print",
+      "field": "relationships",
+      "candidates": [
+        "flower"
+      ],
+      "reason": "A printed blossom motif does not establish a real flower or plant in the scene."
+    },
+    {
+      "subject": "cloud print",
+      "field": "relationships",
+      "candidates": [
+        "cloud"
+      ],
+      "reason": "A printed cloud motif does not establish an actual cloud, sky, weather, or outdoor setting."
+    },
+    {
+      "subject": "clover print",
+      "field": "relationships",
+      "candidates": [
+        "leaf"
+      ],
+      "reason": "A printed clover motif does not establish real foliage or a plant in the scene."
+    },
+    {
+      "subject": "constellation print",
+      "field": "relationships",
+      "candidates": [
+        "constellation"
+      ],
+      "reason": "A printed constellation design does not establish an actual night sky, astronomy scene, or celestial object."
+    },
+    {
+      "subject": "crescent print",
+      "field": "relationships",
+      "candidates": [
+        "moon"
+      ],
+      "reason": "A crescent may be an abstract symbol and does not establish an actual moon or sky scene."
+    },
+    {
+      "subject": "cross print",
+      "field": "relationships",
+      "candidates": [
+        "cross"
+      ],
+      "reason": "A printed cross or plus sign does not establish a physical cross, religion, organization, or medical context."
+    },
+    {
+      "subject": "dragon print",
+      "field": "relationships",
+      "candidates": [
+        "dragon"
+      ],
+      "reason": "A printed fantasy-creature motif does not establish a living dragon, species, anatomy, or character identity."
+    },
+    {
+      "subject": "flag print",
+      "field": "relationships",
+      "candidates": [
+        "flag"
+      ],
+      "reason": "A printed flag design does not establish a physical flag, location, nationality, affiliation, or event."
+    },
+    {
+      "subject": "flame print",
+      "field": "relationships",
+      "candidates": [
+        "fire"
+      ],
+      "reason": "A printed flame motif does not establish actual fire, heat, burning, damage, or a lighting effect."
+    },
+    {
+      "subject": "floral print",
+      "field": "relationships",
+      "candidates": [
+        "flower"
+      ],
+      "reason": "A printed floral motif does not establish a real flower, plant, bouquet, or outdoor setting."
+    },
+    {
+      "subject": "food print",
+      "field": "relationships",
+      "candidates": [
+        "food"
+      ],
+      "reason": "A printed food motif does not establish a real edible object, meal, ingredient, or dining activity."
+    },
+    {
+      "subject": "heart print",
+      "field": "relationships",
+      "candidates": [
+        "heart"
+      ],
+      "reason": "A printed heart symbol does not establish anatomy, romance, affection, health, or a heart-shaped object."
+    },
+    {
+      "subject": "hexagon print",
+      "field": "relationships",
+      "candidates": [
+        "hexagon"
+      ],
+      "reason": "A printed shape does not establish a separate object, frame, three-dimensional form, or honeycomb pattern."
+    },
+    {
+      "subject": "hitodama print",
+      "field": "relationships",
+      "candidates": [
+        "hitodama"
+      ],
+      "reason": "A printed spirit-flame motif does not establish an actual supernatural entity, fire, or magical event."
+    },
+    {
+      "subject": "jaguar print",
+      "field": "Related Tags",
+      "candidates": [
+        "leopard print"
+      ],
+      "reason": "Jaguar rosettes typically contain internal spots and differ from the usually smaller, denser leopard pattern, so neither species print implies the other."
+    },
+    {
+      "subject": "leaf print",
+      "field": "relationships",
+      "candidates": [
+        "leaf"
+      ],
+      "reason": "A printed leaf motif does not establish real foliage, a plant, or an outdoor setting."
+    },
+    {
+      "subject": "lightning bolt print",
+      "field": "relationships",
+      "candidates": [
+        "lightning"
+      ],
+      "reason": "A printed bolt symbol does not establish actual lightning, electricity, weather, or a magical effect."
+    },
+    {
+      "subject": "maple leaf print",
+      "field": "relationships",
+      "candidates": [
+        "maple leaf"
+      ],
+      "reason": "A printed maple-leaf motif does not establish real foliage, a maple tree, Canada, or a physical flag."
+    },
+    {
+      "subject": "musical note print",
+      "field": "relationships",
+      "candidates": [
+        "musical note"
+      ],
+      "reason": "The complete printed motif should not detach notation into a separate scene object or imply sound, performance, or an instrument."
+    },
+    {
+      "subject": "paw print pattern",
+      "field": "relationships",
+      "candidates": [
+        "paw print"
+      ],
+      "reason": "A repeated decorative pattern does not establish actual tracks, visible paws, or an animal subject."
+    },
+    {
+      "subject": "poke ball print",
+      "field": "relationships",
+      "candidates": [
+        "poke ball"
+      ],
+      "reason": "A printed franchise object does not establish a physical Poké Ball, Pokémon, trainer role, or game context."
+    },
+    {
+      "subject": "rose print",
+      "field": "relationships",
+      "candidates": [
+        "rose"
+      ],
+      "reason": "A printed rose motif does not establish a real flower, bouquet, plant, or romantic context."
+    },
+    {
+      "subject": "serval print",
+      "field": "Automation",
+      "candidates": [
+        "serval (kemono friends)",
+        "serval",
+        "animal print",
+        "spotted fur",
+        "cheetah spots",
+        "leopard print"
+      ],
+      "reason": "The deprecated cross-kind label has no stable confirmed image meaning and must not project a character, animal, generic print, body marking, or newly invented cat-pattern identity."
+    },
+    {
+      "subject": "skeleton print",
+      "field": "relationships",
+      "candidates": [
+        "skeleton"
+      ],
+      "reason": "A printed skeleton motif does not establish exposed anatomy, a real skeleton, x-ray view, death, or an undead subject."
+    },
+    {
+      "subject": "skull print",
+      "field": "relationships",
+      "candidates": [
+        "skull"
+      ],
+      "reason": "A printed skull motif does not establish a physical skull, exposed anatomy, death, piracy, or an undead subject."
+    },
+    {
+      "subject": "sky print",
+      "field": "relationships",
+      "candidates": [
+        "sky"
+      ],
+      "reason": "A sky depicted on a surface does not establish an actual background, outdoor setting, weather, or time of day."
+    },
+    {
+      "subject": "sparkle print",
+      "field": "relationships",
+      "candidates": [
+        "sparkle"
+      ],
+      "reason": "A printed glint motif does not establish actual reflection, glitter material, magic particles, or lighting."
+    },
+    {
+      "subject": "star print",
+      "field": "relationships",
+      "candidates": [
+        "star (symbol)"
+      ],
+      "reason": "A printed star motif should not detach its symbol into a separate scene fact or imply a celestial sky."
+    },
+    {
+      "subject": "starry sky print",
+      "field": "relationships",
+      "candidates": [
+        "starry sky"
+      ],
+      "reason": "A star-filled sky depicted on a surface does not establish an actual sky background, outdoor setting, or time of day."
+    },
+    {
+      "subject": "strawberry print",
+      "field": "relationships",
+      "candidates": [
+        "strawberry"
+      ],
+      "reason": "A printed fruit motif does not establish real food, an ingredient, flavor, scent, or an edible object."
+    },
+    {
+      "subject": "triangle print",
+      "field": "relationships",
+      "candidates": [
+        "triangle"
+      ],
+      "reason": "A printed shape does not establish a separate object, frame, three-dimensional form, or composition guide."
+    },
+    {
+      "subject": "dazzle paint",
+      "field": "relationships",
+      "candidates": [
+        "ship"
+      ],
+      "reason": "The pattern describes a vessel surface when visible but does not justify a detached generic ship suggestion or naval context."
+    },
+    {
+      "subject": "fireworks print",
+      "field": "relationships",
+      "candidates": [
+        "fireworks"
+      ],
+      "reason": "A printed burst motif does not establish actual fireworks, a night sky, celebration, explosion, or emitted light."
+    },
+    {
+      "subject": "game controller print",
+      "field": "relationships",
+      "candidates": [
+        "game controller"
+      ],
+      "reason": "A printed controller motif does not establish a physical controller, game, gameplay, interface, or player role."
+    },
+    {
+      "subject": "moon print",
+      "field": "relationships",
+      "candidates": [
+        "moon"
+      ],
+      "reason": "A printed lunar motif does not establish an actual moon, night sky, outdoor setting, or time of day."
+    },
+    {
+      "subject": "piano print",
+      "field": "relationships",
+      "candidates": [
+        "piano"
+      ],
+      "reason": "A printed keyboard motif does not establish a physical instrument, performance, sound, musician, or music setting."
+    },
+    {
+      "subject": "watermelon print",
+      "field": "relationships",
+      "candidates": [
+        "food"
+      ],
+      "reason": "A printed fruit motif does not establish real food, an ingredient, flavor, scent, or an edible object."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "bunny print",
+        "rabbit print"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The maintained vocabulary treats bunny print as an alias of rabbit print with no distinct visual boundary; preserve both stable histories pending recoverable comparison."
+    },
+    {
+      "tags": [
+        "jaguar print",
+        "leopard print"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The maintained jaguar-print page was retired into leopard print with no stable visual distinction; preserve both identities pending recoverable comparison."
+    },
+    {
+      "tags": [
+        "serval print",
+        "serval (kemono friends)"
+      ],
+      "decision": "merge_candidate",
+      "reason": "The deprecated page redirects the wording toward the Kemono Friends character rather than a maintained surface pattern, but historical local usage must be compared before merging."
+    },
+    {
+      "tags": [
+        "animal print",
+        "patterned"
+      ],
+      "decision": "keep_separate",
+      "reason": "Animal print identifies an animal-derived motif and may contain one body or face, while patterned is a broader unresolved repeating-design identity."
+    },
+    {
+      "tags": [
+        "star print",
+        "starry sky print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Star print records isolated decorative symbols, while starry sky print depicts a coherent night-sky surface scene useful for identification and generation."
+    },
+    {
+      "tags": [
+        "cloud print",
+        "sky print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Cloud print can contain isolated cloud symbols, while sky print requires enough contextual imagery to represent a sky scene."
+    },
+    {
+      "tags": [
+        "crescent print",
+        "moon print"
+      ],
+      "decision": "keep_separate",
+      "reason": "A crescent can be an abstract symbol, while moon print requires a recognizable lunar identity and may use full or other moon phases."
+    },
+    {
+      "tags": [
+        "skeleton print",
+        "skull print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Skeleton print preserves a full or multi-bone skeletal motif, while skull print requires only the head structure."
+    },
+    {
+      "tags": [
+        "spider print",
+        "spider web print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Spider print depicts the animal body, while spider web print depicts web geometry and neither necessarily includes the other."
+    },
+    {
+      "tags": [
+        "tiger print",
+        "leopard print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Tiger print uses irregular stripes, while leopard print uses spots or rosettes; the distinction is visually useful for training and generation."
+    },
+    {
+      "tags": [
+        "cow print",
+        "zebra print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Cow print uses irregular patches, while zebra print uses irregular black-and-white stripes; these are distinct controllable surface designs."
+    },
+    {
+      "tags": [
+        "grid print",
+        "plaid"
+      ],
+      "decision": "keep_separate",
+      "reason": "Grid print uses uniform thin lines, while plaid uses crossing bands with differing widths or colors."
+    },
+    {
+      "tags": [
+        "plaid",
+        "gingham"
+      ],
+      "decision": "keep_separate",
+      "reason": "Plaid permits irregular band widths and colors, while gingham uses evenly spaced colored and white bands that form regular small checks."
+    },
+    {
+      "tags": [
+        "pinstripe pattern",
+        "single vertical stripe"
+      ],
+      "decision": "keep_separate",
+      "reason": "Pinstripes repeat alternating thin lines across a surface, while single vertical stripe records exactly one prominent vertical stripe."
+    },
+    {
+      "tags": [
+        "single stripe",
+        "double vertical stripe"
+      ],
+      "decision": "keep_separate",
+      "reason": "Single stripe requires exactly one line without a resolved direction, while double vertical stripe requires two vertically oriented lines."
+    },
+    {
+      "tags": [
+        "fireworks print",
+        "sparkle print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Fireworks print depicts recognizable exploding-firework bursts, while sparkle print uses stylized glint symbols without a pyrotechnic identity."
+    },
+    {
+      "tags": [
+        "panda print",
+        "bear print"
+      ],
+      "decision": "keep_separate",
+      "reason": "Panda print preserves the animal's distinctive black-and-white markings or face, while bear print covers other bear motifs."
+    },
+    {
+      "tags": [
+        "white tiger print",
+        "tiger print"
+      ],
+      "decision": "keep_separate",
+      "reason": "White tiger print preserves a pale ground color useful for visual identification and generation, while tiger print includes conventional orange or other bases."
+    }
+  ]
+}

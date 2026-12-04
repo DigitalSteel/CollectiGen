@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_size_conflict_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-09-08",
+  "research_source": {
+    "name": "User-reported single-subject size conflict and shipped exact size-tier vocabulary",
+    "version": "2026-09-08",
+    "scope": "Diagnostic review of competing breast-size tiers; no image fact confirmation"
+  },
+  "decisions": [],
+  "constraints": [
+    {
+      "id": "body.breast_size.contrary",
+      "endpoints": ["small breasts", "medium breasts", "large breasts", "huge breasts", "gigantic breasts"],
+      "scope": "same_character",
+      "label": "Conflicting breast sizes",
+      "dimension": "breast_size",
+      "reason": "Different size tiers on the same subject need review. Separate subjects may have different sizes; asymmetry, transformations, or distinct portrayals may justify a deliberate per-image exception. The generic breasts Tag is compatible with every tier."
+    }
+  ]
+}

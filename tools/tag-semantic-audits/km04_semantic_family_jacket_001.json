@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_jacket_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-14T17:30:00-04:00",
+  "research_source": {
+    "name": "Danbooru community wiki export plus reviewed current jacket, alias, and tag-status records",
+    "version": "2026-04-28 export / external review 2026-08-14",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The second already-categorized outerwear pass completes all 47 unresolved direct Jacket records, four jacket-specific action or compatibility companions, and 23 collision-free maintained jacket types, constructions, wear states, layering states, and actions. It preserves useful broad garment and state knowledge while preventing colors, materials, patterns, occupations, uniforms, exposure, or restraint context from becoming detached suggestions or assumed training facts.",
+    "effective_tag_count": 13040,
+    "effective_family_count": 51,
+    "exact_wiki_match_count": 73,
+    "ranked_tags": [
+      "aqua jacket", "black jacket", "black leather jacket", "blazer", "blue jacket",
+      "bomber jacket", "brown jacket", "camouflage jacket", "collared jacket", "cropped jacket",
+      "denim jacket", "down jacket", "frilled jacket", "fur jacket", "fur-trimmed jacket",
+      "green jacket", "grey jacket", "hooded jacket", "hooded track jacket", "jacket around waist",
+      "jacket partially removed", "leather jacket", "letterman jacket", "military jacket",
+      "multicolored jacket", "naked jacket", "off-shoulder jacket", "open jacket", "orange jacket",
+      "pink jacket", "plaid jacket", "print jacket", "purple jacket", "red jacket",
+      "sleeveless jacket", "straitjacket", "striped jacket", "suit jacket", "tied jacket",
+      "torn jacket", "track jacket", "turtleneck jacket", "two-tone jacket", "unworn jacket",
+      "vertical-striped jacket", "white jacket", "yellow jacket"
+    ],
+    "corrective_companion_tags": [
+      "holding jacket", "jacket lift", "jacket on shoulders", "jacket pull"
+    ],
+    "family_companion_tags": [
+      "body armor", "clothes around waist", "clothes grab", "clothes lift", "clothes pull",
+      "clothes tug", "frills", "fur trim", "holding jacket", "holding unworn clothes", "hood",
+      "hoodie", "jacket", "jacket over swimsuit", "off shoulder", "open clothes", "sukajan",
+      "turtleneck", "two-sided jacket", "unworn clothes"
+    ],
+    "reviewed_graph_anchors": [
+      "body armor", "clothes around waist", "clothes grab", "clothes lift", "clothes pull",
+      "clothes tug", "frills", "fur trim", "holding unworn clothes", "hood", "jacket",
+      "off shoulder", "open clothes", "unworn clothes"
+    ],
+    "previously_reviewed_tags": [
+      "jacket", "jacket over swimsuit", "sukajan", "two-sided jacket"
+    ],
+    "missing_tag_additions": [
+      "checkered jacket", "dolman (jacket)", "duffel jacket", "firefighter jacket", "flak jacket",
+      "gradient jacket", "holding unworn jacket", "impossible jacket", "jacket around neck",
+      "jacket grab", "jacket over hoodie", "jacket over shoulder", "jacket tug", "mao jacket",
+      "padded jacket", "pelisse", "polka dot jacket", "quilted jacket", "safari jacket",
+      "short-sleeved jacket", "studded jacket", "unbuttoned jacket", "windbreaker"
+    ],
+    "source_less_tags": ["black leather jacket"],
+    "existence_review_candidates": [
+      "backless jacket", "belted jacket", "black leather jacket", "eisenhower jacket", "fbi jacket"
+    ],
+    "excluded_missing_candidates": [
+      "backless jacket", "belted jacket", "cropped bomber jacket", "eisenhower jacket", "fbi jacket"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "aqua jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly aqua, a blue-green color. The color belongs to the garment; do not infer a generally aqua image, coat, hoodie, or detached color Tag."
+    },
+    {
+      "tag": "black jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly black. Small black trim is insufficient, and the garment color does not make the whole image black-themed."
+    },
+    {"tag": "black leather jacket", "research_basis": {"kind": "reviewed_local_concept", "name": "Maintainer-requested retirement correction under maximal Image Knowledge", "version": "2026-09-09", "summary": "Review the retained original meaning against the user-requested correction and IMGK-05: a broad, combined, or context-confirmed fact may remain useful without a narrower subtype or visual-only inference. Preserve exact identity and require independently supported details."}, "category": "jacket", "notes": "A jacket is made from leather or an explicitly represented leather material and is black in its main visible area. Preserve this exact combined garment fact alongside separately confirmed jacket, color, and material facts. Black color alone does not prove leather, and a black detail on a differently colored jacket is insufficient.", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {
+      "tag": "blazer",
+      "category": "jacket",
+      "notes": "A relatively formal but casually cut jacket resembling a suit jacket, commonly with lapels and often used in school uniforms. The garment alone does not establish a student, school, office, or complete suit."
+    },
+    {
+      "tag": "blue jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly blue. Blue trim or another blue layer is insufficient, and the garment color should not become a detached image-level color suggestion."
+    },
+    {
+      "tag": "bomber jacket",
+      "add_aliases": ["flight jacket"],
+      "category": "jacket",
+      "notes": "A short sturdy jacket has a fitted or elastic waist, front closure, and often ribbed cuffs or a fleece or fur collar. Letterman jackets may share this construction, but team lettering and varsity styling remain more specific."
+    },
+    {
+      "tag": "brown jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly brown. Borderline reddish or orange-brown garments should use the closest visible color consistently rather than multiple speculative color Tags."
+    },
+    {
+      "tag": "camouflage jacket",
+      "category": "jacket",
+      "notes": "A jacket bears a visible camouflage pattern, usually irregular field-color patches. The pattern does not establish a soldier, military uniform, combat scene, or detached camouflage subject."
+    },
+    {
+      "tag": "collared jacket",
+      "category": "jacket",
+      "notes": "A jacket has a prominent folded or standing collar. Lapels alone, as on many blazers and suit jackets, do not establish this construction."
+    },
+    {
+      "tag": "cropped jacket",
+      "add_aliases": ["bolero jacket"],
+      "category": "jacket",
+      "notes": "A jacket has a deliberately shortened hem ending around the chest or upper waist. An ordinary jacket lifted, tied, or partly removed is a different state, and exposed midriff is not guaranteed."
+    },
+    {
+      "tag": "denim jacket",
+      "category": "jacket",
+      "notes": "A jacket is made predominantly from denim fabric. Blue color alone, jeans worn nearby, or a denim shirt does not establish this garment identity."
+    },
+    {
+      "tag": "down jacket",
+      "category": "jacket",
+      "notes": "A warm jacket is insulated with down feathers, usually creating visibly puffy segmented sections. Generic quilting or synthetic padding may instead be a padded or quilted jacket."
+    },
+    {
+      "tag": "frilled jacket",
+      "category": "jacket",
+      "notes": "A jacket is decorated with visible gathered frills or ruffles. A frilled garment worn beneath the jacket or an unrelated neck ruffle is distinct."
+    },
+    {
+      "tag": "fur jacket",
+      "category": "jacket",
+      "notes": "A jacket is made primarily from fur or convincing faux fur. Fur limited to the collar, cuffs, lining, or edges is a fur-trimmed jacket instead."
+    },
+    {
+      "tag": "fur-trimmed jacket",
+      "add_aliases": ["fur-lined jacket"],
+      "category": "jacket",
+      "notes": "A jacket has visible fur or faux-fur trim along its collar, hood, cuffs, hem, lining, or edges. A garment made predominantly from fur is a fur jacket."
+    },
+    {
+      "tag": "green jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly green. Green trim or camouflage containing green is insufficient unless the garment reads mainly as green."
+    },
+    {
+      "tag": "grey jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly grey. The garment color does not imply monochrome artwork or a generally grey image."
+    },
+    {
+      "tag": "hooded jacket",
+      "category": "jacket",
+      "notes": "A front-opening jacket has an attached hood. A pullover hoodie, separate hood, or jacket merely worn over a hooded garment is distinct."
+    },
+    {
+      "tag": "hooded track jacket",
+      "category": "jacket",
+      "notes": "A track jacket has an attached hood. It combines the athletic zip-front track-jacket construction with a hood rather than merely being layered over a hoodie."
+    },
+    {
+      "tag": "jacket around waist",
+      "category": "jacket",
+      "notes": "An unworn jacket is wrapped or tied around a person's waist. A tied jacket worn on the torso, a jacket held nearby, or a different garment around the waist is distinct."
+    },
+    {
+      "tag": "jacket partially removed",
+      "category": "jacket",
+      "notes": "A normally constructed jacket has slipped or been pulled below the shoulders and hangs around the upper arms or elbows while still partly worn. A purpose-built off-shoulder jacket, jacket draped on top of the shoulders, and fully unworn jacket are distinct."
+    },
+    {
+      "tag": "leather jacket",
+      "category": "jacket",
+      "notes": "A jacket is made predominantly from leather or convincing leather-like material. Color, biker identity, motorcycle presence, and a particular occupation are not implied."
+    },
+    {
+      "tag": "letterman jacket",
+      "add_aliases": ["varsity jacket"],
+      "category": "jacket",
+      "notes": "A varsity-style sports jacket commonly has a large chest letter, contrasting sleeves, striped ribbing, or team-like patches. It does not by itself establish a student, athlete, school, or team."
+    },
+    {
+      "tag": "military jacket",
+      "category": "jacket",
+      "notes": "A jacket is part of, derived from, or visibly modeled after military outerwear. The garment alone does not establish a soldier, military uniform, service branch, rank, war, or real-world affiliation."
+    },
+    {
+      "tag": "multicolored jacket",
+      "category": "jacket",
+      "notes": "One jacket has two or more substantial visible colors in its design. Tiny trim, a printed emblem, lighting, or separate layered garments do not automatically make it multicolored."
+    },
+    {
+      "tag": "naked jacket",
+      "category": "jacket",
+      "notes": "A jacket is worn with no shirt or other torso garment beneath it. The Tag describes a clothing arrangement and does not by itself establish full nudity, visible breasts, or visible genitals."
+    },
+    {
+      "tag": "off-shoulder jacket",
+      "category": "jacket",
+      "notes": "A jacket is designed with a wide low neckline so its attached sleeves rest on the upper arms and both shoulders remain uncovered. An ordinary jacket slipping down or draped over the shoulders is a different state."
+    },
+    {
+      "tag": "open jacket",
+      "category": "jacket",
+      "notes": "A front-opening jacket is visibly left open through an undone zipper, buttons, or equivalent closure. Open collar alone, an unfastened button with overlapping fronts, and exposure beneath the garment require separate evidence."
+    },
+    {
+      "tag": "orange jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly orange. Borderline brown or red-orange garments should use the closest visible color consistently rather than several speculative color Tags."
+    },
+    {
+      "tag": "pink jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly pink. Pink trim, lighting, or a separate pink garment is insufficient."
+    },
+    {
+      "tag": "plaid jacket",
+      "category": "jacket",
+      "notes": "A jacket has a plaid or tartan-like pattern of intersecting colored bands. A simple regular grid may instead be a checkered jacket."
+    },
+    {
+      "tag": "print jacket",
+      "category": "jacket",
+      "notes": "A jacket bears a visible printed image, symbol, logo, writing, or decorative design. Printed detail does not automatically make the whole jacket multicolored."
+    },
+    {
+      "tag": "purple jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly purple. Lighting or small purple accents are insufficient."
+    },
+    {
+      "tag": "red jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly red. Red trim or a separate red garment is insufficient, and the color should not become a detached image-level suggestion."
+    },
+    {
+      "tag": "sleeveless jacket",
+      "category": "jacket",
+      "notes": "A jacket construction has no sleeves while retaining jacket-like front, collar, weather protection, or hood details. An ordinary vest or jacket with sleeves hidden by framing is distinct."
+    },
+    {
+      "tag": "straitjacket",
+      "category": "jacket",
+      "notes": "A restraint jacket has elongated sleeves, straps, or fastenings designed to limit arm movement. The garment does not by itself establish bondage, a sexual situation, a mental-health setting, criminal status, or actual restraint unless visibly secured."
+    },
+    {
+      "tag": "striped jacket",
+      "category": "jacket",
+      "notes": "A jacket has a visible repeating striped color pattern. Ribbing, seams, zipper tape, and isolated trim bands are not sufficient."
+    },
+    {
+      "tag": "suit jacket",
+      "category": "jacket",
+      "notes": "A tailored formal jacket has suit-like lapels and construction. It may be worn separately, so a complete suit, office setting, or occupation is not implied."
+    },
+    {
+      "tag": "tied jacket",
+      "category": "jacket",
+      "notes": "The lower front of a jacket worn on the torso is knotted or tied upward, usually shortening the hem. This is distinct from tying the sleeves around the waist or neck, and visible midriff is common but not guaranteed."
+    },
+    {
+      "tag": "torn jacket",
+      "category": "jacket",
+      "notes": "A jacket has visible rips, tears, or missing fabric. Designed cutouts, an open intact jacket, battle context, and exposed anatomy require separate evidence."
+    },
+    {
+      "tag": "track jacket",
+      "category": "jacket",
+      "notes": "An athletic jacket typically has a front zipper, ribbed collar or cuffs, and lengthwise sport stripes, often as part of a tracksuit. The garment alone does not establish exercise or a complete matching tracksuit."
+    },
+    {
+      "tag": "turtleneck jacket",
+      "category": "jacket",
+      "notes": "A jacket has an attached high close-fitting turtleneck collar. A separate turtleneck sweater worn beneath an ordinary jacket is a layering state instead."
+    },
+    {
+      "tag": "two-tone jacket",
+      "category": "jacket",
+      "notes": "One jacket has exactly two substantial visible colors. Tiny trim or a separate lining is insufficient, and a two-sided or reversible jacket describes contrasting faces rather than color count."
+    },
+    {
+      "tag": "unworn jacket",
+      "add_aliases": ["jacket off", "jacket removed"],
+      "category": "jacket",
+      "notes": "A jacket is visibly present but no longer worn with the arms in its sleeves. A jacket draped on the shoulders, tied around the body, carried over one shoulder, or held may also need its more exact state."
+    },
+    {
+      "tag": "vertical-striped jacket",
+      "category": "jacket",
+      "notes": "A jacket has a visible repeating pattern of vertical stripes. Vertical seams, ribbing, zipper lines, and pinstripes are separate details."
+    },
+    {
+      "tag": "white jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly white. The scoped garment color should not produce a detached white suggestion or imply a white-themed image."
+    },
+    {
+      "tag": "yellow jacket",
+      "category": "jacket",
+      "notes": "A jacket is predominantly yellow. Yellow trim, lighting, or another yellow garment is insufficient."
+    },
+    {
+      "tag": "jacket lift",
+      "category": "lifting",
+      "notes": "A person lifts the lower hem of a jacket upward. The action does not by itself establish breasts, a bra, bare pectorals, midriff, nudity, or who is lifting it."
+    },
+    {
+      "tag": "jacket on shoulders",
+      "add_aliases": ["jacket over shoulders"],
+      "category": "on_shoulder",
+      "notes": "A jacket is draped across both shoulders while the arms are not inside its sleeves. This differs from carrying one jacket over a single shoulder, a jacket slipping down the arms, or a purpose-built off-shoulder jacket."
+    },
+    {
+      "tag": "jacket pull",
+      "category": "clothes_pull",
+      "notes": "The collar or upper edge of a jacket is pulled downward. The action is distinct from lifting the lower hem or tugging the bottom edge and does not guarantee breast or cleavage exposure."
+    },
+    {
+      "tag": "checkered jacket",
+      "id": "checkered_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket has a regular checkered grid of alternating squares. Plaid uses intersecting bands and remains a different pattern."
+    },
+    {
+      "tag": "dolman (jacket)",
+      "id": "dolman_jacket",
+      "add": true,
+      "aliases": ["hussar dolman"],
+      "category": "jacket",
+      "notes": "A fitted hussar-style jacket or tunic is decorated with rows of ornamental braiding or Hungarian knots across the front. Generic loose dolman sleeves and unrelated modern tops are distinct."
+    },
+    {
+      "tag": "duffel jacket",
+      "id": "duffel_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A short waist- or hip-length duffel garment has characteristic toggle fasteners and heavy outerwear construction. Knee-length and longer versions are duffel coats."
+    },
+    {
+      "tag": "firefighter jacket",
+      "id": "firefighter_jacket",
+      "add": true,
+      "aliases": ["turnout jacket"],
+      "category": "jacket",
+      "notes": "A protective turnout-style jacket has heavy construction, high-visibility reflective bands, and firefighter gear details. The garment alone does not establish the wearer's occupation, an emergency, fire, or a complete uniform."
+    },
+    {
+      "tag": "flak jacket",
+      "id": "flak_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "armor",
+      "notes": "A loose jacket-like form of body armor is designed to protect against explosive fragments, commonly with a collared front, pockets, and soft quilted bulk. Modern plate carriers and ordinary military jackets are distinct."
+    },
+    {
+      "tag": "gradient jacket",
+      "id": "gradient_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket's color changes gradually across its fabric rather than forming discrete blocks or stripes. Lighting gradients and a separately colored lining are insufficient."
+    },
+    {
+      "tag": "holding unworn jacket",
+      "id": "holding_unworn_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "holding",
+      "notes": "A person visibly holds a jacket that is not being worn. A jacket slung over one shoulder may overlap when a hand supports it, while merely touching a worn jacket is different."
+    },
+    {
+      "tag": "impossible jacket",
+      "id": "impossible_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket clings unrealistically tightly and reproduces body contours that ordinary fabric could not show, such as a sharply covered navel. Ordinary tight fit, stretch fabric, and taut folds are distinct."
+    },
+    {
+      "tag": "jacket around neck",
+      "id": "jacket_around_neck",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "An unworn jacket is tied or draped around the neck. A jacket worn normally, resting across both shoulders, or tied around the waist is distinct."
+    },
+    {
+      "tag": "jacket grab",
+      "id": "jacket_grab",
+      "add": true,
+      "aliases": [],
+      "category": "grabbing",
+      "notes": "A person grips their own or another person's jacket, including a light attention-getting tug. Adjusting a closure, lifting the hem, pulling the collar down, and holding a removed jacket are different actions."
+    },
+    {
+      "tag": "jacket over hoodie",
+      "id": "jacket_over_hoodie",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket is visibly layered over a separate hoodie. A single hooded jacket or a hoodie worn over another garment is distinct."
+    },
+    {
+      "tag": "jacket over shoulder",
+      "id": "jacket_over_shoulder",
+      "add": true,
+      "aliases": [],
+      "category": "on_shoulder",
+      "notes": "An unworn jacket is carried slung over one shoulder. A jacket draped across both shoulders, slipping down the arms, or simply held away from the shoulder is distinct."
+    },
+    {
+      "tag": "jacket tug",
+      "id": "jacket_tug",
+      "add": true,
+      "aliases": [],
+      "category": "adjusting",
+      "notes": "A person tugs downward on the bottom edge of a worn jacket to adjust its fit or coverage. Pulling down the collar and lifting the lower hem are different actions, and crotch or underwear coverage is not guaranteed."
+    },
+    {
+      "tag": "mao jacket",
+      "id": "mao_jacket",
+      "add": true,
+      "aliases": ["zhongshan jacket"],
+      "category": "jacket",
+      "notes": "A Zhongshan- or Mao-style tunic jacket has a high closed collar, buttoned front, and commonly four patch pockets. The garment does not establish nationality, politics, a historical period, or a real person."
+    },
+    {
+      "tag": "padded jacket",
+      "id": "padded_jacket",
+      "add": true,
+      "aliases": ["puffer jacket"],
+      "category": "jacket",
+      "notes": "A jacket is visibly filled with down or synthetic insulation, producing soft puffy sections for warmth. Quilting without obvious fill and an ordinary thick coat are distinct."
+    },
+    {
+      "tag": "pelisse",
+      "id": "pelisse",
+      "add": true,
+      "aliases": ["hussar pelisse"],
+      "category": "jacket",
+      "notes": "A short fur-lined hussar jacket is worn conventionally or slung over the left shoulder as part of the historical uniform style. Generic fur-trimmed jackets and modern jackets on shoulders are distinct."
+    },
+    {
+      "tag": "polka dot jacket",
+      "id": "polka_dot_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket has a repeating pattern of distinct round dots. Circular buttons, isolated spots, and printed motifs that do not form a dot pattern are insufficient."
+    },
+    {
+      "tag": "quilted jacket",
+      "id": "quilted_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket has visibly quilted stitched panels on its outer fabric or lining. It may be padded, but quilting alone does not prove down insulation."
+    },
+    {
+      "tag": "safari jacket",
+      "id": "safari_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A light field jacket has a belted or tailored waist and multiple flap pockets in a safari-derived style, often khaki or beige. It does not establish Africa, travel, hunting, or an outdoor scene."
+    },
+    {
+      "tag": "short-sleeved jacket",
+      "id": "short_sleeved_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket has sleeves that end around the upper arm or elbow rather than at the wrist. Rolled sleeves, hidden forearms, and a fully sleeveless jacket are distinct."
+    },
+    {
+      "tag": "studded jacket",
+      "id": "studded_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A jacket is decorated with multiple small metal studs. Spikes, buttons, rivets used only at seams, and printed dot patterns are distinct details."
+    },
+    {
+      "tag": "unbuttoned jacket",
+      "id": "unbuttoned_jacket",
+      "add": true,
+      "aliases": [],
+      "category": "jacket",
+      "notes": "A button-fastened jacket has one or more front buttons visibly undone. It is often open, but overlapping fronts can remain closed enough that open jacket needs separate evidence."
+    },
+    {
+      "tag": "windbreaker",
+      "id": "windbreaker",
+      "add": true,
+      "aliases": ["windbreaker jacket"],
+      "category": "jacket",
+      "notes": "A lightweight synthetic jacket is designed to resist wind and light rain, usually with a zipper and elastic cuffs or hem. Heavy raincoats, hoodies, and insulated winter jackets are distinct."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "aqua jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching aqua as an image-level suggestion."},
+    {"kind": "specificity", "source": "black jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching black."},
+    {"kind": "entailment", "source": "black leather jacket", "targets": ["black jacket", "leather jacket"], "reason": "The exact compatibility compound preserves both scoped garment identities without emitting detached color or material Tags."},
+    {"kind": "specificity", "source": "blazer", "targets": ["jacket"], "reason": "A blazer is a tailored jacket form."},
+    {"kind": "specificity", "source": "blue jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching blue."},
+    {"kind": "specificity", "source": "bomber jacket", "targets": ["jacket"], "reason": "A bomber jacket is a short fitted-waist jacket construction."},
+    {"kind": "specificity", "source": "brown jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching brown."},
+    {"kind": "specificity", "source": "camouflage jacket", "targets": ["jacket"], "reason": "The patterned garment remains a jacket without detaching camouflage or military context."},
+    {"kind": "specificity", "source": "collared jacket", "targets": ["jacket"], "reason": "The prominent collar specializes the jacket construction."},
+    {"kind": "specificity", "source": "cropped jacket", "targets": ["jacket"], "reason": "The shortened hem specializes the jacket construction."},
+    {"kind": "specificity", "source": "denim jacket", "targets": ["jacket"], "reason": "The denim garment remains a jacket without detaching material."},
+    {"kind": "specificity", "source": "down jacket", "targets": ["padded jacket"], "reason": "Down is a specific soft insulation used in padded jackets."},
+    {"kind": "entailment", "source": "frilled jacket", "targets": ["jacket", "frills"], "reason": "The exact garment necessarily combines a jacket with visible frilled decoration."},
+    {"kind": "specificity", "source": "fur jacket", "targets": ["jacket"], "reason": "The fur garment remains a jacket without suggesting detached animal anatomy."},
+    {"kind": "entailment", "source": "fur-trimmed jacket", "targets": ["jacket", "fur trim"], "reason": "The exact garment necessarily combines a jacket with visible fur trim."},
+    {"kind": "specificity", "source": "green jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching green."},
+    {"kind": "specificity", "source": "grey jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching grey."},
+    {"kind": "entailment", "source": "hooded jacket", "targets": ["jacket", "hood"], "reason": "The exact garment necessarily combines a jacket with an attached hood."},
+    {"kind": "entailment", "source": "hooded track jacket", "targets": ["hooded jacket", "track jacket"], "reason": "The exact garment is both a hooded-jacket construction and a track-jacket subtype."},
+    {"kind": "entailment", "source": "jacket around waist", "targets": ["jacket", "clothes around waist"], "reason": "The exact state necessarily includes a visible jacket tied or wrapped around the waist."},
+    {"kind": "entailment", "source": "jacket partially removed", "targets": ["jacket", "off shoulder"], "reason": "The maintained state requires an ordinary jacket hanging below the shoulders while still partly worn."},
+    {"kind": "specificity", "source": "leather jacket", "targets": ["jacket"], "reason": "The leather garment remains a jacket without detaching material or role context."},
+    {"kind": "specificity", "source": "letterman jacket", "targets": ["jacket"], "reason": "A letterman jacket is a varsity-styled jacket without automatically establishing wearer identity."},
+    {"kind": "specificity", "source": "military jacket", "targets": ["jacket"], "reason": "The military-derived garment remains a jacket without asserting a uniform or occupation."},
+    {"kind": "specificity", "source": "multicolored jacket", "targets": ["jacket"], "reason": "The scoped color arrangement specializes the jacket identity without detached colors."},
+    {"kind": "specificity", "source": "naked jacket", "targets": ["jacket"], "reason": "The outfit state still requires a visible jacket without implying full nudity."},
+    {"kind": "specificity", "source": "off-shoulder jacket", "targets": ["jacket"], "reason": "The designed shoulder exposure specializes the jacket construction."},
+    {"kind": "entailment", "source": "open jacket", "targets": ["jacket", "open clothes"], "reason": "The exact state necessarily includes a visibly open jacket."},
+    {"kind": "specificity", "source": "orange jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching orange."},
+    {"kind": "specificity", "source": "pink jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching pink."},
+    {"kind": "specificity", "source": "plaid jacket", "targets": ["jacket"], "reason": "The plaid-patterned garment remains a jacket without detaching its pattern."},
+    {"kind": "specificity", "source": "print jacket", "targets": ["jacket"], "reason": "The printed garment remains a jacket without detaching print content or color."},
+    {"kind": "specificity", "source": "purple jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching purple."},
+    {"kind": "specificity", "source": "red jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching red."},
+    {"kind": "specificity", "source": "sleeveless jacket", "targets": ["jacket"], "reason": "The sleeveless construction remains a jacket rather than automatically becoming a vest."},
+    {"kind": "specificity", "source": "straitjacket", "targets": ["jacket"], "reason": "The specialized restraint garment remains jacket-like without asserting that it is fastened or sexualized."},
+    {"kind": "specificity", "source": "striped jacket", "targets": ["jacket"], "reason": "The striped garment remains a jacket without detaching the pattern."},
+    {"kind": "specificity", "source": "suit jacket", "targets": ["jacket"], "reason": "The tailored garment is a jacket even when no complete suit is visible."},
+    {"kind": "specificity", "source": "tied jacket", "targets": ["jacket"], "reason": "The tied garment remains a jacket without assuming exposed anatomy or a waist-worn state."},
+    {"kind": "specificity", "source": "torn jacket", "targets": ["jacket"], "reason": "The damaged garment remains a jacket without asserting cause or exposure."},
+    {"kind": "specificity", "source": "track jacket", "targets": ["jacket"], "reason": "A track jacket is an athletic jacket construction."},
+    {"kind": "entailment", "source": "turtleneck jacket", "targets": ["jacket", "turtleneck"], "reason": "The exact garment necessarily combines a jacket with an attached turtleneck collar."},
+    {"kind": "specificity", "source": "two-tone jacket", "targets": ["multicolored jacket"], "reason": "Exactly two visible colors specialize the broader multicolored-jacket identity."},
+    {"kind": "entailment", "source": "unworn jacket", "targets": ["jacket", "unworn clothes"], "reason": "The exact state necessarily includes a visible jacket that is not normally worn."},
+    {"kind": "specificity", "source": "vertical-striped jacket", "targets": ["striped jacket"], "reason": "Vertical direction specializes the broader striped-jacket pattern."},
+    {"kind": "specificity", "source": "white jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching white."},
+    {"kind": "specificity", "source": "yellow jacket", "targets": ["jacket"], "reason": "The scoped color specializes the jacket identity without detaching yellow."},
+    {"kind": "entailment", "source": "jacket lift", "targets": ["jacket", "clothes lift"], "reason": "The exact action lifts a jacket as a specific clothes-lift case."},
+    {"kind": "specificity", "source": "jacket on shoulders", "targets": ["jacket"], "reason": "The draped garment remains a jacket without equating it with a cape or fully unworn state."},
+    {"kind": "entailment", "source": "jacket pull", "targets": ["jacket", "clothes pull"], "reason": "The exact action pulls a jacket collar as a specific clothes-pull case."},
+    {"kind": "specificity", "source": "checkered jacket", "targets": ["jacket"], "reason": "The checkered garment remains a jacket without detaching its pattern."},
+    {"kind": "specificity", "source": "dolman (jacket)", "targets": ["jacket"], "reason": "The hussar dolman is a specific ornamental jacket or tunic form."},
+    {"kind": "specificity", "source": "duffel jacket", "targets": ["jacket"], "reason": "The short toggle-fastened duffel remains a jacket."},
+    {"kind": "specificity", "source": "firefighter jacket", "targets": ["jacket"], "reason": "The protective turnout garment remains a jacket without asserting wearer occupation or scene context."},
+    {"kind": "entailment", "source": "flak jacket", "targets": ["jacket", "body armor"], "reason": "The exact garment is both jacket-like outerwear and a form of fragment-resistant body armor."},
+    {"kind": "specificity", "source": "gradient jacket", "targets": ["jacket"], "reason": "The gradient-colored garment remains a jacket without detaching color treatment."},
+    {"kind": "entailment", "source": "holding unworn jacket", "targets": ["unworn jacket", "holding unworn clothes"], "reason": "The exact action necessarily combines an unworn jacket with holding unworn clothing."},
+    {"kind": "specificity", "source": "impossible jacket", "targets": ["jacket"], "reason": "The impossible contour specializes a jacket without assuming ordinary tightness or anatomy."},
+    {"kind": "specificity", "source": "jacket around neck", "targets": ["jacket"], "reason": "The neck-draped object remains a jacket without equating it with another wear state."},
+    {"kind": "entailment", "source": "jacket grab", "targets": ["jacket", "clothes grab"], "reason": "The exact interaction grips a jacket as a specific clothes-grab case."},
+    {"kind": "entailment", "source": "jacket over hoodie", "targets": ["jacket", "hoodie"], "reason": "The exact layering state necessarily includes both a jacket and a separate hoodie."},
+    {"kind": "specificity", "source": "jacket over shoulder", "targets": ["unworn jacket"], "reason": "A jacket carried over one shoulder is a specific unworn-jacket state."},
+    {"kind": "entailment", "source": "jacket tug", "targets": ["jacket", "clothes tug"], "reason": "The exact adjustment tugs a jacket as a specific clothes-tug case."},
+    {"kind": "specificity", "source": "mao jacket", "targets": ["jacket"], "reason": "The Zhongshan-style garment is a specific jacket construction without asserting politics or nationality."},
+    {"kind": "specificity", "source": "padded jacket", "targets": ["jacket"], "reason": "The insulated padded garment remains a jacket."},
+    {"kind": "specificity", "source": "pelisse", "targets": ["jacket"], "reason": "A pelisse is a distinct short hussar jacket."},
+    {"kind": "specificity", "source": "polka dot jacket", "targets": ["jacket"], "reason": "The dot-patterned garment remains a jacket without detaching its pattern."},
+    {"kind": "specificity", "source": "quilted jacket", "targets": ["jacket"], "reason": "The quilted construction specializes the jacket identity."},
+    {"kind": "specificity", "source": "safari jacket", "targets": ["jacket"], "reason": "The safari-derived field garment remains a jacket without asserting location or activity."},
+    {"kind": "specificity", "source": "short-sleeved jacket", "targets": ["jacket"], "reason": "The shortened sleeve construction specializes the jacket identity."},
+    {"kind": "specificity", "source": "studded jacket", "targets": ["jacket"], "reason": "The studded garment remains a jacket without detaching decoration."},
+    {"kind": "specificity", "source": "unbuttoned jacket", "targets": ["jacket"], "reason": "The closure state retains the jacket identity without assuming the fronts are visibly open."},
+    {"kind": "specificity", "source": "windbreaker", "targets": ["jacket"], "reason": "A windbreaker is a lightweight weather-resistant jacket."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "jacket", "field": "Related Tags", "candidates": ["coat", "hoodie", "shirt", "sweater"], "reason": "These neighboring outer or upper garments have distinct length, closure, weight, or construction criteria."},
+    {"subject": "jacket", "field": "Automation", "candidates": ["aqua", "black", "blue", "brown", "green", "grey", "orange", "pink", "purple", "red", "white", "yellow"], "reason": "For every reviewed colored-jacket compound, a color scoped to one jacket should not be suggested as a detached image-level color; retain it inside the compound and let training projection choose the exact phrase."},
+    {"subject": "black leather jacket", "field": "Existence and Automation", "candidates": ["black", "leather"], "reason": "The source-less zero-use compound is semantically clear but may be redundant; preserve it until the final existence pass and do not detach its color or material."},
+    {"subject": "blazer", "field": "Automation", "candidates": ["school uniform", "office", "suit"], "reason": "The garment is often used in these contexts but does not establish any of them."},
+    {"subject": "bomber jacket", "field": "Related Tags", "candidates": ["letterman jacket", "leather jacket"], "reason": "Many letterman jackets share bomber construction and many bombers are leather, but neither detail is universal."},
+    {"subject": "camouflage jacket", "field": "Automation", "candidates": ["camouflage", "military uniform", "soldier"], "reason": "Do not detach a scoped pattern or infer wearer role and uniform context."},
+    {"subject": "cropped jacket", "field": "Automation", "candidates": ["midriff"], "reason": "A short hem often exposes the abdomen, but framing, pose, or another layer can cover it."},
+    {"subject": "denim jacket", "field": "Automation", "candidates": ["denim", "blue jacket"], "reason": "Material should remain scoped to the garment, and denim is not necessarily blue."},
+    {"subject": "down jacket", "field": "Related Tags", "candidates": ["quilted jacket"], "reason": "Down specifies insulation while quilting specifies visible stitched construction; they often overlap but neither guarantees the other."},
+    {"subject": "fur jacket", "field": "Related Tags", "candidates": ["fur-trimmed jacket"], "reason": "A primarily fur garment and fur limited to edges or lining are visually distinct constructions."},
+    {"subject": "hooded jacket", "field": "Related Tags", "candidates": ["hoodie", "jacket over hoodie"], "reason": "One attached-hood garment differs from a pullover hoodie and from two visibly layered garments."},
+    {"subject": "jacket partially removed", "field": "Related Tags", "candidates": ["off-shoulder jacket", "jacket on shoulders", "unworn jacket"], "reason": "A normal jacket hanging below the shoulders differs from designed shoulder exposure, draping above the shoulders, and full removal."},
+    {"subject": "letterman jacket", "field": "Automation", "candidates": ["school uniform", "sportswear"], "reason": "Varsity styling does not establish wearer identity, current activity, or a complete uniform."},
+    {"subject": "military jacket", "field": "Automation", "candidates": ["military uniform", "soldier", "war"], "reason": "Military-derived styling alone does not establish a complete uniform, occupation, or scene."},
+    {"subject": "naked jacket", "field": "Automation", "candidates": ["nude", "topless", "breasts"], "reason": "The outfit arrangement does not guarantee full nudity or visible anatomy."},
+    {"subject": "off-shoulder jacket", "field": "Related Tags", "candidates": ["jacket partially removed", "sleeveless jacket"], "reason": "Purpose-built low shoulder construction differs from displaced ordinary clothing and absence of sleeves."},
+    {"subject": "open jacket", "field": "Automation", "candidates": ["naked jacket", "breasts", "bare pectorals"], "reason": "An open closure does not establish what is worn or visible underneath."},
+    {"subject": "jacket", "field": "Automation", "candidates": ["camouflage", "checkered", "plaid", "polka dot", "striped"], "reason": "For every reviewed patterned-jacket compound, pattern evidence scoped to one jacket should not become an unqualified image-level training or suggestion Tag."},
+    {"subject": "sleeveless jacket", "field": "Related Tags", "candidates": ["vest"], "reason": "Sleeveless jackets retain jacket-like front, collar, hood, or weatherproof construction rather than becoming every vest."},
+    {"subject": "straitjacket", "field": "Automation", "candidates": ["restrained", "bondage", "hospital"], "reason": "The garment may be unfastened, displayed, or fictionalized and does not establish sexual, medical, or criminal context."},
+    {"subject": "suit jacket", "field": "Automation", "candidates": ["suit", "office"], "reason": "A tailored jacket can be worn separately and does not establish occupation or location."},
+    {"subject": "tied jacket", "field": "Related Tags", "candidates": ["jacket around waist", "cropped jacket", "midriff"], "reason": "A worn jacket tied upward differs from sleeves tied around the waist, a permanently cropped construction, and anatomy that may be hidden."},
+    {"subject": "torn jacket", "field": "Automation", "candidates": ["battle damage", "breasts", "midriff"], "reason": "Visible damage does not establish its cause or any exposed body region."},
+    {"subject": "track jacket", "field": "Automation", "candidates": ["track suit", "exercise"], "reason": "One athletic garment does not establish a matching outfit, activity, or wearer role."},
+    {"subject": "two-tone jacket", "field": "Related Tags", "candidates": ["two-sided jacket"], "reason": "Exactly two colors and contrasting or reversible inner and outer faces are independent properties."},
+    {"subject": "unbuttoned jacket", "field": "Related Tags", "candidates": ["open jacket"], "reason": "Undone buttons often leave the jacket open, but overlapping fronts can make the visible open state uncertain."},
+    {"subject": "jacket lift", "field": "Automation", "candidates": ["bra", "breasts", "bare pectorals", "midriff"], "reason": "The lifted hem does not guarantee which underlying layer or anatomy is visible."},
+    {"subject": "jacket pull", "field": "Automation", "candidates": ["breasts", "cleavage", "downblouse"], "reason": "Pulling the collar down does not guarantee a specific exposed body region or camera view."},
+    {"subject": "jacket tug", "field": "Automation", "candidates": ["covering crotch", "underwear"], "reason": "The bottom-edge adjustment may concern fit rather than crotch coverage or visible underwear."},
+    {"subject": "firefighter jacket", "field": "Automation", "candidates": ["fire"], "reason": "Protective garment identity alone does not establish a wearer occupation or scene event."},
+    {"subject": "flak jacket", "field": "Automation", "candidates": ["soldier", "military uniform", "weapon"], "reason": "Body armor does not establish wearer occupation, full uniform, or weapon presence."},
+    {"subject": "mao jacket", "field": "Automation", "candidates": ["chinese clothes"], "reason": "A garment construction should not assert nationality, setting, ideology, or real-person context."},
+    {"subject": "pelisse", "field": "Automation", "candidates": ["military uniform", "soldier", "jacket on shoulders"], "reason": "Historical garment identity does not establish role or full uniform, and shoulder wear is common but not universal."},
+    {"subject": "safari jacket", "field": "Automation", "candidates": ["outdoors"], "reason": "Style alone does not establish location or activity."}
+  ],
+  "identity_reviews": [
+    {"tags": ["holding jacket", "holding unworn jacket"], "decision": "merge_candidate", "reason": "The maintained holding-jacket page redirects to the more explicit holding-unworn-jacket identity; preserve both IDs until the recoverable merge workflow transfers aliases and history."},
+    {"tags": ["jacket", "coat"], "decision": "keep_separate", "reason": "Jackets are generally shorter and lighter waist- or hip-length outerwear, while coats conventionally extend farther or provide heavier coverage."},
+    {"tags": ["blazer", "suit jacket"], "decision": "keep_separate", "reason": "Blazers retain a more casual standalone cut and common uniform use, while suit jackets use coordinated formal tailoring even when worn alone."},
+    {"tags": ["bomber jacket", "letterman jacket"], "decision": "keep_separate", "reason": "Letterman jackets add recognizable varsity lettering, patches, and contrasting athletic styling to a construction that may resemble a bomber."},
+    {"tags": ["bomber jacket", "sukajan"], "decision": "keep_separate", "reason": "Sukajan is a Japanese souvenir-jacket identity with satin-like fabric and elaborate embroidery, not every bomber construction."},
+    {"tags": ["checkered jacket", "plaid jacket"], "decision": "keep_separate", "reason": "Regular alternating checks and intersecting plaid or tartan bands produce distinguishable patterns."},
+    {"tags": ["down jacket", "padded jacket"], "decision": "keep_separate", "reason": "Down specifies feather insulation, while padded jackets may use down or synthetic fill."},
+    {"tags": ["fur jacket", "fur-trimmed jacket"], "decision": "keep_separate", "reason": "One is made predominantly from fur, while the other limits fur to trim, edges, or lining."},
+    {"tags": ["hooded jacket", "jacket over hoodie"], "decision": "keep_separate", "reason": "An attached hood on one jacket differs from a jacket layered over a separate hooded sweatshirt."},
+    {"tags": ["jacket around waist", "tied jacket"], "decision": "keep_separate", "reason": "Around-waist uses the jacket sleeves to secure an unworn garment, while tied jacket knots the front of a jacket still worn on the torso."},
+    {"tags": ["jacket on shoulders", "jacket over shoulder"], "decision": "keep_separate", "reason": "The plural state drapes a jacket across both shoulders like outerwear, while the singular state carries an unworn jacket over one shoulder."},
+    {"tags": ["jacket partially removed", "jacket on shoulders"], "decision": "keep_separate", "reason": "A partially removed jacket hangs below the shoulders around the arms, while a jacket on shoulders rests above them with arms outside the sleeves."},
+    {"tags": ["jacket partially removed", "off-shoulder jacket"], "decision": "keep_separate", "reason": "The first is displacement of an ordinary jacket, while the second is deliberately constructed with a low shoulder line."},
+    {"tags": ["jacket partially removed", "unworn jacket"], "decision": "keep_separate", "reason": "Partially removed retains some arm or body engagement, while unworn requires the arms out of the sleeves and normal wear ended."},
+    {"tags": ["jacket pull", "jacket lift"], "decision": "keep_separate", "reason": "Jacket pull lowers the collar or upper edge, while jacket lift raises the lower hem."},
+    {"tags": ["jacket pull", "jacket tug"], "decision": "keep_separate", "reason": "Jacket pull lowers the collar or upper edge, while jacket tug pulls down the bottom hem to adjust fit or coverage."},
+    {"tags": ["padded jacket", "quilted jacket"], "decision": "keep_separate", "reason": "Padding describes internal fill and puffiness, while quilting describes stitched panel construction that may be thin or only a lining."},
+    {"tags": ["sleeveless jacket", "vest"], "decision": "keep_separate", "reason": "Sleeveless jackets retain jacket-like front, collar, hood, or weather protection; vest is a broader sleeveless upper garment identity."},
+    {"tags": ["two-tone jacket", "two-sided jacket"], "decision": "keep_separate", "reason": "Two-tone counts substantial colors on one visible face, while two-sided describes contrasting or reversible inner and outer surfaces."},
+    {"tags": ["unbuttoned jacket", "open jacket"], "decision": "keep_separate", "reason": "Unbuttoned records closure hardware state, while open jacket requires visibly separated or exposed fronts regardless of closure type."}
+  ]
+}

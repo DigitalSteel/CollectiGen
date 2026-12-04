@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_pre_alpha_intake_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-27T12:00:00-04:00",
+  "research_source": {
+    "name": "CollectiGen pre-alpha vocabulary intake and maintained community vocabulary review",
+    "version": "reviewed 2026-08-27",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and exact local System Knowledge candidate names"
+  },
+  "selection": {
+    "description": "Reviews the 33 pre-alpha queue entries as 32 normalized candidate names without inspecting source images, paths, captions, or other private library data. Five names were already deliberately retired by earlier semantic-family cohorts. Four exact two-color feather identities are added, three spelling variants become aliases of existing canonical identities, and twenty prose, provenance, ambiguous, or non-reproducible labels remain deliberately unshipped. The effective-vocabulary audit already reports no placeholder notes, stale review notes, unresolved existence candidates, or invalid relationships outside this bounded intake cohort.",
+    "effective_tag_count": 13967,
+    "queue_entry_count": 33,
+    "normalized_candidate_count": 32,
+    "ranked_tags": [
+      "brown-white feathers",
+      "framed",
+      "blue-white feathers",
+      "fairy (sao)",
+      "green-white feathers",
+      "her intense expression and dynamic pose convey power and determination",
+      "nike",
+      "overflow",
+      "pink hearts float near her head",
+      "com/evilugo",
+      "com/jannyart",
+      "com/jawvajour",
+      "com/knottyart",
+      "com/mawpie",
+      "com/sekito",
+      "cosmic",
+      "drawing",
+      "fingers",
+      "gotou hitori",
+      "grey footwear",
+      "joylogic",
+      "lt",
+      "ngp",
+      "nice",
+      "octarian",
+      "oh",
+      "pink-white feathers",
+      "qing guanmao",
+      "smith & co",
+      "spirit",
+      "white tiger girl",
+      "yorha no. 2 type b"
+    ],
+    "previously_reviewed_candidates": [
+      "fairy (sao)",
+      "grey footwear",
+      "octarian",
+      "spirit",
+      "white tiger girl"
+    ],
+    "existence_review_candidates": [
+      "blue-white feathers",
+      "brown-white feathers",
+      "com/evilugo",
+      "com/jannyart",
+      "com/jawvajour",
+      "com/knottyart",
+      "com/mawpie",
+      "com/sekito",
+      "cosmic",
+      "drawing",
+      "fingers",
+      "framed",
+      "gotou hitori",
+      "green-white feathers",
+      "her intense expression and dynamic pose convey power and determination",
+      "joylogic",
+      "lt",
+      "ngp",
+      "nice",
+      "nike",
+      "oh",
+      "overflow",
+      "pink hearts float near her head",
+      "pink-white feathers",
+      "qing guanmao",
+      "smith & co",
+      "yorha no. 2 type b"
+    ],
+    "missing_tag_additions": [
+      "blue-white feathers",
+      "brown-white feathers",
+      "green-white feathers",
+      "pink-white feathers"
+    ],
+    "existence_dispositions": [
+      {
+        "candidate": "blue-white feathers",
+        "action": "add_canonical",
+        "target": "blue-white feathers",
+        "reason": "A visible blue-and-white feather pattern is a bounded, reproducible appearance fact that is more precise than generic multicolored feathers and does not manufacture species, wing, or attachment context.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=blue-white_feathers"
+      },
+      {
+        "candidate": "brown-white feathers",
+        "action": "add_canonical",
+        "target": "brown-white feathers",
+        "reason": "A visible brown-and-white feather pattern is a bounded, reproducible appearance fact that remains useful for identification, search, and generation without detaching either color as a separate image fact.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=brown-white_feathers"
+      },
+      {
+        "candidate": "green-white feathers",
+        "action": "add_canonical",
+        "target": "green-white feathers",
+        "reason": "A visible green-and-white feather pattern is a bounded, reproducible appearance fact distinct from predominantly green feathers and generic multicolored plumage.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=green-white_feathers"
+      },
+      {
+        "candidate": "pink-white feathers",
+        "action": "add_canonical",
+        "target": "pink-white feathers",
+        "reason": "A visible pink-and-white feather pattern is a bounded, reproducible appearance fact distinct from predominantly pink material, lighting, and generic multicolored plumage.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=pink-white_feathers"
+      },
+      {
+        "candidate": "gotou hitori",
+        "action": "add_as_alias",
+        "target": "gotoh hitori",
+        "reason": "The alternate romanization names the existing Bocchi the Rock! character identity rather than a new visual concept.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/gotoh_hitori"
+      },
+      {
+        "candidate": "qing guanmao",
+        "action": "add_as_alias",
+        "target": "qingdai guanmao",
+        "reason": "The shorter transliteration identifies the existing Qing-dynasty official-hat concept; keeping one canonical identity avoids duplicate training labels.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/qingdai_guanmao"
+      },
+      {
+        "candidate": "yorha no. 2 type b",
+        "action": "add_as_alias",
+        "target": "2b (nier:automata)",
+        "reason": "The punctuated YoRHa designation is an alternate spelling of the existing 2B character identity.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/2b_%28nier%3Aautomata%29"
+      },
+      {
+        "candidate": "framed",
+        "action": "do_not_add",
+        "alternatives": ["picture frame", "picture (object)", "border", "exact framing composition"],
+        "reason": "The adjective cannot distinguish a physical framed picture, an empty frame, a border, camera composition, or narrative framing, so it cannot produce one reliable image fact.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=framed"
+      },
+      {
+        "candidate": "her intense expression and dynamic pose convey power and determination",
+        "action": "do_not_add",
+        "alternatives": ["plain-language description", "exact expression", "exact pose"],
+        "reason": "This is a sentence combining visible observations with an interpretive mood claim, not one reusable SDXL Tag identity. It is retained as source evidence and classified as prose.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "nike",
+        "action": "do_not_add",
+        "alternatives": ["nike (company)", "Nike from an exact fictional or mythological source"],
+        "reason": "The bare proper name crosses a company, a Greek deity, fictional identities, text, and creator naming. Source or logo evidence is required before selecting an exact identity.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=nike"
+      },
+      {
+        "candidate": "overflow",
+        "action": "do_not_add",
+        "alternatives": ["exact liquid overflow", "exact title or source", "out of frame"],
+        "reason": "The word can name a physical state, a software/layout condition, a title, or composition outside the frame and has no stable source-less visual boundary.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=overflow"
+      },
+      {
+        "candidate": "pink hearts float near her head",
+        "action": "do_not_add",
+        "alternatives": ["plain-language description", "heart", "floating", "pink heart"],
+        "reason": "This is a complete spatial sentence rather than a reusable Tag identity. It remains source evidence and is classified as prose instead of manufacturing detached facts.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/evilugo",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/jannyart",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/jawvajour",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/knottyart",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/mawpie",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "com/sekito",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "This is a truncated domain/path provenance fragment, not visible image vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag"
+      },
+      {
+        "candidate": "cosmic",
+        "action": "do_not_add",
+        "alternatives": ["space", "starry sky", "galaxy", "cosmic horror"],
+        "reason": "The adjective can describe setting, scale, palette, abstract style, or genre and does not establish one reproducible image concept without a qualified noun.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=cosmic"
+      },
+      {
+        "candidate": "drawing",
+        "action": "do_not_add",
+        "alternatives": ["drawing (action)", "drawing (object)", "lineart", "traditional media"],
+        "reason": "The bare noun crosses the act of drawing, a physical drawing inside the scene, and the medium of the whole source image. Exact qualified concepts already preserve those distinctions.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=drawing"
+      },
+      {
+        "candidate": "fingers",
+        "action": "do_not_add",
+        "alternatives": ["hand", "fingernails", "extra fingers", "missing fingers", "exact finger action"],
+        "reason": "Ordinary fingers are implicit in a visible hand and the broad plural provides little training value while obscuring exact anatomy defects, counts, nail details, and actions.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=fingers"
+      },
+      {
+        "candidate": "joylogic",
+        "action": "do_not_add",
+        "alternatives": ["creator or provenance field"],
+        "reason": "The proper-name token has no supported source-less visual meaning and resembles creator, model, site, or workflow provenance.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=joylogic"
+      },
+      {
+        "candidate": "lt",
+        "action": "do_not_add",
+        "alternatives": ["exact expanded term from trusted source context"],
+        "reason": "The two-letter abbreviation has many unrelated meanings and no stable visible boundary.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=lt"
+      },
+      {
+        "candidate": "ngp",
+        "action": "do_not_add",
+        "alternatives": ["exact expanded term from trusted source context"],
+        "reason": "The unexplained abbreviation can name products, organizations, projects, or workflow state and cannot be treated as an image fact.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=ngp"
+      },
+      {
+        "candidate": "nice",
+        "action": "do_not_add",
+        "alternatives": ["exact visible quality or expression"],
+        "reason": "The subjective approval word does not identify a stable visual property and is commonly prompt or commentary chatter.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=nice"
+      },
+      {
+        "candidate": "oh",
+        "action": "do_not_add",
+        "alternatives": ["text", "spoken reaction", "exact expanded abbreviation"],
+        "reason": "The interjection or abbreviation is not a source-less visual concept; visible text or dialogue requires exact textual evidence.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=oh"
+      },
+      {
+        "candidate": "smith & co",
+        "action": "do_not_add",
+        "alternatives": ["creator, company, signature, or provenance field"],
+        "reason": "The proper business-like name does not establish visible content and should remain provenance unless an exact logo, product, or fictional identity is separately reviewed.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=smith_%26_co"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "blue-white feathers",
+      "id": "blue-white_feathers",
+      "add": true,
+      "aliases": [],
+      "category": "objects",
+      "notes": "Visible feathers have a deliberate blue-and-white two-color pattern across individual feathers or the plumage as a whole. Predominantly blue feathers with ordinary white highlights, blue wings without visible feather structure, reflected light, and generic multicolored feathers are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Maintained blue-white feathers vocabulary",
+        "version": "reviewed 2026-08-27",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=blue-white_feathers",
+        "summary": "The exact maintained name supplies a bounded two-color plumage identity; the review limits it to visible feather coloration without species or wing inference."
+      }
+    },
+    {
+      "tag": "brown-white feathers",
+      "id": "brown-white_feathers",
+      "add": true,
+      "aliases": [],
+      "category": "objects",
+      "notes": "Visible feathers have a deliberate brown-and-white two-color pattern across individual feathers or the plumage as a whole. Beige shading, warm lighting, fur, brown wings without visible feather structure, and predominantly white feathers with ordinary shadows are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Maintained brown-white feathers vocabulary",
+        "version": "reviewed 2026-08-27",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=brown-white_feathers",
+        "summary": "The exact maintained name supplies a bounded two-color plumage identity; the review excludes shading, lighting, fur, and detached color inference."
+      }
+    },
+    {
+      "tag": "green-white feathers",
+      "id": "green-white_feathers",
+      "add": true,
+      "aliases": [],
+      "category": "objects",
+      "notes": "Visible feathers have a deliberate green-and-white two-color pattern across individual feathers or the plumage as a whole. Predominantly green feathers with ordinary pale highlights, foliage, green lighting, and generic multicolored plumage are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Maintained green-white feathers vocabulary",
+        "version": "reviewed 2026-08-27",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=green-white_feathers",
+        "summary": "The exact maintained name supplies a bounded two-color plumage identity; the review excludes foliage, lighting, and generic multicolor inference."
+      }
+    },
+    {
+      "tag": "pink-white feathers",
+      "id": "pink-white_feathers",
+      "add": true,
+      "aliases": [],
+      "category": "objects",
+      "notes": "Visible feathers have a deliberate pink-and-white two-color pattern across individual feathers or the plumage as a whole. Warm highlights, pale red feathers, pink fur, feather prints, and generic multicolored plumage are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Maintained pink-white feathers vocabulary",
+        "version": "reviewed 2026-08-27",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=pink-white_feathers",
+        "summary": "The exact maintained name supplies a bounded two-color plumage identity; the review excludes lighting, fur, prints, and generic multicolor inference."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "blue-white feathers",
+      "targets": ["feathers"],
+      "reason": "The exact two-color appearance still necessarily depicts visible feathers."
+    },
+    {
+      "kind": "specificity",
+      "source": "brown-white feathers",
+      "targets": ["feathers"],
+      "reason": "The exact two-color appearance still necessarily depicts visible feathers."
+    },
+    {
+      "kind": "specificity",
+      "source": "green-white feathers",
+      "targets": ["feathers"],
+      "reason": "The exact two-color appearance still necessarily depicts visible feathers."
+    },
+    {
+      "kind": "specificity",
+      "source": "pink-white feathers",
+      "targets": ["feathers"],
+      "reason": "The exact two-color appearance still necessarily depicts visible feathers."
+    }
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "blue-white feathers",
+      "field": "Automation",
+      "candidates": ["blue wings", "white wings", "bird", "falling feathers"],
+      "reason": "A two-color feather pattern does not establish attachment, species, motion, or complete wing colors."
+    },
+    {
+      "subject": "brown-white feathers",
+      "field": "Automation",
+      "candidates": ["brown wings", "white wings", "bird", "falling feathers"],
+      "reason": "A two-color feather pattern does not establish attachment, species, motion, or complete wing colors."
+    },
+    {
+      "subject": "green-white feathers",
+      "field": "Automation",
+      "candidates": ["green wings", "white wings", "bird", "falling feathers"],
+      "reason": "A two-color feather pattern does not establish attachment, species, motion, or complete wing colors."
+    },
+    {
+      "subject": "pink-white feathers",
+      "field": "Automation",
+      "candidates": ["pink wings", "white wings", "bird", "falling feathers"],
+      "reason": "A two-color feather pattern does not establish attachment, species, motion, or complete wing colors."
+    }
+  ],
+  "identity_reviews": [],
+  "merge_candidates": []
+}

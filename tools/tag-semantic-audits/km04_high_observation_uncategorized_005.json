@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_005",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-12T00:35:00+00:00",
+  "selection": {
+    "description": "The next 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus 35 immediate semantic-family companions, seven graph anchors, and eight collision-free missing Tags with exact source pages and distinct reusable visual meanings.",
+    "effective_tag_count": 11681,
+    "effective_uncategorized_count": 2445,
+    "exact_wiki_match_count": 2373,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "drink",
+      "chocolate",
+      "spaghetti strap",
+      "borrowed character",
+      "railing",
+      "chopsticks",
+      "smoking",
+      "branch",
+      "contemporary",
+      "symbol in eye",
+      "two-sided fabric",
+      "sportswear",
+      "ofuda",
+      "fence",
+      "creature",
+      "hime cut",
+      "snake",
+      "palm tree",
+      "camera",
+      "goatee",
+      "selfie",
+      "potted plant",
+      "breast pocket",
+      "painting (medium)",
+      "gag",
+      "spear",
+      "spoken question mark",
+      "valentine",
+      "gagged",
+      "confetti",
+      "animification",
+      "shota",
+      "sunflower",
+      "petite",
+      "page number",
+      "vision (genshin impact)",
+      "pen",
+      "o o",
+      "guitar",
+      "dakimakura (medium)",
+      "wand",
+      "name tag",
+      "gyaru",
+      "joints",
+      "bookshelf",
+      "cable",
+      "eighth note",
+      "electricity",
+      "clock",
+      "pov crotch"
+    ],
+    "family_companion_tags": [
+      "drinking",
+      "shoulder strap",
+      "stick",
+      "heart in eye",
+      "star in eye",
+      "two-sided cape",
+      "two-sided cloak",
+      "two-sided jacket",
+      "two-sided dress",
+      "two-sided skirt",
+      "talisman",
+      "video camera",
+      "beard",
+      "goatee stubble",
+      "taking picture",
+      "plant",
+      "pocket",
+      "child",
+      "skinny",
+      "shortstack",
+      "stylus",
+      "dakimakura (object)",
+      "mage staff",
+      "ganguro",
+      "doll joints",
+      "robot joints",
+      "shelf",
+      "wire",
+      "lightning",
+      "watch",
+      "spoken exclamation mark",
+      "borrowed design",
+      "animalization",
+      "numbered",
+      "palm leaf"
+    ],
+    "anchor_tags": [
+      "tree",
+      "food",
+      "symbol-shaped pupils",
+      "long hair",
+      "surprised",
+      "leaf",
+      "0 0"
+    ],
+    "missing_tag_additions": [
+      "mirror selfie",
+      "conductor baton",
+      "gyaruo",
+      "chapter number",
+      "twig",
+      "two-sided capelet",
+      "two-sided gloves",
+      "two-sided headwear"
+    ],
+    "foundation_tags_sha256": "fc1c4e93eb30a9e577c163cfd213426df07a873bc03bc036219ee363285ac468",
+    "community_tags_sha256": "128a63cd71a7974b5757da6e5abe16c177867f0a0d8eae498565f4e249df46d1",
+    "promoted_tags_sha256": "a429161b375342f037e1b576b239c32049f064f54e8144ef8644146e0a0fbb80"
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "drink",
+      "category": "food",
+      "notes": "A beverage or other liquid intended for drinking is visibly present. Use drinking separately for the act of consuming it; this Tag describes the liquid rather than the action."
+    },
+    {
+      "tag": "chocolate",
+      "category": "food",
+      "notes": "Chocolate is visibly present as a food, ingredient, coating, confection, or recognizable chocolate product. Do not infer it from a brown color alone, and use a more specific chocolate Tag when the form is clear."
+    },
+    {
+      "tag": "spaghetti strap",
+      "category": "clothing_2",
+      "notes": "An extremely thin strap supports a camisole, dress, or similar feminine top. It is a garment component, not a standalone top, and the source vocabulary keeps it separate from the broader shoulder strap Tag."
+    },
+    {
+      "tag": "borrowed character",
+      "category": "theme",
+      "notes": "An artist depicts an original character created by a different artist. This requires creator and character-source knowledge and cannot be inferred from the character's visible design alone."
+    },
+    {
+      "tag": "railing",
+      "category": "objects",
+      "notes": "A short permanent barrier protects or guides people along stairs, balconies, bridges, walkways, or similar edges. Use fence for a boundary or enclosure rather than an edge-safety rail."
+    },
+    {
+      "tag": "chopsticks",
+      "category": "objects",
+      "notes": "A matched pair of slender sticks is used as an eating utensil or visibly worn as the same recognizable object in the hair. Do not substitute an ornamental hair stick merely because it has a similar shape."
+    },
+    {
+      "tag": "smoking",
+      "category": "action",
+      "notes": "A character is actively using a lit cigarette, cigar, pipe, hookah, or another smoking implement, including holding it during use. Visible smoke by itself does not establish who is smoking."
+    },
+    {
+      "tag": "branch",
+      "category": "objects",
+      "notes": "A substantial woody part grows from a tree or bush and may retain leaves or flowers. A short detached wood fragment is a stick, while a very small detached plant branch is a twig."
+    },
+    {
+      "tag": "contemporary",
+      "category": "theme",
+      "notes": "A known character from a historical, fantasy, science-fiction, or otherwise nonmodern setting is reimagined in modern clothing or surroundings. Source-setting knowledge is required; an ordinary modern scene is not enough."
+    },
+    {
+      "tag": "symbol in eye",
+      "category": "appearance_eyes",
+      "notes": "A distinct symbol appears within the colored eye or as a shaped eye glint while the pupil retains its ordinary form. Use symbol-shaped pupils when the symbol itself replaces the pupil."
+    },
+    {
+      "tag": "two-sided fabric",
+      "category": "modifications",
+      "notes": "A garment or fabric has visibly different colors or patterns on its inner and outer faces, such as a contrasting liner or reversible construction. A two-tone design on one visible face is a different claim."
+    },
+    {
+      "tag": "sportswear",
+      "category": "clothing_2",
+      "notes": "Clothing or wearable equipment is visibly intended for participating in a sport, including uniforms, protective gear, athletic tops, shorts, and footwear. A merely casual or stretchy outfit does not establish sports use."
+    },
+    {
+      "tag": "ofuda",
+      "category": "objects",
+      "notes": "A Japanese paper talisman issued by a Shinto shrine is shown for divine protection or ritual use. Use talisman for broader written charms and keep the franchise-specific spell tag separate."
+    },
+    {
+      "tag": "fence",
+      "category": "objects",
+      "notes": "A barrier of posts, wire, wood, metal, or similar material marks a boundary, encloses an area, or restricts entry. A railing instead protects or guides people along an edge or route."
+    },
+    {
+      "tag": "creature",
+      "category": "fantasy_creature",
+      "notes": "A small, fictional, nondescript being is depicted, often as a mascot or helper. Use animal for a real species and monster for a being presented as large, frightening, or overtly monstrous."
+    },
+    {
+      "tag": "hime cut",
+      "category": "hair_style",
+      "notes": "Long straight hair combines blunt bangs with blunt-ended sidelocks. All of those elements must be visible; long hair, bangs, or sidelocks alone do not establish a hime cut."
+    },
+    {
+      "tag": "snake",
+      "category": "reptile_animal",
+      "notes": "A real snake is depicted as an elongated legless reptile with a discernible head. Do not apply it to generic worms, snake-shaped hair, tails, toys, or decorative motifs without an actual animal."
+    },
+    {
+      "tag": "palm tree",
+      "category": "objects",
+      "notes": "A palm-family tree has a tall mostly branchless trunk crowned by large palm leaves. A coconut tree is a more specific palm type, while a banana-like plant with a similar silhouette is not automatically a palm."
+    },
+    {
+      "tag": "camera",
+      "category": "objects",
+      "notes": "A physical device intended primarily to take still photographs is visible. Use video camera for video-capture equipment and do not infer a camera merely from a photographic viewpoint or screen overlay."
+    },
+    {
+      "tag": "goatee",
+      "category": "appearance_hair",
+      "notes": "Facial hair grows only on the chin as a tuft, patch, or point. The source vocabulary excludes a goatee from beard, which requires hair on broader chin, cheek, or neck areas."
+    },
+    {
+      "tag": "selfie",
+      "category": "action",
+      "notes": "A character takes a photo or video of themself with a camera or phone, including an image composed as the resulting self-taken view. Ordinary camera-facing poses do not establish a selfie."
+    },
+    {
+      "tag": "potted plant",
+      "category": "objects",
+      "notes": "A living plant grows in soil or another medium inside a pot, basket, or container, usually indoors. Cut flowers held in water belong to a vase rather than this Tag."
+    },
+    {
+      "tag": "breast pocket",
+      "category": "clothing_accessories",
+      "notes": "A sewn pocket is visibly positioned on the chest of a shirt, jacket, or other upper garment. A pocket square or protector is a separate item placed inside that pocket."
+    },
+    {
+      "tag": "painting (medium)",
+      "category": "artstyle",
+      "notes": "The image is a physical painting made with watercolor, oils, acrylic, gouache, or another traditional paint medium. Use painting (object) when a framed or displayed painting appears inside the depicted scene."
+    },
+    {
+      "tag": "gag",
+      "category": "sexual",
+      "notes": "A purpose-built or improvised object is placed in or over the mouth to restrict speech or mouth movement. Record gagged separately for the character's restrained state, and do not confuse this object with gagging."
+    },
+    {
+      "tag": "spear",
+      "category": "weapon",
+      "notes": "A long-shafted polearm ends in a sharp point or blade primarily designed for thrusting. Use a more specific javelin, lance, pike, yari, or other spear subtype when its construction is identifiable."
+    },
+    {
+      "tag": "spoken question mark",
+      "category": "text",
+      "notes": "A question-mark symbol appears as the spoken or thought content of a speech or thought bubble, commonly conveying confusion. A question mark elsewhere in the composition is not necessarily spoken."
+    },
+    {
+      "tag": "valentine",
+      "category": "holiday_theme",
+      "notes": "The image is explicitly related to Valentine's Day through gift giving, chocolate making or exchange, greetings, or other recognizable holiday context. Hearts or chocolate alone do not prove the holiday."
+    },
+    {
+      "tag": "gagged",
+      "category": "pose",
+      "notes": "A character's mouth is visibly restrained to prevent speech or movement by a purpose-built gag, tape, cloth, a hand, or another improvised method. The state can apply even when no separate gag object is present."
+    },
+    {
+      "tag": "confetti",
+      "category": "effects",
+      "notes": "Many small colored paper pieces are scattered or falling through the scene, usually for a celebration. Distinguish them from flower petals, leaves, feathers, streamers, and ordinary paper sheets."
+    },
+    {
+      "tag": "animification",
+      "category": "artstyle",
+      "notes": "A character from live action, Western animation or comics, a non-anime game, or real life is redrawn in an anime visual style. This source-relative style change is not animalization."
+    },
+    {
+      "tag": "shota",
+      "category": "age",
+      "notes": "A content-sensitive Tag for sexually suggestive or explicit depictions of a boy who visually appears preadolescent, regardless of stated age. Use child for nonsexual young-boy depictions; the two Tags are not interchangeable."
+    },
+    {
+      "tag": "sunflower",
+      "category": "objects",
+      "notes": "A sunflower is identifiable by its large composite flower head, usually with bright ray petals around a darker seed-bearing center. Do not infer it from yellow petals alone when the species is unclear."
+    },
+    {
+      "tag": "petite",
+      "category": "appearance_body",
+      "notes": "A naturally small adult or adolescent female body is short and slight while retaining developed proportions. Do not use it for a child, an unnaturally miniature person, a merely skinny tall body, or an exceptionally curvy shortstack."
+    },
+    {
+      "tag": "page number",
+      "category": "text",
+      "notes": "A printed number identifies a page within a book, comic, magazine, or similar work. It is distinct from a chapter heading and from numbered, which marks an image's place in a numbered set."
+    },
+    {
+      "tag": "vision (genshin impact)",
+      "category": "objects",
+      "notes": "A Genshin Impact Vision or Moon Wheel is depicted as its source-specific elemental insignia and casing. Require recognizable franchise design; an ordinary gem or elemental symbol alone is insufficient."
+    },
+    {
+      "tag": "pen",
+      "category": "objects",
+      "notes": "A physical writing or drawing instrument deposits ink on a surface. A digital pointing or drawing tool is a stylus, while pencils, quills, and nib pens use their more specific Tags."
+    },
+    {
+      "tag": "o o",
+      "category": "emote",
+      "notes": "Both eyes are stylized as solid white circles with thick dark outlines, usually conveying surprise. Use 0 0 for vertical oval eyes and solid circle eyes when the circles themselves are black."
+    },
+    {
+      "tag": "guitar",
+      "category": "objects",
+      "notes": "A six-string plucked instrument with a long fretted neck is visibly identifiable as an acoustic or electric guitar. Bass guitars, ukuleles, banjos, lutes, and shamisen retain separate Tags."
+    },
+    {
+      "tag": "dakimakura (medium)",
+      "category": "composition",
+      "notes": "The image itself is formatted as a full-length printed design for a Japanese body pillow, often with separate front and back views. Use dakimakura (object) when the pillow appears as an object inside a scene."
+    },
+    {
+      "tag": "wand",
+      "category": "objects",
+      "notes": "A short, thin handheld implement is used for magic or ceremony, normally with one hand or a few fingers. Distinguish it from a full-length mage staff, a conductor baton, a pointer, and an ordinary stick."
+    },
+    {
+      "tag": "name tag",
+      "category": "clothing_accessories",
+      "notes": "A small label bearing a person's name is sewn, pinned, or clipped directly onto clothing. It is distinct from an identification card on a lanyard and from a character name printed as composition text."
+    },
+    {
+      "tag": "gyaru",
+      "category": "clothing_2",
+      "notes": "A female Japanese gyaru fashion presentation combines recognizable styling such as trendy clothing, elaborate hair, prominent makeup, and sometimes tanning. Tan skin or blonde hair alone does not establish the subculture."
+    },
+    {
+      "tag": "joints",
+      "category": "anatomy",
+      "notes": "Artificially constructed arm or leg joints are visibly exposed on a character. Use doll joints for doll-like segmented seams and robot joints for distinctly mechanical or metallic articulation."
+    },
+    {
+      "tag": "bookshelf",
+      "category": "furniture",
+      "notes": "Furniture with multiple shelves is designed to store rows of books. Use shelf for a generic single or built-in support surface when book storage is not the defining purpose."
+    },
+    {
+      "tag": "cable",
+      "category": "objects",
+      "notes": "A coated cord or insulated wire carries power, data, audio, video, or another electronic connection. Bare metal strands use wire; exposed metal may justify both only when the damaged coating is also visible."
+    },
+    {
+      "tag": "eighth note",
+      "category": "shapes",
+      "notes": "A musical eighth-note symbol has a filled note head, one stem, and one flag. Beamed or dotted eighth notes and eighth rests use their more specific notation Tags."
+    },
+    {
+      "tag": "electricity",
+      "category": "effects",
+      "notes": "A visible electrical discharge is generated by a character, weapon, machine, or object. Naturally occurring atmospheric lightning uses lightning instead, and a decorative zigzag uses lightning bolt symbol."
+    },
+    {
+      "tag": "clock",
+      "category": "objects",
+      "notes": "A device displays the time with hands, digits, or another clock face. Use watch for a wearable timepiece and timestamp for time information overlaid as text rather than a depicted device."
+    },
+    {
+      "tag": "pov crotch",
+      "category": "composition",
+      "notes": "A first-person composition includes the implied viewer's crotch or lower body in frame, usually from crotch or chest level. An ordinary character crotch facing the camera is not enough without a viewer-owned POV body."
+    },
+    {
+      "tag": "drinking",
+      "category": "action",
+      "notes": "A character visibly consumes a beverage or other drinkable liquid. A drink merely present in a container does not establish the action."
+    },
+    {
+      "tag": "shoulder strap",
+      "category": "clothing_accessories",
+      "notes": "A strap hangs from or loops around a shoulder to support a bag, weapon, garment, or other item. The source vocabulary excludes spaghetti straps, bra straps, shoulder belts, epaulettes, and slipped straps."
+    },
+    {
+      "tag": "stick",
+      "category": "objects",
+      "notes": "A short, small piece of wood is roughly broken from a tree and has no more specific object identity. Use branch for a substantial growing limb and twig for a very small detached plant branch."
+    },
+    {
+      "tag": "heart in eye",
+      "category": "appearance_eyes",
+      "notes": "A heart symbol appears inside the eye without replacing the pupil, including a heart-shaped glint. Heart-shaped pupils and an entire heart-shaped eye are separate visual structures."
+    },
+    {
+      "tag": "star in eye",
+      "category": "appearance_eyes",
+      "notes": "A small star symbol appears inside the eye without replacing the pupil, typically offset from the center. Star-shaped pupils and a large sparkle covering the eye use different Tags."
+    },
+    {
+      "tag": "two-sided cape",
+      "category": "cape",
+      "notes": "A cape has a visibly different color or pattern on its inner face or liner than on its outer face. This records contrasting sides rather than any generic multicolored cape."
+    },
+    {
+      "tag": "two-sided cloak",
+      "category": "cloak",
+      "notes": "A cloak has a visibly different inner surface or liner from its outer face. Do not use it for a cloak whose color variation occurs only on one side."
+    },
+    {
+      "tag": "two-sided jacket",
+      "category": "jacket",
+      "notes": "A jacket has contrasting inner and outer faces or a visibly reversible construction. A two-tone jacket with color blocks on one surface is a separate pattern claim."
+    },
+    {
+      "tag": "two-sided dress",
+      "category": "clothing_dresses",
+      "notes": "A dress visibly shows different colors or patterns on the inside and outside of its fabric. Layered garments and one-sided multicolored designs do not automatically qualify."
+    },
+    {
+      "tag": "two-sided skirt",
+      "category": "skirt",
+      "notes": "A skirt or dress skirt visibly has a contrasting inner face or liner and outer face. Use layered skirt when separate garment layers, rather than two fabric faces, create the contrast."
+    },
+    {
+      "tag": "talisman",
+      "category": "objects",
+      "notes": "A written charm, pendant, or symbolic object is used for sealing, warding, protection, or supernatural attack. Ofuda is the specifically Shinto shrine-issued paper form."
+    },
+    {
+      "tag": "video camera",
+      "category": "objects",
+      "notes": "A physical camera is intended to capture moving video, including camcorders, webcams, television cameras, and movie cameras. Use camera for still-photo equipment and recording for the act or viewpoint."
+    },
+    {
+      "tag": "beard",
+      "category": "beard",
+      "notes": "Facial hair covers the chin together with the cheeks, jaw, or neck. A goatee confined to the chin and a moustache confined to the upper lip are separate styles."
+    },
+    {
+      "tag": "goatee stubble",
+      "category": "appearance_hair",
+      "notes": "Very short coarse facial hair remains only in a goatee-shaped chin area. Use beard stubble when the stubble extends over the jaw, cheeks, or broader lower face."
+    },
+    {
+      "tag": "taking picture",
+      "category": "action",
+      "notes": "A character takes a still photograph of a subject with a camera or phone. Recording moving footage is a different action, while selfie is the self-directed subtype."
+    },
+    {
+      "tag": "plant",
+      "category": "objects",
+      "notes": "Living vegetation such as a tree, grass, bush, vine, or flowering plant is visibly present. Use a more specific plant type when identifiable and do not confuse it with an industrial plant or factory."
+    },
+    {
+      "tag": "pocket",
+      "category": "clothing_accessories",
+      "notes": "A small pouch is sewn into or onto clothing to hold items. Use breast pocket for the chest placement and exposed pocket when the pocket construction is visibly external."
+    },
+    {
+      "tag": "child",
+      "remove_inline_implies": [
+        "young"
+      ],
+      "category": "age",
+      "notes": "A young person between infancy and puberty is depicted in a nonsexual context, whether naturally that age or visibly aged down. Sexually suggestive or explicit preadolescent depictions use the separately safety-classified exact vocabulary and are never inferred from child alone."
+    },
+    {
+      "tag": "skinny",
+      "category": "appearance_body",
+      "notes": "A body has visibly low fat or an unusually slender frame, sometimes showing ribs, hip bones, or other bony landmarks. Petite describes small stature with ordinary developed proportions rather than low body fat."
+    },
+    {
+      "tag": "shortstack",
+      "category": "appearance_body",
+      "notes": "A visibly short adult or adolescent woman also has large breasts, wide hips, or similarly stacked curves. Petite is smaller and less exaggerated, while childlike proportions belong to a different age claim."
+    },
+    {
+      "tag": "stylus",
+      "category": "objects",
+      "notes": "A pen-like digital pointing or drawing tool is used with a tablet, touchscreen, or similar device. It is mutually exclusive with a physical ink pen."
+    },
+    {
+      "tag": "dakimakura (object)",
+      "category": "objects",
+      "notes": "A printed Japanese body pillow appears as a physical object within the depicted scene. Use dakimakura (medium) when the image itself is the printable pillow design."
+    },
+    {
+      "tag": "mage staff",
+      "category": "weapon",
+      "notes": "A full-length ornate staff is carried by a magic user to focus or cast spells, often decorated with gems, crystals, metal, or carved wood. Its scale and construction distinguish it from a wand or scepter."
+    },
+    {
+      "tag": "ganguro",
+      "category": "clothing_2",
+      "notes": "A gyaru substyle combines a deep tan with heavily lightened hair and conspicuous contrasting fashion or makeup. Dark skin alone, blonde hair alone, or generic gyaru styling is insufficient."
+    },
+    {
+      "tag": "doll joints",
+      "category": "anatomy",
+      "notes": "A living character has doll-like segmented joints with rounded sections or visible seam gaps. Distinctly metallic mechanical articulation uses robot joints instead."
+    },
+    {
+      "tag": "robot joints",
+      "category": "anatomy",
+      "notes": "A character's arm or leg articulation is visibly mechanical or metallic. Doll joints instead use doll-like rounded segments and seam gaps without requiring machinery."
+    },
+    {
+      "tag": "shelf",
+      "category": "furniture",
+      "notes": "A flat rigid support is fixed to a wall or built into furniture to store or display objects. A bookshelf is the book-storage furniture subtype, usually with multiple rows."
+    },
+    {
+      "tag": "wire",
+      "category": "objects",
+      "notes": "A thin bare metal strand is visibly present, including non-electrical wire or exposed conductor. Coated electronic cords use cable, except that visibly exposed metal may support both claims."
+    },
+    {
+      "tag": "lightning",
+      "category": "weather",
+      "notes": "A naturally occurring electrical discharge appears in the sky, normally as part of a storm. Character-, weapon-, or object-generated discharges use electricity, while a decorative zigzag uses lightning bolt symbol."
+    },
+    {
+      "tag": "watch",
+      "category": "clothing_accessories",
+      "notes": "A timepiece is designed to be worn on the body, most commonly as a wristwatch. A nonwearable time display is a clock, while pocket and pendant watches use their specific forms."
+    },
+    {
+      "tag": "spoken exclamation mark",
+      "category": "text",
+      "notes": "An exclamation-mark symbol appears as the spoken or thought content of a speech or thought bubble, often conveying surprise. An exclamation mark elsewhere in the image is not automatically spoken."
+    },
+    {
+      "tag": "borrowed design",
+      "category": "theme",
+      "notes": "Fanart uses an unofficial alternate form, costume, or design originally created by a different artist. This requires design-source knowledge and is distinct from borrowing the entire original character identity."
+    },
+    {
+      "tag": "animalization",
+      "category": "appearance_form",
+      "notes": "A character who is not normally an animal is reimagined as a real or animal-form being. Animification changes a non-anime character's drawing style, while furrification creates an anthropomorphic animal form."
+    },
+    {
+      "tag": "numbered",
+      "category": "text",
+      "notes": "The image visibly states its sequence number within a numbered set, such as a fraction or numbered installment. Page numbers, chapter numbers, dates, numbered objects, and numbered comic panels are separate uses."
+    },
+    {
+      "tag": "palm leaf",
+      "category": "objects",
+      "notes": "A leaf from a palm tree or visibly similar palm-family plant is shown. Do not use it for unrelated broad tropical leaves merely because they share a fanlike silhouette."
+    },
+    {
+      "tag": "tree",
+      "category": "objects",
+      "notes": "A large woody plant has a trunk dividing into branches that normally end in leaves. Use a more specific tree type when identifiable and sapling for a very young tree."
+    },
+    {
+      "tag": "food",
+      "category": "food",
+      "notes": "Edible nourishment is visibly present as one item, a dish, ingredients, or a larger spread. Use specific food Tags when identifiable; beverages remain a related but separately tagged class."
+    },
+    {
+      "tag": "symbol-shaped pupils",
+      "category": "pupils",
+      "notes": "A character's pupil is replaced by a recognizable symbol or item shape. Use symbol in eye when the pupil remains ordinary and an additional symbol or shaped glint appears elsewhere in the eye."
+    },
+    {
+      "tag": "long hair",
+      "category": "appearance_hair_length",
+      "notes": "Hair extends below the shoulders but no farther than roughly the waist. Shoulder-length hair is medium, while hair below the waist uses very long or absurdly long hair as appropriate."
+    },
+    {
+      "tag": "surprised",
+      "category": "expression",
+      "notes": "A character visibly reacts to something unexpected through widened or stylized eyes, an open mouth, flinching, or another clear sign of surprise. Do not infer it from an isolated punctuation symbol without character context."
+    },
+    {
+      "tag": "leaf",
+      "category": "objects",
+      "notes": "A flat plant organ growing from a stem or branch is visibly present, whether attached or detached. Prefer the plant- or species-specific leaf Tag when its form is identifiable."
+    },
+    {
+      "tag": "0 0",
+      "category": "emote",
+      "notes": "Both eyes are stylized as vertical solid white ovals with thick dark outlines, usually conveying surprise. Use o o for circular eyes and wide oval eyes for horizontal ovals."
+    },
+    {
+      "tag": "mirror selfie",
+      "id": "mirror_selfie",
+      "add": true,
+      "aliases": ["\u93e1\u81ea\u64ae\u308a"],
+      "category": "action",
+      "notes": "A character takes a selfie using a mirror, usually with a phone or camera aimed at the reflection. The mirror may be outside the crop when the reflected viewpoint remains clear."
+    },
+    {
+      "tag": "conductor baton",
+      "id": "conductor_baton",
+      "add": true,
+      "aliases": ["\u6307\u63ee\u68d2", "\u6307\u6325\u68d2", "\u30bf\u30af\u30c8"],
+      "category": "objects",
+      "notes": "A thin baton is used by a musical conductor to direct an orchestra, band, or choir. Its conducting context distinguishes it from a magic wand, teacher's pointer, or ordinary stick."
+    },
+    {
+      "tag": "gyaruo",
+      "id": "gyaruo",
+      "add": true,
+      "aliases": ["\u30ae\u30e3\u30eb\u7537"],
+      "category": "clothing_2",
+      "notes": "A male Japanese gyaru-adjacent fashion presentation uses recognizable flashy hair, tanning, loose or trendy clothing, and subculture context. Blonde hair, dark skin, or an extroverted personality alone is insufficient."
+    },
+    {
+      "tag": "chapter number",
+      "id": "chapter_number",
+      "add": true,
+      "aliases": [],
+      "category": "text",
+      "notes": "A visible number labels the beginning or identity of a chapter. It is distinct from a page number and from an image numbered as one entry in a larger set."
+    },
+    {
+      "tag": "twig",
+      "id": "twig",
+      "add": true,
+      "aliases": ["\u5c0f\u679d"],
+      "category": "objects",
+      "notes": "A very small branch has been detached from a plant, whether held, carried in the mouth, used as kindling, or lying on the ground. Larger woody limbs use branch or stick according to form."
+    },
+    {
+      "tag": "two-sided capelet",
+      "id": "two_sided_capelet",
+      "add": true,
+      "aliases": [],
+      "category": "capelet",
+      "notes": "A capelet has a visibly different inner surface or liner from its outer face. A one-sided multicolored or two-tone capelet does not automatically qualify."
+    },
+    {
+      "tag": "two-sided gloves",
+      "id": "two_sided_gloves",
+      "add": true,
+      "aliases": ["\u53cc\u9762\u624b\u5957"],
+      "category": "gloves",
+      "notes": "Gloves visibly use different colors or patterns on the palm side and the back of the hand. Generic two-tone gloves without a front-versus-back distinction remain separate."
+    },
+    {
+      "tag": "two-sided headwear",
+      "id": "two_sided_headwear",
+      "add": true,
+      "aliases": [],
+      "category": "headwear",
+      "notes": "A hat or other headwear has a contrasting inner surface or liner and outer face. A multicolored design confined to one visible surface does not establish two-sided construction."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "drinking", "targets": ["drink"], "reason": "Drinking is the action-specific form of consuming a visible drink."},
+    {"kind": "specificity", "source": "chocolate", "targets": ["food"], "reason": "Chocolate is edible nourishment even when its exact product form varies."},
+    {"kind": "specificity", "source": "heart in eye", "targets": ["symbol in eye"], "reason": "A heart inside an eye is the heart-symbol subtype that does not replace the pupil."},
+    {"kind": "specificity", "source": "star in eye", "targets": ["symbol in eye"], "reason": "A star inside an eye is the star-symbol subtype that does not replace the pupil."},
+    {"kind": "specificity", "source": "two-sided cape", "targets": ["cape"], "reason": "Contrasting inner and outer fabric faces specialize cape identity without suggesting a detached generic fabric property."},
+    {"kind": "specificity", "source": "two-sided cloak", "targets": ["cloak"], "reason": "Contrasting inner and outer fabric faces specialize cloak identity without suggesting a detached generic fabric property."},
+    {"kind": "specificity", "source": "two-sided jacket", "targets": ["two-sided fabric"], "reason": "A two-sided jacket is two-sided fabric specialized to a jacket."},
+    {"kind": "specificity", "source": "two-sided dress", "targets": ["two-sided fabric"], "reason": "A two-sided dress is two-sided fabric specialized to a dress."},
+    {"kind": "specificity", "source": "two-sided skirt", "targets": ["two-sided fabric"], "reason": "A two-sided skirt is two-sided fabric specialized to a skirt or dress skirt."},
+    {"kind": "specificity", "source": "two-sided capelet", "targets": ["capelet"], "reason": "Contrasting inner and outer fabric faces specialize capelet identity without suggesting a detached generic fabric property."},
+    {"kind": "specificity", "source": "two-sided gloves", "targets": ["two-sided fabric"], "reason": "Two-sided gloves specialize the two-surface fabric distinction to glove palms and backs."},
+    {"kind": "specificity", "source": "two-sided headwear", "targets": ["two-sided fabric"], "reason": "Two-sided headwear specializes contrasting inner and outer fabric to a worn head item."},
+    {"kind": "specificity", "source": "ofuda", "targets": ["talisman"], "reason": "An ofuda is the Shinto shrine-issued paper subtype of a protective talisman."},
+    {"kind": "specificity", "source": "hime cut", "targets": ["long hair"], "reason": "A hime cut requires long hair in addition to its blunt bangs and sidelocks."},
+    {"kind": "specificity", "source": "snake", "targets": ["animal"], "reason": "A snake is a reviewed real-animal type with an elongated legless body."},
+    {"kind": "specificity", "source": "palm tree", "targets": ["tree"], "reason": "A palm tree is a tree distinguished by its trunk and crown of palm leaves."},
+    {"kind": "specificity", "source": "tree", "targets": ["plant"], "reason": "A tree is the large woody subtype of a living plant."},
+    {"kind": "specificity", "source": "palm leaf", "targets": ["leaf"], "reason": "A palm leaf is a leaf distinguished by its palm-family form and source plant."},
+    {"kind": "specificity", "source": "twig", "targets": ["branch"], "reason": "A twig is the very small detached form of a plant branch."},
+    {"kind": "specificity", "source": "goatee", "targets": ["facial hair"], "reason": "A goatee is facial hair distinguished by being confined to the chin."},
+    {"kind": "specificity", "source": "goatee stubble", "targets": ["goatee"], "reason": "Goatee stubble is a goatee distinguished by very short coarse growth."},
+    {"kind": "specificity", "source": "selfie", "targets": ["taking picture"], "reason": "A selfie is taking a picture distinguished by the photographer also being the subject."},
+    {"kind": "specificity", "source": "mirror selfie", "targets": ["selfie"], "reason": "A mirror selfie is a selfie distinguished by using a reflected view."},
+    {"kind": "specificity", "source": "potted plant", "targets": ["plant"], "reason": "A potted plant is a plant distinguished by growing in a container."},
+    {"kind": "specificity", "source": "breast pocket", "targets": ["pocket"], "reason": "A breast pocket is a pocket distinguished by its chest placement on an upper garment."},
+    {"kind": "specificity", "source": "painting (medium)", "targets": ["traditional media"], "reason": "A physical painting is traditional media distinguished by the use of paint."},
+    {"kind": "specificity", "source": "spear", "targets": ["polearm"], "reason": "A spear is a polearm distinguished by its thrusting point or blade."},
+    {"kind": "specificity", "source": "sunflower", "targets": ["flower"], "reason": "A sunflower is a visually identifiable flower species."},
+    {"kind": "specificity", "source": "o o", "targets": ["surprised"], "reason": "Circular white outlined eyes are a stylized visual expression of surprise."},
+    {"kind": "specificity", "source": "0 0", "targets": ["surprised"], "reason": "Vertical oval white outlined eyes are a stylized visual expression of surprise."},
+    {"kind": "specificity", "source": "guitar", "targets": ["instrument"], "reason": "A guitar is a plucked musical instrument distinguished by its long neck and usual six strings."},
+    {"kind": "specificity", "source": "mage staff", "targets": ["staff"], "reason": "A mage staff is a staff distinguished by its magical use and ornamentation."},
+    {"kind": "specificity", "source": "ganguro", "targets": ["gyaru"], "reason": "Ganguro is a gyaru substyle distinguished by deep tanning and highly lightened hair."},
+    {"kind": "specificity", "source": "doll joints", "targets": ["joints"], "reason": "Doll joints are artificial character joints distinguished by doll-like segmentation and seams."},
+    {"kind": "specificity", "source": "robot joints", "targets": ["joints"], "reason": "Robot joints are artificial character joints distinguished by mechanical articulation."},
+    {"kind": "specificity", "source": "bookshelf", "targets": ["shelf"], "reason": "A bookshelf is shelf furniture distinguished by organized book storage."},
+    {"kind": "specificity", "source": "eighth note", "targets": ["musical note"], "reason": "An eighth note is the one-flag subtype of musical notation symbol."},
+    {"kind": "specificity", "source": "pov crotch", "targets": ["pov"], "reason": "POV crotch is a first-person composition distinguished by the viewer's lower body in frame."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "drink", "field": "Broader Tag", "candidates": ["food"], "reason": "Beverages are organized with food for browsing, but the source vocabulary keeps the generic food and drink facts separate."},
+    {"subject": "spaghetti strap", "field": "Broader Tag", "candidates": ["shoulder strap"], "reason": "The source vocabulary explicitly excludes garment spaghetti straps from the shoulder strap Tag despite their ordinary-language overlap."},
+    {"subject": "branch", "field": "Broader Tag", "candidates": ["stick"], "reason": "A branch is a growing or substantial woody plant part, while a stick is a shorter detached wood fragment without that structure."},
+    {"subject": "railing", "field": "Broader Tag", "candidates": ["fence"], "reason": "A railing protects or guides along an edge, while a fence marks a boundary or enclosure; neither is the other's safe ancestor."},
+    {"subject": "smoking", "field": "Broader Tag", "candidates": ["smoke"], "reason": "Smoking may be established by a lit implement even when smoke is not visible, and visible smoke does not identify a smoker."},
+    {"subject": "contemporary", "field": "Suggestion", "candidates": ["casual", "alternate costume"], "reason": "Modern reinterpretation requires source-setting contrast; it may retain formal clothes or a canonical outfit and does not guarantee either candidate."},
+    {"subject": "symbol in eye", "field": "Broader Tag", "candidates": ["symbol-shaped pupils"], "reason": "Symbol in eye preserves an ordinary pupil, whereas symbol-shaped pupils replace the pupil itself."},
+    {"subject": "sportswear", "field": "Suggestion", "candidates": ["casual"], "reason": "Sportswear is defined by athletic purpose and may be a formal team uniform rather than casual clothing."},
+    {"subject": "creature", "field": "Broader Tag", "candidates": ["monster"], "reason": "Creature is reserved for small nondescript fictional beings, while monster emphasizes an overtly monstrous or frightening presentation."},
+    {"subject": "camera", "field": "Broader Tag", "candidates": ["video camera"], "reason": "The still-camera and video-camera Tags are deliberately exclusive equipment classes rather than a generic-to-specific chain."},
+    {"subject": "goatee", "field": "Broader Tag", "candidates": ["beard"], "reason": "The source vocabulary explicitly excludes chin-only goatees from beard, which requires broader chin, cheek, jaw, or neck coverage."},
+    {"subject": "gagged", "field": "Broader Tag", "candidates": ["gag"], "reason": "A hand or another improvised restraint can establish gagged without a separate gag object, while an unworn gag does not gag a character."},
+    {"subject": "valentine", "field": "Suggestion", "candidates": ["chocolate"], "reason": "Valentine scenes need holiday context and may contain no chocolate; chocolate also appears in many unrelated settings."},
+    {"subject": "confetti", "field": "Broader Tag", "candidates": ["paper", "falling petals"], "reason": "Confetti consists of small celebratory paper pieces, not the sheet-like paper object or botanical petals represented by those Tags."},
+    {"subject": "animification", "field": "Suggestion", "candidates": ["animalization"], "reason": "Animification changes a non-anime subject's art style, while animalization changes a character's depicted species or form."},
+    {"subject": "shota", "field": "Broader Tag", "candidates": ["child"], "reason": "The source convention makes sexual or suggestive shota and nonsexual child mutually exclusive even though both use preadolescent appearance."},
+    {"subject": "petite", "field": "Broader Tag", "candidates": ["child", "skinny", "shortstack"], "reason": "Petite is a developed small body type, while the candidates respectively encode age, low body fat, or exceptionally exaggerated curves."},
+    {"subject": "page number", "field": "Broader Tag", "candidates": ["numbered"], "reason": "Numbered marks an image's sequence in a set and explicitly excludes page numbers inside books, comics, or magazines."},
+    {"subject": "vision (genshin impact)", "field": "Broader Tag", "candidates": ["gem"], "reason": "A Vision is a source-specific elemental insignia and casing; its design can include gem-like material without satisfying the generic gem meaning."},
+    {"subject": "pen", "field": "Broader Tag", "candidates": ["stylus"], "reason": "The source vocabulary makes physical ink pens and digital styluses mutually exclusive despite their similar handheld silhouettes."},
+    {"subject": "dakimakura (medium)", "field": "Broader Tag", "candidates": ["dakimakura (object)"], "reason": "One Tag describes the image as a printable design while the other asserts that a physical pillow exists inside the scene."},
+    {"subject": "wand", "field": "Broader Tag", "candidates": ["mage staff", "conductor baton"], "reason": "Wands, full-length magical staffs, and music-conducting batons retain distinct scale, construction, and use requirements."},
+    {"subject": "cable", "field": "Broader Tag", "candidates": ["wire"], "reason": "Cable requires a coated or insulated cord, while wire is reserved for bare metal except where damaged coating exposes both facts."},
+    {"subject": "electricity", "field": "Broader Tag", "candidates": ["lightning"], "reason": "Electricity is generated by a character or object, while lightning is restricted to natural atmospheric discharge."},
+    {"subject": "clock", "field": "Broader Tag", "candidates": ["watch"], "reason": "A watch is specifically wearable, while clock covers nonwearable time-displaying devices; the vocabulary keeps them as parallel object types."},
+    {"subject": "borrowed character", "field": "Suggestion", "candidates": ["borrowed design"], "reason": "Borrowing another artist's original character identity does not prove that a separate unofficial design or costume was also borrowed."},
+    {"subject": "chocolate", "field": "Broader Tag", "candidates": ["candy"], "reason": "Chocolate may be an ingredient, drink, coating, sauce, baked good, or other food rather than a standalone confection."},
+    {"subject": "chopsticks", "field": "Suggestion", "candidates": ["hair stick"], "reason": "Chopsticks can be worn in hair, but a purpose-made ornamental hair stick is not thereby an eating utensil."},
+    {"subject": "name tag", "field": "Broader Tag", "candidates": ["clothes writing"], "reason": "A separate pinned or sewn label is not the same construction as writing printed directly on the garment fabric."},
+    {"subject": "painting (medium)", "field": "Broader Tag", "candidates": ["painting (object)"], "reason": "A physical painted medium describes how the image was made, while painting (object) identifies a depicted item inside the scene."}
+  ],
+  "identity_reviews": [
+    {"tags": ["drink", "drinking"], "decision": "keep_separate", "reason": "Drink identifies a beverage object, while drinking identifies the action of consuming one."},
+    {"tags": ["chocolate", "chocolate bar"], "decision": "keep_separate", "reason": "Chocolate covers many foods and ingredients, while chocolate bar requires a specific molded bar form."},
+    {"tags": ["spaghetti strap", "shoulder strap"], "decision": "keep_separate", "reason": "The tagging vocabulary reserves spaghetti strap for thin garment supports and shoulder strap for other shoulder-hung or encircling straps."},
+    {"tags": ["borrowed character", "borrowed design"], "decision": "keep_separate", "reason": "One identifies another artist's original character, while the other identifies another artist's unofficial form, costume, or design."},
+    {"tags": ["railing", "fence"], "decision": "keep_separate", "reason": "Railings provide edge safety or guidance, while fences define boundaries or enclosures."},
+    {"tags": ["chopsticks", "hair stick"], "decision": "keep_separate", "reason": "Chopsticks are paired eating utensils even when worn in hair, while a hair stick is a purpose-made ornament."},
+    {"tags": ["smoking", "smoke"], "decision": "keep_separate", "reason": "Smoking identifies an action and user, while smoke identifies the visible emitted substance without proving its source."},
+    {"tags": ["branch", "stick"], "decision": "keep_separate", "reason": "A branch retains plant-limb structure, while a stick is a shorter detached wood fragment."},
+    {"tags": ["contemporary", "casual"], "decision": "keep_separate", "reason": "Contemporary is a source-relative modern reinterpretation, while casual describes the visible formality of clothing."},
+    {"tags": ["symbol in eye", "symbol-shaped pupils"], "decision": "keep_separate", "reason": "Symbol in eye preserves the pupil and adds a symbol or glint, while symbol-shaped pupils replace the pupil."},
+    {"tags": ["two-sided fabric", "two-tone"], "decision": "keep_separate", "reason": "Two-sided fabric distinguishes inner from outer surfaces, while two-tone records a two-color visual design without that construction."},
+    {"tags": ["sportswear", "casual"], "decision": "keep_separate", "reason": "Sportswear requires athletic purpose, while casual describes informal clothing regardless of activity."},
+    {"tags": ["creature", "monster"], "decision": "keep_separate", "reason": "Creature is a small nondescript fictional being, while monster emphasizes overtly monstrous or frightening presentation."},
+    {"tags": ["camera", "video camera"], "decision": "keep_separate", "reason": "The vocabulary distinguishes equipment primarily for still photographs from equipment primarily for moving video."},
+    {"tags": ["goatee", "beard"], "decision": "keep_separate", "reason": "Goatee is confined to the chin and is explicitly excluded from the broader facial coverage required by beard."},
+    {"tags": ["selfie", "mirror selfie"], "decision": "keep_separate", "reason": "Selfie is the generic self-taken image, while mirror selfie adds the reusable reflected-camera composition."},
+    {"tags": ["gag", "gagged"], "decision": "keep_separate", "reason": "Gag identifies an object, while gagged identifies the character's restrained state and may be caused by a hand or cloth."},
+    {"tags": ["spoken question mark", "spoken exclamation mark"], "decision": "keep_separate", "reason": "The bubble-contained punctuation marks convey different visible symbols and prompt different expressions."},
+    {"tags": ["animification", "animalization"], "decision": "keep_separate", "reason": "Animification changes drawing style, while animalization changes a character into an animal form."},
+    {"tags": ["shota", "child"], "decision": "keep_separate", "reason": "Shota is the content-sensitive sexual or suggestive convention, while child is used for nonsexual young-person depictions."},
+    {"tags": ["petite", "child"], "decision": "keep_separate", "reason": "Petite describes a developed small female body, while child describes prepubescent age."},
+    {"tags": ["page number", "numbered"], "decision": "keep_separate", "reason": "Page number labels a page inside a work, while numbered labels the image's place in a numbered set."},
+    {"tags": ["vision (genshin impact)", "gem"], "decision": "keep_separate", "reason": "A Vision is a franchise-specific elemental object whose identity is not reducible to generic gem shape or material."},
+    {"tags": ["pen", "stylus"], "decision": "keep_separate", "reason": "Pen deposits physical ink, while stylus controls a digital surface; the source vocabulary makes them mutually exclusive."},
+    {"tags": ["o o", "0 0"], "decision": "keep_separate", "reason": "O o uses circular white eyes, while 0 0 uses vertical oval white eyes; the shape difference is visible and promptable."},
+    {"tags": ["guitar", "bass guitar"], "decision": "keep_separate", "reason": "Standard guitar usually has six strings, while bass guitar normally has four and serves a different musical range."},
+    {"tags": ["dakimakura (medium)", "dakimakura (object)"], "decision": "keep_separate", "reason": "One describes the image as a pillow-print design, while the other identifies a physical pillow depicted in a scene."},
+    {"tags": ["wand", "mage staff"], "decision": "keep_separate", "reason": "A wand is short and one-handed, while a mage staff is full-length and staff-shaped."},
+    {"tags": ["gyaru", "gyaruo"], "decision": "keep_separate", "reason": "Gyaru and gyaruo encode female and male presentations of related Japanese fashion subcultures rather than aliases."},
+    {"tags": ["cable", "wire"], "decision": "keep_separate", "reason": "Cable is coated or insulated, while wire is bare metal except where damage exposes both facts."},
+    {"tags": ["electricity", "lightning"], "decision": "keep_separate", "reason": "Electricity is generated by a character or object, while lightning is a natural atmospheric discharge."},
+    {"tags": ["clock", "watch"], "decision": "keep_separate", "reason": "Clock is a nonwearable time-display device, while watch is designed to be worn."},
+    {"tags": ["painting (medium)", "painting (object)"], "decision": "keep_separate", "reason": "Painting medium describes how the image was created, while painting object identifies an item depicted within it."},
+    {"tags": ["name tag", "clothes writing"], "decision": "keep_separate", "reason": "Name tag is a separate label attached to clothing, while clothes writing is printed directly on garment fabric."},
+    {"tags": ["joints", "doll joints"], "decision": "keep_separate", "reason": "Joints is the generic artificial-articulation Tag, while doll joints add a specific segmented doll-like construction."}
+  ]
+}

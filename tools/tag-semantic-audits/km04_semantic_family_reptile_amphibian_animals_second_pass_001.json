@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_reptile_amphibian_animals_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T20:30:00+00:00",
+  "research_source": {
+    "name": "Reviewed current community reptile and amphibian vocabulary plus public zoo and zoological identification references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/alligator",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and public educational zoological references"
+  },
+  "selection": {
+    "description": "Second-pass review of real reptiles and amphibians. Separate Reptiles and Amphibians child categories organize exact whole-animal identities without emitting category membership as an image fact. Twelve visually useful identities fill conspicuous gaps while broad taxonomy, habitat, color, anatomy, behavior, humanoid traits, objects, and fantasy creatures remain separate evidence. Tadpole deliberately does not imply adult frog morphology, and the existing composed white snake identity does not detach white as a safe related suggestion.",
+    "effective_tag_count": 13964,
+    "effective_family_count": 19,
+    "ranked_tags": [
+      "alligator", "crocodile", "crocodilian", "tortoise", "turtle",
+      "gecko", "chameleon", "iguana", "komodo dragon", "lizard",
+      "cobra", "rattlesnake", "snake", "white snake", "salamander",
+      "axolotl", "tadpole", "frog", "toad (animal)"
+    ],
+    "category_additions": ["reptile_animal", "amphibian_animal"],
+    "missing_tag_additions": [
+      "alligator", "crocodile", "tortoise", "gecko", "chameleon",
+      "iguana", "komodo dragon", "cobra", "rattlesnake", "salamander",
+      "axolotl", "tadpole"
+    ],
+    "previously_reviewed_tags": [
+      "crocodilian", "turtle", "lizard", "snake", "white snake", "frog",
+      "toad (animal)"
+    ],
+    "family_companion_tags": [
+      "animal", "dinosaur", "prehistoric animal", "dragon", "dragon girl",
+      "scales", "shell", "snake tail", "crocodilian tail", "axolotl tail",
+      "frog girl", "water", "underwater",
+      "swimming"
+    ],
+    "reviewed_graph_anchors": [
+      "animal", "crocodilian", "turtle", "lizard", "snake", "salamander",
+      "frog"
+    ],
+    "deliberately_unshipped": [
+      {
+        "candidate": "generic reptile and amphibian image tags",
+        "reason": "The two new categories are organizational structure, not vague image facts. Exact identity or retained unresolved animal evidence is better for identification and training than automatically emitting taxonomy labels that may not be visually useful."
+      },
+      {
+        "candidate": "python and boa",
+        "reason": "Generic stylized constrictors often overlap visually, while python also collides with programming and names. These remain unshipped until direct evidence supports boundaries that improve recognition rather than merely extend taxonomy."
+      },
+      {
+        "candidate": "newt, tree frog, and bullfrog",
+        "reason": "These may be useful later, but current evidence does not yet establish sufficiently reliable boundaries from salamander, frog, and toad across stylized images."
+      },
+      {
+        "candidate": "caiman, gharial, and sea turtle",
+        "reason": "These narrower identities remain available for a later evidence-led pass. This batch avoids multiplying sparse identities before their direct image evidence and visual boundaries are reviewed."
+      },
+      {
+        "candidate": "dinosaurs, dragons, and reptile or amphibian humanoid traits",
+        "reason": "Prehistoric animals, fantasy creatures, and humanoid species or traits are different prompt and training concepts from a real whole animal. Candidate vocabulary such as lizard girl and axolotl ears belongs in a later anthro Species / Trait audit, where body plan, attached anatomy, aliases, and training boundaries can be reviewed without implying a real lizard or axolotl."
+      },
+      {
+        "candidate": "unbounded species and color expansion",
+        "reason": "Reptiles and amphibians contain many species and variable palettes. This batch adds common visually distinctive prompt targets and leaves rarer identities for direct evidence rather than treating taxonomy or color alone as sufficient."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "alligator",
+      "id": "alligator",
+      "add": true,
+      "aliases": ["alligators"],
+      "category": "reptile_animal",
+      "notes": "A living alligator is depicted as a large armored crocodilian with a broad rounded U-shaped snout; when the closed jaws are clear, upper teeth dominate rather than interlocking upper and lower teeth. Crocodiles, caimans, humanoids, leather patterns, toys, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current alligator identity and Smithsonian crocodilian identification", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/american-alligator", "summary": "Community and Smithsonian references support the armored body and broad rounded snout as useful alligator evidence while preserving the crocodile boundary."}
+    },
+    {
+      "tag": "crocodile",
+      "id": "crocodile",
+      "add": true,
+      "aliases": ["crocodiles"],
+      "category": "reptile_animal",
+      "notes": "A living crocodile is depicted as a large armored crocodilian, usually with a longer narrower V-shaped snout and interlocking upper and lower teeth visible when the closed jaws are clear. Alligators, caimans, humanoids, leather patterns, toys, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current crocodile identity and Smithsonian crocodilian comparison", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/news/how-long-can-alligator-hold-its-breath-and-other-questions-answered", "summary": "Maintained vocabulary and Smithsonian comparison support the relatively narrow snout and visible lower teeth while warning that ambiguous crocodilians should remain broad."}
+    },
+    {
+      "tag": "tortoise",
+      "id": "tortoise",
+      "add": true,
+      "aliases": ["tortoises"],
+      "category": "reptile_animal",
+      "notes": "A living tortoise is depicted as a terrestrial turtle with a high domed shell and stout column-like legs rather than swimming flippers. Aquatic turtles, empty shells, humanoids, toys, costumes, and tortoise-shaped objects are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current tortoise community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/tortoise", "summary": "The maintained page supports the terrestrial high-domed, thick-legged turtle form and its narrower relationship to turtle."}
+    },
+    {
+      "tag": "gecko",
+      "id": "gecko",
+      "add": true,
+      "aliases": ["geckos"],
+      "category": "reptile_animal",
+      "notes": "A living gecko is depicted as a small lizard, often with a broad head, large lidless-looking eyes, and widened adhesive toe pads when visible. Other lizards, salamanders, humanoids, toys, logos, and named characters are distinct; uncertain small lizards remain lizard.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current gecko community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/gecko", "summary": "The maintained identity supports the familiar small-lizard form and commonly visible adhesive toe pads without requiring every gecko species to show the same traits."}
+    },
+    {
+      "tag": "chameleon",
+      "id": "chameleon",
+      "add": true,
+      "aliases": ["chameleons"],
+      "category": "reptile_animal",
+      "notes": "A living chameleon is depicted as a laterally compressed lizard with independently mobile turret-like eyes, grasping feet, and commonly a curled prehensile tail; some forms also show a casque or horns. Color change, camouflage, a long tongue, branches, and multicolored palettes require separate visible evidence.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current chameleon community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/chameleon", "summary": "The maintained page supports the turret eyes, grasping feet, compressed body, and prehensile tail as a distinctive exact lizard identity."}
+    },
+    {
+      "tag": "iguana",
+      "id": "iguana",
+      "add": true,
+      "aliases": ["iguanas", "iguana (animal)"],
+      "category": "reptile_animal",
+      "notes": "A living iguana is depicted as a robust long-tailed lizard with a row of dorsal spines and a hanging throat dewlap. Other lizards, chameleons, dinosaurs, humanoids, toys, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current iguana community identity", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/iguana", "summary": "The maintained identity supports the dorsal crest, dewlap, and long robust tail; the qualified existing label is preserved as an alias."}
+    },
+    {
+      "tag": "komodo dragon",
+      "id": "komodo_dragon",
+      "add": true,
+      "aliases": ["komodo dragons"],
+      "category": "reptile_animal",
+      "notes": "A living Komodo dragon is depicted as an exceptionally large heavy monitor lizard with sturdy limbs, a strong neck, a long muscular tail, and often a visible forked yellow tongue. Fantasy dragons, dinosaurs, ordinary monitor lizards, humanoids, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian Komodo dragon identification", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/komodo-dragon", "summary": "Smithsonian identification supports the very large heavy lizard body, sturdy limbs, muscular tail, strong neck, and forked tongue."}
+    },
+    {
+      "tag": "cobra",
+      "id": "cobra",
+      "add": true,
+      "aliases": ["cobras"],
+      "category": "reptile_animal",
+      "notes": "A living cobra is depicted as a snake with an expandable neck hood, often shown raised with the hood spread. Generic snakes without supporting hood morphology, other hooded snakes, humanoids, emblems, ornaments, vehicles, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "San Diego Zoo cobra identification", "version": "reviewed 2026-08-18", "url": "https://animals.sandiegozoo.org/animals/cobra", "summary": "The zoo reference supports the specialized ribs and muscles that spread the diagnostic neck hood while recognizing cobra as a group of species."}
+    },
+    {
+      "tag": "rattlesnake",
+      "id": "rattlesnake",
+      "add": true,
+      "aliases": ["rattle snake", "rattlesnakes"],
+      "category": "reptile_animal",
+      "notes": "A living rattlesnake is depicted as a heavy-bodied pit viper with a segmented keratin rattle at the tail tip when that feature is visible or otherwise well supported. Other patterned snakes, ordinary coiled snakes, humanoids, rattling objects, emblems, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian timber rattlesnake identification", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/timber-rattlesnake", "summary": "Smithsonian identification supports the heavy pit-viper body and segmented tail rattle as the diagnostic exact-snake evidence."}
+    },
+    {
+      "tag": "salamander",
+      "id": "salamander",
+      "add": true,
+      "aliases": ["salamanders"],
+      "category": "amphibian_animal",
+      "notes": "A living salamander is depicted as a slender moist-skinned amphibian with four short limbs and a long tail. Lizards, unresolved newts, fire elementals, humanoids, toys, ornaments, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current salamander identity and zoological family reference", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/salamander", "summary": "Maintained and zoological references support the moist scaleless long-tailed amphibian body while preserving boundaries from lizards and folkloric fire creatures."}
+    },
+    {
+      "tag": "axolotl",
+      "id": "axolotl",
+      "add": true,
+      "aliases": ["axolotls", "mexican salamander"],
+      "category": "amphibian_animal",
+      "notes": "A living axolotl is depicted as an aquatic salamander with a broad head, three feathery external gill stalks on each side, small limbs, and a finned tail. Other salamanders, axolotl ears or tails on humanoids, pink palette, toys, food, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Animal Diversity Web axolotl identification", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Ambystoma_mexicanum/", "summary": "The zoological account supports the exact aquatic salamander identity and conspicuous retained external gills rather than a generic salamander label."}
+    },
+    {
+      "tag": "tadpole",
+      "id": "tadpole",
+      "add": true,
+      "aliases": ["tadpoles", "polliwog", "pollywog"],
+      "category": "amphibian_animal",
+      "notes": "A living tadpole is depicted as the aquatic larva of a frog or toad, with a rounded head-body and swimming tail; developing hind and then front legs may appear during metamorphosis. Adult frogs, fish, sperm cells, comma symbols, frogspawn, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Reviewed amphibian life-stage identification", "version": "reviewed 2026-08-18", "url": "https://animals.sandiegozoo.org/animals/frog-and-toad", "summary": "Public zoological life-cycle guidance supports tadpole as a distinct aquatic larval body plan; it does not justify emitting adult frog morphology."}
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "alligator", "targets": ["crocodilian"], "reason": "An alligator is an exact broad-snouted crocodilian identity."},
+    {"kind": "specificity", "source": "crocodile", "targets": ["crocodilian"], "reason": "A crocodile is an exact narrow-snouted crocodilian identity."},
+    {"kind": "specificity", "source": "tortoise", "targets": ["turtle"], "reason": "A tortoise is an exact terrestrial turtle identity."},
+    {"kind": "specificity", "source": "gecko", "targets": ["lizard"], "reason": "A gecko is an exact small-lizard identity."},
+    {"kind": "specificity", "source": "chameleon", "targets": ["lizard"], "reason": "A chameleon is an exact grasping, turret-eyed lizard identity."},
+    {"kind": "specificity", "source": "iguana", "targets": ["lizard"], "reason": "An iguana is an exact crested, dewlap-bearing lizard identity."},
+    {"kind": "specificity", "source": "komodo dragon", "targets": ["lizard"], "reason": "A Komodo dragon is an exact very large monitor-lizard identity."},
+    {"kind": "specificity", "source": "cobra", "targets": ["snake"], "reason": "A cobra is an exact hood-capable snake identity."},
+    {"kind": "specificity", "source": "rattlesnake", "targets": ["snake"], "reason": "A rattlesnake is an exact rattle-tailed snake identity."},
+    {"kind": "specificity", "source": "salamander", "targets": ["animal"], "reason": "A salamander is a broad real long-tailed amphibian identity."},
+    {"kind": "specificity", "source": "axolotl", "targets": ["salamander"], "reason": "An axolotl is an exact aquatic salamander identity."},
+    {"kind": "specificity", "source": "tadpole", "targets": ["animal"], "reason": "A tadpole is a distinct amphibian larval animal body plan, not adult frog morphology."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "alligator", "field": "Automation", "candidates": ["crocodile", "water", "sharp teeth", "attack"], "reason": "Alligator identity does not substitute crocodile or establish habitat, visible anatomy, or behavior."},
+    {"subject": "crocodile", "field": "Automation", "candidates": ["alligator", "water", "sharp teeth", "attack"], "reason": "Crocodile identity does not substitute alligator or establish habitat, visible anatomy, or behavior."},
+    {"subject": "crocodilian", "field": "Automation", "candidates": ["alligator", "crocodile", "water"], "reason": "An unresolved crocodilian does not choose an exact identity or establish habitat."},
+    {"subject": "tortoise", "field": "Automation", "candidates": ["shell"], "reason": "Tortoise identity does not detach visible shell anatomy as a separate fact."},
+    {"subject": "turtle", "field": "Automation", "candidates": ["tortoise", "shell", "swimming", "water"], "reason": "Unresolved turtle identity does not choose tortoise or detach anatomy, action, and setting."},
+    {"subject": "gecko", "field": "Automation", "candidates": ["wall", "climbing", "large eyes"], "reason": "Gecko identity does not establish a surface, action, or detached anatomy in the current image."},
+    {"subject": "chameleon", "field": "Automation", "candidates": ["colorful", "multicolored", "camouflage", "long tongue", "branch"], "reason": "Chameleon identity does not establish palette, color change, visible tongue, action, or setting."},
+    {"subject": "iguana", "field": "Automation", "candidates": ["green", "spines", "lizard tail"], "reason": "Iguana identity does not establish color, detach anatomy, or add a humanoid tail trait."},
+    {"subject": "komodo dragon", "field": "Automation", "candidates": ["dragon", "dinosaur", "large animal"], "reason": "Komodo identity does not imply a fantasy creature, prehistoric animal, or deprecated scale judgment."},
+    {"subject": "lizard", "field": "Automation", "candidates": ["dragon", "scales", "tail"], "reason": "Unresolved lizard identity does not imply a fantasy creature or detach anatomy."},
+    {"subject": "cobra", "field": "Automation", "candidates": ["hood", "attack"], "reason": "Cobra identity does not detach visible hood anatomy or establish behavior."},
+    {"subject": "rattlesnake", "field": "Automation", "candidates": ["tail bell", "desert"], "reason": "Rattlesnake identity does not detach a rattle-like object or establish habitat."},
+    {"subject": "snake", "field": "Automation", "candidates": ["scales", "tongue"], "reason": "Unresolved snake identity does not detach anatomy."},
+    {"subject": "white snake", "field": "Automation", "candidates": ["albino", "snake hair", "white theme"], "reason": "The composed whole-animal identity retains white in its modifier slot, but does not establish biological cause, a humanoid trait, or a theme as a related image fact."},
+    {"subject": "salamander", "field": "Automation", "candidates": ["fire", "water", "lizard"], "reason": "Salamander identity does not establish folklore, habitat, or a reptile identity."},
+    {"subject": "axolotl", "field": "Automation", "candidates": ["axolotl tail", "pink", "water"], "reason": "Whole-animal axolotl identity does not add a humanoid trait, detach palette, or establish setting."},
+    {"subject": "tadpole", "field": "Automation", "candidates": ["frog", "toad (animal)", "fish", "swimming", "water"], "reason": "A larval amphibian does not establish its adult exact identity, substitute a fish, or guarantee action and setting."},
+    {"subject": "frog", "field": "Automation", "candidates": ["toad (animal)", "green", "jumping", "lily pad", "water"], "reason": "Frog identity does not substitute toad or establish color, action, support, and habitat."},
+    {"subject": "toad (animal)", "field": "Automation", "candidates": ["frog", "brown", "sitting"], "reason": "Toad identity does not substitute frog or establish color and pose."}
+  ],
+  "identity_reviews": [
+    {"tags": ["alligator", "crocodile"], "decision": "keep_separate", "reason": "The familiar broad rounded alligator snout and relatively narrow crocodile snout are useful distinct visual and prompt targets when supported."},
+    {"tags": ["alligator", "crocodilian"], "decision": "keep_separate", "reason": "Crocodilian retains unresolved evidence; alligator requires the broad rounded alligator form."},
+    {"tags": ["crocodile", "crocodilian"], "decision": "keep_separate", "reason": "Crocodilian retains unresolved evidence; crocodile requires the relatively narrow crocodile form."},
+    {"tags": ["turtle", "tortoise"], "decision": "keep_separate", "reason": "Turtle retains unresolved shelled-reptile evidence; tortoise requires the terrestrial high-domed, stout-legged form."},
+    {"tags": ["gecko", "lizard"], "decision": "keep_separate", "reason": "Lizard retains unresolved evidence; gecko requires the familiar small form and supporting eye or toe-pad traits."},
+    {"tags": ["chameleon", "lizard"], "decision": "keep_separate", "reason": "Lizard retains unresolved evidence; chameleon requires the turret-eyed grasping form."},
+    {"tags": ["iguana", "chameleon"], "decision": "keep_separate", "reason": "Iguanas require a dorsal crest and dewlap, while chameleons require turret eyes, grasping feet, and a compressed body."},
+    {"tags": ["komodo dragon", "lizard"], "decision": "keep_separate", "reason": "Lizard retains unresolved evidence; Komodo dragon requires the exceptionally large heavy monitor form."},
+    {"tags": ["cobra", "snake"], "decision": "keep_separate", "reason": "Snake retains unresolved evidence; cobra requires supporting expandable-hood morphology."},
+    {"tags": ["rattlesnake", "snake"], "decision": "keep_separate", "reason": "Snake retains unresolved evidence; rattlesnake requires a supported segmented tail rattle."},
+    {"tags": ["cobra", "rattlesnake"], "decision": "keep_separate", "reason": "Cobras require a neck hood, while rattlesnakes require a segmented tail rattle."},
+    {"tags": ["salamander", "lizard"], "decision": "keep_separate", "reason": "Salamanders are moist-skinned amphibians; lizards are scaly reptiles with a different head, skin, and limb form."},
+    {"tags": ["salamander", "axolotl"], "decision": "keep_separate", "reason": "Salamander retains unresolved long-tailed amphibian evidence; axolotl requires the aquatic external-gilled form."},
+    {"tags": ["frog", "tadpole"], "decision": "keep_separate", "reason": "Adult frog and aquatic larval tadpole are different visible body plans and training concepts."},
+    {"tags": ["axolotl", "axolotl tail"], "decision": "keep_separate", "reason": "Axolotl is a whole animal; axolotl tail describes a detached trait on another subject."}
+  ]
+}

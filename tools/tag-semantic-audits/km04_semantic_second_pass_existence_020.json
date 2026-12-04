@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_020",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T23:46:46-04:00",
+  "research_source": {
+    "name": "Reviewed current eye-state, fictional-eye, pupil-shape, public usage, and generation-prompt evidence",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Aeyes_tags",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages, official fictional-source references, reviewed public examples, and cited public research"
+  },
+  "selection": {
+    "description": "Resolves all eleven still-unresolved Eyes and Pupils/Sclera existence candidates. Six visually reproducible fictional-eye or composition identities become reviewed vocabulary, the legacy plural snowflake spelling normalizes to the existing exact pupil identity, and four vague, deprecated, temporal, or under-specified names remain silent raw evidence rather than automatic image or training facts.",
+    "effective_tag_count": 13834,
+    "effective_family_count": 2,
+    "ranked_tags": [
+      "big eyes", "blinking", "byakugan", "geass", "mangekyou sharingan",
+      "persona eyes", "rinnegan", "sharingan", "snowflakes-shaped pupils",
+      "halation pupils", "moon-shaped pupils"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_eyes_001",
+      "km04_semantic_family_pupils_sclera_001"
+    ],
+    "missing_tag_additions": [
+      "byakugan", "geass", "mangekyou sharingan", "persona eyes",
+      "rinnegan", "sharingan"
+    ],
+    "retirement_candidates": [],
+    "deliberately_unshipped": [
+      "big eyes", "blinking", "halation pupils", "moon-shaped pupils"
+    ],
+    "existence_dispositions": [
+      {
+        "candidate": "big eyes",
+        "action": "do_not_add",
+        "alternatives": ["large eyes", "very big eyes", "wide-eyed"],
+        "reason": "Maintained authority deprecates this style-relative wording as uninformative for anime imagery. Use large eyes only when the eyes are visibly large relative to the depicted face, very big eyes for an exceptional exaggeration, or wide-eyed for an eyelid state.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/big_eyes"
+      },
+      {
+        "candidate": "blinking",
+        "action": "do_not_add",
+        "alternatives": ["closed eyes"],
+        "reason": "The maintained definition requires a temporal animation event in which both eyes blink. A still image establishes closed eyes but cannot distinguish a blink from sleep, a deliberate eye closure, or another state; preserve imported raw evidence until time-based media knowledge is supported.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/blinking"
+      },
+      {
+        "candidate": "byakugan",
+        "action": "add_canonical",
+        "target": "byakugan",
+        "reason": "The Naruto eye design has a stable, recognizable pale lavender-white appearance and an activated form with conspicuous veins around the eyes, making the exact fictional visual identity useful for identification, prompting, and training without reducing it to generic white eyes.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/byakugan"
+      },
+      {
+        "candidate": "geass",
+        "action": "add_canonical",
+        "target": "geass",
+        "reason": "A visible Code Geass-style sigil in one or both eyes is a reproducible fictional eye design. The tag is restricted to the recognizable mark and must not be inferred from mind control, a character identity, or the franchise alone.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/geass"
+      },
+      {
+        "candidate": "mangekyou sharingan",
+        "action": "add_canonical",
+        "target": "mangekyou sharingan",
+        "reason": "The powered Sharingan state replaces ordinary tomoe with a distinctive kaleidoscopic user-specific pattern, a visible and generatable specialization worth preserving separately from ordinary Sharingan.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/mangekyou_sharingan"
+      },
+      {
+        "candidate": "persona eyes",
+        "action": "add_canonical",
+        "target": "persona eyes",
+        "reason": "The Persona-series eye cut-in has a recognizable still-frame composition: a dramatic tight graphic crop centered on the eyes. That visible presentation remains teachable even when used as a parody and does not require inferring an animation event.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/persona_eyes"
+      },
+      {
+        "candidate": "rinnegan",
+        "action": "add_canonical",
+        "target": "rinnegan",
+        "reason": "The Naruto eye design is visibly defined by concentric ripple-like rings across a pale purple, red, or related eye field, sometimes with tomoe, and is more exact than generic ringed or purple eyes.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/rinnegan"
+      },
+      {
+        "candidate": "sharingan",
+        "action": "add_canonical",
+        "target": "sharingan",
+        "reason": "The Naruto eye design has a recognizable red iris and black comma-like tomoe around the pupil. Keeping the exact identity supports generation and training without inferring powers, mind control, or a Naruto character from generic red eyes.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/sharingan"
+      },
+      {
+        "candidate": "snowflakes-shaped pupils",
+        "action": "add_as_alias",
+        "target": "snowflake pupils",
+        "reason": "The imported plural compound has no maintained page, while snowflake pupils is the established exact identity for a branching snowflake silhouette replacing one or both pupils. Normalize the wording instead of creating a duplicate concept.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/snowflake_pupils"
+      },
+      {
+        "candidate": "halation pupils",
+        "action": "do_not_add",
+        "alternatives": ["bright pupils", "glowing eye", "glowing eyes"],
+        "reason": "The zero-use page only says that halation surrounds the pupils and supplies no stable boundary between bloom, reflection, pupil brightness, and emitted light. Preserve the raw term; use an exact visible brightness or glow identity when supported.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/halation_pupils"
+      },
+      {
+        "candidate": "moon-shaped pupils",
+        "action": "do_not_add",
+        "alternatives": ["crescent-shaped pupils", "solid circle pupils", "symbol in eye"],
+        "reason": "The nearly unused wording does not say whether moon means a crescent, a full circular disk, or an additional lunar symbol. Those appearances train differently, so the ambiguous umbrella should remain raw evidence until an exact visible shape is reviewed.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/moon-shaped_pupils"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "byakugan",
+      "id": "byakugan",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_eyes",
+      "notes": "One or both eyes visibly use the recognizable Byakugan design from Naruto: pale lavender-white eye fields with little ordinary iris contrast, often accompanied in the activated form by branching veins bulging around the outer eyes or temples. Generic white eyes, absent pupils, blindness, bloodshot eyes, bulging eyeballs, and unrelated facial veins are distinct; apply the exact name only when the design is recognizable.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Byakugan visual-identity review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/byakugan",
+        "summary": "Maintained community examples and official Naruto source material support a stable pale eye design with activated periocular veins, while generic white-eye traits remain insufficient."
+      }
+    },
+    {
+      "tag": "geass",
+      "id": "geass",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_eyes",
+      "notes": "A recognizable Geass sigil from Code Geass is visibly present in one or both eyes, commonly as a luminous red or red-violet bird-like emblem over the iris or pupil. Generic symbols in eyes, glowing eyes, red eyes, hypnotic effects, mind control, and merely depicting a Code Geass character are insufficient; tag the visible eye mark, not an inferred power or event.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Geass visible-mark review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/geass",
+        "summary": "Maintained examples define the tag through the visible Geass symbol in the eye rather than through an unseen command, character, or franchise association."
+      }
+    },
+    {
+      "tag": "mangekyou sharingan",
+      "id": "mangekyou_sharingan",
+      "add": true,
+      "aliases": ["mangekyo sharingan"],
+      "category": "appearance_eyes",
+      "notes": "One or both eyes visibly show a Mangekyou Sharingan from Naruto: a red Sharingan eye whose ordinary tomoe arrangement is replaced by a distinctive kaleidoscopic black pattern, with exact designs varying by user. Ordinary Sharingan, Rinnegan, generic red or symbol-shaped eyes, copied fan patterns, and inferred abilities are distinct unless the recognizable design is present.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Mangekyou Sharingan identity review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/mangekyou_sharingan",
+        "summary": "Maintained examples and official Naruto references distinguish Mangekyou as a visibly patterned powered Sharingan state with user-specific designs."
+      }
+    },
+    {
+      "tag": "persona eyes",
+      "id": "persona_eyes",
+      "add": true,
+      "aliases": [],
+      "category": "subject_focus",
+      "notes": "The image recreates the Persona-series dramatic eye cut-in: a tight, usually horizontal or angular graphic crop isolates and emphasizes a character's eyes as a high-impact insert. Ordinary close-ups, eye focus without the recognizable cut-in treatment, narrow comic panels, glowing eyes, and merely depicting a Persona character are distinct; parodies qualify when the visual composition is clearly reproduced.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Persona eye-cut-in composition review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/persona_eyes",
+        "summary": "Maintained examples and public illustration usage show a repeatable still-frame eye-cut-in composition useful beyond the original animation event, including recognizable parodies."
+      }
+    },
+    {
+      "tag": "rinnegan",
+      "id": "rinnegan",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_eyes",
+      "notes": "One or both eyes visibly show a Rinnegan from Naruto: multiple concentric ripple-like rings spread across a pale purple, red, or related eye field, sometimes accompanied by tomoe. Generic ringed eyes, spiral pupils, purple or red eyes, Sharingan, target symbols, and inferred powers are distinct; use the exact name only for the recognizable fictional pattern.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Rinnegan visual-identity review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/rinnegan",
+        "summary": "Maintained examples and official Naruto references support the concentric ripple pattern as the stable visible identity while showing that color or generic rings alone are insufficient."
+      }
+    },
+    {
+      "tag": "sharingan",
+      "id": "sharingan",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_eyes",
+      "notes": "One or both eyes visibly show a Sharingan from Naruto: a red iris carries one or more black comma-like tomoe arranged around the pupil. Generic red eyes, comma symbols elsewhere, Mangekyou Sharingan, Rinnegan, Geass, hypnotic eyes, and inferred abilities or mind control are distinct; assign the exact tag only when the recognizable eye design is visible.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Sharingan visual-identity review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://safebooru.donmai.us/wiki_pages/sharingan",
+        "summary": "Maintained examples and official Naruto references establish the red iris and black tomoe arrangement as a specific visible identity separate from color, power, and character facts."
+      }
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"geass","targets":["symbol in eye"],"reason":"The reviewed Geass identity includes a recognizable sigil visibly placed in the eye without implying a command, target, character, or franchise from the generic parent."},
+    {"kind":"specificity","source":"mangekyou sharingan","targets":["sharingan"],"reason":"Mangekyou is a visibly patterned specialized Sharingan state, while the reverse implication would erase the exact powered design."},
+    {"kind":"specificity","source":"persona eyes","targets":["eye focus"],"reason":"The dramatic Persona-style cut-in necessarily focuses the composition on the eyes without making ordinary eye-focused close-ups Persona cut-ins."},
+    {"kind":"specificity","source":"rinnegan","targets":["ringed eyes"],"reason":"The exact fictional identity visibly uses concentric eye rings, but generic ringed eyes do not establish Rinnegan, its colors, characters, or abilities."},
+    {"kind":"specificity","source":"sharingan","targets":["symbol in eye"],"reason":"The exact Sharingan design visibly places black tomoe within the eye, but generic eye symbols do not establish Sharingan, red color, a character, or a power."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"byakugan","field":"Automation","candidates":["white eyes","no pupils","blind","bulging eyes","veins"],"reason":"The exact fictional design may contain some nearby traits, but generic pale eyes, absent pupil contrast, blindness, eye protrusion, or facial veins alone neither identify Byakugan nor need to be emitted from it automatically."},
+    {"subject":"geass","field":"Automation","candidates":["mind control","glowing eye","glowing eyes","symbol-shaped pupils","persona"],"reason":"A visible Geass mark does not prove that a command is occurring, that the whole eye emits light, that the pupil itself is replaced, or that Persona is involved; each fact requires independent visible evidence."},
+    {"subject":"mangekyou sharingan","field":"Automation","candidates":["red eyes","glowing eyes","rinnegan","mind control","naruto (series)"],"reason":"The exact eye identity must not detach its typical color, manufacture glow or another dojutsu, infer a current power effect, or emit a copyright fact as generic training data."},
+    {"subject":"persona eyes","field":"Automation","candidates":["persona","close-up","glowing eyes","wide-eyed"],"reason":"The reviewed composition does not establish a Persona character or series identity, a conventional full-frame close-up, glow, or eyelid state as separate facts."},
+    {"subject":"rinnegan","field":"Automation","candidates":["purple eyes","red eyes","sharingan","no pupils","mind control"],"reason":"Rinnegan can appear in multiple colors and variants, so it must not detach a color, substitute another eye identity, erase visible pupils, or infer an unseen ability or event."},
+    {"subject":"sharingan","field":"Automation","candidates":["red eyes","byakugan","rinnegan","geass","mind control"],"reason":"The exact eye identity does not justify emitting its typical color as an unscoped fact, substituting another fictional eye design, or inferring an active ability or command."}
+  ],
+  "identity_reviews": [
+    {"tags":["byakugan","white eyes"],"decision":"keep_separate","reason":"Byakugan requires its recognizable fictional eye design and often activated periocular veins; generic white eyes record color without that identity."},
+    {"tags":["geass","symbol in eye"],"decision":"keep_separate","reason":"Geass is one exact recognizable sigil, while symbol in eye is broader search vocabulary for many unrelated marks."},
+    {"tags":["mangekyou sharingan","sharingan"],"decision":"keep_separate","reason":"Mangekyou replaces the ordinary tomoe arrangement with a distinctive user-specific pattern, making it a meaningful narrower generation and training identity."},
+    {"tags":["persona eyes","eye focus"],"decision":"keep_separate","reason":"Persona eyes requires the recognizable dramatic graphic cut-in treatment; eye focus covers ordinary compositions that emphasize the eyes."},
+    {"tags":["rinnegan","ringed eyes"],"decision":"keep_separate","reason":"Rinnegan is an exact fictional ripple-eye design; ringed eyes is broader structural vocabulary that does not establish the source identity."},
+    {"tags":["sharingan","red eyes"],"decision":"keep_separate","reason":"Sharingan requires visible tomoe in a recognizable arrangement, while red eyes only records color."},
+    {"tags":["sharingan","rinnegan"],"decision":"keep_separate","reason":"Tomoe Sharingan and concentric-ripple Rinnegan are distinct fictional eye designs that models and users may request independently."}
+  ],
+  "merge_candidates": []
+}

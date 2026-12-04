@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_feline_animals_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T17:15:00+00:00",
+  "research_source": {
+    "name": "Reviewed current community usage plus zoological and domestic-cat coat references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and public educational zoological references"
+  },
+  "selection": {
+    "description": "Second-pass review of the newly expanded real-cat neighborhood. A Feline Animals child category provides useful organization without manufacturing a vague feline image Tag. Ten visibly distinct, prompt-useful identities fill directly encountered gaps around existing domestic cats, Panthera species, serval, cheetah markings, and source-scoped cat characters. Taxonomy supports search and identification, while exact species or coat identity takes priority for target-specific training. Bare cross-kind words, detached markings, humanoid traits, prints, and character identities never follow automatically.",
+    "effective_tag_count": 13876,
+    "effective_family_count": 23,
+    "ranked_tags": [
+      "black cat", "black panther", "bobcat", "calico cat", "caracal",
+      "cat", "cheetah", "jaguar", "leopard", "lion", "lynx",
+      "mountain lion", "ocelot", "panther", "sand cat", "serval",
+      "snow leopard", "tabby cat", "tiger", "tortoiseshell cat",
+      "tuxedo cat", "white cat", "white tiger"
+    ],
+    "category_additions": ["feline_animal"],
+    "missing_tag_additions": [
+      "cheetah", "caracal", "ocelot", "sand cat", "lynx", "bobcat",
+      "mountain lion", "tortoiseshell cat", "tabby cat", "tuxedo cat"
+    ],
+    "previously_reviewed_tags": [
+      "black cat", "black panther", "calico cat", "cat", "jaguar",
+      "leopard", "lion", "panther", "serval", "snow leopard", "tiger",
+      "white cat", "white tiger"
+    ],
+    "family_companion_tags": [
+      "animal", "calico (pattern)", "cheetah spots",
+      "caracal (kemono friends)", "sand cat (kemono friends)"
+    ],
+    "reviewed_graph_anchors": ["animal", "cat", "lynx", "panther"],
+    "deliberately_unshipped": [
+      {
+        "candidate": "feline",
+        "reason": "The adjective can mean a real felid, catlike anatomy, a humanoid cat person, or merely a feline style. The organizational category and exact visible identity are more reliable for identification and training."
+      },
+      {
+        "candidate": "big cat",
+        "reason": "The informal umbrella crosses Panthera, cheetah, and mountain lion and adds little target-specific training value. Keep exact species, or the reviewed Panthera-only panther umbrella when that narrower taxonomy is genuinely the known fact."
+      },
+      {
+        "candidate": "unbounded cat color and breed expansion",
+        "reason": "Simple color and breed combinations remain eligible for later evidence-driven cohorts, but this pass does not manufacture every possible cat compound merely because black cat and white cat already exist."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "cheetah",
+      "id": "cheetah",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living cheetah is identifiable as a slender, long-legged cat with a small head, solid dark round or oval spots, and dark tear marks running from the eyes toward the mouth. Leopards use rosettes and a heavier build; cheetah people, isolated spots, prints, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian National Zoo cheetah fact sheet", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/cheetah", "summary": "The Smithsonian identifies the cheetah by its slender long-legged build, solid spots, and facial tear marks and directly contrasts it with the heavier, rosette-marked leopard."}
+    },
+    {
+      "tag": "caracal",
+      "id": "caracal",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living caracal is identifiable as a medium-sized tawny or reddish wildcat with a relatively plain coat and tall black-backed ears ending in long black tufts. Lynxes have shorter tails and stronger facial ruffs, while servals are longer-legged and spotted; caracal people, ears, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Animal Diversity Web caracal account", "version": "reviewed 2026-08-18", "url": "https://animaldiversity.org/accounts/Caracal_caracal/", "summary": "The reviewed zoological account establishes caracal as a distinct Felidae species whose tawny body and conspicuous black ear tufts separate it from domestic cats and neighboring wildcats."}
+    },
+    {
+      "tag": "ocelot",
+      "id": "ocelot",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living ocelot is identifiable as a small-to-medium American wildcat with a golden or cream coat, elongated dark rosettes or spots that can form chains and stripes, and strong facial striping. Leopards and jaguars are much larger and use different rosette structure; ocelot people, prints, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "San Diego Zoo ocelot species page", "version": "reviewed 2026-08-18", "url": "https://animals.sandiegozoo.org/animals/ocelot", "summary": "The zoo describes the ocelot as a small New World cat with doughnut-like dark spots, linked chains or stripes, cheek stripes, and a scale distinct from jaguars and mountain lions."}
+    },
+    {
+      "tag": "sand cat",
+      "id": "sand_cat",
+      "add": true,
+      "aliases": ["sand cat (animal)"],
+      "category": "feline_animal",
+      "notes": "A living sand cat is identifiable as a small desert wildcat with a broad head, large low-set ears, short legs, pale sandy or grey-brown fur, cheek streaks, and often dark leg or tail bands. Pale domestic cats, fennec foxes, generic desert cats, sand-cat people, costumes, and the Sand Cat character from Kemono Friends are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian National Zoo sand cat fact sheet", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/sand-cat", "summary": "The Smithsonian identifies the desert species by its broad head, low-set ears, short limbs, pale coat, cheek streaks, and banded tail while separating biological identity from a merely sandy setting."}
+    },
+    {
+      "tag": "lynx",
+      "id": "lynx",
+      "add": true,
+      "aliases": ["lynx (animal)"],
+      "category": "feline_animal",
+      "notes": "A living member of the Lynx genus is identifiable by a short bobbed tail, tufted ears, long legs, and a facial ruff when the exact lynx species is unresolved. Use bobcat when Lynx rufus is identifiable; domestic bobtail cats, caracals, lynx-point coat patterns, lynx people, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Smithsonian bobcat and Felidae taxonomy review", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/bobcat", "summary": "The Smithsonian groups bobcat with the other Lynx species through their facial ruffs, ear tufts, and shortened tails while documenting visible distinctions that justify an exact bobcat child identity."}
+    },
+    {
+      "tag": "bobcat",
+      "id": "bobcat",
+      "add": true,
+      "aliases": ["bobcat (animal)"],
+      "category": "feline_animal",
+      "notes": "A living bobcat is identifiable as the North American Lynx rufus: a relatively small lynx with buff-to-brown spotted or striped fur, facial ruffs, tufted ears with white rear spots, and a short tail with a pale underside. Other lynx species, domestic bobtail cats, bobcat people, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Smithsonian National Zoo bobcat fact sheet", "version": "reviewed 2026-08-18", "url": "https://nationalzoo.si.edu/animals/bobcat", "summary": "The Smithsonian defines the bobcat as Lynx rufus and distinguishes its smaller build, spotted or striped brown coat, white ear spots, and tail markings from the other lynx species."}
+    },
+    {
+      "tag": "mountain lion",
+      "id": "mountain_lion",
+      "add": true,
+      "aliases": ["cougar (animal)", "puma (animal)", "puma concolor"],
+      "category": "feline_animal",
+      "notes": "A living mountain lion, cougar, or puma is identifiable as Puma concolor: a large slender American cat with a mostly plain tawny-to-grey coat, pale underside, rounded ears, and a very long dark-tipped tail. True lions, Panthera species, black panthers, bobcats, cougar-role slang, sports logos, vehicles, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "San Diego Zoo and Animal Diversity Web Puma concolor review", "version": "reviewed 2026-08-18", "url": "https://animals.sandiegozoo.org/animals/mountain-lion-puma-cougar", "summary": "Both references identify mountain lion, cougar, and puma as the same Puma concolor species and describe a large slender, plain-coated American cat outside the Panthera genus."}
+    },
+    {
+      "tag": "tortoiseshell cat",
+      "id": "tortoiseshell_cat",
+      "add": true,
+      "aliases": ["tortie cat"],
+      "category": "feline_animal",
+      "notes": "A living domestic cat has a tortoiseshell coat: black, chocolate, blue-grey, or another dark base is mottled or softly intermingled with red, orange, or cream, usually with little white. Calico uses conspicuous white plus larger separated patches; tabby striping, reusable tortoiseshell surface patterns, cat people, and tortoiseshell-framed objects are separate facts.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Cat Fanciers' Association coat and color descriptions", "version": "reviewed 2026-08-18", "url": "https://cfa.org/coat-color-descriptions/", "summary": "The CFA treats tortoiseshell as a coat pattern rather than a breed and distinguishes its dark coat intermingled with red or cream from the white-dominant, larger solid patches of calico."}
+    },
+    {
+      "tag": "tabby cat",
+      "id": "tabby_cat",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living domestic cat has a recognizable tabby coat, such as mackerel stripes, classic swirls, broken spots, or ticked agouti fur, normally with characteristic facial markings and bars or rings on the legs and tail. Tabby is a pattern rather than a breed; tiger stripes, arbitrary striped fur, cat people, printed fabric, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current tabby-cat community use and Cat Fanciers' Association tabby guide", "version": "reviewed 2026-08-18", "url": "https://cfa.org/cat-talk/domestic-cat-patterns-2-tabby/", "summary": "Current community examples use tabby cat alongside cat, while the CFA defines four reproducible tabby patterns and confirms that tabby is a coat pattern rather than a breed."}
+    },
+    {
+      "tag": "tuxedo cat",
+      "id": "tuxedo_cat",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living domestic cat has a tuxedo-like black-and-white bicolor coat, typically with a mostly dark head and upper body plus a white chest, belly, muzzle, or paws. An arbitrary black-and-white cat without the recognizable formalwear-like distribution, a black cat with a tiny incidental spot, tuxedo clothing, cat people, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current tuxedo-cat community use and domestic-cat bicolor review", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/posts?tags=tuxedo_cat", "summary": "Current community use consistently applies the term to living black-and-white cats with a formalwear-like distribution, while standard coat references classify the underlying visible construction as bicolor."}
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "cheetah", "targets": ["animal"], "reason": "A cheetah is an exact real felid species; the broader animal parent supports search taxonomy without replacing the exact training identity."},
+    {"kind": "specificity", "source": "caracal", "targets": ["animal"], "reason": "A caracal is an exact real felid species; the broader animal parent supports search taxonomy without replacing the exact training identity."},
+    {"kind": "specificity", "source": "ocelot", "targets": ["animal"], "reason": "An ocelot is an exact real felid species; the broader animal parent supports search taxonomy without replacing the exact training identity."},
+    {"kind": "specificity", "source": "sand cat", "targets": ["animal"], "reason": "A sand cat is an exact real felid species; the broader animal parent supports search taxonomy without replacing the exact training identity."},
+    {"kind": "specificity", "source": "lynx", "targets": ["animal"], "reason": "The broad Lynx-genus identity remains a real animal even when the exact lynx species is unresolved."},
+    {"kind": "specificity", "source": "bobcat", "targets": ["lynx"], "reason": "Bobcat is the exact Lynx rufus species within the broader Lynx-genus identity."},
+    {"kind": "specificity", "source": "mountain lion", "targets": ["animal"], "reason": "Puma concolor is a real felid species outside Panthera; animal is the truthful broad parent and panther is not."},
+    {"kind": "specificity", "source": "tortoiseshell cat", "targets": ["cat"], "reason": "The tortoiseshell coat specializes an otherwise identifiable domestic cat."},
+    {"kind": "specificity", "source": "tabby cat", "targets": ["cat"], "reason": "The tabby coat specializes an otherwise identifiable domestic cat."},
+    {"kind": "specificity", "source": "tuxedo cat", "targets": ["cat"], "reason": "The tuxedo-like bicolor coat specializes an otherwise identifiable domestic cat."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "cat", "field": "Allowed Details", "candidates": ["black cat", "white cat", "spotted fur", "striped fur"], "reason": "No unrestricted modifier dimension is enabled for the animal identity. Color, scale, and coat structure must remain independently reviewed image facts or exact maintained compounds rather than manufacturing every possible cat phrase."},
+    {"subject": "cheetah", "field": "Automation", "candidates": ["cheetah spots", "spotted fur", "anthropomorphic", "animal print"], "reason": "The exact animal identity does not detach its normal coat into separate markings, manufacture a humanoid body type, or convert the coat into a reusable printed surface."},
+    {"subject": "caracal", "field": "Automation", "candidates": ["caracal (kemono friends)", "animal ears", "ear tufts", "cat"], "reason": "The real species does not identify a source-scoped character, detach visible anatomy, or collapse into a domestic cat identity."},
+    {"subject": "ocelot", "field": "Automation", "candidates": ["jaguar", "leopard", "anthropomorphic", "animal print"], "reason": "The exact animal identity does not substitute a larger spotted species, manufacture an anthropomorphic body type, or turn its coat into a separate printed surface."},
+    {"subject": "sand cat", "field": "Automation", "candidates": ["sand cat (kemono friends)", "cat", "sand", "desert"], "reason": "The exact wild species does not identify the source-scoped character, collapse into domestic cat, or independently establish loose material or scene location."},
+    {"subject": "lynx", "field": "Automation", "candidates": ["bobcat", "caracal", "animal ears", "tail"], "reason": "The broader Lynx identity cannot choose one exact species, substitute a similar tuft-eared cat, or detach humanoid anatomy traits."},
+    {"subject": "bobcat", "field": "Automation", "candidates": ["cat", "short tail", "bob cut", "spotted fur"], "reason": "The wild species does not become a domestic cat, hairstyle, generic tail state, or detached coat-marking fact."},
+    {"subject": "mountain lion", "field": "Automation", "candidates": ["lion", "panther", "black panther", "mountain"], "reason": "Puma concolor is neither a true lion nor a Panthera member, and its common names or habitat wording must not create a role, color subtype, or detached scene fact."},
+    {"subject": "tortoiseshell cat", "field": "Automation", "candidates": ["calico cat", "black cat", "white cat", "tortoiseshell-framed eyewear"], "reason": "The coat identity does not substitute calico or a single-color cat and must not cross kinds into an object material or frame pattern."},
+    {"subject": "tabby cat", "field": "Automation", "candidates": ["tiger", "tiger striped", "striped fur", "animal print"], "reason": "A domestic tabby does not establish tiger species, detach one possible tabby structure, or convert visible fur into a printed surface."},
+    {"subject": "tuxedo cat", "field": "Automation", "candidates": ["tuxedo", "black cat", "white cat", "formal"], "reason": "The coat resemblance does not establish clothing, collapse the bicolor animal into either single-color identity, or create a detached formality theme."}
+  ],
+  "identity_reviews": [
+    {"tags": ["cheetah", "leopard"], "decision": "keep_separate", "reason": "Cheetahs have a slender running build, solid spots, and tear marks; leopards are heavier climbers with open rosettes."},
+    {"tags": ["caracal", "serval"], "decision": "keep_separate", "reason": "Caracals have a mostly plain tawny coat and long black ear tufts, while servals are longer-legged and conspicuously spotted."},
+    {"tags": ["ocelot", "jaguar"], "decision": "keep_separate", "reason": "Ocelots are much smaller Leopardus cats with linked markings, while jaguars are stocky Panthera cats with large central-spotted rosettes."},
+    {"tags": ["sand cat", "sand cat (kemono friends)"], "decision": "keep_separate", "reason": "One identity is a real Felis margarita animal and the other is a source-scoped fictional humanoid character."},
+    {"tags": ["caracal", "caracal (kemono friends)"], "decision": "keep_separate", "reason": "One identity is a real Caracal caracal animal and the other is a source-scoped fictional humanoid character."},
+    {"tags": ["lynx", "bobcat"], "decision": "keep_separate", "reason": "Lynx is the broader genus-level identity, while bobcat is the exact North American Lynx rufus species."},
+    {"tags": ["mountain lion", "panther"], "decision": "keep_separate", "reason": "Mountain lion is Puma concolor, while the reviewed panther identity is restricted to the distinct Panthera genus."},
+    {"tags": ["tortoiseshell cat", "calico cat"], "decision": "keep_separate", "reason": "Tortoiseshell is dark-base mottling with little white, while calico uses conspicuous white and larger separated color patches."},
+    {"tags": ["tabby cat", "tiger"], "decision": "keep_separate", "reason": "Tabby is a variable domestic-cat coat pattern, while tiger is an exact wild species with its own anatomy and vertical striping."},
+    {"tags": ["tuxedo cat", "black cat"], "decision": "keep_separate", "reason": "Tuxedo cat requires a recognizable black-and-white bicolor distribution, while black cat remains predominantly black."}
+  ]
+}

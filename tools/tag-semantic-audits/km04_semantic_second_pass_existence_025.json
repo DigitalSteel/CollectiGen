@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_025",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T12:30:00-04:00",
+  "research_source": {
+    "name": "Reviewed current skin, color-theme, animal, print, taxonomy, and generation-language evidence",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages, public Tag records, and reviewed color, taxonomy, and generation-language evidence"
+  },
+  "selection": {
+    "description": "Resolves eleven remaining Skin, Color, Animal, Print, and related Uncategorized existence candidates as one appearance-language milestone and fills the directly encountered missing jaguar, snow-leopard, and serval animal dependencies. Two stable image-wide palette identities, the exact calico-cat identity, and three real-animal identities become canonical; two live records receive final semantic placement; two approved spelling duplicates are recorded as merged; and five deprecated, compositionally vague, ambiguous, sentence-like, or cross-kind legacy routers become recoverable retirement candidates. Broad taxonomy remains useful for search and identification while target-specific training prefers exact species, pattern, and palette facts and never repurposes a legacy community label without evidence.",
+    "effective_tag_count": 13870,
+    "effective_family_count": 5,
+    "ranked_tags": [
+      "dark blue-grey skin", "gradient skin", "metalic skin",
+      "water droplets cover her glistening skin", "primary colors",
+      "gradient theme", "kyubi", "large animal", "panther",
+      "serval print", "calico"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_skin_001",
+      "km04_semantic_family_color_001",
+      "km04_semantic_family_animal_001",
+      "km04_semantic_family_print_001",
+      "km04_high_observation_uncategorized_037"
+    ],
+    "missing_tag_additions": [
+      "primary colors", "gradient theme", "calico cat", "jaguar",
+      "snow leopard", "serval"
+    ],
+    "retirement_candidates": [
+      "gradient skin", "water droplets cover her glistening skin",
+      "large animal", "serval print", "calico"
+    ],
+    "deliberately_unshipped": [],
+    "existence_dispositions": [
+      {
+        "candidate": "dark blue-grey skin",
+        "action": "already_present",
+        "target": "dark blue-grey skin",
+        "reason": "The source-less compound has a precise visible and generator-usable boundary: exposed skin is simultaneously dark, desaturated, and blue-grey rather than plain blue, grey, naturally dark brown, or shadowed. Its scoped color must not detach component colors or species assumptions.",
+        "evidence_url": "https://char-gen.com/images/86863603-9bd6-4ba1-b02e-dcf110ec5157"
+      },
+      {
+        "candidate": "gradient skin",
+        "action": "retire_candidate",
+        "alternatives": ["colored extremities", "two-tone skin", "patchwork skin", "multicolored skin"],
+        "reason": "The maintained source deprecates this high-use umbrella because it has been applied to multiple materially different skin constructions. Exact placement, color-count, or patchwork identities are more reproducible for identification, prompting, and training.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/gradient_skin"
+      },
+      {
+        "candidate": "metalic skin",
+        "action": "already_merged",
+        "target": "metal skin",
+        "reason": "The approved identity reconciliation already merges this one-l misspelling into maintained metal skin, which also owns the correctly spelled metallic skin Other Name. It must not remain a separate training identity.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/metal_skin"
+      },
+      {
+        "candidate": "water droplets cover her glistening skin",
+        "action": "retire_candidate",
+        "alternatives": ["water drop", "wet skin", "shiny skin"],
+        "reason": "This imported sentence fragment bundles subject gender, water coverage, wetness, and skin sheen rather than naming one reusable concept. Preserve its historical lookup, but require each visible component to be reviewed independently.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=water_droplets_cover_her_glistening_skin"
+      },
+      {
+        "candidate": "primary colors",
+        "action": "add_canonical",
+        "target": "primary colors",
+        "reason": "Current image use consistently depicts the traditional red-yellow-blue art palette, often alongside the broader triadic-colors fact. The exact trio is visually reproducible and generatively useful when all three colors materially shape the image rather than appearing as incidental local objects.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=primary_colors"
+      },
+      {
+        "candidate": "gradient theme",
+        "action": "add_canonical",
+        "target": "gradient theme",
+        "reason": "Current examples consistently use a smooth color progression as an image-wide or repeated major-element design language. This is distinct from a gradient confined to one background, body part, garment, object, or post-processing filter.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=gradient_theme"
+      },
+      {
+        "candidate": "kyubi",
+        "action": "already_merged",
+        "target": "kyuubi",
+        "reason": "The approved identity reconciliation already merges this undefined alternate romanization into maintained kyuubi, the cross-cultural nine-tailed-fox identity. The historical spelling remains searchable without becoming a second concept.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=kyubi"
+      },
+      {
+        "candidate": "large animal",
+        "action": "retire_candidate",
+        "alternatives": ["animal", "giant", "oversized animal", "named animal species"],
+        "reason": "The zero-use undefined phrase cannot distinguish a naturally large species, an unusually large individual, a giant relative to the scene, or merely a close camera view. Exact species plus reviewed scale or composition evidence is more useful for training and generation.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=large_animal"
+      },
+      {
+        "candidate": "panther",
+        "action": "already_present",
+        "target": "panther",
+        "reason": "The maintained page now defines the record as the Panthera genus. It remains useful as a broad search and organization label when an exact big-cat species is unresolved, but exact species should take priority for identification and training and the label must not default to black panther.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/panther"
+      },
+      {
+        "candidate": "serval print",
+        "action": "retire_candidate",
+        "alternatives": ["serval (kemono friends)", "serval", "animal print", "future separately evidenced serval-coat pattern identity"],
+        "reason": "The exact legacy label is deprecated across kinds to the Serval character and has no maintained or reproducible surface-pattern usage. Preserve its historical lookup without merging or redefining it; any useful serval-coat pattern needs a distinct evidenced canonical name.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/serval_print"
+      },
+      {
+        "candidate": "calico",
+        "action": "retire_candidate",
+        "alternatives": ["calico cat", "calico (pattern)", "calico M950", "qualified proper-name identity"],
+        "reason": "The bare zero-use word can denote a calico cat, the reusable white-orange-black pattern, a Calico-branded firearm, or a proper name. Exact visible or source-qualified identities avoid a cross-kind collision.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=calico"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "primary colors",
+      "id": "primary_colors",
+      "add": true,
+      "aliases": [],
+      "category": "color_theme",
+      "notes": "The image prominently and deliberately uses the traditional red, yellow, and blue primary-color trio across its palette. All three colors must be materially represented; one or two primaries, additive RGB light primaries, an arbitrary triadic palette, rainbow order, and isolated colored objects are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Primary Colors usage and traditional art-palette boundary","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=primary_colors","summary":"Recent examples consistently use the red-yellow-blue traditional art trio and commonly pair it with the broader triadic-colors identity, while exact notes distinguish this palette from RGB and arbitrary triads."}
+    },
+    {
+      "tag": "gradient theme",
+      "id": "gradient_theme",
+      "add": true,
+      "aliases": [],
+      "category": "color_theme",
+      "notes": "A smooth transition between two or more colors is distributed across the overall image or repeated major elements as a deliberate visual theme. A gradient confined to the background, hair, skin, clothing, one object, or a post-processing filter is insufficient unless it controls the broader composition; merely using several colors or neighboring hues is distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Gradient Theme public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=gradient_theme","summary":"Current examples consistently use a color transition as an overall or repeated compositional treatment across subjects, scenery, and palettes rather than as one local gradient attribute."}
+    },
+    {
+      "tag": "calico cat",
+      "id": "calico_cat",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living domestic cat has distinct patches of white, orange, and black fur. The reusable calico pattern on a person, another creature, clothing, or an object is separate; tortoiseshell uses a more blended or brindled black-orange coat, and the appearance does not establish the cat's sex.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Calico Cat maintained definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/calico_cat","summary":"The maintained page distinguishes an actual cat with white, orange, and black patches from the same pattern applied to other subjects or objects and from tortoiseshell."}
+    },
+    {
+      "tag": "jaguar",
+      "id": "jaguar",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living jaguar is identifiable as a large, stocky American big cat with a golden-tan coat and dark rosettes that often contain central spots. Leopards are generally slimmer and use different rosette structure; black panther requires melanism, while jaguar people, prints, vehicles, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Jaguar maintained definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/jaguar","summary":"The maintained active identity defines Panthera onca as the large, sturdy spotted big cat native to the Americas and explicitly distinguishes jaguar people."}
+    },
+    {
+      "tag": "snow leopard",
+      "id": "snow_leopard",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living snow leopard is identifiable as a pale grey or whitish high-mountain big cat with dark rosettes or spots, dense fur, a relatively small rounded head, and a notably long thick tail. Ordinary leopards, white tigers, generic spotted cats, snow-leopard people or traits, prints, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Snow Leopard maintained definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/snow_leopard","summary":"The maintained active identity defines Panthera uncia as a distinct Panthera species and separates the actual animal from its ear, tail, and humanoid species variants."}
+    },
+    {
+      "tag": "serval",
+      "id": "serval",
+      "add": true,
+      "aliases": [],
+      "category": "feline_animal",
+      "notes": "A living serval is identifiable as a slender African wildcat with unusually long legs, very large upright ears, and a tawny coat marked by black spots that can merge into short stripes around the neck and shoulders. Cheetahs, leopards, domestic spotted cats, serval people or traits, prints, and the Serval character from Kemono Friends are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Serval maintained definition","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/serval","summary":"The maintained active identity defines the actual serval by its long-legged, large-eared build and spotted tawny coat while separating the Kemono Friends character."}
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"primary colors","targets":["triadic colors"],"reason":"The exact traditional red-yellow-blue trio is one specific three-hue color-wheel arrangement."},
+    {"kind":"specificity","source":"calico cat","targets":["cat"],"reason":"The calico coat specializes an otherwise identifiable domestic cat."},
+    {"kind":"entailment","source":"calico cat","targets":["calico (pattern)"],"reason":"The exact animal identity requires the same visible white-orange-black patch pattern."},
+    {"kind":"specificity","source":"jaguar","targets":["panther"],"reason":"Jaguar is one exact living species within the broader Panthera genus."},
+    {"kind":"specificity","source":"snow leopard","targets":["panther"],"reason":"Snow leopard is one exact living species within the broader Panthera genus."},
+    {"kind":"specificity","source":"panther","targets":["animal"],"reason":"Every living Panthera-genus member is a real animal even when the exact species is unresolved."},
+    {"kind":"specificity","source":"serval","targets":["animal"],"reason":"A living serval is a real wildcat animal."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"primary colors","field":"Automation","candidates":["red","yellow","blue","red theme","yellow theme","blue theme","rainbow"],"reason":"An image-wide red-yellow-blue palette does not emit detached reusable modifiers, choose one dominant single-color theme, or establish a complete rainbow."},
+    {"subject":"gradient theme","field":"Automation","candidates":["gradient background","gradient hair","gradient skin","gradient clothes","analogous colors"],"reason":"An overall gradient treatment does not locate the transition in one component, choose a deprecated skin router, or require neighboring color-wheel hues."},
+    {"subject":"calico cat","field":"Automation","candidates":["calico","black cat","white cat","gun"],"reason":"The exact animal should not revive the ambiguous bare label, collapse into a single-color cat identity, or identify an unrelated firearm or proper name."},
+    {"subject":"jaguar","field":"Automation","candidates":["leopard","jaguar print","black panther"],"reason":"The animal identity does not substitute a similar species, detach its coat as a reusable print, or guarantee melanism."},
+    {"subject":"snow leopard","field":"Automation","candidates":["leopard","white tiger","snow leopard ears"],"reason":"The animal identity does not substitute a related or similarly colored species or detach a humanoid ear trait as a separate image fact."},
+    {"subject":"serval","field":"Automation","candidates":["serval print","spotted fur","cheetah spots","cat"],"reason":"The animal identity does not detach its coat as a reusable surface or body marking, substitute another cat, or collapse into generic domestic cat."}
+  ],
+  "identity_reviews": [
+    {"tags":["primary colors","triadic colors"],"decision":"keep_separate","reason":"Primary colors requires the exact traditional red-yellow-blue trio, while triadic colors permits any three hues spaced around the color wheel."},
+    {"tags":["gradient theme","gradient background"],"decision":"keep_separate","reason":"Gradient theme is distributed across the composition or repeated major elements, while gradient background is scoped only to the backdrop."},
+    {"tags":["calico cat","calico (pattern)"],"decision":"keep_separate","reason":"Calico cat identifies a living domestic cat, while calico pattern can appear on people, other creatures, clothing, or objects."},
+    {"tags":["jaguar","leopard"],"decision":"keep_separate","reason":"The two Panthera species differ in build, range, and typical rosette structure and remain independently useful for identification and generation."},
+    {"tags":["snow leopard","leopard"],"decision":"keep_separate","reason":"Snow leopard is a distinct high-mountain Panthera species with pale dense fur and a thick tail, not a white-coated ordinary leopard."}
+  ],
+  "merge_candidates": []
+}

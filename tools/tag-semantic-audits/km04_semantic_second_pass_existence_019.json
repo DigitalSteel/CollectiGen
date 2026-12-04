@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_019",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T23:21:52-04:00",
+  "research_source": {
+    "name": "Reviewed current bangs and hairstyle aliases, deprecations, professional hair-color definitions, public usage, and generation-prompt evidence",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Ahair_color",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages, reviewed public examples, professional color references, and cited public research"
+  },
+  "selection": {
+    "description": "Resolves the complete seven-name Bangs, Hair Style, and Hair Color existence queues. Silver and platinum-blonde hair become exact reviewed appearance identities for identification, prompting, and training; two deprecated records and the imported over-composed gradient compound become retirement candidates, the already-approved heart-hair merge is acknowledged, and active but explicitly ambiguous folded hair remains silent compatibility vocabulary.",
+    "effective_tag_count": 13832,
+    "effective_family_count": 3,
+    "ranked_tags": [
+      "dyed bangs", "medium bangs", "folded hair", "heart hair",
+      "gradient streaked purple hair", "silver hair", "platinum blonde hair"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_bangs_001",
+      "km04_semantic_family_hair_style_001",
+      "km04_semantic_family_hair_color_001"
+    ],
+    "modifier_policy_cohorts": ["km04_semantic_family_hair_color_001"],
+    "missing_tag_additions": ["silver hair", "platinum blonde hair"],
+    "retirement_candidates": [
+      "dyed bangs", "medium bangs", "gradient streaked purple hair"
+    ],
+    "deliberately_unshipped": [],
+    "existence_dispositions": [
+      {"candidate":"dyed bangs","action":"retire_candidate","alternatives":["colored bangs"],"reason":"Maintained authority explicitly aliases this process-implying wording to colored bangs. The separate live stable record remains recoverable until the reviewed identity-merge or retirement workflow applies the decision.","evidence_url":"https://safebooru.donmai.us/wiki_pages/colored_bangs"},
+      {"candidate":"medium bangs","action":"retire_candidate","alternatives":["bangs","short bangs","long bangs"],"reason":"The zero-use maintained page is explicitly deprecated and supplies no reproducible medium-length boundary. Use generic bangs or an exact visible fringe style instead.","evidence_url":"https://safebooru.donmai.us/wiki_pages/medium_bangs"},
+      {"candidate":"folded hair","action":"already_present","target":"folded hair","reason":"The active name has more than 1,500 public examples but its maintained page explicitly calls it ambiguous. Keep the reviewed live record as silent compatibility and search vocabulary without adding a confident Category, relationship, automatic suggestion, or training projection.","evidence_url":"https://safebooru.donmai.us/wiki_pages/folded_hair"},
+      {"candidate":"heart hair","action":"already_merged","target":"heart-shaped hair","reason":"Maintained authority aliases this legacy wording to heart-shaped hair, whose definition covers a heart formed by the main body of the hair, and reviewed recoverable identity reconciliation has already applied that merge.","evidence_url":"https://safebooru.donmai.us/wiki_pages/heart-shaped_hair"},
+      {"candidate":"gradient streaked purple hair","action":"retire_candidate","alternatives":["gradient hair","streaked hair","purple hair"],"reason":"This source-less imported compound has no maintained page or stable rule for whether gradient, streak placement, and purple color all apply to the same region. Exact visible component Tags provide clearer identification and training data.","evidence_url":"https://safebooru.donmai.us/wiki_pages/gradient_streaked_purple_hair"},
+      {"candidate":"silver hair","action":"add_canonical","target":"silver hair","reason":"Although the source wiki deprecates the name to grey or white for annotation simplicity, professional color references and image-generation usage support a stable cool silver appearance distinct enough for reviewed identification, prompting, and training when a metallic or pearly cast is actually visible.","evidence_url":"https://safebooru.donmai.us/wiki_pages/silver_hair"},
+      {"candidate":"platinum blonde hair","action":"add_canonical","target":"platinum blonde hair","reason":"Although the source wiki deprecates the shade to blonde, grey, or white, professional color authority defines a stable ultra-light almost-white blonde and current SDXL generation research uses the exact phrase as an identity prompt. A strict visible-undertone boundary makes it useful without relabeling arbitrary white hair.","evidence_url":"https://safebooru.donmai.us/wiki_pages/platinum_blonde_hair"}
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "silver hair",
+      "id": "silver_hair",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_hair",
+      "notes": "A substantial visible region of scalp hair has an intentionally silver-colored appearance: cool pale-to-medium grey with a consistent pearly or metallic-looking cast. Ordinary grey, pure white, platinum blonde, blue lighting, desaturation, and inferred age are distinct; this describes appearance, not literal silver material.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Silver-hair identification and generation-usage review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://www.wella.com/professional/en-GB/blog/hair-colour/best-colors-to-cover-grey-hair",
+        "summary": "Professional color guidance distinguishes cool bright silver hair from ordinary grey and platinum-blonde treatments, while public generation prompts use silver hair as a repeatable appearance concept. The maintained source-wiki deprecation is retained as a warning against weak or automatic assignment."
+      }
+    },
+    {
+      "tag": "platinum blonde hair",
+      "id": "platinum_blonde_hair",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_hair",
+      "notes": "A substantial visible region of scalp hair is an ultra-light, almost-white blonde with a faint neutral, pale-yellow, or soft-golden undertone. Pure white, cool silver, ordinary pale blonde, grey, overexposure, and assuming that the hair was bleached or dyed are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "Platinum-blonde identification and generation-usage review",
+        "version": "reviewed 2026-08-17",
+        "url": "https://www.wella.com/professional/en-US/blog/hair-color/platinum-blonde-hair-color-ideas",
+        "summary": "Professional color authority defines platinum blonde as ultra-light and almost white with subtle undertones, and current SDXL identity-generation research uses the exact phrase. The maintained source-wiki deprecation remains evidence for requiring a strict visual boundary."
+      }
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"silver hair","targets":["hair"],"reason":"The reviewed silver appearance specializes scalp hair without asserting grey, white, age, dye process, literal metal, or a detached image-wide color."},
+    {"kind":"specificity","source":"platinum blonde hair","targets":["blonde hair"],"reason":"The ultra-light almost-white shade narrows blonde hair while retaining the faint blonde undertone that separates it from pure white."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"silver hair","field":"Automation","candidates":["grey hair","white hair","platinum blonde hair","old","metallic luster"],"reason":"A cool pearly silver appearance does not establish ordinary grey, pure white, platinum blonde, age, or a generic surface effect, and its scoped color composition must not detach silver as an image-wide or literal-material fact."},
+    {"subject":"platinum blonde hair","field":"Automation","candidates":["white hair","grey hair","silver hair","old","alternate hair color"],"reason":"An almost-white blonde shade does not establish pure white, grey, silver, age, or a changed-versus-canonical color, and the still image does not prove bleaching or dyeing."}
+  ],
+  "identity_reviews": [
+    {"tags":["folded hair","folded ponytail"],"decision":"keep_separate","reason":"Folded hair remains an explicitly ambiguous compatibility label, while folded ponytail is an exact visible construction and must retain its own stable identity."},
+    {"tags":["silver hair","grey hair"],"decision":"keep_separate","reason":"Silver hair requires a consistent cool pearly or metallic-looking cast; grey hair records an ordinary neutral grey without that stronger appearance evidence."},
+    {"tags":["platinum blonde hair","white hair"],"decision":"keep_separate","reason":"Platinum blonde retains a faint blonde, neutral, or soft-golden undertone, while white hair lacks a visible blonde undertone."},
+    {"tags":["silver hair","platinum blonde hair"],"decision":"keep_separate","reason":"Silver emphasizes a cool pearly or metallic cast, while platinum blonde remains an ultra-light blonde with a detectable blonde or neutral undertone."}
+  ],
+  "merge_candidates": []
+}

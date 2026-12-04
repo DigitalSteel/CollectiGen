@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_see_through_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-13T20:35:00+00:00",
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The eighteenth already-categorized semantic-family pass reviews all eighteen unresolved shipped See-Through and Transparent Object records plus four exact or externally validated missing body-state, transparency, and x-ray-device identities.",
+    "effective_tag_count": 12461,
+    "effective_family_count": 21,
+    "exact_wiki_match_count": 13,
+    "ranked_tags": [],
+    "family_companion_tags": [
+      "see-through",
+      "see-through body",
+      "see-through breasts",
+      "see-through stomach",
+      "see-through womb",
+      "see-through cleavage",
+      "see-through clothing",
+      "see-through dress",
+      "see-through jacket",
+      "see-through legwear",
+      "see-through leotard",
+      "see-through shirt",
+      "see-through silhouette",
+      "see-through skirt",
+      "see-through sleeves",
+      "see-through swimsuit",
+      "transparent object",
+      "transparent umbrella"
+    ],
+    "previously_reviewed_tags": [
+      "fine fabric emphasis",
+      "see-through clothes",
+      "womb window",
+      "x-ray",
+      "x-ray vision"
+    ],
+    "missing_tag_additions": [
+      "hollow body",
+      "transparent body",
+      "translucent body",
+      "x-ray glasses"
+    ],
+    "existence_review_candidates": []
+  },
+  "decisions": [
+    {
+      "tag": "hollow body",
+      "category": "appearance_body",
+      "notes": "A character's body or limbs are visibly hollow and empty inside. The exterior need not be transparent; hollow eyes, a hollow mouth, x-ray presentation, or a see-through body alone does not establish this state.",
+      "id": "hollow_body",
+      "add": true,
+      "aliases": []
+    },
+    {
+      "tag": "see-through",
+      "category": "see_through",
+      "notes": "Ambiguous legacy umbrella for visibility through a body, garment, or object. Keep for historical resolution and use the exact see-through body, see-through clothes, transparent object, x-ray, or silhouette identity for new annotation.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "CollectiGen reviewed Civitai transparency cluster",
+        "version": "models-430316-11130-156205-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/430316/x-ray-or-see-through-body-concept-or-tranlucent-slime-mechanical-parts-skeleton-and-artificial-vagina",
+        "summary": "Generator usage applies the bare phrase to body material, clothing, silhouettes, and x-ray-like effects, making it unsuitable as an unattended semantic authority."
+      },
+      "reviewed_at": "2026-09-12T19:00:00+00:00"
+    },
+    {
+      "tag": "see-through body",
+      "category": "see_through_body",
+      "notes": "A character's skin, body material, or clothing-covered body is partially or wholly transparent enough to see objects behind or structures inside it. X-ray overlays, invisible characters, hollow bodies, and isolated transparent garments are distinct."
+    },
+    {
+      "tag": "see-through breasts",
+      "category": "see_through",
+      "notes": "Ambiguous imported phrase used for both transparent breast tissue and breasts visible through sheer clothing. Keep for historical resolution; use transparent or see-through body for tissue, or see-through clothes or cleavage for fabric.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "CollectiGen reviewed partial-body transparency evidence",
+        "version": "models-430316-and-pixai-1752398603240979878-reviewed-2026-08-13",
+        "url": "https://pixai.art/en/model/1752398603240979878",
+        "summary": "Generator usage demonstrates transparent breast tissue, while broader image-search usage applies the same phrase to visible breasts under sheer clothing; the bare compound therefore lacks one stable visual meaning."
+      },
+      "reviewed_at": "2026-09-12T19:00:00+00:00"
+    },
+    {
+      "tag": "see-through stomach",
+      "category": "see_through_body",
+      "notes": "The abdomen or stomach region is transparent or translucent enough to reveal organs, swallowed objects, implants, or the background through the body. A clothing cutout, ordinary exposed midriff, or audience-only x-ray overlay is different.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Civitai partial-body and inside-body model metadata",
+        "version": "model-430316-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/430316/x-ray-or-see-through-body-concept-or-tranlucent-slime-mechanical-parts-skeleton-and-artificial-vagina",
+        "summary": "The model documents body-part-restricted transparency and stomach-specific visible internal objects as a controllable concept distinct from garment openings."
+      }
+    },
+    {
+      "tag": "see-through womb",
+      "category": "see_through_body",
+      "notes": "Womb-area anatomy or an artificial gestation chamber is visible through transparent or translucent body material without requiring a bounded access port. Womb windows, x-ray overlays, exposed genitals, and ordinary abdominal transparency are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Civitai womb-transparency model metadata",
+        "version": "model-294077-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/294077/embedded-penetrable-sextoy",
+        "summary": "The model explicitly groups see-through womb with transparent, translucent, and x-ray-like large internal exposure while separating the smaller womb-window presentation."
+      }
+    },
+    {
+      "tag": "see-through cleavage",
+      "category": "see_through_clothing",
+      "notes": "A normally covered cleavage area remains visibly readable through a transparent or translucent section of clothing. An open neckline, cleavage cutout, uncovered cleavage, and transparent breast tissue are different."
+    },
+    {
+      "tag": "see-through clothing",
+      "category": "see_through_clothing",
+      "notes": "Compatibility spelling duplicate of see-through clothes. Preserve its stable identity while the recoverable merge workflow evaluates aliases and historical references; use see-through clothes for new annotation.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "CollectiGen reviewed clothing-transparency evidence",
+        "version": "model-156205-and-wiki-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/156205/see-through-clothes-sdxl",
+        "summary": "Generator and community usage treat clothing and clothes as the same broad sheer-garment concept rather than distinct image facts."
+      }
+    },
+    {
+      "tag": "see-through dress",
+      "category": "see_through_clothing",
+      "notes": "A dress is made from transparent or translucent material through which skin, underwear, or underlying shapes are visible. Cutouts, an open dress, and a silhouette visible only from backlighting are distinct."
+    },
+    {
+      "tag": "see-through jacket",
+      "category": "see_through_clothing",
+      "notes": "A jacket is made from transparent or translucent material through which the body or garments underneath are visible. An open jacket, mesh panels too opaque to see through, and reflective vinyl are distinct."
+    },
+    {
+      "tag": "see-through legwear",
+      "category": "see_through_clothing",
+      "notes": "Worn socks, stockings, tights, or other legwear are transparent or diaphanous enough that the wearer's skin is clearly visible through them. Fishnets, bare legs, and opaque patterned hosiery are distinct."
+    },
+    {
+      "tag": "see-through leotard",
+      "category": "see_through_clothing",
+      "notes": "A leotard is transparent or translucent enough to reveal skin, anatomy, or underwear beneath it. A skin-colored opaque leotard, cutout leotard, and separate translucent bunnysuit construction are distinct."
+    },
+    {
+      "tag": "see-through shirt",
+      "category": "see_through_clothing",
+      "notes": "A shirt is transparent or translucent enough to reveal skin, underwear, or anatomy underneath, whether from sheer material or wetness. An open shirt, chest cutout, or ordinary tight outline is different."
+    },
+    {
+      "tag": "see-through silhouette",
+      "category": "composition",
+      "notes": "Backlighting makes a person's body silhouette visible through translucent clothing, a curtain, or another surface without necessarily revealing color or anatomical detail. This does not by itself mean the material qualifies as see-through clothes."
+    },
+    {
+      "tag": "see-through skirt",
+      "category": "see_through_clothing",
+      "notes": "A skirt is transparent or translucent enough to reveal legs, underwear, or underlying shapes. A slit, lifted skirt, cutout, or ordinary fabric outline does not qualify."
+    },
+    {
+      "tag": "see-through sleeves",
+      "category": "see_through_clothing",
+      "notes": "A pair of detached or visually distinct sleeves is transparent or translucent enough to reveal the arms beneath. Apply to the sleeves themselves, not merely a fully sheer garment whose sleeves have no distinct construction."
+    },
+    {
+      "tag": "see-through swimsuit",
+      "category": "see_through_clothing",
+      "notes": "A swimsuit is transparent or translucent enough to reveal skin or anatomy beneath its fabric. A wet but still opaque suit, cutout swimwear, body-colored material, and displaced swimwear are distinct.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "CollectiGen reviewed see-through garment family",
+        "version": "model-156205-and-family-review-2026-08-13",
+        "url": "https://civitai.red/models/156205/see-through-clothes-sdxl",
+        "summary": "The reviewed garment-transparency rule applies to worn swimwear exactly as it does to shirts, dresses, skirts, jackets, sleeves, leotards, and legwear."
+      }
+    },
+    {
+      "tag": "translucent body",
+      "category": "see_through_body",
+      "notes": "A character's body material passes diffuse light but obscures clear detail, producing cloudy internal shapes or background visibility. A clearly transparent body, audience-only x-ray overlay, ordinary pale skin, and an invisible character are distinct.",
+      "id": "translucent_body",
+      "add": true,
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Civitai transparent-body model metadata",
+        "version": "models-430316-593933-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/430316/x-ray-or-see-through-body-concept-or-tranlucent-slime-mechanical-parts-skeleton-and-artificial-vagina",
+        "summary": "Multiple model versions use translucent body as a controllable material treatment alongside but visually distinguishable from transparent and general see-through bodies."
+      }
+    },
+    {
+      "tag": "transparent body",
+      "category": "see_through_body",
+      "notes": "A character's body material is clear enough that background objects or internal structures can be seen through it with substantial detail. A cloudy translucent body, audience-only x-ray overlay, invisible character, and transparent clothing alone are distinct.",
+      "id": "transparent_body",
+      "add": true,
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Civitai transparent-body model metadata",
+        "version": "models-430316-593933-reviewed-2026-08-13",
+        "url": "https://civitai.red/models/430316/x-ray-or-see-through-body-concept-or-tranlucent-slime-mechanical-parts-skeleton-and-artificial-vagina",
+        "summary": "Multiple model versions use transparent body as a controllable clear-body treatment alongside translucent and general see-through bodies."
+      }
+    },
+    {
+      "tag": "transparent object",
+      "category": "transparent_object",
+      "notes": "A normally solid non-body object is made from clear or translucent material so its interior or background is visible through most of it. Open frames, holes, reflections, invisible objects, and transparent clothing are distinct.",
+      "research_basis": {
+        "kind": "reviewed_multi_source_evidence",
+        "name": "CollectiGen reviewed transparent-object family",
+        "version": "transparent-umbrella-exemplar-reviewed-2026-08-13",
+        "url": "https://safebooru.donmai.us/wiki_pages/transparent_umbrella",
+        "summary": "The exact transparent-umbrella exemplar and existing object family establish a reusable visibility-through-material rule for non-body objects."
+      }
+    },
+    {
+      "tag": "transparent umbrella",
+      "category": "transparent_object",
+      "notes": "An umbrella has a mostly clear or translucent canopy through which the background is visible, even when its spokes and edge remain opaque. An ordinary wet, reflective, white, or lace umbrella is different."
+    },
+    {
+      "tag": "x-ray glasses",
+      "category": "eyewear",
+      "notes": "Glasses are depicted as enabling an in-world x-ray view through clothing, bodies, walls, or other opaque material. Ordinary glasses shown during an audience-only x-ray effect do not qualify.",
+      "id": "x_ray_glasses",
+      "add": true,
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "see-through stomach", "targets": ["see-through body"], "reason": "Transparent abdominal tissue is a body-local specialization of the broader see-through-body material state."},
+    {"kind": "specificity", "source": "see-through womb", "targets": ["see-through body"], "reason": "Womb-area visibility through body material is a localized specialization of the broader see-through-body state."},
+    {"kind": "specificity", "source": "translucent body", "targets": ["see-through body"], "reason": "A diffusely light-transmitting body is a material-specific form of the broader see-through-body state."},
+    {"kind": "specificity", "source": "transparent body", "targets": ["see-through body"], "reason": "A clearly transparent body is a material-specific form of the broader see-through-body state."},
+    {"kind": "specificity", "source": "see-through cleavage", "targets": ["see-through clothes"], "reason": "Visible cleavage through covering fabric necessarily uses the broader see-through-clothes construction."},
+    {"kind": "specificity", "source": "see-through dress", "targets": ["see-through clothes"], "reason": "A transparent dress is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through jacket", "targets": ["see-through clothes"], "reason": "A transparent jacket is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through legwear", "targets": ["see-through clothes"], "reason": "Transparent legwear is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through leotard", "targets": ["see-through clothes"], "reason": "A transparent leotard is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through shirt", "targets": ["see-through clothes"], "reason": "A transparent shirt is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through skirt", "targets": ["see-through clothes"], "reason": "A transparent skirt is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through sleeves", "targets": ["see-through clothes"], "reason": "Transparent sleeves are a garment-part-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "see-through swimsuit", "targets": ["see-through clothes"], "reason": "Transparent swimwear is a garment-specific form of see-through clothes."},
+    {"kind": "specificity", "source": "transparent umbrella", "targets": ["transparent object"], "reason": "A transparent umbrella is an object-specific form of the broader transparent-object construction."},
+    {"kind": "specificity", "source": "x-ray glasses", "targets": ["glasses"], "reason": "X-ray glasses are a functional subtype of glasses."},
+    {"kind": "entailment", "source": "x-ray glasses", "targets": ["x-ray vision"], "reason": "Applying the exact tag requires the glasses to visibly provide or represent an in-world x-ray-seeing capability."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "see-through breasts", "field": "relationships", "candidates": ["see-through body", "transparent body", "translucent body", "see-through clothes", "see-through cleavage"], "reason": "The imported phrase cannot choose between transparent tissue and breasts visible beneath sheer fabric, so its intended scope must be resolved from the image or trusted source."},
+    {"subject": "see-through", "field": "relationships", "candidates": ["see-through body", "see-through clothes", "transparent object", "x-ray"], "reason": "The bare legacy adjective cannot select body material, garment material, an object, or an audience-facing imaging effect without visual context."},
+    {"subject": "see-through body", "field": "relationships", "candidates": ["x-ray", "transparent body", "translucent body", "hollow body"], "reason": "General visibility through a body does not determine presentation method, material clarity, or whether the interior is empty."},
+    {"subject": "see-through clothing", "field": "relationships", "candidates": ["see-through clothes"], "reason": "The labels are a recoverable merge candidate, so the compatibility identity must not create a competing active semantic path before migration."},
+    {"subject": "see-through silhouette", "field": "relationships", "candidates": ["see-through clothes", "x-ray"], "reason": "A backlit outline can appear through fabric or a curtain without material transparency or any interior-view imaging effect."},
+    {"subject": "hollow body", "field": "relationships", "candidates": ["see-through body", "transparent body", "translucent body"], "reason": "An empty interior does not require a light-transmitting exterior, and a transparent or translucent body may contain ordinary anatomy or objects."},
+    {"subject": "transparent object", "field": "relationships", "candidates": ["see-through body", "see-through clothes"], "reason": "Non-body object material must not manufacture a character-body or garment transparency fact."},
+    {"subject": "translucent body", "field": "relationships", "candidates": ["transparent body"], "reason": "Diffuse, detail-obscuring transmission and clear detailed visibility remain different promptable material treatments."}
+  ],
+  "identity_reviews": [
+    {"tags": ["see-through clothing", "see-through clothes"], "decision": "merge_candidate", "reason": "The singular categorical wording and plural community wording describe the same broad transparent-garment fact; preserve both stable IDs pending recoverable alias migration."},
+    {"tags": ["see-through", "see-through body"], "decision": "keep_separate", "reason": "The bare imported adjective is an ambiguous compatibility router, while see-through body has a stable body-material meaning."},
+    {"tags": ["see-through", "see-through clothes"], "decision": "keep_separate", "reason": "The bare imported adjective is an ambiguous compatibility router, while see-through clothes has a stable garment-material meaning."},
+    {"tags": ["see-through body", "x-ray"], "decision": "keep_separate", "reason": "A light-transmitting body material is different from an audience-facing overlay or cutaway through an otherwise opaque exterior."},
+    {"tags": ["transparent body", "translucent body"], "decision": "keep_separate", "reason": "Clear detailed visibility and diffuse detail-obscuring light transmission are different controllable body-material treatments."},
+    {"tags": ["hollow body", "see-through body"], "decision": "keep_separate", "reason": "An empty interior and a light-transmitting exterior are independent visual properties that can occur separately or together."},
+    {"tags": ["see-through silhouette", "see-through clothes"], "decision": "keep_separate", "reason": "A backlit outline can be visible through material that is not transparent enough to reveal skin color or anatomical detail."},
+    {"tags": ["transparent object", "see-through body"], "decision": "keep_separate", "reason": "A non-body object's clear material and a character's see-through body are different subject scopes despite sharing an optical property."}
+  ]
+}

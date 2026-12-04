@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_subject_roles_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-11T18:56:55+00:00",
+  "selection": {
+    "description": "Every shipped community Tag previously placed in the stable subject_occupation category whose actual displayed hierarchy is Apparel > Uniform. The cohort separates subject roles from garments and leaves true uniform Tags in the original category."
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "astronaut",
+      "category": "subject_role",
+      "notes": "A person trained to command, pilot, or serve as crew aboard a spacecraft; this includes cosmonauts."
+    },
+    {
+      "tag": "bartender",
+      "category": "subject_role",
+      "notes": "A person portrayed preparing, mixing, or serving alcoholic drinks at a bar."
+    },
+    {
+      "tag": "butler",
+      "category": "subject_role",
+      "notes": "A household servant or attendant, traditionally responsible for a wealthy household's service and management."
+    },
+    {
+      "tag": "chef",
+      "category": "subject_role",
+      "notes": "A professional cook portrayed working in or representing a restaurant kitchen, often with recognizable chef attire."
+    },
+    {
+      "tag": "doctor",
+      "category": "subject_role",
+      "notes": "A medical physician portrayed caring for patients, examining them, performing procedures, or wearing clearly medical professional attire."
+    },
+    {
+      "tag": "dominatrix",
+      "category": "subject_role",
+      "notes": "A woman portrayed in a dominant BDSM role, often with bondage attire or equipment; content sensitivity is recorded separately."
+    },
+    {
+      "tag": "idol",
+      "category": "subject_role",
+      "notes": "A young entertainer portrayed singing, dancing, performing for fans, or wearing recognizable idol stage clothing."
+    },
+    {
+      "tag": "mechanic",
+      "category": "subject_role",
+      "notes": "A person portrayed building, maintaining, or repairing machines or vehicles with appropriate tools or context."
+    },
+    {
+      "tag": "monk",
+      "category": "subject_role",
+      "notes": "A member of a religious monastic order, identified by role, setting, or recognizable monastic attire."
+    },
+    {
+      "tag": "ninja",
+      "category": "subject_role",
+      "notes": "A Japanese covert-agent or mercenary archetype associated with espionage, stealth, and specialized weapons or attire."
+    },
+    {
+      "tag": "nurse",
+      "category": "subject_role",
+      "notes": "A health-care professional portrayed assisting with patient treatment or wearing clearly recognizable nursing attire."
+    },
+    {
+      "tag": "office lady",
+      "category": "subject_role",
+      "notes": "A female office worker, including a secretary or clerk, portrayed through workplace context or recognizable business attire."
+    },
+    {
+      "tag": "pilot",
+      "category": "subject_role",
+      "notes": "A character portrayed controlling an aircraft, spacecraft, or comparable vehicle, or wearing an unmistakable pilot uniform."
+    },
+    {
+      "tag": "police",
+      "category": "theme",
+      "notes": "A scene involving a law-enforcement organization, its personnel, equipment, vehicles, locations, or public-safety activity."
+    },
+    {
+      "tag": "salaryman",
+      "category": "subject_role",
+      "notes": "A Japanese male office worker or corporate employee, usually identified by business attire or workplace context."
+    },
+    {
+      "tag": "samurai",
+      "category": "subject_role",
+      "notes": "A feudal Japanese warrior, typically identified by traditional armor and period weapons such as a katana, naginata, or yumi."
+    },
+    {
+      "tag": "slave",
+      "category": "subject_role",
+      "notes": "A person explicitly depicted or treated as being owned and controlled by a master; do not infer this status from restraints alone."
+    },
+    {
+      "tag": "soldier",
+      "category": "subject_role",
+      "notes": "A trained member of a military force portrayed in a clear military context, usually with a uniform, equipment, or unit affiliation."
+    },
+    {
+      "tag": "standard bearer",
+      "category": "subject_role",
+      "notes": "A person carrying a flag or banner as the identifying standard of an organization, state, or military unit."
+    },
+    {
+      "tag": "stripper",
+      "category": "subject_role",
+      "notes": "A professional performer portrayed removing clothing for an audience, commonly in a stage or pole-dancing context."
+    },
+    {
+      "tag": "teacher",
+      "category": "subject_role",
+      "notes": "A person visibly portrayed teaching students or presented through clear classroom, instructional, or teacher-attire context; canonical occupation alone is insufficient."
+    },
+    {
+      "tag": "warrior",
+      "category": "subject_role",
+      "notes": "A fighter experienced in warfare, usually an ancient, fantasy, or medieval combatant rather than a modern uniformed soldier."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "samurai",
+      "targets": ["warrior"],
+      "reason": "A samurai is a historically specific Japanese warrior role."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": []
+}

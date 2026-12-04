@@ -1,0 +1,707 @@
+{
+  "concepts": [
+    {
+      "allowed_modifiers": [
+        "color",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "appearance_hair",
+      "display": "hair",
+      "id": "hair"
+    },
+    {
+      "aliases": [
+        "eye"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "size",
+        "state"
+      ],
+      "category": "appearance_eyes",
+      "display": "eyes",
+      "id": "eyes"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "pattern",
+        "state"
+      ],
+      "category": "appearance_fur",
+      "display": "fur",
+      "id": "fur"
+    },
+    {
+      "aliases": [
+        "wing"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "wings",
+      "id": "wings"
+    },
+    {
+      "aliases": [
+        "t-shirt",
+        "t shirt",
+        "top"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_tops",
+      "display": "shirt",
+      "id": "shirt"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_tops",
+      "display": "jacket",
+      "id": "jacket"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_dresses",
+      "display": "dress",
+      "id": "dress"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_bottoms",
+      "display": "skirt",
+      "id": "skirt"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_bottoms",
+      "display": "shorts",
+      "id": "shorts"
+    },
+    {
+      "aliases": [
+        "trousers"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_bottoms",
+      "display": "pants",
+      "id": "pants"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_bottoms",
+      "display": "bottoms",
+      "id": "bottoms"
+    },
+    {
+      "aliases": [
+        "glove"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories",
+      "display": "gloves",
+      "id": "gloves"
+    },
+    {
+      "aliases": [
+        "boot"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_footwear",
+      "display": "boots",
+      "id": "boots"
+    },
+    {
+      "aliases": [
+        "shoe"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_footwear",
+      "display": "shoes",
+      "id": "shoes"
+    },
+    {
+      "aliases": [
+        "sock"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_footwear",
+      "display": "socks",
+      "id": "socks"
+    },
+    {
+      "aliases": [
+        "thigh highs",
+        "thigh-highs"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_bottoms",
+      "display": "thighhighs",
+      "id": "thighhighs"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_underwear",
+      "display": "swimsuit",
+      "id": "swimsuit"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing",
+      "display": "uniform",
+      "id": "uniform"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_tops",
+      "display": "sweater",
+      "id": "sweater"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_tops",
+      "display": "hoodie",
+      "id": "hoodie"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories_neckwear",
+      "display": "collar",
+      "id": "collar"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories_neckwear",
+      "display": "scarf",
+      "id": "scarf"
+    },
+    {
+      "aliases": [
+        "panty"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_underwear",
+      "display": "panties",
+      "id": "panties"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_underwear",
+      "display": "bra",
+      "id": "bra"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_underwear",
+      "display": "underwear",
+      "id": "underwear"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories",
+      "display": "hat",
+      "id": "hat"
+    },
+    {
+      "aliases": [
+        "earring"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories",
+      "display": "earrings",
+      "id": "earrings"
+    },
+    {
+      "aliases": [
+        "jewellery"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "size",
+        "state"
+      ],
+      "category": "clothing_accessories",
+      "display": "jewelry",
+      "id": "jewelry"
+    },
+    {
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_face",
+      "display": "nose",
+      "id": "nose"
+    },
+    {
+      "aliases": [
+        "lip"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "size",
+        "state"
+      ],
+      "category": "appearance_face",
+      "display": "lips",
+      "id": "lips"
+    },
+    {
+      "aliases": [
+        "breast"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "breasts",
+      "id": "breasts"
+    },
+    {
+      "aliases": [
+        "foot"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "feet",
+      "id": "feet"
+    },
+    {
+      "aliases": [
+        "toe"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "toes",
+      "id": "toes"
+    },
+    {
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "navel",
+      "id": "navel"
+    },
+    {
+      "aliases": [
+        "leg"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "legs",
+      "id": "legs"
+    },
+    {
+      "aliases": [
+        "arm"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "arms",
+      "id": "arms"
+    },
+    {
+      "aliases": [
+        "shoulder"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "shoulders",
+      "id": "shoulders"
+    },
+    {
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "back",
+      "id": "back"
+    },
+    {
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "midriff",
+      "id": "midriff"
+    },
+    {
+      "aliases": [
+        "hand"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "hands",
+      "id": "hands"
+    },
+    {
+      "aliases": [
+        "thigh"
+      ],
+      "allowed_modifiers": [
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "thighs",
+      "id": "thighs"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "size",
+        "state"
+      ],
+      "category": "objects",
+      "display": "tree",
+      "id": "tree"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "size",
+        "state"
+      ],
+      "category": "objects",
+      "display": "bed",
+      "id": "bed"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "size",
+        "state"
+      ],
+      "category": "objects",
+      "display": "weapon",
+      "id": "weapon"
+    },
+    {
+      "allowed_modifiers": [
+        "state"
+      ],
+      "category": "action",
+      "display": "action",
+      "id": "action"
+    },
+    {
+      "allowed_modifiers": [
+        "state",
+        "direction"
+      ],
+      "category": "pose",
+      "display": "pose",
+      "id": "pose"
+    },
+    {
+      "allowed_modifiers": [
+        "state"
+      ],
+      "category": "expression",
+      "display": "expression",
+      "id": "expression"
+    },
+    {
+      "allowed_modifiers": [
+        "time",
+        "weather",
+        "state"
+      ],
+      "category": "scene",
+      "display": "scene",
+      "id": "scene"
+    },
+    {
+      "allowed_modifiers": [
+        "time",
+        "weather",
+        "state"
+      ],
+      "category": "scene_location",
+      "display": "location",
+      "id": "location"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "time",
+        "weather",
+        "state"
+      ],
+      "category": "scene_background",
+      "display": "background",
+      "id": "background"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "objects",
+      "display": "object",
+      "id": "object"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "size",
+        "state"
+      ],
+      "category": "effects",
+      "display": "visual effect",
+      "id": "effect"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "species",
+      "display": "species trait",
+      "id": "species_trait"
+    },
+    {
+      "allowed_modifiers": [],
+      "category": "rating",
+      "display": "content rating",
+      "id": "rating"
+    },
+    {
+      "allowed_modifiers": [
+        "material",
+        "pattern",
+        "state"
+      ],
+      "category": "style",
+      "display": "visual style",
+      "id": "style"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "material",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "clothing",
+      "display": "clothing",
+      "id": "clothing"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "appearance_body",
+      "display": "body feature",
+      "id": "body"
+    },
+    {
+      "allowed_modifiers": [
+        "color",
+        "pattern",
+        "size",
+        "state"
+      ],
+      "category": "appearance_hair",
+      "display": "bangs",
+      "id": "bangs"
+    },
+    {
+      "aliases": [
+        "light"
+      ],
+      "allowed_modifiers": [
+        "color",
+        "state"
+      ],
+      "category": "lighting",
+      "display": "lighting",
+      "id": "lighting"
+    },
+    {
+      "allowed_modifiers": [],
+      "category": "image_subject_count",
+      "display": "subject count",
+      "id": "subject_count"
+    }
+  ],
+  "schema_version": 1
+}

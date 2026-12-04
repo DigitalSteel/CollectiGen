@@ -1,0 +1,710 @@
+{
+  "patterns": [
+    {
+      "auto_apply": false,
+      "category": "lighting",
+      "concept_id": "lighting",
+      "confidence": 0.98,
+      "examples": [
+        "light",
+        "lighting",
+        "backlighting",
+        "side lighting",
+        "sidelighting"
+      ],
+      "id": "common_lighting",
+      "name": "Common lighting vocabulary",
+      "regex": "(?:light|lighting|backlighting|side lighting|sidelighting)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair",
+      "concept_id": "bangs",
+      "confidence": 0.98,
+      "examples": [
+        "bangs",
+        "arched bangs",
+        "bangs pinned back"
+      ],
+      "id": "bangs_family",
+      "name": "Bangs vocabulary",
+      "regex": "(?:bangs|.+ bangs|bangs .+)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair",
+      "concept_id": null,
+      "confidence": 0.98,
+      "enabled": true,
+      "examples": [
+        "blue hair",
+        "green hair",
+        "blonde hair"
+      ],
+      "id": "color_hair",
+      "name": "Color + hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "regex": "(?:black|white|red|blue|green|yellow|orange|purple|pink|brown|gray|grey|silver|gold|cyan|teal|aqua|navy|beige|cream|turquoise|magenta|lavender|maroon|olive|lime|indigo|violet|blond|blonde) hair"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_eyes",
+      "concept_id": null,
+      "confidence": 0.98,
+      "enabled": true,
+      "examples": [
+        "blue eyes",
+        "amber eyes"
+      ],
+      "id": "color_eyes",
+      "name": "Color + eyes",
+      "promotion": {
+        "reviewed": true
+      },
+      "regex": "(?:black|white|red|blue|green|yellow|orange|purple|pink|brown|gray|grey|silver|gold|cyan|teal|amber|hazel|turquoise|violet) eyes"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_fur",
+      "concept_id": null,
+      "confidence": 0.97,
+      "enabled": true,
+      "examples": [
+        "brown fur"
+      ],
+      "id": "color_fur",
+      "name": "Color + fur",
+      "promotion": {
+        "reviewed": true
+      },
+      "regex": "(?:black|white|red|blue|green|yellow|orange|purple|pink|brown|gray|grey|silver|gold|cream) fur"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair",
+      "concept_id": null,
+      "confidence": 0.99,
+      "enabled": true,
+      "examples": [
+        "two-tone hair",
+        "streaked hair"
+      ],
+      "id": "hair_color_pattern",
+      "name": "Hair color pattern",
+      "promotion": {
+        "reviewed": true
+      },
+      "regex": "(?:multicolored|two-tone|streaked|gradient|split-color|rainbow) hair"
+    },
+    {
+      "auto_apply": false,
+      "category": "image_subject_count",
+      "confidence": 0.99,
+      "examples": [
+        "1girl",
+        "2girls"
+      ],
+      "id": "subject_count",
+      "name": "Subject count",
+      "regex": "(?:[1-9][0-9]*(?:girl|girls|boy|boys|other|others)|solo|multiple girls|multiple boys|multiple characters|group)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair_length",
+      "confidence": 0.98,
+      "examples": [
+        "short hair",
+        "long hair"
+      ],
+      "id": "hair_length",
+      "name": "Hair length",
+      "regex": "(?:(?:very )?short|medium|long|very long) hair"
+    },
+    {
+      "auto_apply": false,
+      "category": "rating",
+      "confidence": 0.99,
+      "examples": [
+        "general",
+        "explicit"
+      ],
+      "id": "rating",
+      "name": "Content rating",
+      "regex": "(?:general|sensitive|questionable|explicit)"
+    },
+    {
+      "auto_apply": false,
+      "category": "style",
+      "confidence": 0.96,
+      "examples": [
+        "photorealistic",
+        "anime style"
+      ],
+      "id": "visual_style",
+      "name": "Visual style",
+      "regex": "(?:photorealistic|realistic|semi-realistic|anime style|cartoon|3d render)"
+    },
+    {
+      "auto_apply": false,
+      "category": "expression",
+      "confidence": 0.95,
+      "examples": [
+        "smile",
+        "open mouth"
+      ],
+      "id": "common_expression",
+      "name": "Common expression",
+      "regex": "(?:smile|blush|open mouth|tongue out|crying|laughing|angry|surprised)"
+    },
+    {
+      "auto_apply": false,
+      "category": "scene_location",
+      "confidence": 0.95,
+      "examples": [
+        "indoors",
+        "forest"
+      ],
+      "id": "common_scene_location",
+      "name": "Common scene location",
+      "regex": "(?:indoors|outdoors|bedroom|forest|jungle)"
+    },
+    {
+      "auto_apply": false,
+      "category": "composition",
+      "confidence": 0.95,
+      "examples": [
+        "looking at viewer",
+        "from below"
+      ],
+      "id": "common_composition",
+      "name": "Common composition",
+      "regex": "(?:looking at viewer|from above|from below|dutch angle)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_body",
+      "confidence": 0.98,
+      "examples": [
+        "bare legs",
+        "bare arms",
+        "bare shoulders"
+      ],
+      "id": "bare_body_part",
+      "name": "Bare body part",
+      "regex": "bare (?:arms|legs|shoulders|feet|back|midriff|hands|thighs)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_body",
+      "confidence": 0.97,
+      "examples": [
+        "abs",
+        "covered navel",
+        "thick thighs"
+      ],
+      "id": "common_body_features",
+      "name": "Common body feature",
+      "regex": "(?:abs|navel|covered navel|cleavage|groin|stomach|soles|thick thighs|small breasts|medium breasts|large breasts|nipples|covered nipples|female pubic hair|blonde pubic hair)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_skin",
+      "confidence": 0.97,
+      "examples": [
+        "dark skin",
+        "shiny skin"
+      ],
+      "id": "common_skin_features",
+      "name": "Skin appearance",
+      "regex": "(?:dark skin|black skin|tan|shiny skin|dark-skinned female)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair",
+      "confidence": 0.96,
+      "examples": [
+        "ponytail",
+        "hair over one eye"
+      ],
+      "id": "common_hair_features",
+      "name": "Hair feature or style",
+      "regex": "(?:ponytail|hair over one eye|fiery hair|glowing hair|pubic hair peek)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_eyes",
+      "confidence": 0.97,
+      "examples": [
+        "glowing eyes",
+        "heart-shaped pupils"
+      ],
+      "id": "common_eye_features",
+      "name": "Eye feature",
+      "regex": "(?:glowing eyes|heart-shaped pupils|symbol-shaped pupils)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_face",
+      "confidence": 0.96,
+      "examples": [
+        "fangs",
+        "parted lips"
+      ],
+      "id": "common_face_features",
+      "name": "Face feature",
+      "regex": "(?:fangs|upper teeth only|parted lips|makeup|lips)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_tops",
+      "confidence": 0.97,
+      "examples": [
+        "tank top",
+        "cropped shirt"
+      ],
+      "id": "common_tops",
+      "name": "Upper-body clothing",
+      "regex": "(?:tank top|white tank top|t-shirt|cropped shirt|black bodysuit|hood|hood up|breastplate)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_bottoms",
+      "confidence": 0.97,
+      "examples": [
+        "jeans",
+        "bloomers"
+      ],
+      "id": "common_bottoms",
+      "name": "Lower-body clothing",
+      "regex": "(?:jeans|shorts|bloomers|white bloomers)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_underwear",
+      "confidence": 0.97,
+      "examples": [
+        "black bikini",
+        "one-piece swimsuit"
+      ],
+      "id": "common_underwear_swimwear",
+      "name": "Underwear or swimwear",
+      "regex": "(?:black bikini|black swimsuit|one-piece swimsuit|white one-piece swimsuit|white panties|green panties|no panties)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_accessories",
+      "confidence": 0.97,
+      "examples": [
+        "armlet",
+        "anklet",
+        "necklace"
+      ],
+      "id": "common_accessories",
+      "name": "Clothing accessory",
+      "regex": "(?:armlet|anklet|bracelet|circlet|necklace|ring|hair ornament|bow|belt|jewelry|earrings|gauntlets|vambraces)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_footwear",
+      "confidence": 0.97,
+      "examples": [
+        "armored boots"
+      ],
+      "id": "common_footwear",
+      "name": "Footwear",
+      "regex": "(?:armored boots)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing",
+      "confidence": 0.94,
+      "examples": [
+        "wet clothes",
+        "sleeveless"
+      ],
+      "id": "clothing_states",
+      "name": "Clothing state or adjustment",
+      "regex": "(?:wet clothes|sleeveless|short sleeves|clothing cutout|clothing aside|shirt lift|panty pull|panty lift|pants pull|wedgie)"
+    },
+    {
+      "auto_apply": false,
+      "category": "pose",
+      "confidence": 0.97,
+      "examples": [
+        "standing",
+        "on side"
+      ],
+      "id": "common_pose",
+      "name": "Body pose",
+      "regex": "(?:standing|lying|squatting|spread legs|standing on one leg|on side|on back|looking down)"
+    },
+    {
+      "auto_apply": false,
+      "category": "composition",
+      "confidence": 0.97,
+      "examples": [
+        "from side",
+        "wide shot"
+      ],
+      "id": "common_camera_composition",
+      "name": "Camera or composition",
+      "regex": "(?:from side|from below|wide shot|solo focus|foot out of frame|looking at another|looking at viewer)"
+    },
+    {
+      "auto_apply": false,
+      "category": "time",
+      "confidence": 0.94,
+      "examples": [
+        "night",
+        "starry sky"
+      ],
+      "id": "common_time_scene",
+      "name": "Time or sky condition",
+      "regex": "(?:day|night|night sky|full moon|starry sky|star \\(sky\\)|sky)"
+    },
+    {
+      "auto_apply": false,
+      "category": "scene_location",
+      "confidence": 0.94,
+      "examples": [
+        "nature",
+        "forest"
+      ],
+      "id": "common_scene_elements",
+      "name": "Scene or environment",
+      "regex": "(?:nature|scenery|foliage|forest|outdoors|indoors|church|water|ice)"
+    },
+    {
+      "auto_apply": false,
+      "category": "objects",
+      "confidence": 0.94,
+      "examples": [
+        "door",
+        "pillow",
+        "bed sheet"
+      ],
+      "id": "common_objects",
+      "name": "Common object",
+      "regex": "(?:door|leaf|carpet|pillow|heart|weapon on back|plant|tree|blanket|flower|fern|window|bed sheet|chain|gem)"
+    },
+    {
+      "auto_apply": false,
+      "category": "species",
+      "confidence": 0.94,
+      "examples": [
+        "fairy wings",
+        "dog ears"
+      ],
+      "id": "species_features",
+      "name": "Species feature",
+      "regex": "(?:insect wings|butterfly wings|fairy wings|horns|leopard ears|leopard tail|dog ears|dog tail|tail|animal|furry female|demon girl)"
+    },
+    {
+      "auto_apply": false,
+      "category": "effects",
+      "confidence": 0.94,
+      "examples": [
+        "embers",
+        "light particles"
+      ],
+      "id": "common_effects",
+      "name": "Visual effect",
+      "regex": "(?:embers|glowing|light particles|sparkle|sweat|saliva|saliva trail)"
+    },
+    {
+      "auto_apply": false,
+      "category": "expression",
+      "confidence": 0.94,
+      "examples": [
+        ":d",
+        "parted lips"
+      ],
+      "id": "additional_expressions",
+      "name": "Facial expression",
+      "regex": "(?::d|parted lips|heavy breathing)"
+    },
+    {
+      "auto_apply": false,
+      "category": "action",
+      "confidence": 0.92,
+      "examples": [
+        "riding",
+        "grabbing"
+      ],
+      "id": "common_actions",
+      "name": "Common action",
+      "regex": "(?:riding|horseback riding|grabbing|restrained|bound)"
+    },
+    {
+      "auto_apply": false,
+      "category": "expression",
+      "confidence": 0.97,
+      "examples": [
+        "closed mouth",
+        "grin"
+      ],
+      "id": "community_expression_features",
+      "name": "Community expression vocabulary",
+      "regex": "(?:closed mouth|grin|fang|:3)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_hair",
+      "confidence": 0.98,
+      "examples": [
+        "twintails",
+        "blunt bangs"
+      ],
+      "id": "community_hair_styles",
+      "name": "Community hair-style vocabulary",
+      "regex": "(?:sidelocks|blunt bangs|parted bangs|twintails|braid|hair bun|single hair bun)"
+    },
+    {
+      "auto_apply": false,
+      "category": "composition",
+      "confidence": 0.98,
+      "examples": [
+        "cowboy shot",
+        "upper body"
+      ],
+      "id": "community_composition",
+      "name": "Community composition vocabulary",
+      "regex": "(?:cowboy shot|upper body|from behind|feet out of frame|pov)"
+    },
+    {
+      "auto_apply": false,
+      "category": "pose",
+      "confidence": 0.97,
+      "examples": [
+        "on bed",
+        "all fours"
+      ],
+      "id": "community_pose",
+      "name": "Community pose vocabulary",
+      "regex": "(?:on bed|all fours|arms up|arm up|hand up|arms behind back|arm support|leaning forward|partially submerged)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_body",
+      "confidence": 0.96,
+      "examples": [
+        "collarbone",
+        "freckles"
+      ],
+      "id": "community_face_body",
+      "name": "Community face and body vocabulary",
+      "regex": "(?:collarbone|teeth|freckles|mole|fingernails|toenails|claws|wide hips|thigh gap|skindentation|forehead)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_eyes",
+      "confidence": 0.97,
+      "examples": [
+        "colored sclera",
+        "half-closed eyes"
+      ],
+      "id": "community_eye_features",
+      "name": "Community eye vocabulary",
+      "regex": "(?:colored sclera|black sclera|yellow sclera|half-closed eyes|eyelashes|eyeshadow)"
+    },
+    {
+      "auto_apply": false,
+      "category": "species",
+      "confidence": 0.97,
+      "examples": [
+        "cat ears",
+        "snout"
+      ],
+      "id": "community_species_features",
+      "name": "Community species vocabulary",
+      "regex": "(?:cat ears|animal ear fluff|snout|fox girl|wolf girl|cat girl|monster girl|animal feet|whiskers)"
+    },
+    {
+      "auto_apply": false,
+      "category": "objects",
+      "confidence": 0.96,
+      "examples": [
+        "curtains",
+        "lamp"
+      ],
+      "id": "community_scene_objects",
+      "name": "Community scene object vocabulary",
+      "regex": "(?:curtains|bed|grass|lamp|chair|couch|rock|sword|cloud)"
+    },
+    {
+      "auto_apply": false,
+      "category": "scene_background",
+      "confidence": 0.97,
+      "examples": [
+        "blue sky",
+        "simple background"
+      ],
+      "id": "community_backgrounds",
+      "name": "Community background vocabulary",
+      "regex": "(?:blue sky|gradient background|blurry background|simple background)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_accessories",
+      "confidence": 0.96,
+      "examples": [
+        "hairclip",
+        "elbow gloves"
+      ],
+      "id": "community_clothing_accessories",
+      "name": "Community clothing-accessory vocabulary",
+      "regex": "(?:round eyewear|hairclip|hairband|ribbon|elbow gloves|shoulder armor)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_accessories_neckwear",
+      "confidence": 0.97,
+      "examples": [
+        "choker",
+        "necktie"
+      ],
+      "id": "community_neckwear",
+      "name": "Community neckwear vocabulary",
+      "regex": "(?:choker|black choker|collar|necktie|bowtie|sailor collar)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_bottoms",
+      "confidence": 0.97,
+      "examples": [
+        "black thighhighs",
+        "pantyhose"
+      ],
+      "id": "community_legwear",
+      "name": "Community legwear vocabulary",
+      "regex": "(?:(?:black|white|blue|red|pink|striped|fishnet )?(?:pantyhose|thighhighs))"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_footwear",
+      "confidence": 0.97,
+      "examples": [
+        "black footwear",
+        "black socks"
+      ],
+      "id": "community_footwear",
+      "name": "Community footwear vocabulary",
+      "regex": "(?:black footwear|black socks|armored boots)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_tops",
+      "confidence": 0.97,
+      "examples": [
+        "detached sleeves",
+        "black sweater"
+      ],
+      "id": "community_upper_clothing",
+      "name": "Community upper-clothing vocabulary",
+      "regex": "(?:detached sleeves|black sweater)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_skin",
+      "confidence": 0.96,
+      "examples": [
+        "body freckles",
+        "bikini tan"
+      ],
+      "id": "community_skin_features",
+      "name": "Community skin vocabulary",
+      "regex": "(?:body freckles|bikini tan|black nails|nail polish|arm tattoo|dark blue-grey skin)"
+    },
+    {
+      "auto_apply": false,
+      "category": "style",
+      "confidence": 0.95,
+      "examples": [
+        "science fiction"
+      ],
+      "id": "community_styles",
+      "name": "Community style vocabulary",
+      "regex": "(?:science fiction)"
+    },
+    {
+      "auto_apply": false,
+      "category": "image_subject_count",
+      "confidence": 0.95,
+      "examples": [
+        "background characters"
+      ],
+      "id": "community_remaining_semantics",
+      "name": "Community semantic vocabulary",
+      "regex": "(?:background characters)"
+    },
+    {
+      "auto_apply": false,
+      "category": "appearance_body",
+      "confidence": 0.97,
+      "examples": [
+        "extra breasts"
+      ],
+      "id": "community_additional_body",
+      "name": "Additional community body vocabulary",
+      "regex": "(?:extra breasts)"
+    },
+    {
+      "auto_apply": false,
+      "category": "action",
+      "confidence": 0.98,
+      "examples": [
+        "tail insertion"
+      ],
+      "id": "community_specific_actions",
+      "name": "Specific community action vocabulary",
+      "regex": "(?:tail insertion)"
+    },
+    {
+      "auto_apply": false,
+      "category": "pose",
+      "confidence": 0.95,
+      "examples": [
+        "yoga"
+      ],
+      "id": "community_activity_pose",
+      "name": "Community activity pose vocabulary",
+      "regex": "(?:yoga)"
+    },
+    {
+      "auto_apply": false,
+      "category": "image",
+      "confidence": 0.98,
+      "examples": [
+        "screenshot"
+      ],
+      "id": "community_image_metadata",
+      "name": "Community image metadata vocabulary",
+      "regex": "(?:screenshot)"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_tops",
+      "confidence": 0.98,
+      "examples": [
+        "black crop top"
+      ],
+      "id": "community_crop_top",
+      "name": "Crop-top vocabulary",
+      "regex": "(?:(?:black|white|red|blue|green|yellow|purple|pink|brown) )?crop top"
+    },
+    {
+      "auto_apply": false,
+      "category": "clothing_footwear",
+      "confidence": 0.98,
+      "examples": [
+        "black knee boots"
+      ],
+      "id": "community_knee_boots",
+      "name": "Knee-boots vocabulary",
+      "regex": "(?:(?:black|white|red|blue|brown) )?knee boots"
+    }
+  ],
+  "schema_version": 2
+}

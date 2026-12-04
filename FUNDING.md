@@ -1,0 +1,13 @@
+# Funding
+
+CollectiGen does not currently accept donations or sponsorships and has no funding account or funding link.
+
+The approved commercial direction is documented by roadmap item `BUS-01`; it is a plan, not a current offer. GitHub remains the AGPL source, issue, and Community home. The Community edition remains a genuinely useful local, private, offline-first application with periodic Community builds, open formats, export, migration, recovery, and security fixes and no arbitrary image-count limit.
+
+The intended first paid offer is an **Official** distribution sold from a project website through a merchant-of-record storefront. A purchase may cover the maintainer-built and verified package, a clearly stated period of convenient updates, and defined support. It does not buy exclusive rights to CollectiGen's AGPL code, upstream tools or models, public facts, or user-owned data. An installed version continues working when its update or support period ends. Recurring charges must correspond to continuing updates, service, administration, or support rather than artificial limits on local use.
+
+Checkout stays outside the application. CollectiGen will not embed payment handling, require an account or activation, contact an entitlement service automatically, collect telemetry, or surrender private image or library data. A quiet user-activated Help link may explain the offer and open the storefront; it must not appear as a recurring prompt or make ordinary work depend on network access.
+
+A later **Studio** offer may cover implemented team administration, deployment, onboarding, integrations, and professional support, but it may not promise `COLLAB-01` workflows before they exist. Steam may be evaluated later as a DRM-free secondary storefront for the complete Official desktop build, not as paid feature DLC. Steam distribution requires a separate legal and technical review and must not add Steamworks linking, DRM, a Steam-client runtime dependency, or incompatible data formats without a separately approved contract.
+
+No provider, price, update period, support entitlement, account, storefront, funding link, Steam application, or paid release is currently approved or implemented. Before accepting money, update this file and the repository-host funding configuration together and publish the exact build promise, price and renewal behavior, support scope, refund terms, customer-data boundary, legal disclosures, and corresponding-source route. Funding remains optional and quiet and must not be described as charitable or tax-deductible without applicable qualification.

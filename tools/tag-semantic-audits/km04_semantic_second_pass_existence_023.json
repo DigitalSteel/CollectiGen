@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_023",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T16:30:00-04:00",
+  "research_source": {
+    "name": "Reviewed current Face, On Head, Unworn Eyewear, public usage, and generation-language evidence",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed public usage evidence"
+  },
+  "selection": {
+    "description": "Resolves fourteen remaining Face, On Head, and Eyewear existence candidates. Six stable visible color, object-placement, animal-placement, and plush-placement identities become canonical; one exact singular role name becomes a compatibility alias; and one already-approved eyewear merge is recorded as complete. Six generic, deprecated, unsupported, or materially ambiguous labels remain non-emitting so that search normalization does not become weak training data or misleading related-Tag suggestions.",
+    "effective_tag_count": 13861,
+    "effective_family_count": 3,
+    "ranked_tags": [
+      "eyebrows", "pouty lips", "blue nose", "white nose",
+      "mouth in shadow", "background character", "symbol in mouth",
+      "book on head", "dog on head", "ofuda on head",
+      "pillow on head", "plant on head", "stuffed animal on head",
+      "eyewear removed"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_face_001",
+      "km04_semantic_family_on_head_001",
+      "km04_semantic_family_eyewear_001"
+    ],
+    "missing_tag_additions": [
+      "blue nose", "book on head", "dog on head", "ofuda on head",
+      "plant on head", "stuffed animal on head"
+    ],
+    "retirement_candidates": [],
+    "deliberately_unshipped": [
+      "eyebrows", "pouty lips", "white nose", "mouth in shadow",
+      "pillow on head", "symbol in mouth"
+    ],
+    "existence_dispositions": [
+      {
+        "candidate": "eyebrows",
+        "action": "do_not_add",
+        "alternatives": ["thick eyebrows", "short eyebrows", "raised eyebrow", "v-shaped eyebrows", "eyebrows hidden by hair"],
+        "reason": "Ordinary eyebrows are expected anatomy and the generic label has no stable discriminative boundary. Exact visible shape, size, position, count, or occlusion identities provide useful recognition and generation signals without adding a nearly universal training token.",
+        "evidence_url": "https://safebooru.donmai.us/forum_topics/14889"
+      },
+      {
+        "candidate": "pouty lips",
+        "action": "do_not_add",
+        "alternatives": ["thick lips", "puckered lips", "pout", ":T", "lips"],
+        "reason": "The source marks this wording deprecated and ambiguous among lip thickness, puckering, a pout expression, a mouth shape, and merely visible lips. Those appearances should remain separate because they train and prompt differently.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=pouty_lips"
+      },
+      {
+        "candidate": "blue nose",
+        "action": "add_canonical",
+        "target": "blue nose",
+        "reason": "Current public use supports a visibly blue nose as an exact scoped anatomy-color identity. It is useful for stylized, creature, and painted designs without asserting why the nose is blue or detaching a general blue Tag.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=blue_nose"
+      },
+      {
+        "candidate": "white nose",
+        "action": "do_not_add",
+        "alternatives": ["animal nose", "nose", "white fur", "white skin", "white facial mark"],
+        "reason": "No maintained page or stable current usage supports this exact label, and the phrase can mean a white rhinarium, ordinary pale anatomy, surrounding fur, a marking, makeup, or lighting. Review the exact visible structure instead of forcing color symmetry with supported nose Tags.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=white_nose"
+      },
+      {
+        "candidate": "mouth in shadow",
+        "action": "do_not_add",
+        "alternatives": ["face in shadow", "shaded face", "partially shaded face", "covered mouth"],
+        "reason": "The source-less phrase does not distinguish physical cast shadow, expressive face shading, darkness inside an open mouth, occlusion, or a face mostly hidden in shadow. Those effects have different visual boundaries and should not be collapsed.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/face_in_shadow"
+      },
+      {
+        "candidate": "background character",
+        "action": "add_as_alias",
+        "target": "background characters",
+        "reason": "The singular and plural forms express the same secondary scene-role identity. Normalizing the singular preserves imported search and review evidence without redirecting it to the broader people Tag or inferring a crowd or count.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=background_character"
+      },
+      {
+        "candidate": "symbol in mouth",
+        "action": "do_not_add",
+        "alternatives": ["heart in mouth", "text in mouth", "star in mouth"],
+        "reason": "The unsupported umbrella does not identify whether the mouth contains a heart, readable text, punctuation, a franchise mark, a reflected graphic, or another symbol. Exact visible symbol identities are more useful for identification and generation.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=symbol_in_mouth"
+      },
+      {
+        "candidate": "book on head",
+        "action": "add_canonical",
+        "target": "book on head",
+        "reason": "Substantial current public use consistently depicts a literal book resting or balancing atop the head and co-tags the visible book and object placement. This is a stable spatial concept distinct from reading or holding a book above the head.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=book_on_head"
+      },
+      {
+        "candidate": "dog on head",
+        "action": "add_canonical",
+        "target": "dog on head",
+        "reason": "Current public use consistently depicts a living dog resting atop a subject's head and co-tags dog with animal-on-head placement. Plush dogs, dog-shaped headwear, ears, and nearby dogs remain different concepts.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=dog_on_head"
+      },
+      {
+        "candidate": "ofuda on head",
+        "action": "add_canonical",
+        "target": "ofuda on head",
+        "reason": "A paper ofuda attached to or resting on the forehead or top of the head is a stable and widely used visible placement. The talisman does not by itself establish jiangshi identity, undead status, magic activation, or a ritual.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=ofuda_on_head"
+      },
+      {
+        "candidate": "pillow on head",
+        "action": "do_not_add",
+        "alternatives": ["object on head", "covered face", "head on pillow", "pillow"],
+        "reason": "No maintained source or stable public Tag boundary was found, and the phrase can mean a pillow balanced atop the head, pulled over the face, supporting a reclining head, or held nearby. Preserve the exact visible placement or occlusion instead.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=pillow_on_head"
+      },
+      {
+        "candidate": "plant on head",
+        "action": "add_canonical",
+        "target": "plant on head",
+        "reason": "Current public use supports a literal potted, bonsai-like, or otherwise distinct plant resting atop a subject's head. It remains separate from a flower growing from the body, a botanical hair ornament, nearby foliage, or plant-themed headwear.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=plant_on_head"
+      },
+      {
+        "candidate": "stuffed animal on head",
+        "action": "add_canonical",
+        "target": "stuffed animal on head",
+        "reason": "The composition of reviewed stuffed-animal identity and maintained animal-on-head placement defines a reproducible plush placement that is useful for generation and training. It keeps soft toy construction explicit instead of confusing the occupant with a living species.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=animal_on_head+stuffed_animal"
+      },
+      {
+        "candidate": "eyewear removed",
+        "action": "already_merged",
+        "target": "unworn eyewear",
+        "reason": "The reviewed identity reconciliation has already merged this action-implying legacy wording into unworn eyewear, which records only the visible fact that eyewear is present but not worn.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/unworn_eyewear"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "blue nose",
+      "id": "blue_nose",
+      "add": true,
+      "aliases": [],
+      "category": "appearance_face",
+      "notes": "The visible nose itself is blue. Blue lighting, surrounding blue skin or fur, blue lips, a detached costume nose, and any inferred species, illness, temperature, or emotion are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Blue Nose public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=blue_nose","summary":"Hundreds of current tagged examples support an exact visible blue-nose identity even though no maintained explanatory page exists."}
+    },
+    {
+      "tag": "book on head",
+      "id": "book_on_head",
+      "add": true,
+      "aliases": [],
+      "category": "on_head",
+      "notes": "A literal book rests or balances on top of a subject's head or worn headwear. Reading, a book held above the head, a nearby open book, a book-shaped hat, and printed book imagery are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Book on Head public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=book_on_head","summary":"More than five hundred current examples consistently combine visible book identity with object-on-head placement."}
+    },
+    {
+      "tag": "dog on head",
+      "id": "dog_on_head",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_head",
+      "notes": "A living dog rests, sits, stands, or lies atop a subject's head or worn headwear. A stuffed dog, dog-shaped hat, dog ears, tiny dog ornament, and a dog merely above or behind the subject are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Dog on Head public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=dog_on_head","summary":"Hundreds of current examples consistently combine living dog identity with animal-on-head placement."}
+    },
+    {
+      "tag": "ofuda on head",
+      "id": "ofuda_on_head",
+      "add": true,
+      "aliases": [],
+      "category": "on_head",
+      "notes": "A paper ofuda is attached to or visibly rests on a subject's forehead, head, hair, or worn headwear. A generic paper note, unrelated talisman, printed symbol, jiangshi identity, undead state, and active spell are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Ofuda on Head public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=ofuda_on_head","summary":"Thousands of current examples support the exact visible ofuda placement without requiring character, species, or narrative inference."}
+    },
+    {
+      "tag": "plant on head",
+      "id": "plant_on_head",
+      "add": true,
+      "aliases": [],
+      "category": "on_head",
+      "notes": "A distinct living plant, commonly potted or bonsai-like, rests on top of a subject's head or worn headwear. A flower or plant growing from the body, botanical hair ornament, nearby foliage, and plant-shaped headwear are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Plant on Head public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=plant_on_head","summary":"Hundreds of current examples support a literal, spatially distinct plant-on-head composition, including potted and bonsai-like plants."}
+    },
+    {
+      "tag": "stuffed animal on head",
+      "id": "stuffed_animal_on_head",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_head",
+      "notes": "An animal-shaped stuffed toy rests on top of a subject's head or worn headwear. A living animal, non-animal character plush, animal hat or hood, tiny ornament, and printed animal image are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Stuffed-animal on-head composition review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=animal_on_head+stuffed_animal","summary":"Reviewed public examples and the maintained Animal on Head definition support animal-shaped stuffed toys as an exact plush occupant construction."}
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"book on head","targets":["object on head"],"reason":"The nonliving object atop the head is specifically a book."},
+    {"kind":"entailment","source":"book on head","targets":["book"],"reason":"The exact placement necessarily depicts a visible book without inferring reading or study."},
+    {"kind":"specificity","source":"dog on head","targets":["animal on head"],"reason":"The living animal atop the head is specifically a dog."},
+    {"kind":"entailment","source":"dog on head","targets":["dog"],"reason":"The exact placement necessarily depicts a visible living dog."},
+    {"kind":"specificity","source":"ofuda on head","targets":["object on head"],"reason":"The nonliving item attached to or resting on the head is specifically an ofuda."},
+    {"kind":"entailment","source":"ofuda on head","targets":["ofuda"],"reason":"The exact placement necessarily depicts a visible ofuda without inferring magic or character identity."},
+    {"kind":"specificity","source":"plant on head","targets":["object on head"],"reason":"The spatially distinct plant atop the head occupies the reviewed non-character object-placement branch."},
+    {"kind":"entailment","source":"plant on head","targets":["plant"],"reason":"The exact placement necessarily depicts a visible plant without inferring species, pot, or growth from the body."},
+    {"kind":"specificity","source":"stuffed animal on head","targets":["animal on head"],"reason":"The maintained broad animal-on-head placement explicitly includes animal-shaped stuffed toys; this identity preserves the exact plush construction."},
+    {"kind":"entailment","source":"stuffed animal on head","targets":["stuffed animal"],"reason":"The exact placement necessarily depicts a visible animal-shaped stuffed toy rather than a living species."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"background characters","field":"Automation","candidates":["people","crowd","multiple characters","solo focus"],"reason":"A subordinate character role does not establish anonymity, group size, exact count, or the stronger one-subject emphasis required by neighboring structure Tags."},
+    {"subject":"blue nose","field":"Automation","candidates":["blue","blue skin","blue fur","blue lips","clown nose","cold","sick"],"reason":"The scoped nose color must not detach into a whole-image color, spread to surrounding anatomy, select an accessory, or infer a physical cause."},
+    {"subject":"book on head","field":"Automation","candidates":["reading","open book","balancing","holding book"],"reason":"A book's placement does not establish page state, activity, intent, balance, or hand contact."},
+    {"subject":"dog on head","field":"Automation","candidates":["dog ears","dog girl","pet","affectionate","chibi"],"reason":"A living dog's placement does not establish traits of the supporting subject, ownership, emotion, or rendering style."},
+    {"subject":"ofuda on head","field":"Automation","candidates":["jiangshi","undead","magic"],"reason":"The visible talisman placement does not establish character type, supernatural state, activation, purpose, or ritual."},
+    {"subject":"plant on head","field":"Automation","candidates":["flower on head","hair flower","plant girl","potted plant","balancing"],"reason":"The broad visible plant placement does not choose growth from the body, ornament construction, character identity, exact plant or container type, or deliberate balance."},
+    {"subject":"stuffed animal on head","field":"Automation","candidates":["dog on head","cat on head","rabbit on head","stuffed dog","stuffed cat","stuffed rabbit","chibi","affectionate"],"reason":"The plush placement does not choose the represented species, exact plush subtype, rendering style, or emotional context."}
+  ],
+  "identity_reviews": [
+    {"tags":["blue nose","pink nose"],"decision":"keep_separate","reason":"Blue and pink are independently visible scoped nose colors that produce different character designs."},
+    {"tags":["dog on head","animal on head"],"decision":"keep_separate","reason":"Dog on Head preserves an identifiable living species while Animal on Head remains useful when the animal or plush subtype is unknown."},
+    {"tags":["plant on head","flower on head"],"decision":"keep_separate","reason":"A spatially distinct plant resting atop the head differs from the maintained flower-growing-from-head identity."},
+    {"tags":["stuffed animal on head","animal on head"],"decision":"keep_separate","reason":"The exact plush construction is useful for recognition and generation while the broad placement also permits living animals."},
+    {"tags":["stuffed animal on head","dog on head"],"decision":"keep_separate","reason":"A soft animal-shaped toy and a living dog are visibly and generatively different occupants even when they share the same placement."}
+  ],
+  "merge_candidates": []
+}

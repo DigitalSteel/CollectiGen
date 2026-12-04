@@ -1,0 +1,1485 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_animal_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-14T14:45:00-04:00",
+  "research_source": {
+    "name": "Danbooru community wiki export plus reviewed current animal, alias, and tag-status records",
+    "version": "2026-04-28 export / external review 2026-08-14",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The first already-categorized Animal pass completes all 52 direct placeholder records, separates real animals from mythical Species, wearable masks, figurines, and role/status vocabulary, and adds four exact maintained identities required to resolve audited boundaries. Specificity paths retain zoological or creature-form structure without detaching colors, anatomy, habitats, behavior, ownership, mythology, or motifs. Zero-use kyubi, large animal, and panther remain explicit existence-review records.",
+    "effective_tag_count": 13036,
+    "effective_family_count": 52,
+    "exact_wiki_match_count": 54,
+    "ranked_tags": [
+      "anglerfish",
+      "black cat",
+      "cat",
+      "cat mask",
+      "chick",
+      "chicken",
+      "clownfish",
+      "crane (animal)",
+      "crow",
+      "dog",
+      "dragon",
+      "duck",
+      "duckling",
+      "eagle",
+      "eastern dragon",
+      "fennec fox",
+      "flying fish",
+      "fox",
+      "goldfish",
+      "horse",
+      "jackal",
+      "jellyfish",
+      "kyubi",
+      "kyuubi",
+      "large animal",
+      "leopard",
+      "lion",
+      "maneki-neko",
+      "owl",
+      "panther",
+      "parrot",
+      "pegasus",
+      "penguin",
+      "pet",
+      "phoenix",
+      "polar bear",
+      "puppy",
+      "rooster",
+      "seagull",
+      "shiba inu",
+      "snail",
+      "sparrow",
+      "starfish",
+      "tanuki",
+      "tiger",
+      "tropical fish",
+      "unicorn",
+      "whale",
+      "white bird",
+      "white cat",
+      "white tiger",
+      "wolf"
+    ],
+    "corrective_companion_tags": [],
+    "family_companion_tags": [
+      "animal",
+      "bear",
+      "bird",
+      "carp",
+      "chicken (food)",
+      "figure",
+      "fish",
+      "kitsune",
+      "mask",
+      "paper crane",
+      "pet play",
+      "raccoon",
+      "traditional youkai"
+    ],
+    "reviewed_graph_anchors": [
+      "animal",
+      "bear",
+      "bird",
+      "figure",
+      "fish",
+      "mask"
+    ],
+    "previously_reviewed_tags": [
+      "animal",
+      "bear",
+      "bird",
+      "chicken (food)",
+      "figure",
+      "fish",
+      "kitsune",
+      "mask",
+      "paper crane",
+      "pet play",
+      "raccoon",
+      "traditional youkai"
+    ],
+    "missing_tag_additions": [
+      "black panther",
+      "fenghuang",
+      "western dragon",
+      "winged unicorn"
+    ],
+    "source_less_tags": [
+      "jackal",
+      "kyubi",
+      "large animal"
+    ],
+    "existence_review_candidates": [
+      "kyubi",
+      "large animal",
+      "panther"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "anglerfish",
+      "category": "fish_animal",
+      "notes": "A fish has a distinctive fleshy lure projecting from its head, usually with a large mouth and deep-sea body form. Ordinary fish, fishing lures, anglerfish costumes, and lure-shaped accessories are distinct."
+    },
+    {
+      "tag": "black cat",
+      "add_aliases": [
+        "black cat (animal)"
+      ],
+      "category": "feline_animal",
+      "notes": "A living domestic cat has predominantly black fur. Cat-eared people, silhouettes with no identifiable species, black panthers, stuffed cats, cat masks, and cat motifs are distinct."
+    },
+    {
+      "tag": "cat",
+      "add_aliases": [
+        "cats"
+      ],
+      "remove_aliases": [
+        "猫と女の子",
+        "にゃにこれかわいい",
+        "猫イラスト",
+        "猫の絵",
+        "猫好き",
+        "猫絵"
+      ],
+      "category": "feline_animal",
+      "notes": "A living domestic cat or unmistakably cat-bodied animal is depicted as a subject. Cat-eared humans, costumes, masks, figurines, stuffed toys, printed cats, and unrelated feline monsters use their more precise identities."
+    },
+    {
+      "tag": "cat mask",
+      "category": "clothing_accessories",
+      "notes": "A wearable face mask is shaped or decorated with recognizable cat features such as a feline muzzle, ears, whiskers, or markings. A living cat, cat-eared wearer, cat-face makeup, and a cat figurine are distinct."
+    },
+    {
+      "tag": "chick",
+      "add_aliases": [
+        "baby bird",
+        "chicks"
+      ],
+      "category": "bird_animal",
+      "notes": "A very young bird is visibly covered in juvenile down, most often a baby chicken but not necessarily one. Adult chickens, ducklings, egg-shaped objects, yellow bird mascots, and chick costumes are distinct."
+    },
+    {
+      "tag": "chicken",
+      "add_aliases": [
+        "chickens"
+      ],
+      "category": "bird_animal",
+      "notes": "A living domestic chicken is depicted. Prepared chicken food, eggs without the bird, generic chicks, and a specifically identifiable rooster remain separate identities."
+    },
+    {
+      "tag": "clownfish",
+      "category": "fish_animal",
+      "notes": "A small tropical marine fish has the characteristic contrasting bars or patches associated with clownfish, commonly orange, red, yellow, or black with pale bands. Generic striped fish, unrelated tropical fish, fish-shaped objects, and character identity alone are distinct."
+    },
+    {
+      "tag": "crane (animal)",
+      "add_aliases": [
+        "crane (bird)"
+      ],
+      "category": "bird_animal",
+      "notes": "A living crane is identifiable as a long-legged, long-necked bird, often with an extended straight neck and species-specific crown markings. Construction cranes, paper cranes, herons, storks, and crane motifs are distinct."
+    },
+    {
+      "tag": "crow",
+      "remove_aliases": [
+        "raven (animal)"
+      ],
+      "category": "bird_animal",
+      "notes": "A living crow is depicted as a medium-to-large dark corvid with a moderately heavy bill and a square or rounded tail in flight. Larger heavy-billed ravens with wedge-shaped tails, black bird silhouettes without enough anatomy, crow-themed clothing, and named characters are distinct."
+    },
+    {
+      "tag": "dog",
+      "add_aliases": [
+        "dogs"
+      ],
+      "remove_aliases": [
+        "Doggy"
+      ],
+      "category": "canid_animal",
+      "notes": "A living domestic dog or clearly dog-bodied canine is depicted. Dog-eared people, dog costumes, wolves, foxes, stuffed dogs, dog masks, and printed dog motifs are distinct."
+    },
+    {
+      "tag": "dragon",
+      "category": "fantasy_creature",
+      "notes": "A large mythical reptilian creature is depicted as an actual creature, whether western, eastern, or another recognizable dragon form. Humanoid dragon people, costumes, dragon-shaped objects, tattoos, and printed motifs are distinct."
+    },
+    {
+      "tag": "duck",
+      "category": "bird_animal",
+      "notes": "A living duck is depicted as recognizable waterfowl with a broad bill and compact body. Rubber ducks, stuffed ducks, duck-shaped food, prepared duck meat, and duck-themed clothing are distinct."
+    },
+    {
+      "tag": "duckling",
+      "category": "bird_animal",
+      "notes": "A juvenile duck is visibly depicted with downy plumage and duck-like bill and body proportions. Adult ducks, generic chicks, rubber ducks, and duckling-shaped toys are distinct."
+    },
+    {
+      "tag": "eagle",
+      "category": "bird_animal",
+      "notes": "A large bird of prey is identifiable by its powerful hooked beak, broad wings, strong talons, and eagle-like proportions. Hawks, falcons, vultures, national emblems, and eagle-shaped objects are distinct."
+    },
+    {
+      "tag": "eastern dragon",
+      "add_aliases": [
+        "chinese dragon"
+      ],
+      "category": "fantasy_creature",
+      "notes": "A mythical East Asian dragon has a long serpentine body, short legs, whisker-like tendrils, and typically no wings. Western dragons, ordinary snakes, dragon people, dragon costumes, and decorative dragon motifs are distinct."
+    },
+    {
+      "tag": "fennec fox",
+      "add_aliases": [
+        "fennec"
+      ],
+      "category": "canid_animal",
+      "notes": "A small desert fox is identifiable by exceptionally large upright ears, a narrow muzzle, and pale tan coat. Other foxes, fox-eared people, chihuahuas, jackals, and fennec-themed accessories are distinct."
+    },
+    {
+      "tag": "flying fish",
+      "category": "fish_animal",
+      "notes": "A fish is either a biological flying fish with enlarged wing-like pectoral fins or is visibly depicted swimming through open air rather than underwater. The maintained community label intentionally spans both senses, so raw detections require review before training export. Ordinary jumping fish, birds shaped like fish, skyfish cryptids, and flying whales are distinct."
+    },
+    {
+      "tag": "fox",
+      "add_aliases": [
+        "foxes"
+      ],
+      "category": "canid_animal",
+      "notes": "A living fox is depicted with a pointed muzzle, upright ears, and bushy tail. Fox-eared humans, kitsune or multi-tailed spirits, wolves, dogs, fox masks, stuffed foxes, and printed fox motifs are distinct."
+    },
+    {
+      "tag": "goldfish",
+      "category": "fish_animal",
+      "notes": "A domesticated freshwater goldfish is identifiable by its compact carp-like body and ornamental fins, commonly orange, red, white, black, or patterned. Generic fish, koi, fish-shaped objects, and prepared fish food are distinct."
+    },
+    {
+      "tag": "horse",
+      "add_aliases": [
+        "horses"
+      ],
+      "category": "mammal_animal",
+      "notes": "A living horse is depicted with equine body proportions, hooved legs, mane, and long face. Donkeys, zebras, centaurs, horse-eared people, horse statues, and horse-shaped toys are distinct."
+    },
+    {
+      "tag": "jackal",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Jackal zoological identity review",
+        "version": "reviewed 2026-08-14",
+        "url": "https://www.britannica.com/animal/jackal",
+        "summary": "The exact community page is blank; standard zoological references consistently identify jackals as slender wild canids distinct from domestic dogs, wolves, foxes, and coyotes."
+      },
+      "category": "canid_animal",
+      "notes": "A living jackal is depicted as a slender wild canid with long legs, pointed ears, narrow muzzle, and a relatively light build. Domestic dogs, wolves, foxes, coyotes, jackal-headed people, and Anubis imagery are distinct."
+    },
+    {
+      "tag": "jellyfish",
+      "category": "cnidarian_animal",
+      "notes": "A gelatinous aquatic animal has an umbrella-like bell and trailing tentacles or oral arms. Jellyfish people, costumes, stuffed toys, lamps, hairstyles, and unrelated translucent blobs are distinct."
+    },
+    {
+      "tag": "kyubi",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current kyubi status and neighboring kyuubi identity review",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=kyubi",
+        "summary": "The current kyubi record has zero posts, no wiki page, and a source type inconsistent with an animal concept, while maintained kyuubi has a defined nine-tailed-fox identity. The likely spelling duplicate remains a merge candidate rather than an automatic alias."
+      },
+      "category": "uncategorized",
+      "notes": "A zero-use source record with no maintained definition whose spelling strongly overlaps maintained kyuubi. Preserve it only as searchable compatibility vocabulary pending explicit merge review; do not assign, suggest, or export it automatically."
+    },
+    {
+      "tag": "kyuubi",
+      "add_aliases": [
+        "jiuweihu",
+        "kumiho",
+        "nine-tailed fox"
+      ],
+      "category": "fantasy_creature",
+      "notes": "A mythical nine-tailed fox or fox-like person is depicted under the Chinese, Korean, or Japanese nine-tailed-fox tradition. Ordinary foxes, single-tailed fox people, generic kitsune, unrelated multi-tailed animals, and fox costumes are distinct."
+    },
+    {
+      "tag": "large animal",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current large-animal status review",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=large_animal",
+        "summary": "The current record has zero posts and no maintained definition, and its wording cannot distinguish naturally large species from abnormal scale or relative-size composition."
+      },
+      "category": "uncategorized",
+      "notes": "A zero-use source-less phrase with no stable rule for whether it means a naturally large species, an oversized individual, or an animal large relative to another subject. Preserve it for compatibility review only; use a precise species plus visible scale relationship instead."
+    },
+    {
+      "tag": "leopard",
+      "category": "feline_animal",
+      "notes": "A living leopard is identifiable as a large feline with a tawny or brown coat covered in dark rosettes. Jaguars, cheetahs, leopard cats, black panthers whose markings are not recoverable, leopard people, and leopard-print surfaces are distinct."
+    },
+    {
+      "tag": "lion",
+      "category": "feline_animal",
+      "notes": "A living lion is depicted as a large tawny feline, with adult males commonly showing a prominent mane. Tigers, leopards, other big cats, lion people, costumes, statues, and heraldic lion symbols are distinct."
+    },
+    {
+      "tag": "maneki-neko",
+      "add_aliases": [
+        "beckoning cat"
+      ],
+      "category": "objects",
+      "notes": "A small beckoning-cat figurine is depicted, commonly seated with one raised paw and sometimes holding a coin or plaque. A living cat, an ordinary cat statue without the beckoning design, a person making a paw gesture, and cat-print decoration are distinct."
+    },
+    {
+      "tag": "owl",
+      "category": "bird_animal",
+      "notes": "A living owl is identifiable as a broad-headed nocturnal bird of prey with forward-facing eyes, hooked beak, and often a facial disc. Other birds of prey, owl-eared people, owl masks, stuffed owls, and owl motifs are distinct."
+    },
+    {
+      "tag": "panther",
+      "category": "feline_animal",
+      "notes": "Broad taxonomic label for a living member of the Panthera big-cat genus when the exact species is unresolved. Prefer lion, tiger, leopard, jaguar, or snow leopard when identifiable; black panther specifically denotes a melanistic leopard or jaguar. Mountain lions or cougars belong to Puma rather than Panthera, while panther people, traits, prints, vehicles, and named characters are distinct.",
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current Panther maintained definition",
+        "version": "reviewed 2026-08-18",
+        "url": "https://safebooru.donmai.us/wiki_pages/panther",
+        "summary": "The maintained page now gives the formerly undefined record a stable Panthera-genus boundary covering lions, jaguars, leopards, tigers, and snow leopards while separating black panther and cougar."
+      }
+    },
+    {
+      "tag": "parrot",
+      "category": "bird_animal",
+      "notes": "A living parrot is identifiable by its strongly hooked beak, zygodactyl feet, and parrot-like body, with plumage that may be bright or subdued. Generic colorful birds, toucans, parrot people, toys, and pirate imagery without a bird are distinct."
+    },
+    {
+      "tag": "pegasus",
+      "category": "fantasy_creature",
+      "notes": "A mythical winged horse is depicted with a horse body and feathered wings but no single unicorn horn. Ordinary horses, unicorns, winged unicorns, horse people, and pegasus-shaped objects are distinct."
+    },
+    {
+      "tag": "penguin",
+      "add_aliases": [
+        "penguins"
+      ],
+      "category": "bird_animal",
+      "notes": "A living penguin is depicted as an upright flightless aquatic bird with flipper-like wings and characteristic penguin body shape. Penguin costumes, people, stuffed toys, logos, and generic black-and-white birds are distinct."
+    },
+    {
+      "tag": "pet",
+      "category": "subject_role",
+      "notes": "An animal or character is visibly framed as someone's kept companion or dependent through interaction or context such as handling, ownership cues, a pet bed, bowl, carrier, collar, or leash. An animal merely present, petting as an action, pet-play roleplay, livestock, and wild animals without ownership context are distinct."
+    },
+    {
+      "tag": "phoenix",
+      "category": "fantasy_creature",
+      "notes": "A mythical phoenix is depicted as a sacred bird associated with flame, rebirth, or rising from ashes, commonly with brilliant red, gold, or multicolored plumage. Ordinary birds, generic fire birds, fenghuang, phoenix people, and decorative emblems are distinct."
+    },
+    {
+      "tag": "polar bear",
+      "category": "mammal_animal",
+      "notes": "A living polar bear is identifiable as a very large bear with white or creamy fur and polar-bear body proportions. Other white bears, bear people, stuffed bears, snow sculptures, and polar-bear costumes are distinct."
+    },
+    {
+      "tag": "puppy",
+      "category": "canid_animal",
+      "notes": "A juvenile domestic dog is depicted with visibly young proportions or reliable context. Small adult dogs, wolves, foxes, dog-eared people, stuffed dogs, and puppy motifs are distinct."
+    },
+    {
+      "tag": "rooster",
+      "category": "bird_animal",
+      "notes": "An adult male chicken is identifiable through features such as a prominent comb and wattles, long curved tail feathers, or reliable context. Hens, generic chickens, chicks, prepared chicken food, and rooster symbols are distinct."
+    },
+    {
+      "tag": "seagull",
+      "add_aliases": [
+        "gull",
+        "seagulls"
+      ],
+      "category": "bird_animal",
+      "notes": "A living gull is depicted as a medium-to-large seabird with long wings, webbed feet, and a gull-like bill and body. Terns, albatrosses, generic distant birds, gull people, and bird-shaped objects are distinct."
+    },
+    {
+      "tag": "shiba inu",
+      "category": "canid_animal",
+      "notes": "A living Shiba Inu dog is identifiable by its compact spitz build, erect triangular ears, curled tail, and typical red, sesame, black-and-tan, or cream coat. Akita Inu, generic dogs, foxes, dog people, and Doge imagery without the animal are distinct."
+    },
+    {
+      "tag": "snail",
+      "category": "mollusk_animal",
+      "notes": "A living snail is depicted as a soft-bodied mollusk carrying a coiled shell. Slugs, empty snail shells, escargot food, snail people, toys, and spiral-shaped objects are distinct."
+    },
+    {
+      "tag": "sparrow",
+      "category": "bird_animal",
+      "notes": "A living sparrow is depicted as a small compact passerine bird with a short conical bill and sparrow-like plumage. Other small brown birds, distant simple birds, sparrow people, and bird motifs are distinct."
+    },
+    {
+      "tag": "starfish",
+      "category": "echinoderm_animal",
+      "notes": "A living starfish or sea star is depicted as a radially symmetric marine invertebrate, usually with five or more arms. Fish, star symbols, star-shaped food, toys, and decorative starfish replicas are distinct."
+    },
+    {
+      "tag": "tanuki",
+      "category": "species",
+      "notes": "A tanuki is depicted under the maintained dual-use Japanese identity: either a Japanese raccoon dog or a traditional shape-shifting tanuki with recognizable animal form. Raccoons, badgers, tanuki people, costumes, and generic canine animals are distinct; use more precise identities when the real-versus-folkloric distinction matters."
+    },
+    {
+      "tag": "tiger",
+      "category": "feline_animal",
+      "notes": "A living tiger is depicted as a large feline with characteristic dark vertical stripes over orange, pale, or white fur. Tiger people, costumes, plush toys, tiger-print surfaces, and unrelated striped cats are distinct."
+    },
+    {
+      "tag": "tropical fish",
+      "category": "fish_animal",
+      "notes": "A living warm-water aquarium or reef fish is depicted with a recognizable tropical-fish body, often brightly colored but not requiring a particular palette. Use a narrower species when visible. Cold-water fish, generic decorative fish motifs, fish-shaped objects, and prepared fish food are distinct."
+    },
+    {
+      "tag": "unicorn",
+      "category": "fantasy_creature",
+      "notes": "A mythical horned horse is depicted with a single forehead horn and no wings. Ordinary horses, pegasus, winged unicorns, horned horse people, and unicorn-shaped objects are distinct."
+    },
+    {
+      "tag": "whale",
+      "category": "mammal_animal",
+      "notes": "A living whale is depicted as a large marine mammal with a streamlined body, horizontal tail flukes, and a blowhole. Fish, sharks, dolphins when specifically identifiable, flying whales, whale people, and whale-shaped objects are distinct."
+    },
+    {
+      "tag": "white bird",
+      "category": "bird_animal",
+      "notes": "A living bird has predominantly white plumage but cannot or need not be assigned a more specific white-bird species identity. White bird silhouettes, feathers without a bird, angel wings, paper birds, and bird-shaped objects are distinct."
+    },
+    {
+      "tag": "white cat",
+      "category": "feline_animal",
+      "notes": "A living domestic cat has entirely or predominantly white fur. Cat-eared people, pale stuffed cats, maneki-neko figurines, white cat masks, and cat motifs are distinct."
+    },
+    {
+      "tag": "white tiger",
+      "category": "feline_animal",
+      "notes": "A living white tiger is identifiable by pale white or cream fur with tiger striping and tiger anatomy. Ordinary orange tigers, white tiger people, Byakko characters, plush toys, and white-tiger-print surfaces are distinct."
+    },
+    {
+      "tag": "wolf",
+      "add_aliases": [
+        "gray wolf",
+        "grey wolf"
+      ],
+      "category": "canid_animal",
+      "notes": "A living wolf is depicted as a large wild canid with wolf-like head, body, legs, paws, and tail. Domestic dogs, foxes, coyotes, werewolves, wolf people, costumes, plush toys, and wolf motifs are distinct."
+    },
+    {
+      "tag": "black panther",
+      "id": "black_panther",
+      "category": "feline_animal",
+      "notes": "A living leopard or jaguar has melanistic black fur, often with faint rosettes visible in suitable light. The Black Panther franchise, generic black cats, panther-shaped statues, and dark silhouettes without recoverable big-cat anatomy are distinct.",
+      "add": true,
+      "aliases": []
+    },
+    {
+      "tag": "fenghuang",
+      "id": "fenghuang",
+      "category": "fantasy_creature",
+      "notes": "A mythological East Asian fenghuang or houou is depicted as an ornate sovereign bird, often combining features and plumage motifs from several birds. Greek-style phoenixes, ordinary birds, roosters, fenghuang people, and decorative emblems are distinct.",
+      "add": true,
+      "aliases": []
+    },
+    {
+      "tag": "western dragon",
+      "id": "western_dragon",
+      "category": "fantasy_creature",
+      "notes": "A mythical western dragon has a heavy reptilian body, four legs, a long neck and tail, and usually a separate pair of wings. Eastern dragons, two-legged wyverns, dragon people, costumes, and dragon motifs are distinct.",
+      "add": true,
+      "aliases": []
+    },
+    {
+      "tag": "winged unicorn",
+      "id": "winged_unicorn",
+      "category": "fantasy_creature",
+      "notes": "A mythical horse has both wings and a single forehead horn, combining the defining forms of pegasus and unicorn. Wingless unicorns, hornless pegasus, ordinary horses, winged-unicorn people, and shaped objects are distinct.",
+      "add": true,
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "anglerfish",
+      "targets": [
+        "fish"
+      ],
+      "reason": "Anglerfish is a specific fish identity."
+    },
+    {
+      "kind": "specificity",
+      "source": "black cat",
+      "targets": [
+        "cat"
+      ],
+      "reason": "A black cat remains a cat without detaching its color."
+    },
+    {
+      "kind": "specificity",
+      "source": "cat",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A living domestic cat is a real animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "cat mask",
+      "targets": [
+        "mask"
+      ],
+      "reason": "A cat mask is a cat-styled wearable mask."
+    },
+    {
+      "kind": "specificity",
+      "source": "chick",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A chick is a juvenile bird, not necessarily a chicken."
+    },
+    {
+      "kind": "specificity",
+      "source": "chicken",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A living chicken is a bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "clownfish",
+      "targets": [
+        "tropical fish"
+      ],
+      "reason": "Clownfish is a warm-water tropical-fish identity."
+    },
+    {
+      "kind": "specificity",
+      "source": "crane (animal)",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A living crane is a bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "crow",
+      "targets": [
+        "bird"
+      ],
+      "reason": "The maintained crow scope describes a corvid bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "dog",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A living domestic dog is a real animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "duck",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A living duck is a bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "duckling",
+      "targets": [
+        "duck"
+      ],
+      "reason": "A duckling is a juvenile duck."
+    },
+    {
+      "kind": "specificity",
+      "source": "eagle",
+      "targets": [
+        "bird"
+      ],
+      "reason": "An eagle is a bird of prey."
+    },
+    {
+      "kind": "specificity",
+      "source": "eastern dragon",
+      "targets": [
+        "dragon"
+      ],
+      "reason": "An eastern dragon is a distinct dragon form."
+    },
+    {
+      "kind": "specificity",
+      "source": "fennec fox",
+      "targets": [
+        "fox"
+      ],
+      "reason": "A fennec fox is a specific fox species."
+    },
+    {
+      "kind": "specificity",
+      "source": "flying fish",
+      "targets": [
+        "fish"
+      ],
+      "reason": "Both maintained senses require a fish subject."
+    },
+    {
+      "kind": "specificity",
+      "source": "fox",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A living fox is a real animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "goldfish",
+      "targets": [
+        "carp"
+      ],
+      "reason": "A goldfish is a domesticated ornamental carp-family fish."
+    },
+    {
+      "kind": "specificity",
+      "source": "horse",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A living horse is a real animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "jackal",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A jackal is a real wild canid animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "jellyfish",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A jellyfish is a real aquatic animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "leopard",
+      "targets": [
+        "panther"
+      ],
+      "reason": "Leopard is one exact living species within the broader Panthera genus."
+    },
+    {
+      "kind": "specificity",
+      "source": "lion",
+      "targets": [
+        "panther"
+      ],
+      "reason": "Lion is one exact living species within the broader Panthera genus."
+    },
+    {
+      "kind": "specificity",
+      "source": "maneki-neko",
+      "targets": [
+        "figure"
+      ],
+      "reason": "A maneki-neko is a small manufactured figurine."
+    },
+    {
+      "kind": "specificity",
+      "source": "owl",
+      "targets": [
+        "bird"
+      ],
+      "reason": "An owl is a bird of prey."
+    },
+    {
+      "kind": "specificity",
+      "source": "parrot",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A parrot is a bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "penguin",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A penguin is a flightless aquatic bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "phoenix",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A phoenix has the identity and body plan of a mythical bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "polar bear",
+      "targets": [
+        "bear"
+      ],
+      "reason": "A polar bear is a specific bear species."
+    },
+    {
+      "kind": "specificity",
+      "source": "puppy",
+      "targets": [
+        "dog"
+      ],
+      "reason": "A puppy is a juvenile dog."
+    },
+    {
+      "kind": "specificity",
+      "source": "rooster",
+      "targets": [
+        "chicken"
+      ],
+      "reason": "A rooster is an adult male chicken."
+    },
+    {
+      "kind": "specificity",
+      "source": "seagull",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A seagull is a gull-family bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "shiba inu",
+      "targets": [
+        "dog"
+      ],
+      "reason": "A Shiba Inu is a specific dog breed."
+    },
+    {
+      "kind": "specificity",
+      "source": "snail",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A snail is a real molluscan animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "sparrow",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A sparrow is a small passerine bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "starfish",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A starfish is a real marine invertebrate animal, not a fish."
+    },
+    {
+      "kind": "specificity",
+      "source": "tiger",
+      "targets": [
+        "panther"
+      ],
+      "reason": "Tiger is one exact living species within the broader Panthera genus."
+    },
+    {
+      "kind": "specificity",
+      "source": "tropical fish",
+      "targets": [
+        "fish"
+      ],
+      "reason": "A tropical fish remains a fish."
+    },
+    {
+      "kind": "specificity",
+      "source": "whale",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A whale is a real marine mammal and animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "white bird",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A white bird remains a bird without detaching its color."
+    },
+    {
+      "kind": "specificity",
+      "source": "white cat",
+      "targets": [
+        "cat"
+      ],
+      "reason": "A white cat remains a cat without detaching its color."
+    },
+    {
+      "kind": "specificity",
+      "source": "white tiger",
+      "targets": [
+        "tiger"
+      ],
+      "reason": "A white tiger remains a tiger without detaching its color."
+    },
+    {
+      "kind": "specificity",
+      "source": "wolf",
+      "targets": [
+        "animal"
+      ],
+      "reason": "A wolf is a real wild canid animal."
+    },
+    {
+      "kind": "specificity",
+      "source": "black panther",
+      "targets": [
+        "panther"
+      ],
+      "reason": "A melanistic leopard or jaguar remains a living member of the broader Panthera genus."
+    },
+    {
+      "kind": "specificity",
+      "source": "fenghuang",
+      "targets": [
+        "bird"
+      ],
+      "reason": "A fenghuang has the identity and body plan of a mythical bird."
+    },
+    {
+      "kind": "specificity",
+      "source": "western dragon",
+      "targets": [
+        "dragon"
+      ],
+      "reason": "A western dragon is a distinct dragon form."
+    },
+    {
+      "kind": "entailment",
+      "source": "winged unicorn",
+      "targets": [
+        "pegasus",
+        "unicorn"
+      ],
+      "reason": "A winged unicorn necessarily combines the defining winged-horse and single-horned-horse identities."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "black cat",
+      "field": "relationships",
+      "candidates": [
+        "black",
+        "witch"
+      ],
+      "reason": "Black fur does not create a detached color or witchcraft context."
+    },
+    {
+      "subject": "cat",
+      "field": "relationships",
+      "candidates": [
+        "pet",
+        "cat girl",
+        "cat ears",
+        "stuffed cat"
+      ],
+      "reason": "A cat subject does not establish ownership, humanoid anatomy, or a toy."
+    },
+    {
+      "subject": "cat mask",
+      "field": "relationships",
+      "candidates": [
+        "cat",
+        "cat ears"
+      ],
+      "reason": "A cat-styled mask does not establish a living cat or wearer anatomy."
+    },
+    {
+      "subject": "chick",
+      "field": "relationships",
+      "candidates": [
+        "chicken",
+        "yellow"
+      ],
+      "reason": "A chick can be another young bird and is not necessarily yellow."
+    },
+    {
+      "subject": "chicken",
+      "field": "relationships",
+      "candidates": [
+        "chicken (food)",
+        "rooster",
+        "egg"
+      ],
+      "reason": "A living chicken does not establish prepared food, sex, or visible eggs."
+    },
+    {
+      "subject": "crane (animal)",
+      "field": "relationships",
+      "candidates": [
+        "paper crane",
+        "crane (machine)"
+      ],
+      "reason": "The living bird must not route to origami or lifting machinery."
+    },
+    {
+      "subject": "crow",
+      "field": "relationships",
+      "candidates": [
+        "black"
+      ],
+      "reason": "Dark plumage remains scoped to the bird rather than a detached image color."
+    },
+    {
+      "subject": "dog",
+      "field": "relationships",
+      "candidates": [
+        "pet",
+        "dog girl"
+      ],
+      "reason": "A dog does not establish ownership or a humanoid dog-person identity."
+    },
+    {
+      "subject": "dragon",
+      "field": "relationships",
+      "candidates": [
+        "wings",
+        "flying",
+        "breathing fire",
+        "animal"
+      ],
+      "reason": "Dragon forms vary and the generic animal identity is explicitly reserved for real species."
+    },
+    {
+      "subject": "duck",
+      "field": "relationships",
+      "candidates": [
+        "rubber duck",
+        "swimming"
+      ],
+      "reason": "A living duck is not a toy and need not be swimming."
+    },
+    {
+      "subject": "duckling",
+      "field": "relationships",
+      "candidates": [
+        "yellow"
+      ],
+      "reason": "Ducklings are not necessarily yellow."
+    },
+    {
+      "subject": "eagle",
+      "field": "relationships",
+      "candidates": [
+        "american flag"
+      ],
+      "reason": "An eagle does not establish nationality, heraldry, or a flag."
+    },
+    {
+      "subject": "eastern dragon",
+      "field": "relationships",
+      "candidates": [
+        "wings",
+        "animal"
+      ],
+      "reason": "Eastern dragons normally lack wings and are mythical rather than real animals."
+    },
+    {
+      "subject": "fennec fox",
+      "field": "relationships",
+      "candidates": [
+        "large ears",
+        "tan"
+      ],
+      "reason": "Characteristic anatomy and color remain scoped to the species rather than detached suggestions."
+    },
+    {
+      "subject": "flying fish",
+      "field": "relationships",
+      "candidates": [
+        "flying",
+        "underwater"
+      ],
+      "reason": "The legacy identity covers a biological species or an airborne depiction and cannot safely choose a scene/action state."
+    },
+    {
+      "subject": "fox",
+      "field": "relationships",
+      "candidates": [
+        "kitsune",
+        "multiple tails",
+        "pet"
+      ],
+      "reason": "An ordinary fox does not establish folklore, extra tails, or ownership."
+    },
+    {
+      "subject": "goldfish",
+      "field": "relationships",
+      "candidates": [
+        "pet"
+      ],
+      "reason": "A goldfish may be wild-looking, decorative, or contextless rather than visibly owned."
+    },
+    {
+      "subject": "horse",
+      "field": "relationships",
+      "candidates": [
+        "horseback riding",
+        "saddle"
+      ],
+      "reason": "A horse does not establish a rider, tack, work, or sport."
+    },
+    {
+      "subject": "jackal",
+      "field": "relationships",
+      "candidates": [
+        "dog"
+      ],
+      "reason": "A wild jackal is not a domestic dog despite similar anatomy."
+    },
+    {
+      "subject": "jellyfish",
+      "field": "relationships",
+      "candidates": [
+        "tentacles"
+      ],
+      "reason": "The animal identity should not emit a detached anatomy term that may be cropped or visually unresolved."
+    },
+    {
+      "subject": "kyubi",
+      "field": "relationships",
+      "candidates": [
+        "kyuubi"
+      ],
+      "reason": "The likely spelling duplicate remains a merge review, not an automatic semantic relationship."
+    },
+    {
+      "subject": "kyuubi",
+      "field": "relationships",
+      "candidates": [
+        "fox",
+        "fox girl",
+        "animal"
+      ],
+      "reason": "The cross-cultural nine-tailed kitsune identity may be animal- or humanoid-shaped and should not manufacture one body form or a real-animal identity."
+    },
+    {
+      "subject": "large animal",
+      "field": "relationships",
+      "candidates": [
+        "animal",
+        "large"
+      ],
+      "reason": "The source-less phrase cannot establish a stable animal fact or detached scale value."
+    },
+    {
+      "subject": "leopard",
+      "field": "Automation",
+      "candidates": [
+        "leopard girl",
+        "leopard ears",
+        "leopard tail",
+        "leopard print",
+        "leopard rosettes",
+        "black panther"
+      ],
+      "reason": "The living species does not detach humanoid traits, a reusable surface print, isolated body markings, or the melanistic black-panther subtype. Its directed Panthera parent remains valid taxonomy."
+    },
+    {
+      "subject": "maneki-neko",
+      "field": "relationships",
+      "candidates": [
+        "cat",
+        "shop",
+        "single paw pose"
+      ],
+      "reason": "A cat figurine does not establish a living cat, location, or a character gesture."
+    },
+    {
+      "subject": "owl",
+      "field": "relationships",
+      "candidates": [
+        "owl ears",
+        "night"
+      ],
+      "reason": "An owl does not establish a humanoid ear trait or nighttime scene."
+    },
+    {
+      "subject": "panther",
+      "field": "Automation",
+      "candidates": [
+        "panther boy",
+        "panther ears"
+      ],
+      "reason": "The Panthera-genus animal identity does not detach a humanoid species identity or isolated animal-ear trait. Exact Panthera species are represented by directed child-to-parent taxonomy instead."
+    },
+    {
+      "subject": "parrot",
+      "field": "relationships",
+      "candidates": [
+        "colorful",
+        "talking"
+      ],
+      "reason": "Parrots can have subdued plumage and an image does not establish speech."
+    },
+    {
+      "subject": "pegasus",
+      "field": "relationships",
+      "candidates": [
+        "wings",
+        "flying",
+        "animal"
+      ],
+      "reason": "The exact mythical identity preserves its form without detached anatomy/action suggestions or the real-animal classification."
+    },
+    {
+      "subject": "penguin",
+      "field": "relationships",
+      "candidates": [
+        "snow"
+      ],
+      "reason": "Many penguins live outside snowy environments."
+    },
+    {
+      "subject": "pet",
+      "field": "relationships",
+      "candidates": [
+        "animal",
+        "pet play",
+        "collar",
+        "leash"
+      ],
+      "reason": "Pet status may apply to an animal or character and does not require roleplay or any one ownership prop."
+    },
+    {
+      "subject": "phoenix",
+      "field": "relationships",
+      "candidates": [
+        "fire",
+        "animal"
+      ],
+      "reason": "A phoenix may be recognizable without visible flame and is mythical rather than a real animal."
+    },
+    {
+      "subject": "polar bear",
+      "field": "relationships",
+      "candidates": [
+        "white",
+        "snow"
+      ],
+      "reason": "Species identity does not detach its color or establish a snowy setting."
+    },
+    {
+      "subject": "puppy",
+      "field": "relationships",
+      "candidates": [
+        "young",
+        "pet"
+      ],
+      "reason": "Juvenile dog identity does not detach a generic age label or establish ownership."
+    },
+    {
+      "subject": "rooster",
+      "field": "relationships",
+      "candidates": [
+        "year of the rooster"
+      ],
+      "reason": "A living rooster does not establish the zodiac or a holiday context."
+    },
+    {
+      "subject": "seagull",
+      "field": "relationships",
+      "candidates": [
+        "water",
+        "beach"
+      ],
+      "reason": "A gull may be inland or airborne and does not establish water or beach scenery."
+    },
+    {
+      "subject": "shiba inu",
+      "field": "relationships",
+      "candidates": [
+        "japan",
+        "tan",
+        "pet"
+      ],
+      "reason": "Breed identity does not establish location, one coat color, or ownership."
+    },
+    {
+      "subject": "starfish",
+      "field": "relationships",
+      "candidates": [
+        "fish"
+      ],
+      "reason": "A starfish is an invertebrate and must not suggest fish despite its English name."
+    },
+    {
+      "subject": "tanuki",
+      "field": "relationships",
+      "candidates": [
+        "raccoon",
+        "traditional youkai",
+        "animal"
+      ],
+      "reason": "The maintained dual-use identity must not silently choose raccoon, real-animal, or folkloric form."
+    },
+    {
+      "subject": "tiger",
+      "field": "relationships",
+      "candidates": [
+        "tiger striped",
+        "tiger print"
+      ],
+      "reason": "A living tiger does not create a detached marking tag or printed-surface motif."
+    },
+    {
+      "subject": "tropical fish",
+      "field": "relationships",
+      "candidates": [
+        "colorful"
+      ],
+      "reason": "Tropical-fish identity does not guarantee a detached multicolor appearance."
+    },
+    {
+      "subject": "unicorn",
+      "field": "relationships",
+      "candidates": [
+        "single horn",
+        "white",
+        "animal"
+      ],
+      "reason": "The exact mythical identity preserves its horn and variable color without detached suggestions or the real-animal classification."
+    },
+    {
+      "subject": "whale",
+      "field": "relationships",
+      "candidates": [
+        "fish",
+        "underwater",
+        "large"
+      ],
+      "reason": "A whale is not a fish and may be at the surface, airborne in fantasy, distant, or cropped without a stable detached scale judgment."
+    },
+    {
+      "subject": "white bird",
+      "field": "relationships",
+      "candidates": [
+        "white"
+      ],
+      "reason": "White remains scoped to the bird rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "white cat",
+      "field": "relationships",
+      "candidates": [
+        "white",
+        "maneki-neko"
+      ],
+      "reason": "White remains scoped to the cat, and a living cat is not a beckoning-cat figurine."
+    },
+    {
+      "subject": "white tiger",
+      "field": "relationships",
+      "candidates": [
+        "white",
+        "tiger striped"
+      ],
+      "reason": "Color and markings remain scoped to the tiger rather than detached suggestions."
+    },
+    {
+      "subject": "wolf",
+      "field": "relationships",
+      "candidates": [
+        "dog"
+      ],
+      "reason": "A wolf is not a domestic dog despite their related anatomy."
+    },
+    {
+      "subject": "black panther",
+      "field": "relationships",
+      "candidates": [
+        "black"
+      ],
+      "reason": "Melanism remains scoped to the big-cat identity rather than a detached image color."
+    },
+    {
+      "subject": "fenghuang",
+      "field": "relationships",
+      "candidates": [
+        "phoenix",
+        "year of the rooster"
+      ],
+      "reason": "Fenghuang is distinct from the Greek phoenix and does not establish zodiac context."
+    },
+    {
+      "subject": "western dragon",
+      "field": "relationships",
+      "candidates": [
+        "wings",
+        "breathing fire",
+        "animal"
+      ],
+      "reason": "Most western dragons have wings but fire is optional, and the mythical creature is not a real animal."
+    },
+    {
+      "subject": "winged unicorn",
+      "field": "relationships",
+      "candidates": [
+        "wings",
+        "single horn",
+        "animal"
+      ],
+      "reason": "The exact combined creature identity avoids detached anatomy suggestions and the real-animal classification."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "kyubi",
+        "kyuubi"
+      ],
+      "decision": "merge_candidate",
+      "reason": "Kyubi is a zero-use undefined spelling beside maintained kyuubi and is likely the same nine-tailed-fox identity, but its mismatched source type requires explicit merge review."
+    },
+    {
+      "tags": [
+        "cat",
+        "cat mask"
+      ],
+      "decision": "keep_separate",
+      "reason": "Cat is a living animal identity while cat mask is wearable cat-shaped equipment."
+    },
+    {
+      "tags": [
+        "cat",
+        "maneki-neko"
+      ],
+      "decision": "keep_separate",
+      "reason": "Cat is a living animal while maneki-neko is a manufactured beckoning-cat figurine."
+    },
+    {
+      "tags": [
+        "chick",
+        "duckling"
+      ],
+      "decision": "keep_separate",
+      "reason": "Chick is a broad young-bird identity while duckling specifically requires a juvenile duck."
+    },
+    {
+      "tags": [
+        "chicken",
+        "chicken (food)"
+      ],
+      "decision": "keep_separate",
+      "reason": "Chicken identifies the living bird while chicken food identifies prepared meat."
+    },
+    {
+      "tags": [
+        "crane (animal)",
+        "paper crane"
+      ],
+      "decision": "keep_separate",
+      "reason": "Crane identifies a living bird while paper crane identifies folded origami."
+    },
+    {
+      "tags": [
+        "flying fish",
+        "fish"
+      ],
+      "decision": "keep_separate",
+      "reason": "Flying fish preserves a biological species or airborne-fish presentation while fish is the ordinary broader animal identity."
+    },
+    {
+      "tags": [
+        "kyuubi",
+        "kitsune"
+      ],
+      "decision": "keep_separate",
+      "reason": "Kyuubi requires the nine-tailed cross-cultural identity while kitsune covers broader Japanese fox spirits and fox people."
+    },
+    {
+      "tags": [
+        "leopard",
+        "panther"
+      ],
+      "decision": "keep_separate",
+      "reason": "Leopard is one visually specific species while panther is a zero-use Panthera genus umbrella."
+    },
+    {
+      "tags": [
+        "panther",
+        "black panther"
+      ],
+      "decision": "keep_separate",
+      "reason": "Panther is a taxonomic genus umbrella while black panther specifically identifies a melanistic big cat."
+    },
+    {
+      "tags": [
+        "pet",
+        "pet play"
+      ],
+      "decision": "keep_separate",
+      "reason": "Pet records a companion/dependent role while pet play records a person visibly roleplaying as an animal."
+    },
+    {
+      "tags": [
+        "phoenix",
+        "fenghuang"
+      ],
+      "decision": "keep_separate",
+      "reason": "Phoenix and fenghuang are independent mythological bird traditions despite common western translation overlap."
+    },
+    {
+      "tags": [
+        "pegasus",
+        "winged unicorn"
+      ],
+      "decision": "keep_separate",
+      "reason": "Pegasus is a hornless winged horse while winged unicorn additionally requires a single horn."
+    },
+    {
+      "tags": [
+        "unicorn",
+        "winged unicorn"
+      ],
+      "decision": "keep_separate",
+      "reason": "Unicorn is a wingless horned horse while winged unicorn additionally requires wings."
+    },
+    {
+      "tags": [
+        "starfish",
+        "fish"
+      ],
+      "decision": "keep_separate",
+      "reason": "Starfish is a marine invertebrate and not a fish despite the shared word."
+    }
+  ]
+}

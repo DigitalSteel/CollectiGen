@@ -1,0 +1,3233 @@
+{
+  "categories": [
+    {
+      "base_tag_policy": "none",
+      "color": "#005500",
+      "color_policy": "own",
+      "description": "High-level visible subject traits and the parent structure for more exact body, face, hair, species, and marking families. This organizational umbrella has no generic image fact and never implies identity, sex, age, attractiveness, species, or narrative role.",
+      "id": "appearance",
+      "name": "Appearance",
+      "ordering": {
+        "group": "subject_traits",
+        "priority": 500,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Subject-level reinterpretations of an entity's usual form, including personification, humanization, animalization, and furrification. Apply source-relative portrayals only with knowledge of the entity's normal form; category membership never establishes a species, an active transformation, identity, or a whole-image theme.",
+      "id": "appearance_form",
+      "name": "Form & Portrayal",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Scalp hair colors, materials, placements, and other visible hair properties. Use exact color, layout, and style Tags when visible; facial hair and body-region hair retain their own identities, and hair color never implies identity, age, species, or lighting.",
+      "id": "appearance_hair",
+      "name": "Hair",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Visible eye anatomy, color, construction, condition, and stylization. Use the most exact iris, pupil, sclera, eye-state, or eye-effect Tag supported by the image; category membership alone never implies a species, emotion, cause, identity, or power.",
+      "id": "appearance_eyes",
+      "name": "Eyes",
+      "parent_id": "appearance_face",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "appearance_face",
+      "name": "Face",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "id": "appearance_body",
+      "name": "Body",
+      "parent_id": "appearance"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "appearance_skin",
+      "name": "Skin",
+      "parent_id": "appearance_body",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#AA5500",
+      "color_policy": "own",
+      "description": "",
+      "id": "clothing",
+      "name": "Apparel",
+      "ordering": {
+        "group": "outfit",
+        "priority": 400,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Garments primarily covering the upper torso, organized by exact construction and coverage. This Category is organizational only: membership does not imply a vague top Tag, body exposure, gender, or sexual framing.",
+      "id": "clothing_tops",
+      "name": "Tops",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Garments and wearable coverings primarily identified on the waist, hips, legs, or feet, including trousers, skirts, shorts, hosiery, and general legwear constructions. This Category is organizational only: members do not imply a vague bottoms or legwear Tag.",
+      "id": "clothing_bottoms",
+      "name": "Lower-Body Apparel",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "clothing_dresses",
+      "name": "Dresses",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "clothing_underwear",
+      "name": "Underwear",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "id": "clothing_footwear",
+      "name": "Footwear",
+      "parent_id": "clothing"
+    },
+    {
+      "id": "clothing_accessories",
+      "name": "Accessories",
+      "parent_id": "clothing"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "expression",
+      "name": "Expression",
+      "parent_id": "appearance_face",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#00007F",
+      "color_policy": "own",
+      "description": "",
+      "id": "pose",
+      "name": "Pose",
+      "ordering": {
+        "group": "action",
+        "priority": 300,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#CB6600",
+      "color_policy": "own",
+      "description": "Visible actions, activities, and event states that are not better represented by a precise interaction or pose family. Use only what the image establishes; role, intent, cause, emotion, and outcome remain separate facts.",
+      "id": "action",
+      "name": "Action",
+      "ordering": {
+        "group": "action",
+        "priority": 300,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "composition",
+      "name": "Composition",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible setting, environment, background, time, weather, and location structure. This organizational umbrella has no generic scene fact and does not infer activity, story, mood, culture, or subject identity from its members.",
+      "id": "scene",
+      "name": "Scene",
+      "ordering": {
+        "group": "scene",
+        "priority": 200,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact visible places, environments, rooms, structures, and vehicle interiors that establish where the scene is depicted. Category membership does not imply indoors, outdoors, travel, activity, ownership, or geographic identity.",
+      "id": "scene_location",
+      "name": "Location",
+      "parent_id": "scene",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible background fields, surfaces, scenery elements, and decorative settings behind or around the principal subject. Membership does not establish a physical location, material, weather, or image-wide style.",
+      "id": "scene_background",
+      "name": "Background",
+      "parent_id": "scene",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Illumination sources, directions, qualities, optical interactions, and rendered light effects. The Category has no broad Base Tag because the bare light vocabulary is deprecated and too ambiguous to suggest or emit from exact lighting concepts.",
+      "id": "lighting",
+      "name": "Lighting",
+      "ordering": {
+        "group": "scene",
+        "priority": 200,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "weather",
+      "name": "Weather",
+      "ordering": {
+        "group": "scene",
+        "priority": 200,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "scene",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible or trusted scene-level time-of-day and twilight states. Exact solar events remain separate, and Category membership does not infer weather, sky color, lighting equipment, season, mood, or an outdoor setting.",
+      "id": "time",
+      "name": "Time",
+      "ordering": {
+        "group": "scene",
+        "priority": 200,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "scene",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Whole-image realism levels and rendering appearances that describe how convincingly the depicted forms follow real anatomy, materials, depth, and light. These styles do not establish photographic capture, CGI workflow, image quality, or source provenance.",
+      "id": "style",
+      "name": "Realism & Rendering",
+      "ordering": {
+        "group": "image_style",
+        "priority": 800,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reviewed technical or artistic quality assessments used mainly for filtering, evaluation, and negative prompting. These judgments do not replace exact measurable defects and are excluded from positive concept-training output by default.",
+      "id": "image_quality",
+      "name": "Image Quality",
+      "ordering": {
+        "group": "image_style",
+        "priority": 850,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#FFFFFF",
+      "color_policy": "own",
+      "description": "Reviewed whole-image content classifications used for filtering, reveal controls, and export policy. These are classification facts, not ordinary visual prompt terms.",
+      "id": "rating",
+      "name": "Sensitivity Rating",
+      "ordering": {
+        "group": "rating",
+        "priority": 900,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color": "#298A00",
+      "color_policy": "own",
+      "description": "Organizational parent for real animals, fictional peoples and hybrids, whole fantasy creatures, spirits or undead, and artificial beings. Use the most exact supported identity; category membership alone never establishes anatomy, source, sex, role, transformation, behavior, setting, or a training-output implication.",
+      "id": "species",
+      "name": "Species",
+      "ordering": {
+        "group": "identity",
+        "priority": 600,
+        "provenance": [
+          {
+            "after_id": null,
+            "batch_size": 1,
+            "before_id": null,
+            "group": "identity",
+            "scope": "category",
+            "source": "tag_order_workspace"
+          }
+        ],
+        "reviewed": true
+      },
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Fictional peoples and nonhuman characters with a primarily humanoid body or a stable human-animal hybrid body plan. This is organizational only: exact species, anatomy, sex, source, role, costume, transformation, and ordinary animal identity remain separately evidenced facts.",
+      "id": "humanoid_species",
+      "name": "Humanoid & Hybrid Species",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Whole fictional, mythological, folkloric, franchise, elemental, or monster-like beings whose identity is not an ordinary real animal. Category membership does not establish threat, magic, intelligence, size, source, anatomy, habitat, action, humanoid form, or named-character identity.",
+      "id": "fantasy_creature",
+      "name": "Fantasy Creatures",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact incorporeal spirits, preserved or reanimated dead beings, and reviewed supernatural identities conventionally organized with them. This family does not infer death, corpse state, decomposition, magic, hostility, soul effects, costume, or one subtype from another.",
+      "id": "spirit_undead",
+      "name": "Spirits & Undead",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Artificial, robotic, or cybernetic character identities organized by what the subject is rather than by detached machinery or wearable equipment. Membership does not establish visible mechanics, material, sentience, human appearance, sex, damage, source, armor, prosthesis, or mecha scale.",
+      "id": "artificial_being",
+      "name": "Artificial Beings",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Coordinated occupational, institutional, school, military, and sport-specific uniforms. A visible uniform does not establish the wearer's actual occupation, affiliation, activity, nationality, or setting.",
+      "id": "subject_occupation",
+      "name": "Uniform",
+      "ordering": {
+        "group": "outfit",
+        "priority": 410,
+        "provenance": [
+          {
+            "after_id": "costume",
+            "batch_size": 1,
+            "before_id": null,
+            "group": "outfit",
+            "scope": "category",
+            "source": "tag_order_workspace"
+          }
+        ],
+        "reviewed": true
+      },
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#6B5FA7",
+      "color_policy": "own",
+      "description": "Occupations, social roles, archetypes, and role identities that describe a subject independently of a particular uniform.",
+      "id": "subject_role",
+      "name": "Occupation / Role",
+      "ordering": {
+        "group": "identity",
+        "priority": 580,
+        "provenance": [
+          {
+            "reason": "Separate subject occupations and roles from the Apparel > Uniform category.",
+            "scope": "category",
+            "source": "km04_high_observation_semantic_audit"
+          }
+        ],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color": "#A6A6A6",
+      "color_policy": "own",
+      "description": "",
+      "id": "subject_relationship",
+      "name": "Subject Relationship",
+      "ordering": {
+        "group": "subject_count",
+        "priority": 700,
+        "provenance": [
+          {
+            "after_id": null,
+            "batch_size": 1,
+            "before_id": null,
+            "group": "identity",
+            "scope": "category",
+            "source": "tag_order_workspace"
+          },
+          {
+            "after_id": null,
+            "batch_size": 1,
+            "before_id": null,
+            "group": "subject_count",
+            "scope": "category",
+            "source": "tag_order_workspace"
+          }
+        ],
+        "reviewed": true
+      },
+      "parent_id": "image_subject_count",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "id": "objects",
+      "name": "Objects",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "reviewed": true
+      }
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#8C00FF",
+      "color_policy": "own",
+      "description": "Exact source-scoped fictional characters, creatures, named objects, and canonical forms. Apply a member only from recognizable design or trusted source context; Category membership never infers outfit, pose, traits, relationships, or source art style.",
+      "id": "character_identity",
+      "name": "Character Identity",
+      "parent_id": "copyright_series",
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "character_identity",
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Character-relative differences from an established design, including form, body, hair, outfit, equipment, and artistic gender alternates. These records require trusted identity comparison; category membership never selects the resulting visible value, cause, official provenance, or detached trait.",
+      "id": "alternate",
+      "name": "Canonical Alternates",
+      "parent_id": "character_identity",
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "ordinary",
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#4E0093",
+      "color_policy": "own",
+      "description": "Exact fictional franchises, series, games, virtual groups, and other source identities used to ground characters, settings, and designs. Source membership requires trusted context and never follows from similar style, literal words in a title, one generic object, or an inferred creator.",
+      "id": "copyright_series",
+      "name": "Character Source",
+      "ordering": {
+        "group": "identity",
+        "priority": 600,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "character_source",
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact named outfit designs with a reviewed Character Knowledge owner or source. Character identity alone, a similar garment, or one shared accessory is insufficient; generic costumes, cosplay, uniforms, and apparel belong to their ordinary visual Categories.",
+      "id": "character_outfit",
+      "name": "Character Outfit",
+      "parent_id": "character_identity",
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "character_outfit",
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible creator or account attribution, platform branding, signatures, and anti-reuse sample overlays. Membership does not identify the real creator or make attribution text useful training output.",
+      "id": "artist",
+      "name": "Attribution & Watermarks",
+      "ordering": {
+        "group": "image_style",
+        "priority": 800,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "none",
+      "description": "Unresolved, compatibility-only, or intentionally unclassified vocabulary. Membership is organizational and never implies a Tag.",
+      "id": "uncategorized",
+      "name": "Uncategorized",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "reviewed": true
+      }
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#4A4A4A",
+      "color_policy": "own",
+      "description": "",
+      "id": "image_subject_count",
+      "name": "Subject Count",
+      "ordering": {
+        "group": "subject_count",
+        "priority": 700,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible scalp-hair length ranges and exact length-qualified hair treatments. Use thresholds supported by the shown body and hair endpoints; perspective, pose, canonical knowledge, extensions, and facial hair do not determine this family.",
+      "id": "appearance_hair_length",
+      "name": "Hair Length",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Fur visibly growing on a character or creature as anatomy, including scoped coat colors, gradients, streaks, tufts, and neck ruffs. Fur clothing, trim, human body hair, feathers, scales, and complete furry or feral body-type identity remain separate.",
+      "id": "appearance_fur",
+      "name": "Body Fur",
+      "parent_id": "appearance_body",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "id": "clothing_accessories_neckwear",
+      "name": "Neckwear",
+      "parent_id": "clothing_accessories"
+    },
+    {
+      "id": "effects",
+      "name": "Effects",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "reviewed": true
+      }
+    },
+    {
+      "id": "modifier",
+      "name": "Reusable Modifiers",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "reusable_modifier"
+    },
+    {
+      "id": "modifier_color",
+      "name": "Colors",
+      "parent_id": "modifier",
+      "protected": true,
+      "semantic_role": "modifier_color"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reusable material values for composing an exact visible subject or object with its supported substance or textile. Material values remain scoped to their Base Tag and never become detached image-wide suggestions.",
+      "id": "modifier_material",
+      "name": "Materials",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "modifier_material",
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reusable visible pattern values for composing an exact reviewed subject or surface. Pattern values remain attached to their Base Tag and never become detached image-wide suggestions or training tokens.",
+      "id": "modifier_pattern",
+      "name": "Patterns",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "protected": true,
+      "semantic_role": "modifier_pattern",
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "ears",
+      "name": "Ears",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color": "#00FF00",
+      "color_policy": "own",
+      "description": "",
+      "id": "tail",
+      "name": "Tail",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color": "#00FF7F",
+      "color_policy": "own",
+      "description": "Visible anatomical, artificial, elemental, or stylized wings and their exact construction, count, placement, condition, and scale. Wings do not by themselves establish species, flight, pose, divinity, or a separate ordinary bird or insect.",
+      "id": "wings",
+      "name": "Wings",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Deliberate repositioning of worn clothing, eyewear, or accessories for fit or arrangement. Adjustment does not by itself imply removal, exposure, damage, discomfort, or another action.",
+      "id": "adjusting",
+      "name": "Adjusting",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible absolute age classes and trusted character-relative age portrayals. Exact image identification should prefer a supported age class or aged-up/down comparison; vague young or teen wording, sexualized content, maturity, height, and canonical age are never inferred from category membership.",
+      "id": "age",
+      "name": "Age & Age-Relative Portrayal",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Organizational container for visible body parts, anatomical structures, and their exact states. Use the most specific supported Tag; membership here alone never implies nudity, sex, species, age, health, or visibility.",
+      "id": "anatomy",
+      "name": "Anatomy",
+      "parent_id": "appearance_body",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Real-world animal identities and whole-animal states. Use exact species or visibly supported subtype Tags when possible; fictional creatures, humanoid species, isolated anatomy, coat markings, prints, costumes, toys, and named characters remain separate.",
+      "id": "animal",
+      "name": "Animal",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible states that specialize a complete real animal or fictional creature without changing its exact identity. This is an organizational family, not an automatic image fact: clothing, death, unusual scale, injury, sleep, taxidermy, count, pose, species, humanoid traits, toys, and props remain independently evidenced concepts.",
+      "id": "whole_animal_state",
+      "name": "Whole-Animal States",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living or reconstructed extinct animals from past geological ages, including dinosaurs, pterosaurs, marine reptiles, and Ice Age mammals. This is an organizational family, not an automatic image fact: fossils, skeletons, modern lookalikes, fantasy monsters, dragons, toys, costumes, ancient scenery, and named characters stay separate.",
+      "id": "prehistoric_animal",
+      "name": "Prehistoric Animals",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real mammals and exact whole-subject mammal identities, including the nested feline and canid families. This is an organizational family, not an automatic image fact: humanoid species, isolated ears or tails, coat markings, prints, costumes, toys, folklore forms, food, and named characters stay in their own categories.",
+      "id": "mammal_animal",
+      "name": "Mammals",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real birds plus bird-specific whole-subject identities such as juvenile form, flock, or visible plumage class. This is an organizational family, not an automatic image fact: humanoid avian species, isolated wings or feathers, prepared food, motifs, origami, toys, vehicles, folklore forms, and named characters stay in their own categories.",
+      "id": "bird_animal",
+      "name": "Birds",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real fish and exact whole-subject fish identities, including cartilaginous fish and reviewed whole-fish states. This is an organizational family, not an automatic image fact: water, underwater, swimming, colors, scales, gills, humanoid species, isolated fins or tails, prepared food, prints, objects, toys, and named characters stay separate. Bare saury and flying fish remain review-required compatibility labels where community usage spans more than one visual situation.",
+      "id": "fish_animal",
+      "name": "Fish",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real reptiles and exact whole-subject reptile identities, including visibly supported crocodilian, lizard, snake, and turtle subtypes. This is an organizational family, not an automatic image fact: dinosaurs, dragons, humanoid species, isolated scales or tails, prints, costumes, toys, food, habitats, actions, and named characters stay separate.",
+      "id": "reptile_animal",
+      "name": "Reptiles",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real amphibians and exact whole-subject amphibian identities or visible life stages, including frogs, toads, salamanders, axolotls, and tadpoles. This is an organizational family, not an automatic image fact: lizards, fish, humanoid species, isolated gills or tails, folklore elementals, toys, habitats, actions, and named characters stay separate.",
+      "id": "amphibian_animal",
+      "name": "Amphibians",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real animals without a backbone, organized below by visually useful body-plan families. This is an organizational family, not an automatic image fact: humanoid species, isolated anatomy, shells, food, prints, costumes, toys, fantasy creatures, swarms, habitats, actions, and named characters stay separate.",
+      "id": "invertebrate_animal",
+      "name": "Invertebrates",
+      "parent_id": "animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real six-legged insects and exact whole-insect identities or life stages. Broad bug evidence, spiders, scorpions, centipedes, crustaceans, humanoid insect traits, detached wings or antennae, swarms, bites, honey, webs, toys, symbols, and named characters stay separate.",
+      "id": "insect_animal",
+      "name": "Insects",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real spiders, scorpions, and other exact arachnid identities. Insects, webs without a visible animal, humanoid traits, mechanical forms, symbols, toys, bites, venom effects, and named characters stay separate.",
+      "id": "arachnid_animal",
+      "name": "Arachnids",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real crustaceans and exact whole-crustacean identities. Prepared seafood, empty shells, humanoid traits, armor motifs, toys, tools, symbols, habitats, and named characters stay separate; ambiguous food-state evidence requires review before training export.",
+      "id": "crustacean_animal",
+      "name": "Crustaceans",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real many-segmented centipedes and millipedes. Worms, caterpillars, humanoid traits, detached legs, mechanical forms, toys, symbols, bites, and named characters stay separate.",
+      "id": "myriapod_animal",
+      "name": "Centipedes & Millipedes",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real mollusks, including snails, slugs, octopuses, squids, cuttlefish, and nautiluses. Empty shells, prepared food, tentacles without the animal, humanoid traits, toys, symbols, and named characters stay separate.",
+      "id": "mollusk_animal",
+      "name": "Mollusks",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real cnidarians such as corals, jellyfish, and sea anemones. Reefs or habitats, tentacles without the animal, humanoid traits, translucent effects, lamps, decorations, toys, and named characters stay separate.",
+      "id": "cnidarian_animal",
+      "name": "Corals, Jellyfish & Anemones",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real echinoderms such as sea stars, sea urchins, and sea cucumbers. Star symbols, spikes without the animal, prepared food, humanoid traits, decorations, toys, habitats, and named characters stay separate.",
+      "id": "echinoderm_animal",
+      "name": "Sea Stars, Urchins & Sea Cucumbers",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living real worm-like invertebrates and exact earthworm or leech identities. Caterpillars, snakes, tentacles, parasites without a visible animal, food, humanoid traits, toys, symbols, and named characters stay separate.",
+      "id": "worm_animal",
+      "name": "Worms & Leeches",
+      "parent_id": "invertebrate_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living domestic and wild members of the dog family, including exact dogs, wolves, foxes, jackals, and other canids. This is an organizational family, not a generic Tag: humanoid species, isolated ears or tails, canine anatomy, coat markings, prints, costumes, toys, folklore forms, and named characters stay in their own categories.",
+      "id": "canid_animal",
+      "name": "Canid Animals",
+      "parent_id": "mammal_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Living domestic and wild cats, including exact felid species and visibly scoped domestic-cat coat variants. This is an organizational family, not a generic Tag: catlike humanoids, isolated ears or tails, coat markings, prints, costumes, toys, logos, vehicles, and named characters stay in their own categories.",
+      "id": "feline_animal",
+      "name": "Feline Animals",
+      "parent_id": "mammal_animal",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "animal_ears",
+      "name": "Animal Ears",
+      "parent_id": "ears",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Hoods whose complete visible design resembles an animal. Species-specific shapes remain clothing facts: they never establish real anatomy, a complete animal or humanoid species, or a costume by themselves.",
+      "id": "animal_hood",
+      "name": "Animal Hood",
+      "parent_id": "hood",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Real animals resting or perching on a person's arm without being gripped. Use an exact species placement when known; Category membership does not imply holding, petting, falconry, motion, or character identity.",
+      "id": "animal_on_arm",
+      "name": "Animal on Arm",
+      "parent_id": "on_arm",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Real animals resting or perching on a person's hand or fingers without being gripped. Use an exact species placement when known; Category membership does not imply holding, petting, activity, motion, or character identity.",
+      "id": "animal_on_hand",
+      "name": "Animal on Hand",
+      "parent_id": "on_hand",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Living animals, animal-shaped stuffed toys, and exact animal types resting atop a subject's head or worn headwear. Use the exact occupant when identifiable; category membership does not establish natural anatomy, plush construction, chibi style, affection, or balance.",
+      "id": "animal_on_head",
+      "name": "Animal on Head",
+      "parent_id": "on_head",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Real animals sitting, lying, standing, or otherwise resting on a person's lap. Use an exact species placement when known; fictional creatures, people, objects, posture, and interaction remain separate.",
+      "id": "animal_on_lap",
+      "name": "Animal on Lap",
+      "parent_id": "on_lap",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Real animals sitting, standing, lying, or otherwise resting on a person's leg or legs. Use an exact species placement when known; lap or foot placement, fictional creatures, people, objects, posture, and interaction remain separate.",
+      "id": "animal_on_leg",
+      "name": "Animal on Leg",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Real animals resting or perching on a person's shoulder. Use an exact species placement when known; fictional creatures, people, objects, posture, holding, interaction, and character identity remain separate.",
+      "id": "animal_on_shoulder",
+      "name": "Animal on Shoulder",
+      "parent_id": "on_shoulder",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Animal-form penile anatomy and exact species-shaped variants on clearly adult fictional subjects. Use a species-specific Tag only when the visible form supports it; shape never establishes the character's species by itself.",
+      "id": "animal_penis",
+      "name": "Animal Penis",
+      "parent_id": "penis",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Animal-form vulval anatomy and exact species-shaped variants on clearly adult fictional subjects. Use a species-specific Tag only when visible anatomy supports it; shape never establishes the character's species by itself.",
+      "id": "animal_pussy",
+      "name": "Animal Pussy",
+      "parent_id": "pussy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Nonhuman animals, creatures, objects, or concepts given visible humanlike form, posture, expression, behavior, or agency. Furry and feral describe narrower animal body types; this category does not choose a species, sex, clothing, intelligence, or degree of human anatomy.",
+      "id": "anthropomorphic",
+      "name": "Anthropomorphic",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible anal anatomy and exact appearance or exposure states on clearly adult fictional subjects. Do not infer a sex act, penetration, pose, or cause from anatomy alone.",
+      "id": "anus",
+      "name": "Anus",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "explicit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Visible pulling, tugging, or displacement of worn apparel and apparel parts. Exact records distinguish exposure-oriented pulls from adjustments and do not imply undressing intent, sexual activity, coercion, or consent.",
+      "id": "clothes_pull",
+      "name": "Apparel Pull",
+      "parent_id": "pulling",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact visible areola states such as size, puffiness, or absence. The bare legacy areola Tag is too broad for reviewed training output; prefer a specific visible state.",
+      "id": "areola",
+      "name": "Areolae",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "questionable"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Protective worn or displayed armor and exact body coverage, construction, color, cultural style, condition, and powered subtypes. Armor presence alone does not establish a wearer, helmet, combat, role, allegiance, or injury.",
+      "id": "armor",
+      "name": "Armor",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible armpits and exact armpit appearance states. Exposure does not by itself imply a pose, clothing state, hair state, or erotic intent.",
+      "id": "armpit",
+      "name": "Armpit",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible artistic movements, drawing and rendering conventions, production-media appearances, and deliberate style imitation. Membership describes presentation rather than creator identity, authorship, source series, provenance, narrative genre, or image quality.",
+      "id": "artstyle",
+      "name": "Art Style & Medium",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible buttocks and exact size, shape, exposure, or presentation states on clearly adult fictional subjects. Anatomy alone does not imply nudity, a sex act, pose, or intent.",
+      "id": "ass",
+      "name": "Ass",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Cloth-like medical or decorative bandage strips and their exact body placements. Category membership preserves the physical covering and does not imply an injury, hospital setting, or treatment.",
+      "id": "bandage",
+      "name": "Bandage",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Small adhesive bandages and exact placement or arrangement Tags. These remain distinct from wrapped bandages, gauze, stickers, pasties, and abstract censorship treatments.",
+      "id": "bandaid",
+      "name": "Bandaid",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "bangs",
+      "name": "Bangs",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Facial hair covering the chin together with the cheeks, jaw, or neck, including exact coverage, density, and length forms. Moustaches, chin-only goatees, stubble, head hair, and costume fur remain separate.",
+      "id": "beard",
+      "name": "Beard",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Belts and belt-specific colors, materials, constructions, placements, states, and actions. This category is organizational because ammunition feeds and belt-shaped accessories must not automatically imply an ordinary waist belt.",
+      "id": "belt",
+      "name": "Belt",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "bikini",
+      "name": "Bikini",
+      "parent_id": "swimsuit",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible teeth-on-target actions organized by the bitten body part, garment, object, and subject ownership. Holding in the mouth, chewing food, licking, kissing, bite marks without the action, and consent or emotion remain separate.",
+      "id": "biting",
+      "name": "Biting",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible blood organized by source, body or object location, color, volume, and distribution. Every exact record retains sensitive violence classification, but membership does not establish injury cause, severity, victim, death, guilt, realism, or generic gore.",
+      "id": "blood",
+      "name": "Blood",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible defocus, motion smearing, bokeh, channel fringing, and named blur treatments. Exact causes and regions remain distinct, and low detail alone is not blur.",
+      "id": "blur",
+      "name": "Blur",
+      "parent_id": "camera_effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact pulling actions organized by displaced body part and by whether the subject is pulled by another or by themself. Membership does not establish force, resistance, pain, coercion, consent, sexual context, or a particular hand or device.",
+      "id": "body_pull",
+      "name": "Body-Part & Subject Pulling",
+      "parent_id": "pulling",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "boots",
+      "name": "Boots",
+      "parent_id": "clothing_footwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "bow",
+      "name": "Bow",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "bra",
+      "name": "Bra",
+      "parent_id": "clothing_underwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Hairstyles containing visibly interwoven plaits, organized by count, placement, length, and combined construction. Loose twists, unbraided ponytails, ordinary crossed strands, and deprecated ambiguous French-braid wording remain separate.",
+      "id": "braid",
+      "name": "Braid",
+      "parent_id": "hair_style",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible breasts and exact size, shape, spacing, count, or support states on clearly adult fictional subjects. Use the most specific visible state and do not infer nudity, age, sex acts, or identity.",
+      "id": "breasts",
+      "name": "Breasts",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Hair wound, rolled, or coiled into one or more secured bun shapes, including exact count, placement, braid, cone, and ring constructions. Food named bun, loose ponytails, topknots without a rounded coil, and bun-shaped accessories are distinct.",
+      "id": "bun",
+      "name": "Bun",
+      "parent_id": "hair_style",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Where the viewer appears relative to the subject and how much of the subject and environment the frame includes. Membership does not imply a physical camera, subject gaze, body exposure, scale, activity, or location.",
+      "id": "camera_angle",
+      "name": "Viewpoint & Framing",
+      "parent_id": "composition",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Optical-looking render treatments and deliberate perspective constructions, including blur, bloom, foreshortening, and visible line convergence. Membership does not imply a physical camera or photography.",
+      "id": "camera_effects",
+      "name": "Optical & Perspective Effects",
+      "parent_id": "composition",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Back-worn sleeveless capes and cape-specific colors, constructions, materials, patterns, and wear states.",
+      "id": "cape",
+      "name": "Cape",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Short shoulder-covering capelets and capelet-specific colors, constructions, materials, trims, patterns, and wear states.",
+      "id": "capelet",
+      "name": "Capelet",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "cardigan",
+      "name": "Cardigan",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "External censor overlays and in-scene occlusion methods that deliberately hide sensitive content or identity. Exact external and convenient-censoring mechanisms remain distinct; membership alone does not imply one generic censor fact.",
+      "id": "censor",
+      "name": "Censorship",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Chef-specific garments and uniform components. This Category is organizational only: clothing does not establish a chef identity, cooking activity, workplace, or complete uniform.",
+      "id": "chef_uniform",
+      "name": "Chef Uniform",
+      "parent_id": "subject_occupation",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "choker",
+      "name": "Choker",
+      "parent_id": "clothing_accessories_neckwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Front-covering sleeveless cloaks and cloak-specific colors, constructions, materials, patterns, and wear states.",
+      "id": "cloak",
+      "name": "Cloak",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "General worn apparel and costume concepts that are not better represented by a garment, uniform, armor, swimwear, accessory, or exact Character Outfit Category. Identity, role, occasion, species, and component garments remain separate image facts.",
+      "id": "clothing_2",
+      "name": "Clothing",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible apparel fit, construction, fastener, and material-condition states that are not better represented by a specific garment family. Membership does not imply a detached adjective, body type, discomfort, exposure, action, or damage cause.",
+      "id": "modifications",
+      "name": "Clothing Modifications",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Coats and coat-specific constructions, materials, colors, wear states, and actions. Coats are generally heavier or longer than jackets.",
+      "id": "coat",
+      "name": "Coat",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "collar",
+      "name": "Collar",
+      "parent_id": "clothing_accessories_neckwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "collared",
+      "name": "Collared",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "color_theme",
+      "name": "Color Theme",
+      "parent_id": "theme",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Continuous self-contained comic strips organized by exact narrative panel count. Collages, inset borders, and unrelated multi-image arrangements are separate.",
+      "id": "comic_layout",
+      "name": "Comic Layout",
+      "parent_id": "composition",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible occlusion of facial features and anatomy contours visible beneath opaque coverings. Membership does not imply exposed anatomy, an active covering pose, transparency, censoring, or a specific covering object.",
+      "id": "covered",
+      "name": "Covered / Obscured",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Deliberate obscuring of a specific body area or subject with hands, hair, clothing, or an object. The exact target and owner matter; Category membership does not create a generic covering fact or imply censorship, emotion, restraint, or consent.",
+      "id": "covering",
+      "name": "Covering",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Upper-body garments intentionally ending above the natural waist. Exact cuts and layering remain distinct, and a crop top does not by itself establish which anatomy is visible or any sexual context.",
+      "id": "crop_top",
+      "name": "Crop Top",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Body regions intentionally omitted inside the canvas or excluded by the image boundary. A source image known to be cut from a larger work is separate compatibility metadata.",
+      "id": "cropped",
+      "name": "Body Cropping & Frame Exclusion",
+      "parent_id": "composition",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Intentional openings designed into worn garments, organized by visible body location or opening shape. Torn holes, open fasteners, missing garment sections, exposed anatomy, and detached shape or body-part Tags remain separate facts.",
+      "id": "cutout",
+      "name": "Clothing Cutouts",
+      "parent_id": "modifications",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible elemental, supernatural, or actively rendered darkness phenomena rather than ordinary low illumination. Membership does not imply nighttime, black color, smoke, shadow, mood, or a specific magical cause.",
+      "id": "dark",
+      "name": "Darkness Phenomena",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Broad and exact subject-scoped states visibly soiled by grime, mud, dust, soot, or similar residue. Compound Tags keep the affected body part, clothing, or object attached; membership does not imply damage, blood, poverty, neglect, low quality, or a detached dirty fact.",
+      "id": "dirty",
+      "name": "Dirty & Soiled",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "earrings",
+      "name": "Earrings",
+      "parent_id": "jewelry",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Standalone comic reaction marks and exact symbolic eye designs such as !, ?, spiral eyes, and caret eyes. Keep the visible form as the image fact: category membership does not choose an emotion, mental state, cause, text meaning, or ordinary punctuation usage.",
+      "id": "emote",
+      "name": "Reaction Symbols & Stylized Eyes",
+      "parent_id": "expression",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Cosmetic lines applied along or near the eyelash line, including exact maintained colors. Eyeshadow across the lid, natural lashes, facial markings, and ordinary illustration linework do not become eyeliner automatically.",
+      "id": "eyeliner",
+      "name": "Eyeliner",
+      "parent_id": "makeup",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Cosmetic pigment visibly spread over the eyelids or immediately surrounding lid area, including exact maintained colors. Eyeliner, natural coloration, bruising, eye bags, facepaint, and colored lighting remain distinct.",
+      "id": "eyeshadow",
+      "name": "Eyeshadow",
+      "parent_id": "makeup",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Eyewear objects, frame and lens appearance, and eyewear-specific states. Category membership organizes these concepts but does not imply ordinary glasses.",
+      "id": "eyewear",
+      "name": "Eyewear",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Distinctive visible face-scoped marks and exact shapes whose medium or permanence may be unknown. Membership does not imply tattoo, facepaint, makeup, species, or a detached symbol.",
+      "id": "facial_mark",
+      "name": "Facial Mark",
+      "parent_id": "markings",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Animal or animal-like fictional characters retaining a largely natural species body plan rather than an upright humanlike anthro physique. This body-type organization does not choose species, locomotion, intelligence, clothing, wild behavior, or scene context.",
+      "id": "feral",
+      "name": "Feral",
+      "parent_id": "species",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible fingernails and exact length, color, polish, art, damage, or absence states. Nail color may be intrinsic or applied, so color alone does not imply nail polish.",
+      "id": "fingernails",
+      "name": "Fingernails",
+      "parent_id": "nails",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "fire",
+      "name": "Fire",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact visible bodily fluids and their depicted forms or locations. Use only the fluid actually supported by the image; do not infer its source, cause, action, or character ownership.",
+      "id": "fluid",
+      "name": "Fluid",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "food",
+      "name": "Food",
+      "parent_id": "objects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Movable or installed objects made to support sitting, sleeping, working, eating, storage, or comparable room functions. Exact construction does not establish occupancy, activity, location, material, ownership, or user condition.",
+      "id": "furniture",
+      "name": "Furniture",
+      "parent_id": "objects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Anthropomorphic animal characters with substantial animal anatomy and humanlike posture, physique, expression, or behavior, including sex-specific and visibly hybrid forms. Minor animal traits on a human, natural-form feral animals, and species identity are separate facts.",
+      "id": "furry",
+      "name": "Furry",
+      "parent_id": "anthropomorphic",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible uncertainty or presentation concepts that can be supported from the depicted subject without declaring personal identity or anatomy. Canonical-character genderswaps belong with Canonical Alternates; clothing, sex characteristics, pronouns, and transgender identity require their own trusted evidence.",
+      "id": "gender",
+      "name": "Gender Presentation",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "gloves",
+      "name": "Gloves",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Precise actions in which a character or appendage visibly grips a body part, worn item, or object. Category membership does not imply the deprecated generic grabbing Tag.",
+      "id": "grabbing",
+      "name": "Grabbing",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Gun-shaped and firearm identities, including conventional projectile weapons and clearly gun-form directed-energy weapons. Exact subtypes do not imply firing, ammunition, operator, target, role, or harm.",
+      "id": "gun",
+      "name": "Gun",
+      "parent_id": "weapon",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "hair_ornament",
+      "name": "Hair Ornament",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "hair_style",
+      "name": "Hair Style",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Over-the-crown bands that hold hair back, including Alice bands and decorated variants; forehead-wrapping headbands remain distinct.",
+      "id": "hairband",
+      "name": "Hairband",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "hat",
+      "name": "Hat",
+      "parent_id": "headwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Bands worn across the forehead, including tied cloth, athletic, cultural, and decorated variants; over-the-crown hairbands remain distinct.",
+      "id": "headband",
+      "name": "Headband",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Headphones and exact wearing positions or decorative constructions. Presence does not establish active audio, device connection, music, communication, anatomy, or species.",
+      "id": "headphones",
+      "name": "Headphones",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Hats, hoods, helmets, crowns, ceremonial coverings, and other items worn on or around the head. Use the exact visible item, construction, state, or scoped appearance; category membership never supplies an image fact or detached modifier.",
+      "id": "headwear",
+      "name": "Headwear",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "holding",
+      "name": "Holding",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "holiday_theme",
+      "name": "Holiday Theme",
+      "parent_id": "theme",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Head-and-neck coverings, including their colors, designs, trims, transparency, layering, and raised or lowered states. A hood does not by itself identify its attached garment, a hoodie, a role, or a character species.",
+      "id": "hood",
+      "name": "Hood",
+      "parent_id": "headwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "hoodie",
+      "name": "Hoodie",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Horn shape, direction, count, size, construction, condition, and placement variants. Use the exact visible design when supported; a horn style alone never establishes a species, folklore identity, character type, cause, or removable accessory.",
+      "id": "horn_style",
+      "name": "Horn Style",
+      "parent_id": "horns",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Visible horn anatomy and horn-local colors or patterns. Natural, artificial, antler-like, and headwear-related forms retain exact Tags and relationships; category membership alone never implies a species, identity, power, material, or detached color fact.",
+      "id": "horns",
+      "name": "Horns",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact spatial relationships placing a subject or object within a container, material, food, plant structure, or other bounded target. Membership does not imply posture, size, activity, concealment, intent, or a vague detached in Tag.",
+      "id": "in",
+      "name": "In",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Building interiors and exact enclosed rooms visibly establish an indoor setting. Vehicle cabins, a view looking in from outside, enclosed outdoor structures, activity, ownership, and occupancy remain separate facts.",
+      "id": "indoors",
+      "name": "Indoors",
+      "parent_id": "scene_location",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "interspecies",
+      "name": "Interspecies",
+      "parent_id": "subject_relationship",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "jacket",
+      "name": "Jacket",
+      "parent_id": "outerwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Decorative worn ornaments and exact placement or construction identities. Jewelry does not by itself establish precious material, value, piercing, marriage, status, or ownership.",
+      "id": "jewelry",
+      "name": "Jewelry",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Traditional Japanese wrap robes and their identifiable subtypes, components, patterns, constructions, and wear states. Use the most specific visible garment Tag; accessories, roles, nationality, and occasions remain separate facts.",
+      "id": "kimono",
+      "name": "Kimono",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible kissing actions organized by contact style, target, and exact situational composition. A Pocky game may precede lip contact, and surprise does not determine consent; category membership never implies romance, relationship, sexuality, or a completed kiss without exact evidence.",
+      "id": "kissing",
+      "name": "Kissing",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Horizontal body postures supported by the back, side, stomach, another person, or another surface. The stable Category ID is retained for compatibility; use the reviewed lying Tag and exact support or orientation when visible.",
+      "id": "laying",
+      "name": "Lying",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reusable relative length values for exact reviewed Base Tag compositions. A length value is never a complete image fact by itself and does not establish the measured subject, overall size, height, distance, duration, or framing.",
+      "id": "length",
+      "name": "Length",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "leotard",
+      "name": "Leotard",
+      "parent_id": "clothing_2",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible tongue-contact actions organized by exact target and subject ownership. Tongue out, sucking, kissing, tasting without contact, wetness without the action, motive, fetish context, and consent remain separate image facts.",
+      "id": "licking",
+      "name": "Licking",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Actions and visible states in which a person, body part, garment, hair, or object is raised. The lifted endpoint and active cause remain exact; Category membership alone does not imply exposure, carrying, force, or intent.",
+      "id": "lifting",
+      "name": "Lifting",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Lipstick visibly worn on lips, transferred lipstick prints, and compatibility vocabulary requiring exact cause review. This mixed organizational family has no generic base because a lipstick mark does not prove visible lipstick or the person who left it.",
+      "id": "lipstick",
+      "name": "Lipstick",
+      "parent_id": "makeup",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible gaze direction, gaze targets, and eye-contact relationships. Require readable gaze evidence; Category membership does not imply a detached target, emotion, attraction, intent, or camera-facing pose.",
+      "id": "looking",
+      "name": "Looking",
+      "parent_id": "expression",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible facial cosmetics and exact eye, lip, lash, or smeared-makeup subtypes. Cosmetic tools alone, natural coloration, facepaint, bruising, skin shading, nail polish, and inferred cause or emotion remain distinct.",
+      "id": "makeup",
+      "name": "Makeup",
+      "parent_id": "appearance_face",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible natural, applied, healed, stitched, or designed marks on a subject's body. Child families preserve their exact medium and meaning; this organizational umbrella has no implied base Tag.",
+      "id": "markings",
+      "name": "Markings",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Cosmetic darkening, thickening, or lengthening of eyelashes when makeup context makes the cause visible. Naturally prominent lashes, false eyelashes, eyeliner, and ordinary dark linework remain distinct.",
+      "id": "mascara",
+      "name": "Mascara",
+      "parent_id": "makeup",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible absence of apparel, uncovered body regions, strict nudity states, and known-character or known-outfit missing-item variants. Membership does not imply a generic clothing Tag, removal action, exposure level, alternate costume, or sexual context.",
+      "id": "missing_clothing",
+      "name": "Missing Apparel",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Intentional visible absence of anatomy or an expected canonical trait, only when the relevant area is exposed and adequately shown. Crop, pose, clothing, censorship, low detail, alternative species anatomy, image-generation defects, injury cause, and merely unexpected non-detection remain separate.",
+      "id": "missing_bodypart",
+      "name": "Absent Anatomy & Traits",
+      "parent_id": "appearance",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible absence of scalp hair and exact compatibility wording for that condition. Buzz cuts, balding with hair at the sides, shaved patterns, hair hidden by headwear, and naturally hairless non-scalp surfaces remain separate.",
+      "id": "missing_hair",
+      "name": "Hair Absence",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Hand coverings that enclose the fingers together while usually separating the thumb, including exact color treatments. Mittens do not imply weather, season, activity, or material.",
+      "id": "mittens",
+      "name": "Mittens",
+      "parent_id": "gloves",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Natural or stylized ring-shaped spot clusters on visible fur or an animal-like coat. Species-pattern Tags remain explicit and do not establish species identity or a printed surface.",
+      "id": "rosette_markings",
+      "name": "Rosette Markings",
+      "parent_id": "markings",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Isolated skin moles or beauty marks and their exact visible placements. They remain distinct from freckle clusters, tattoos, dirt, and the mole animal.",
+      "id": "mole",
+      "name": "Mole",
+      "parent_id": "markings",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Organizational container for fingernails, toenails, nail colors, polish, and nail art. Prefer the exact body site and visible treatment; this category does not itself imply fingernails, toenails, or polish.",
+      "id": "nails",
+      "name": "Nails",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "necklace",
+      "name": "Necklace",
+      "parent_id": "jewelry",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "necktie",
+      "name": "Necktie",
+      "parent_id": "clothing_accessories_neckwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible nipples and exact color, size, shape, count, or condition states on clearly adult fictional subjects. Use the most specific visible state; do not infer breast exposure, sex acts, or arousal.",
+      "id": "nipples",
+      "name": "Nipples",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "questionable"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Support and contact relationships placing a subject or body part on a furnishing, surface, structure, vehicle, another subject, or body part. Use the exact supporting target and posture when known; Category membership does not imply sitting, lying, standing, riding, balance, location, activity, or intent.",
+      "id": "on",
+      "name": "On",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Support relationships using a person's arm as the visible resting or perching surface. Keep exact occupant Tags separate from marks, substances, clothing, and interpersonal hand or arm contact; Category membership alone implies no generic on-arm Tag.",
+      "id": "on_arm",
+      "name": "Arm Support / Perching",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible food, paint, or other reviewed external material located on a person's face. Use the exact material and state; Category membership does not imply eating, messiness, injury, makeup, facepaint, emotion, or intent.",
+      "id": "on_face_2",
+      "name": "Material on Face",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Support or surface-contact relationships using a person's hand or fingers, including perched occupants, head support, and reviewed material residue. Distinguish resting from gripping, holding, hand-to-hand contact, and marks; no generic on-hand Tag is implied.",
+      "id": "on_hand",
+      "name": "Hand Support / Surface",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Animate occupants, nonliving objects, displaced wearables, body-part contact, and hand-contact poses positioned on a subject's head or worn headwear. Use the exact relation; category membership does not establish headwear, balance, affection, sexuality, activity, or a detached modifier.",
+      "id": "on_head",
+      "name": "On Head",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "A subject, head, hand, body, or object visibly supported by a person's lap. Use the exact occupant and geometry; Category membership does not imply the community-specific animal-or-creature on-lap Tag, sitting, lying, intimacy, relationship, age, activity, or intent.",
+      "id": "on_lap",
+      "name": "Lap Support / Contact",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Animate occupants, body parts, or unworn garments visibly supported by, resting on, or carried at one or both shoulders. Use the exact occupant, ownership, count, posture, or garment state; Category membership does not imply holding, affection, activity, sexuality, or intent.",
+      "id": "on_shoulder",
+      "name": "Shoulder Support / Contact",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "one_piece",
+      "name": "One-piece",
+      "parent_id": "swimsuit",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Open-air places and environments visibly establish an outdoor setting. A natural subject seen through a window, vehicle exterior, landscape artwork inside a room, weather, time, and activity remain separate facts.",
+      "id": "outdoors",
+      "name": "Outdoors",
+      "parent_id": "scene_location",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "outerwear",
+      "name": "Outerwear",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "panties",
+      "name": "Panties",
+      "parent_id": "clothing_underwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "pants",
+      "name": "Pants",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Connected waist-to-toe hosiery, including opaque tights; separate stockings and footless leggings remain distinct.",
+      "id": "pantyhose",
+      "name": "Pantyhose",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Partial-visibility anatomy Tags where only a small portion is exposed, outlined, or glimpsed. Record the exact peek concept without automatically asserting that the full body part is visibly present.",
+      "id": "peek",
+      "name": "Peek",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible penile anatomy and exact size, shape, condition, or presentation states on clearly adult fictional subjects. Anatomy alone does not establish species, arousal, a sex act, or consent context.",
+      "id": "penis",
+      "name": "Penis",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "explicit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Jewelry visibly worn through body tissue, including exact construction and anatomical placement. Membership does not imply injury, blood, or non-piercing clip and cuff jewelry.",
+      "id": "piercing",
+      "name": "Piercing",
+      "parent_id": "jewelry",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Police-specific uniforms and recognizable components. Attire does not establish that a subject is genuinely a police officer, on duty, affiliated with a jurisdiction, or performing law enforcement.",
+      "id": "police_uniform",
+      "name": "Police Uniform",
+      "parent_id": "subject_occupation",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Loose hair gathered at one point and hanging as a tail, organized by placement, length, folding, splitting, and width. Braided ponytail, hair bun, twintails, one-side-up hair, and motion alone remain distinct.",
+      "id": "ponytail",
+      "name": "Ponytail",
+      "parent_id": "hair_style",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "print",
+      "name": "Print",
+      "parent_id": "modifier_pattern",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Attached pubic-hair anatomy organized by exact color, amount, presentation, mismatch, and stubble state. Detached stray strands remain outside this base family; membership never establishes age, gender identity, scalp-hair color, grooming cause, sexual activity, or a detached modifier value.",
+      "id": "pubic_hair",
+      "name": "Pubic Hair",
+      "parent_id": "appearance_hair",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "questionable"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible actions that draw a person, object, body part, restraint, or garment toward a character or direction. Exact subtypes identify the thing pulled; membership does not imply motion result, coercion, sexual context, or consent.",
+      "id": "pulling",
+      "name": "Pulling",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "pupil_shape",
+      "name": "Pupil Style",
+      "parent_id": "pupils",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Visible pupil color, relative brightness or size, geometry, count, and symbol replacement. Pupil facts remain scoped to the central eye component and never imply iris or sclera color, emotion, cause, species, identity, or a detached symbol.",
+      "id": "pupils",
+      "name": "Pupils",
+      "parent_id": "appearance_eyes",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible vulval anatomy and exact shape, condition, or presentation states on clearly adult fictional subjects. Anatomy alone does not establish species, arousal, a sex act, or consent context.",
+      "id": "pussy",
+      "name": "Pussy",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "explicit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "ribbon",
+      "name": "Ribbon",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Circular ornaments worn on fingers, toes, or other explicitly named placements, including exact construction and multiplicity. A ring does not by itself establish material, value, marriage, piercing, or ownership.",
+      "id": "ring",
+      "name": "Ring",
+      "parent_id": "jewelry",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Sailor-style school uniforms and exact serafuku or dress constructions. Occupational sailors, naval uniforms, attached sailor collars, hats, and shirts retain separate role or garment identities.",
+      "id": "sailor_uniform",
+      "name": "Sailor-Style Uniforms",
+      "parent_id": "subject_occupation",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Healed injury marks and their exact shapes or body placements. Scars do not by themselves establish a current wound, cause, violence, blood, or visible stitches.",
+      "id": "scar",
+      "name": "Scar",
+      "parent_id": "markings",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "scarf",
+      "name": "Scarf",
+      "parent_id": "clothing_accessories_neckwear",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Visible color, mismatch, condition, or absence of the sclera surrounding the iris. Sclera facts remain separate from iris and pupil color, whole-eye fill, missing eyes, lighting, species, and character identity.",
+      "id": "sclera",
+      "name": "Sclera",
+      "parent_id": "appearance_eyes",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "see_through",
+      "name": "See-Through",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "see_through_body",
+      "name": "See-Through Body",
+      "parent_id": "see_through",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "see_through_clothing",
+      "name": "See-Through Clothing",
+      "parent_id": "see_through",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color": "#FF0004",
+      "color_policy": "own",
+      "description": "",
+      "id": "sex",
+      "name": "Sex Acts",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "explicit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#AD0003",
+      "color_policy": "parent",
+      "description": "Mixed legacy container for exact sexual objects, accessories, and contextual compounds. Category membership is organizational only: use each exact Tag and never infer a generic sex toy, sex act, participant, or consent context.",
+      "id": "sexual",
+      "name": "Sex Objects",
+      "parent_id": "objects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "questionable"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Areas or subjects visibly sheltered from direct illumination, including exact shade sources. Shade remains distinct from an isolated cast shadow, whole-scene darkness, nighttime, object color, and underexposure.",
+      "id": "shade",
+      "name": "Shade",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Physical or visibly attached shadows produced when light is blocked, including exact color treatments. Graphic drop shadows, shade as a sheltered region, silhouettes, darkness phenomena, and underexposure are distinct.",
+      "id": "shadow",
+      "name": "Shadow",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible geometric forms, glyphs, emblems, and symbolic designs used as exact image facts or scoped details. Category membership does not establish a physical object, material, printed medium, tattoo, narrative meaning, or detached shape suggestion.",
+      "id": "shapes",
+      "name": "Shapes & Symbols",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "shirt",
+      "name": "Shirt",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "shorts",
+      "name": "Shorts",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Long locks of hair hanging directly in front of the ears, including count, asymmetry, tying, and drill constructions. Bangs, hair behind the ear, side braids outside that position, and side ponytails remain distinct.",
+      "id": "sidelocks",
+      "name": "Sidelocks",
+      "parent_id": "hair_style",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Seated body postures in which the buttocks are supported by a surface, object, or subject. Use exact orientation and support when visible; sitting alone does not identify a chair, location, activity, or intent.",
+      "id": "sitting",
+      "name": "Sitting",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reusable relative size values for exact reviewed Base Tag compositions. A size value is never a complete image fact by itself and does not establish the measured subject, length, camera distance, resolution, age, importance, or exact dimensions.",
+      "id": "size",
+      "name": "Size",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "skirt",
+      "name": "Skirt",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "sleeves_2",
+      "name": "Sleeves",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Foot-covering legwear from no-show and ankle socks through knee-height socks, excluding separate thigh stockings and footwear.",
+      "id": "socks",
+      "name": "Socks",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Reusable repeated-band patterns and exact stripe color, direction, or animal-resemblance variants. The striped foundation remains compositional: every value must stay attached to the reviewed subject or surface it modifies.",
+      "id": "striped",
+      "name": "Striped Patterns",
+      "parent_id": "modifier_pattern",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Reusable surface-finish and optical-appearance values for exact reviewed Base Tag compositions. These values remain scoped to their subject and do not independently establish material, wetness, lighting, image-wide style, genre, or quality.",
+      "id": "style_2",
+      "name": "Surface Appearance",
+      "parent_id": "modifier",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "subject_focus",
+      "name": "Subject Focus",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "sweater",
+      "name": "Sweater",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "swimsuit",
+      "name": "Swimsuit",
+      "parent_id": "clothing",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Exact sword identities and visible sword-scoped material, condition, effect, multiplicity, and carry-state compounds. A sword alone does not imply handling, attack, wielder, franchise scene, injury, or detached visual effects.",
+      "id": "sword",
+      "name": "Sword",
+      "parent_id": "weapon",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "tank_top",
+      "name": "Tank Top",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Permanent-looking skin designs, including exact motif, coverage, effect, and body-placement identities. Scoped designs do not create detached objects, symbols, body parts, roles, or scene facts.",
+      "id": "tattoo",
+      "name": "Tattoo",
+      "parent_id": "markings",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Visible written-language, script, color-treatment, and text-density observations. There is deliberately no generic text Tag because incidental marks and attribution do not justify a universal image fact.",
+      "id": "text",
+      "name": "Text",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Whole-image genre, narrative premise, aesthetic, mood, celebration, and broad palette or era themes. Membership does not establish exact objects, clothing, lighting, sensitivity, source identity, rendering medium, or creator intent from one local cue.",
+      "id": "theme",
+      "name": "Theme & Mood",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Separate footed stockings extending to the mid-thigh, distinct from shorter over-kneehighs, hiphighs, and connected pantyhose.",
+      "id": "thighhighs",
+      "name": "Thighhighs",
+      "parent_id": "clothing_bottoms",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "time_theme",
+      "name": "Time Theme",
+      "parent_id": "theme",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible toenails and exact length, color, polish, art, damage, or absence states. Nail color may be intrinsic or applied, so color alone does not imply toenail polish.",
+      "id": "toenails",
+      "name": "Toenails",
+      "parent_id": "nails",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible tongues and exact length, color, shape, texture, count, or condition states. Use the most specific supported Tag; tongue appearance alone does not establish species, expression, action, or intent.",
+      "id": "tongue",
+      "name": "Tongue",
+      "parent_id": "anatomy",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "transparent_object",
+      "name": "Transparent Object",
+      "parent_id": "see_through",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Strapless, sleeveless upper-body garments held around the torso, including exact color treatments. Tube tops remain distinct from bandeaus, bras, and generic crop tops and do not imply anatomy visibility.",
+      "id": "tube_top",
+      "name": "Tube Top",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Explicit content normally subject to censorship is visibly left unobscured. This can coexist with censorship elsewhere in the same image and is not a generic label for ordinary uncovered anatomy.",
+      "id": "uncensored",
+      "name": "Uncensored",
+      "parent_id": "image",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "own",
+      "sensitivity_rating": "explicit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Exact spatial relationships placing a subject, body part, or object beneath furniture, vegetation, covers, clothing, or anatomy. Membership does not imply posture, hiding, sexual action, consent, activity, or a vague detached under Tag.",
+      "id": "under",
+      "name": "Under",
+      "parent_id": "pose",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "none",
+      "description": "Physical conveyances designed to transport people, cargo, or equipment across land, water, air, or space. Use an exact vehicle family when identifiable; fictional beings named after ships, weapons, roles, vehicle parts, toys, symbols, and activity are separate.",
+      "id": "vehicles",
+      "name": "Vehicles",
+      "ordering": {
+        "group": "objects",
+        "priority": 500,
+        "provenance": [],
+        "reviewed": true
+      },
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "",
+      "id": "vest",
+      "name": "Vest",
+      "parent_id": "clothing_tops",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "color_policy": "parent_lighter",
+      "description": "Visible weapon identities and weapon-scoped condition, effect, multiplicity, and carry-state compounds. Membership does not imply handling, attack, user role, target, injury, ammunition, or contents of a related container.",
+      "id": "weapon",
+      "name": "Weapon",
+      "parent_id": "objects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Broad and exact subject-scoped states visibly damp, soaked, clumped, dripping, or coated with moisture. Compound Tags keep the affected hair, skin, clothing, or object attached; membership does not imply liquid source, rain, sweat, transparency, gloss, or a detached wet fact.",
+      "id": "wet",
+      "name": "Wet & Soaked",
+      "parent_id": "effects",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "Cloth or similar material visibly wrapped around an exact limb region for protection, support, or decoration. Wraps do not by themselves establish bandages, injury, medical treatment, combat, or occupation.",
+      "id": "wrap",
+      "name": "Wrap",
+      "parent_id": "clothing_accessories",
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "inherit"
+    },
+    {
+      "base_tag_policy": "none",
+      "color": "#687F9D",
+      "color_policy": "own",
+      "description": "Personal or fictional background identities established by self-identification, user knowledge, or trusted source context. Membership does not infer ethnicity, nationality, culture, appearance, or setting, and is separate from Species.",
+      "id": "subject_background",
+      "name": "Subject Background",
+      "parent_id": null,
+      "promotion": {
+        "reviewed": true
+      },
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "none",
+      "description": "Context about the source or creation of a work, kept distinct from visible image content, depicted scene time, visual style, and character identity. Category membership creates no image assertion.",
+      "id": "source_metadata",
+      "name": "Source Metadata",
+      "ordering": {
+        "group": "other",
+        "priority": 100,
+        "provenance": [],
+        "reviewed": false
+      },
+      "parent_id": null,
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "none",
+      "color_policy": "parent_lighter",
+      "description": "A year associated with the source or creation of a work. It is not the depicted year, visual era, publication date unless independently supported, or proof of an image fact. Existing compatibility and output policies remain authoritative.",
+      "id": "source_year",
+      "name": "Source Year",
+      "parent_id": "source_metadata",
+      "sensitivity_policy": "none"
+    },
+    {
+      "base_tag_policy": "inherit",
+      "color_policy": "parent_lighter",
+      "description": "Garment construction or cut details that may apply across more than one apparel type. These details do not imply a specific garment, anatomy, exposed skin, or another independent image fact.",
+      "id": "apparel_modifiers",
+      "name": "Apparel Modifiers",
+      "parent_id": "modifier",
+      "sensitivity_policy": "inherit"
+    }
+  ],
+  "schema_version": 3
+}

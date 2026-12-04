@@ -1,0 +1,88 @@
+# Preserve exact inventoried component source bytes by default.
+* -text
+
+# Hash-locked release inputs must have identical bytes on every checkout.
+/requirements-runtime.lock text eol=lf
+/tools/runtime-pins.json text eol=lf
+/LICENSE text eol=lf
+/licenses/*.txt text eol=lf
+/assets/brand/*.svg text eol=lf
+# Companion qualification pins cover exact authored source and project bytes.
+/integrations/swarmui/CollectiGenReadOnlyInventory/*.cs text eol=lf
+/integrations/swarmui/CollectiGenReadOnlyInventory/*.csproj text eol=lf
+# Archive payload hashes cover exact bytes, including original mixed newlines.
+# CR-at-EOL and the deterministic record separator are data, not whitespace defects.
+/docs/history/** -text whitespace=cr-at-eol,-blank-at-eof
+# Reviewed trainer assets retain upstream and canonical hash-locked bytes.
+/tools/trainer-sources/** -text whitespace=-blank-at-eof,-blank-at-eol
+/tools/trainer-tokenizers/** -text whitespace=-blank-at-eof,-blank-at-eol
+/tools/trainer_runtime_profile.json -text
+/tools/trainer_runtime_catalog.json -text
+/tools/training_execution_*.json -text
+/licenses/sdxl-tokenizer-source-LICENSE.md -text whitespace=-blank-at-eof,-blank-at-eol
+# The qualified worker source closure retains its tested LF or CRLF bytes.
+/core/background_jobs.py -text whitespace=cr-at-eol
+/core/model_resource_registry.py -text whitespace=cr-at-eol
+/core/training_checkpoint.py -text whitespace=cr-at-eol
+/core/training_conditioning_contract.py -text whitespace=cr-at-eol
+/core/training_conditioning_reference.py -text whitespace=cr-at-eol
+/core/training_configuration.py -text whitespace=cr-at-eol
+/core/training_continuation.py -text whitespace=cr-at-eol
+/core/training_continuation_execution.py -text whitespace=cr-at-eol
+/core/training_continuation_hooks.py -text whitespace=cr-at-eol
+/core/training_dataset_package_contract.py -text whitespace=cr-at-eol
+/core/training_dataset_preparation.py -text whitespace=cr-at-eol
+/core/training_execution_dataset.py -text whitespace=cr-at-eol
+/core/training_execution_plan.py -text whitespace=cr-at-eol
+/core/training_execution_runtime.py -text whitespace=cr-at-eol
+/core/training_file_inventory.py -text whitespace=cr-at-eol
+/core/training_image_effects_contract.py -text whitespace=cr-at-eol
+/core/training_loop_contract.py -text whitespace=cr-at-eol
+/core/training_model_contract.py -text whitespace=cr-at-eol
+/core/training_model_loading_contract.py -text whitespace=cr-at-eol
+/core/training_model_pairing_contract.py -text whitespace=cr-at-eol
+/core/training_package_effects.py -text whitespace=cr-at-eol
+/core/training_process.py -text whitespace=cr-at-eol
+/core/training_process_windows.py -text whitespace=cr-at-eol
+/core/training_progress.py -text whitespace=cr-at-eol
+/core/training_reference_loading.py -text whitespace=cr-at-eol
+/core/training_reference_tokenizers.py -text whitespace=cr-at-eol
+/core/training_restricted_loading_contract.py -text whitespace=cr-at-eol
+/core/training_result.py -text whitespace=cr-at-eol
+/core/training_resume_adapter.py -text whitespace=cr-at-eol
+/core/training_resume_experiment.py -text whitespace=cr-at-eol
+/core/training_runtime_contract.py -text whitespace=cr-at-eol
+/core/training_sdxl_loading.py -text whitespace=cr-at-eol
+/core/training_source_io.py -text whitespace=cr-at-eol
+/core/training_source_loader.py -text whitespace=cr-at-eol
+/core/training_tokenizer_contract.py -text whitespace=cr-at-eol
+/core/training_tokenizer_files.py -text whitespace=cr-at-eol
+/core/training_unet_step_contract.py -text whitespace=cr-at-eol
+/core/training_verification.py -text whitespace=cr-at-eol
+/core/training_windows_file_identity.py -text whitespace=cr-at-eol
+/tools/trainer_runtime_health_worker.py -text whitespace=cr-at-eol
+/tools/training_execution_readiness_worker.py -text whitespace=cr-at-eol
+/tools/training_execution_worker.py -text whitespace=cr-at-eol
+/tools/training_runtime_probe.py -text whitespace=cr-at-eol
+/tools/training_runtime_sources.json -text whitespace=cr-at-eol
+/tools/training_sdxl_layout.json -text
+/tools/training_verification_worker.py -text whitespace=cr-at-eol
+# Independently qualified Anima and held-out evaluator source/evidence.
+/core/training_anima.py -text whitespace=cr-at-eol
+/core/training_anima_worker.py -text whitespace=cr-at-eol
+/core/training_validation.py -text whitespace=cr-at-eol
+/core/training_validation_worker.py -text whitespace=cr-at-eol
+/tools/training_anima_qualification.json -text
+/core/training_runtime_qualification.py -text whitespace=cr-at-eol
+/core/training_package.py -text whitespace=cr-at-eol
+/tools/training_anima_native_evidence.json -text
+/tools/training_validation_profile.json -text
+/tools/training_validation_evidence.json -text
+# Preserve the exact reviewed bytes copied by portable training setup.
+/tools/training_dataset_package.json -text
+/tools/training_preflight_worker.py -text whitespace=cr-at-eol
+/tools/training_restricted_stage_worker.py -text whitespace=cr-at-eol
+/tools/training_restricted_loading_probe.py -text whitespace=cr-at-eol
+/tools/training_dataset_profile_worker.py -text whitespace=cr-at-eol
+/tools/training_tokenizer_profile_worker.py -text whitespace=cr-at-eol
+/tools/training_local_components_worker.py -text whitespace=cr-at-eol

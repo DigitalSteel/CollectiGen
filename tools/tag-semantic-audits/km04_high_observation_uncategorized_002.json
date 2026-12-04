@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_002",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-11T23:50:05+00:00",
+  "selection": {
+    "description": "The next 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus 25 immediate color, pattern, and apron-family companions and ten categorized anchors needed to review their suggestion graph.",
+    "effective_tag_count": 11681,
+    "effective_uncategorized_count": 2660,
+    "exact_wiki_match_count": 2588,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "scrunchie",
+      "spiked hair",
+      "headgear",
+      "cloudy sky",
+      "cross",
+      "mouth hold",
+      "straight hair",
+      "bottle",
+      "facing viewer",
+      "skin fang",
+      "bug",
+      "stuffed animal",
+      "bara",
+      "pink flower",
+      "robot",
+      "knife",
+      "short twintails",
+      "meme",
+      "crossover",
+      "building",
+      "katana",
+      "single thighhigh",
+      "staff",
+      "instrument",
+      "drooling",
+      "maid apron",
+      "towel",
+      "butterfly",
+      "spoken heart",
+      "candy",
+      "musical note",
+      "polearm",
+      "steam",
+      "cherry blossoms",
+      "curvy",
+      "crescent",
+      "microphone",
+      "waist apron",
+      "chibi only",
+      "tearing up",
+      "twin drills",
+      "wind",
+      "sheath",
+      "faceless",
+      "blue flower",
+      "neck bell",
+      "plate",
+      "casual",
+      "breath",
+      "short hair with long locks"
+    ],
+    "family_companion_tags": [
+      "black flower",
+      "green flower",
+      "yellow flower",
+      "orange flower",
+      "purple flower",
+      "brown flower",
+      "black apron",
+      "red apron",
+      "blue apron",
+      "green apron",
+      "yellow apron",
+      "pink apron",
+      "brown apron",
+      "grey apron",
+      "black scrunchie",
+      "blue scrunchie",
+      "green scrunchie",
+      "orange scrunchie",
+      "pink scrunchie",
+      "purple scrunchie",
+      "red scrunchie",
+      "white scrunchie",
+      "yellow scrunchie",
+      "polka dot scrunchie",
+      "frilled apron"
+    ],
+    "anchor_tags": [
+      "hair tie",
+      "sky",
+      "fang",
+      "animal",
+      "weapon",
+      "sword",
+      "thighhighs",
+      "heart",
+      "drill hair",
+      "collar"
+    ],
+    "foundation_tags_sha256": "fc1c4e93eb30a9e577c163cfd213426df07a873bc03bc036219ee363285ac468",
+    "community_tags_sha256": "128a63cd71a7974b5757da6e5abe16c177867f0a0d8eae498565f4e249df46d1",
+    "promoted_tags_sha256": "893c8c45782d09d2ce70e0c807fe95f0cb0a3d486b1a1fd9fb8dbe027d833a2d"
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic hair tie, usually worn in the hair but sometimes worn on a wrist, arm, or ankle as an accessory."
+    },
+    {
+      "tag": "spiked hair",
+      "category": "hair_style",
+      "notes": "Hair visibly styled into distinct pointed spikes. Apply it from the depicted hair shape rather than a character archetype or personality."
+    },
+    {
+      "tag": "headgear",
+      "category": "clothing_accessories",
+      "notes": "A specialized accessory worn at or floating near the head that is not an ordinary hat, hood, or hair ornament."
+    },
+    {
+      "tag": "cloudy sky",
+      "category": "scene_background",
+      "notes": "A visible sky substantially covered by clouds, generally around half or more. Use overcast when clouds completely cover the sky."
+    },
+    {
+      "tag": "cross",
+      "category": "shapes",
+      "notes": "A visible cross-shaped symbol or object formed by two intersecting lines. Do not infer a religious meaning unless the image supplies that context."
+    },
+    {
+      "tag": "mouth hold",
+      "category": "holding",
+      "notes": "An object is deliberately supported or carried with the mouth. Exclude body parts and items merely placed in the mouth, and do not add the hand-only holding Tag."
+    },
+    {
+      "tag": "straight hair",
+      "category": "hair_style",
+      "notes": "Hair that visibly falls without curls or waves. Do not apply it when the depicted shape is clearly wavy, curly, or only too short to judge."
+    },
+    {
+      "tag": "bottle",
+      "category": "objects",
+      "notes": "A narrow-necked container made to store or dispense liquids. Prefer a specific bottle type when its purpose or contents are visually identifiable."
+    },
+    {
+      "tag": "facing viewer",
+      "category": "pose",
+      "notes": "A character's head or body faces the viewer even if their eyes are closed, hidden, or looking elsewhere. Looking at viewer additionally requires visible eye contact."
+    },
+    {
+      "tag": "skin fang",
+      "category": "expression",
+      "notes": "One skin-colored fang is drawn as part of the mouth outline rather than as a separate white tooth. Use skin fangs when two are visible."
+    },
+    {
+      "tag": "bug",
+      "remove_aliases": ["虫子", "昆虫", "こんちゅう", "곤충", "蟲姦管理職"],
+      "category": "invertebrate_animal",
+      "notes": "A real insect, spider, arthropod, or similar segmented invertebrate is depicted. Use creature or monster for fictional or mythical bug-like beings."
+    },
+    {
+      "tag": "stuffed animal",
+      "category": "objects",
+      "notes": "A soft stuffed toy made to resemble an animal or creature. Do not use it for a living animal or for a non-animal character plush."
+    },
+    {
+      "tag": "bara",
+      "category": "theme",
+      "notes": "A Japanese gay male-oriented art or manga genre emphasizing adult masculine men. Require recognizable genre context; do not infer it from muscular or mature male characters alone."
+    },
+    {
+      "tag": "pink flower",
+      "category": "objects",
+      "notes": "A visibly pink flower. Retain a species-specific flower Tag as well when the kind is identifiable and both facts help retrieval or training."
+    },
+    {
+      "tag": "robot",
+      "category": "objects",
+      "notes": "An autonomous mechanical or electronic machine. Use android for a human-looking robot and cyborg for a biological being with mechanical parts."
+    },
+    {
+      "tag": "knife",
+      "category": "weapon",
+      "notes": "A short blade with a handle used as a cutting tool, utensil, or weapon. Use a more specific knife type when it is visually identifiable."
+    },
+    {
+      "tag": "short twintails",
+      "category": "hair_style",
+      "notes": "Twintails ending around shoulder length or shorter. Use two side up instead when only side sections are tied and loose back hair remains."
+    },
+    {
+      "tag": "meme",
+      "category": "theme",
+      "notes": "An image recognizably references or adapts a circulating meme, template, viral joke, or internet trend. Do not apply it merely because an image is humorous."
+    },
+    {
+      "tag": "crossover",
+      "category": "theme",
+      "notes": "Characters from two or more unrelated copyrights appear together in one scene. This requires identity/source evidence and is not established by parody or cosplay alone."
+    },
+    {
+      "tag": "building",
+      "category": "scene_location",
+      "notes": "A visible man-made, enclosed, permanent structure intended for shelter, occupancy, or another sustained use. Prefer a specific building type when identifiable."
+    },
+    {
+      "tag": "katana",
+      "category": "sword",
+      "notes": "A Japanese sword with a curved single-edged blade and a long grip normally suited to two hands. Do not apply it to every Japanese-style blade."
+    },
+    {
+      "tag": "single thighhigh",
+      "category": "thighhighs",
+      "notes": "A character wears a thighhigh stocking on exactly one leg. Distinguish shorter single kneehigh or over-kneehigh hosiery."
+    },
+    {
+      "tag": "staff",
+      "category": "weapon",
+      "notes": "A long stick used for magic or fighting. Distinguish a staff from a wand, cane, scepter, polearm, and the notation lines of a musical staff."
+    },
+    {
+      "tag": "instrument",
+      "category": "objects",
+      "notes": "An object designed to produce music is visibly present. Prefer the specific instrument Tag when its type can be identified."
+    },
+    {
+      "tag": "drooling",
+      "category": "expression",
+      "notes": "Drool leaks from the mouth or is represented by the conventional lower-lip drool mark. Add saliva only when saliva is actually visible."
+    },
+    {
+      "tag": "maid apron",
+      "category": "clothing",
+      "notes": "An apron worn as part of a maid outfit, often frilled and extending from the chest toward the waist or lower body."
+    },
+    {
+      "tag": "towel",
+      "category": "objects",
+      "notes": "A substantial piece of absorbent fabric used to dry or wipe the body. Use hand towel or paper towel for smaller cleaning towels."
+    },
+    {
+      "tag": "butterfly",
+      "category": "insect_animal",
+      "notes": "A real butterfly is depicted as an animal. Do not use it for a butterfly-shaped ornament, tattoo, print, or pair of stylized wings without the insect."
+    },
+    {
+      "tag": "spoken heart",
+      "category": "text",
+      "notes": "A heart symbol appears inside a speech or thought bubble, alone or with text. Do not confuse it with a heart-shaped object held in the mouth."
+    },
+    {
+      "tag": "candy",
+      "category": "food",
+      "notes": "A sugar-based confection or sweet is visibly depicted. Use the specific candy type when its form is identifiable."
+    },
+    {
+      "tag": "musical note",
+      "category": "shapes",
+      "notes": "A visible musical-notation symbol, whether representing music or singing or appearing as decoration on an object or background."
+    },
+    {
+      "tag": "polearm",
+      "category": "weapon",
+      "notes": "A close-combat weapon whose primary blade, point, or striking head is mounted at the end of a long shaft."
+    },
+    {
+      "tag": "steam",
+      "category": "effects",
+      "notes": "Visible water vapor or steam rises from a source. Distinguish it from smoke and from the localized puff of visible breath."
+    },
+    {
+      "tag": "cherry blossoms",
+      "category": "objects",
+      "notes": "Small cherry-tree blossoms, usually pink and often shown as petals with a cleft tip. Distinguish them from round-tipped plum blossoms."
+    },
+    {
+      "tag": "curvy",
+      "category": "appearance_body",
+      "notes": "A visibly fuller, exaggerated figure with wide hips and thick thighs, often with large breasts. Do not apply it for ordinary visible curves; plump emphasizes a fuller belly."
+    },
+    {
+      "tag": "crescent",
+      "category": "shapes",
+      "notes": "A crescent shape or symbol is visibly depicted. Use crescent moon instead for an actual crescent-phase moon in the sky."
+    },
+    {
+      "tag": "microphone",
+      "category": "objects",
+      "notes": "An audio pickup device used for speaking, singing, or recording, including handheld, stand-mounted, worn, and boom microphones."
+    },
+    {
+      "tag": "waist apron",
+      "category": "clothing",
+      "notes": "An apron that begins at the waist and covers only the lower torso, rather than extending upward over the chest."
+    },
+    {
+      "tag": "chibi only",
+      "category": "artstyle",
+      "notes": "Every depicted character is rendered in chibi proportions. If any character uses normal proportions, tag only the chibi subjects with the general chibi Tag."
+    },
+    {
+      "tag": "tearing up",
+      "category": "expression",
+      "notes": "Tears are visibly pooling or forming in the eyes before falling, whether caused by sadness, laughter, waking, or another reaction."
+    },
+    {
+      "tag": "twin drills",
+      "category": "hair_style",
+      "notes": "Two drill-shaped curled locks form a paired hairstyle. The locks must have the conical spiral form of drill hair rather than ordinary ringlets."
+    },
+    {
+      "tag": "wind",
+      "category": "weather",
+      "notes": "The image visibly conveys blowing wind through hair, clothing, particles, or the environment. Do not infer wind from a static pose alone."
+    },
+    {
+      "tag": "sheath",
+      "category": "weapon",
+      "notes": "A rigid scabbard or container for a sword or other large blade. Use holster for guns and weapon bag for a cloth covering."
+    },
+    {
+      "tag": "faceless",
+      "category": "appearance_face",
+      "notes": "The front of a character's head is in frame but its facial features are intentionally obscured or omitted. Do not use it when the face is simply outside the frame."
+    },
+    {
+      "tag": "blue flower",
+      "category": "objects",
+      "notes": "A visibly blue flower. Retain a species-specific flower Tag as well when the kind is identifiable and both facts help retrieval or training."
+    },
+    {
+      "tag": "neck bell",
+      "category": "collar",
+      "notes": "A standalone collar is decorated with one or more bells. Do not use it for bell earrings, hair bells, or a bell attached elsewhere."
+    },
+    {
+      "tag": "plate",
+      "category": "objects",
+      "notes": "A flat dish or platter used to serve mostly non-liquid food. Distinguish it from a bowl, tray, or small saucer when those forms are clear."
+    },
+    {
+      "tag": "casual",
+      "category": "clothing",
+      "notes": "A known character normally associated with a costume, uniform, or armor is shown in plain modern everyday clothes. This requires character/outfit context, not ordinary clothes alone."
+    },
+    {
+      "tag": "breath",
+      "category": "effects",
+      "notes": "A localized puff of exhaled vapor is visible, usually in cold air. Distinguish it from general steam, smoke, and non-visible heavy breathing."
+    },
+    {
+      "tag": "short hair with long locks",
+      "category": "hair_style",
+      "notes": "The back hair is genuinely short while one or more front or rear locks extend below the shoulders. Do not apply it when long back hair is merely tied up."
+    },
+    {
+      "tag": "black flower",
+      "category": "objects",
+      "notes": "A visibly black flower. Retain a species-specific flower Tag as well when the kind is identifiable and both facts remain useful."
+    },
+    {
+      "tag": "green flower",
+      "category": "objects",
+      "notes": "A visibly green flower. Retain a species-specific flower Tag as well when the kind is identifiable and both facts remain useful."
+    },
+    {
+      "tag": "yellow flower",
+      "category": "objects",
+      "notes": "A visibly yellow flower, whether real or fictional. Retain a species-specific flower Tag as well when its kind is identifiable."
+    },
+    {
+      "tag": "orange flower",
+      "category": "objects",
+      "notes": "A visibly orange-colored flower. Do not confuse it with orange blossom, which names the normally white flower of an orange tree."
+    },
+    {
+      "tag": "purple flower",
+      "category": "objects",
+      "notes": "A visibly purple flower, whether real or fictional. Retain a species-specific flower Tag as well when its kind is identifiable."
+    },
+    {
+      "tag": "brown flower",
+      "category": "objects",
+      "notes": "A visibly brown flower. Retain a species-specific flower Tag as well when the kind is identifiable and both facts remain useful."
+    },
+    {
+      "tag": "black apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily black. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "red apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily red. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "blue apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily blue. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "green apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily green. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "yellow apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily yellow. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "pink apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily pink. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "brown apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily brown. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "grey apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is primarily grey. Add a specific apron type as well when both the color and construction are identifiable."
+    },
+    {
+      "tag": "black scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily black. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "blue scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily blue. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "green scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily green. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "orange scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily orange. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "pink scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily pink. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "purple scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily purple. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "red scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily red. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "white scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily white. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "yellow scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie that is primarily yellow. Add a placement-specific scrunchie Tag when its location is also useful."
+    },
+    {
+      "tag": "polka dot scrunchie",
+      "category": "clothing_accessories",
+      "notes": "A fabric-covered elastic scrunchie with a visible polka-dot pattern. Add its color or placement separately when those facts are identifiable."
+    },
+    {
+      "tag": "frilled apron",
+      "category": "clothing",
+      "notes": "An apron with visible decorative frills. It may also qualify as a maid apron when it is part of a recognizable maid outfit."
+    },
+    {
+      "tag": "hair tie",
+      "category": "hair_ornament",
+      "notes": "A small elastic band used to gather hair into a ponytail or another tied style. A thick fabric-covered hair tie is a scrunchie."
+    },
+    {
+      "tag": "sky",
+      "category": "scene_background",
+      "notes": "The visible sky is a meaningful background element, focal point, or subject. Add a more specific sky or weather Tag when it is clearly supported."
+    },
+    {
+      "tag": "fang",
+      "category": "expression",
+      "notes": "One prominent pointed canine tooth is visible. Use fangs for multiple prominent canines and sharp teeth when most or all teeth are pointed."
+    },
+    {
+      "tag": "animal",
+      "remove_aliases": ["小动物", "ヨツケモ", "wildlife", "小動物", "野生", "野生化"],
+      "category": "animal",
+      "notes": "A real non-human animal species that exists or existed on Earth is visibly depicted as a whole subject, or the exact type is unresolved but the broad animal identity is useful. Fictional creatures, humanoid species, isolated anatomy, food, prints, costumes, toys, symbols, and named characters are distinct."
+    },
+    {
+      "tag": "weapon",
+      "category": "weapon",
+      "notes": "A handheld object designed or used to hurt living beings or damage objects is visibly present. Prefer a specific weapon type when identifiable."
+    },
+    {
+      "tag": "sword",
+      "category": "sword",
+      "notes": "A handheld bladed weapon designed primarily for cutting or thrusting, normally with a hilt and a straight or curved blade."
+    },
+    {
+      "tag": "thighhighs",
+      "add_aliases": ["stocking", "stockings"],
+      "category": "thighhighs",
+      "notes": "Two separate stockings cover the feet and legs to the mid-thigh, held by elastic bands or sometimes garters. Shorter over-kneehighs, higher hiphighs, connected pantyhose, leggings, and thigh boots are distinct."
+    },
+    {
+      "tag": "heart",
+      "category": "shapes",
+      "notes": "The heart symbol or heart shape is visibly depicted, commonly representing love or enjoyment. Use heart (organ) for the anatomical body part."
+    },
+    {
+      "tag": "drill hair",
+      "category": "hair_style",
+      "notes": "Hair forms pointed conical spiral locks resembling drills. Use ringlets for rounded curls and low drills when only the tips have this form."
+    },
+    {
+      "tag": "collar",
+      "category": "collar",
+      "notes": "A standalone band is worn around the neck as an accessory. Do not use it for a shirt or dress collar, and distinguish a tighter thin choker."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "scrunchie", "targets": ["hair tie"], "reason": "A scrunchie is the fabric-covered, thicker form of a hair tie."},
+    {"kind": "specificity", "source": "spiked hair", "targets": ["hair"], "reason": "Spiked hair is hair distinguished by a reviewed visible style."},
+    {"kind": "specificity", "source": "cloudy sky", "targets": ["sky"], "reason": "Cloudy sky is a sky condition distinguished by substantial cloud cover."},
+    {"kind": "specificity", "source": "straight hair", "targets": ["hair"], "reason": "Straight hair is hair distinguished by the absence of visible curls or waves."},
+    {"kind": "specificity", "source": "skin fang", "targets": ["fang"], "reason": "A skin fang is a single fang rendered as part of the mouth outline."},
+    {"kind": "specificity", "source": "bug", "targets": ["animal"], "reason": "The reviewed animal vocabulary includes real insects, spiders, and arthropods under animal."},
+    {"kind": "specificity", "source": "stuffed animal", "targets": ["stuffed toy"], "reason": "A stuffed animal is the animal- or creature-shaped branch of stuffed toys."},
+    {"kind": "specificity", "source": "pink flower", "targets": ["flower"], "reason": "A pink flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "short twintails", "targets": ["twintails"], "reason": "Short twintails are twintails distinguished by their short length."},
+    {"kind": "specificity", "source": "katana", "targets": ["sword"], "reason": "A katana is a reviewed Japanese sword type."},
+    {"kind": "specificity", "source": "single thighhigh", "targets": ["thighhighs"], "reason": "Single thighhigh is the one-leg form of thighhigh hosiery."},
+    {"kind": "specificity", "source": "butterfly", "targets": ["insect"], "reason": "A butterfly is a real winged insect; bug remains a broader compatibility router rather than the preferred taxonomy anchor."},
+    {"kind": "specificity", "source": "spoken heart", "targets": ["heart"], "reason": "A spoken heart is a heart symbol distinguished by placement in a speech or thought bubble."},
+    {"kind": "specificity", "source": "polearm", "targets": ["weapon"], "reason": "A polearm is a close-combat weapon with its fighting head on a long shaft."},
+    {"kind": "specificity", "source": "cherry blossoms", "targets": ["flower"], "reason": "Cherry blossoms are a visually identifiable flower type."},
+    {"kind": "specificity", "source": "waist apron", "targets": ["apron"], "reason": "A waist apron is an apron distinguished by its lower-torso coverage."},
+    {"kind": "specificity", "source": "chibi only", "targets": ["chibi"], "reason": "Chibi only is the all-characters image-level form of the chibi depiction style."},
+    {"kind": "specificity", "source": "twin drills", "targets": ["drill hair"], "reason": "Twin drills are the paired form of drill hair."},
+    {"kind": "specificity", "source": "blue flower", "targets": ["flower"], "reason": "A blue flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "neck bell", "targets": ["collar"], "reason": "A neck bell is a standalone collar decorated with one or more bells."},
+    {"kind": "specificity", "source": "breath", "targets": ["steam"], "reason": "Visible breath is the localized exhaled-vapor form of steam or water vapor."},
+    {"kind": "specificity", "source": "short hair with long locks", "targets": ["short hair"], "reason": "The hairstyle retains genuinely short back hair while adding long locks."},
+    {"kind": "specificity", "source": "maid apron", "targets": ["apron"], "reason": "A maid apron is an apron distinguished by its maid-outfit context."},
+    {"kind": "specificity", "source": "frilled apron", "targets": ["apron"], "reason": "A frilled apron is an apron distinguished by decorative frills."},
+    {"kind": "specificity", "source": "sword", "targets": ["weapon"], "reason": "A sword is a handheld bladed weapon designed for cutting or thrusting."},
+    {"kind": "specificity", "source": "black flower", "targets": ["flower"], "reason": "A black flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "green flower", "targets": ["flower"], "reason": "A green flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "yellow flower", "targets": ["flower"], "reason": "A yellow flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "orange flower", "targets": ["flower"], "reason": "An orange flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "purple flower", "targets": ["flower"], "reason": "A purple flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "brown flower", "targets": ["flower"], "reason": "A brown flower is a flower with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "black apron", "targets": ["apron"], "reason": "A black apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "red apron", "targets": ["apron"], "reason": "A red apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "blue apron", "targets": ["apron"], "reason": "A blue apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "green apron", "targets": ["apron"], "reason": "A green apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "yellow apron", "targets": ["apron"], "reason": "A yellow apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "pink apron", "targets": ["apron"], "reason": "A pink apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "brown apron", "targets": ["apron"], "reason": "A brown apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "grey apron", "targets": ["apron"], "reason": "A grey apron is an apron with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "black scrunchie", "targets": ["scrunchie"], "reason": "A black scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "blue scrunchie", "targets": ["scrunchie"], "reason": "A blue scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "green scrunchie", "targets": ["scrunchie"], "reason": "A green scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "orange scrunchie", "targets": ["scrunchie"], "reason": "An orange scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "pink scrunchie", "targets": ["scrunchie"], "reason": "A pink scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "purple scrunchie", "targets": ["scrunchie"], "reason": "A purple scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "red scrunchie", "targets": ["scrunchie"], "reason": "A red scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "white scrunchie", "targets": ["scrunchie"], "reason": "A white scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "yellow scrunchie", "targets": ["scrunchie"], "reason": "A yellow scrunchie is a scrunchie with a reviewed visible color detail."},
+    {"kind": "specificity", "source": "polka dot scrunchie", "targets": ["scrunchie"], "reason": "A polka dot scrunchie is a scrunchie with a reviewed visible pattern detail."}
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "scrunchie",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "blue", "green", "orange", "pink", "purple", "red", "white", "yellow"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-scrunchie Tags for these values."
+    },
+    {
+      "tag": "scrunchie",
+      "family": "modifier_pattern",
+      "mode": "only",
+      "values": ["polka dot"],
+      "reason": "The shipped vocabulary currently contains one exact reviewed pattern-plus-scrunchie Tag."
+    }
+  ],
+  "modifier_values": [
+    {"tag": "pink flower", "base": "flower", "family": "modifier_color", "value": "pink"},
+    {"tag": "blue flower", "base": "flower", "family": "modifier_color", "value": "blue"},
+    {"tag": "black flower", "base": "flower", "family": "modifier_color", "value": "black"},
+    {"tag": "green flower", "base": "flower", "family": "modifier_color", "value": "green"},
+    {"tag": "yellow flower", "base": "flower", "family": "modifier_color", "value": "yellow"},
+    {"tag": "orange flower", "base": "flower", "family": "modifier_color", "value": "orange"},
+    {"tag": "purple flower", "base": "flower", "family": "modifier_color", "value": "purple"},
+    {"tag": "brown flower", "base": "flower", "family": "modifier_color", "value": "brown"},
+    {"tag": "black apron", "base": "apron", "family": "modifier_color", "value": "black"},
+    {"tag": "red apron", "base": "apron", "family": "modifier_color", "value": "red"},
+    {"tag": "blue apron", "base": "apron", "family": "modifier_color", "value": "blue"},
+    {"tag": "green apron", "base": "apron", "family": "modifier_color", "value": "green"},
+    {"tag": "yellow apron", "base": "apron", "family": "modifier_color", "value": "yellow"},
+    {"tag": "pink apron", "base": "apron", "family": "modifier_color", "value": "pink"},
+    {"tag": "brown apron", "base": "apron", "family": "modifier_color", "value": "brown"},
+    {"tag": "grey apron", "base": "apron", "family": "modifier_color", "value": "grey"},
+    {"tag": "black scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "black"},
+    {"tag": "blue scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "blue"},
+    {"tag": "green scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "green"},
+    {"tag": "orange scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "orange"},
+    {"tag": "pink scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "pink"},
+    {"tag": "purple scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "purple"},
+    {"tag": "red scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "red"},
+    {"tag": "white scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "white"},
+    {"tag": "yellow scrunchie", "base": "scrunchie", "family": "modifier_color", "value": "yellow"},
+    {"tag": "polka dot scrunchie", "base": "scrunchie", "family": "modifier_pattern", "value": "polka dot"}
+  ],
+  "holds": [
+    {
+      "subject": "mouth hold",
+      "field": "Broader Tag",
+      "candidates": ["holding"],
+      "reason": "The canonical holding Tag is explicitly hand-only and excludes mouth hold; lexical wording must not create an invalid suggestion or training ancestor."
+    },
+    {
+      "subject": "knife",
+      "field": "Broader Tag",
+      "candidates": ["weapon"],
+      "reason": "A knife can be a utensil or general cutting tool, so the generic knife Tag does not always establish weapon use even though Weapon is its best organizational Category."
+    },
+    {
+      "subject": "staff",
+      "field": "Broader Tag",
+      "candidates": ["weapon"],
+      "reason": "A staff can be a magical implement or non-combat object, so its Category does not justify an unconditional weapon relationship."
+    },
+    {
+      "subject": "facing viewer",
+      "field": "Related Tags",
+      "candidates": ["looking at viewer", "straight-on"],
+      "reason": "Facing direction, eye contact, and camera orientation are separate visible claims and must not be suggested as interchangeable."
+    },
+    {
+      "subject": "musical note",
+      "field": "Also Means",
+      "candidates": ["music"],
+      "reason": "A musical-note symbol may be printed decoration and does not prove audible or performed music."
+    },
+    {
+      "subject": "bara",
+      "field": "Related Tags",
+      "candidates": ["muscular", "mature male", "yaoi"],
+      "reason": "Body traits and male/male subject matter do not independently establish the culturally specific genre label."
+    },
+    {
+      "subject": "crossover",
+      "field": "Related Tags",
+      "candidates": ["parody", "cosplay"],
+      "reason": "Crossover requires known unrelated source identities; parody and cosplay are distinct contextual claims."
+    },
+    {
+      "subject": "casual",
+      "field": "Suggestion",
+      "candidates": ["clothes"],
+      "reason": "The Tag depends on a known character's usual costume, so ordinary street clothing alone cannot safely trigger it."
+    },
+    {
+      "subject": "robot",
+      "field": "Broader Tag",
+      "candidates": ["android", "cyborg", "mecha"],
+      "reason": "Android, cyborg, mecha, humanoid robot, and non-humanoid robot boundaries require separate family review and are not aliases."
+    },
+    {
+      "subject": "headgear",
+      "field": "Broader Tag",
+      "candidates": ["hat", "hood", "hair ornament"],
+      "reason": "The source definition explicitly distinguishes specialized headgear from those neighboring accessory types."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": ["scrunchie", "hair tie"],
+      "decision": "keep_separate",
+      "reason": "A scrunchie is the fabric-covered subtype of hair tie; keeping both identities supports generic and specific training or prompt output."
+    },
+    {
+      "tags": ["stuffed animal", "stuffed toy"],
+      "decision": "keep_separate",
+      "reason": "Stuffed animal is the animal-shaped subset, while stuffed toy also covers character dolls and other non-animal plush objects."
+    },
+    {
+      "tags": ["chibi only", "chibi"],
+      "decision": "keep_separate",
+      "reason": "Chibi describes a depicted character style, while chibi only asserts that every depicted character uses that style."
+    },
+    {
+      "tags": ["skin fang", "skin fangs"],
+      "decision": "keep_separate",
+      "reason": "The singular and plural Tags intentionally distinguish one skin-colored fang from two visible fangs."
+    },
+    {
+      "tags": ["fang", "fangs"],
+      "decision": "keep_separate",
+      "reason": "The singular and plural Tags intentionally distinguish one prominent canine from multiple prominent canines."
+    },
+    {
+      "tags": ["sheath", "sheathed"],
+      "decision": "keep_separate",
+      "reason": "Sheath identifies the visible container, while sheathed identifies the state of a weapon currently inside one."
+    },
+    {
+      "tags": ["white scrunchie", "wrist scrunchie"],
+      "decision": "keep_separate",
+      "reason": "White scrunchie records color and wrist scrunchie records placement; an image may validly contain either or both facts."
+    },
+    {
+      "tags": ["spiked hair", "spiked hairband"],
+      "decision": "keep_separate",
+      "reason": "Spiked hair is a hairstyle, while spiked hairband is a separate wearable accessory with spikes."
+    },
+    {
+      "tags": ["steam", "stream"],
+      "decision": "keep_separate",
+      "reason": "Steam is visible water vapor, while stream denotes flowing water; their similar spelling does not indicate shared identity."
+    },
+    {
+      "tags": ["bara", "bra"],
+      "decision": "keep_separate",
+      "reason": "Bara is a genre label and bra is a garment; this is only a short-string similarity and never a merge candidate."
+    }
+  ]
+}

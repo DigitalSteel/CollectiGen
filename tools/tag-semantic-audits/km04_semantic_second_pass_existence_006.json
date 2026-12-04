@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_006",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T02:00:00+00:00",
+  "research_source": {
+    "name": "CollectiGen Panties existence reconciliation plus maintained community pages",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/panties",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed local concept analysis"
+  },
+  "selection": {
+    "description": "Resolves all 21 Panties-family existence candidates. Eight visually specific garment constructions, materials, or patterns become canonical Tags; three maintained spelling or naming variants become Other Names of existing identities; seven ambiguous or deprecated labels remain deliberately unshipped; two live source-less or deprecated umbrellas become recoverable retirement candidates; and panties removed is already merged into unworn panties without deleting historical evidence.",
+    "effective_tag_count": 13680,
+    "effective_family_count": 1,
+    "ranked_tags": [
+      "hand down panties", "hand in panties", "panties removed", "argyle panties", "bat ear panties", "beige panties", "denim panties", "lavender panties", "mask panties", "panties on face", "panties under panties", "panty", "panty cap", "panty cutout", "panty hose", "panty slip", "pinstripe panties", "rainbow panties", "rabbit ear panties", "silver panties", "string bikini panties"
+    ],
+    "source_family_cohort": "km04_semantic_family_panties_001",
+    "missing_tag_additions": [
+      "argyle panties", "bat ear panties", "denim panties", "mask panties", "panties under panties", "pinstripe panties", "rainbow panties", "rabbit ear panties"
+    ],
+    "retirement_candidates": ["hand down panties", "hand in panties"],
+    "deliberately_unshipped": [
+      "beige panties", "lavender panties", "panties on face", "panty cutout", "panty slip", "silver panties", "string bikini panties"
+    ],
+    "existence_dispositions": [
+      {"candidate":"hand down panties","action":"retire_candidate","alternatives":["hand in own panties","hand in another's panties"],"reason":"The source-less label has no maintained definition and does not identify whose hand or garment is involved. Owner-specific interaction identities are safer for image recognition, search, and training output.","evidence_url":"https://safebooru.donmai.us/wiki_pages/hand_down_panties"},
+      {"candidate":"hand in panties","action":"retire_candidate","alternatives":["hand in own panties","hand in another's panties"],"reason":"The maintained page deprecates this ownership-ambiguous umbrella and directs annotation to the exact own-versus-another interaction.","evidence_url":"https://safebooru.donmai.us/wiki_pages/hand_in_panties"},
+      {"candidate":"panties removed","action":"already_merged","target":"unworn panties","reason":"Current maintained authority aliases this older label to unworn panties, and the reviewed recoverable identity reconciliation has already merged the historical name into that canonical identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panties_removed"},
+      {"candidate":"argyle panties","action":"add_canonical","target":"argyle panties","reason":"The maintained page defines panties with a recognizable argyle diamond pattern, which is a stable scoped pattern composition.","evidence_url":"https://safebooru.donmai.us/wiki_pages/argyle_panties"},
+      {"candidate":"bat ear panties","action":"add_canonical","target":"bat ear panties","reason":"The maintained page defines a panty construction with protruding bat-like ear or wing shapes, distinct from a flat bat print or character anatomy.","evidence_url":"https://safebooru.donmai.us/wiki_pages/bat_ear_panties"},
+      {"candidate":"beige panties","action":"do_not_add","alternatives":["yellow panties","grey panties","brown panties"],"reason":"The maintained page deprecates the unstable beige color boundary and directs use of the closest visible supported color.","evidence_url":"https://safebooru.donmai.us/wiki_pages/beige_panties"},
+      {"candidate":"denim panties","action":"add_canonical","target":"denim panties","reason":"The maintained page defines panties visibly made from denim, a stable material construction rather than merely blue coloring.","evidence_url":"https://safebooru.donmai.us/wiki_pages/denim_panties"},
+      {"candidate":"lavender panties","action":"do_not_add","alternatives":["purple panties","pink panties","grey panties"],"reason":"The maintained page deprecates the unstable lavender boundary and directs use of the closest visible supported color.","evidence_url":"https://safebooru.donmai.us/wiki_pages/lavender_panties"},
+      {"candidate":"mask panties","action":"add_canonical","target":"mask panties","reason":"The maintained page defines panties improvised from one or more mouth masks, a distinct repurposed-garment construction rather than a panty worn on the face.","evidence_url":"https://safebooru.donmai.us/wiki_pages/mask_panties"},
+      {"candidate":"panties on face","action":"do_not_add","alternatives":["panty mask","panty gag","eating panties","licking panties","smelling underwear"],"reason":"The maintained page marks the phrase ambiguous because placement near the face can represent several visually and behaviorally distinct interactions.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panties_on_face"},
+      {"candidate":"panties under panties","action":"add_canonical","target":"panties under panties","reason":"The maintained page defines two distinct pairs worn in layers, a stable visible arrangement not captured by either pair alone.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panties_under_panties"},
+      {"candidate":"panty","action":"add_as_alias","target":"panties","reason":"The maintained page deprecates the singular spelling in favor of the canonical panties identity while preserving it as useful import vocabulary.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panty"},
+      {"candidate":"panty cap","action":"add_as_alias","target":"panties on head","reason":"The maintained page routes this naming variant to the exact panties-on-head identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panty_cap"},
+      {"candidate":"panty cutout","action":"do_not_add","alternatives":["crotchless panties","pussy cutout","pubic cutout","backless panties","ass cutout","anus cutout"],"reason":"The maintained page deprecates this location-ambiguous umbrella and directs use of the exact missing panel or anatomical cutout.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panty_cutout"},
+      {"candidate":"panty hose","action":"add_as_alias","target":"pantyhose","reason":"The maintained page routes the spaced spelling to the canonical connected-hosiery identity.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panty_hose"},
+      {"candidate":"panty slip","action":"do_not_add","reason":"The maintained page marks the label deprecated but supplies no stable visual definition or exact successor. Shipping it would create an ambiguous training token.","evidence_url":"https://safebooru.donmai.us/wiki_pages/panty_slip"},
+      {"candidate":"pinstripe panties","action":"add_canonical","target":"pinstripe panties","reason":"The maintained page defines panties with a fine pinstripe pattern, a visually useful specialization of striped panties.","evidence_url":"https://safebooru.donmai.us/wiki_pages/pinstripe_panties"},
+      {"candidate":"rainbow panties","action":"add_canonical","target":"rainbow panties","reason":"The maintained page defines multicolored panties whose colors follow recognizable chromatic rainbow order, distinct from an actual rainbow or arbitrary multicoloring.","evidence_url":"https://safebooru.donmai.us/wiki_pages/rainbow_panties"},
+      {"candidate":"rabbit ear panties","action":"add_canonical","target":"rabbit ear panties","reason":"The maintained page defines panties with attached rabbit-ear shapes, distinct from a flat rabbit print or rabbit ears on the wearer.","evidence_url":"https://safebooru.donmai.us/wiki_pages/rabbit_ear_panties"},
+      {"candidate":"silver panties","action":"do_not_add","alternatives":["grey panties","white panties"],"reason":"The maintained page deprecates the ambiguous silver color label and directs use of the closest visible supported color rather than inferring metallic material.","evidence_url":"https://safebooru.donmai.us/wiki_pages/silver_panties"},
+      {"candidate":"string bikini panties","action":"do_not_add","alternatives":["string panties","string bikini"],"reason":"The maintained page deprecates the underwear-versus-swimwear hybrid wording and directs use of the exact garment identity visible in the image.","evidence_url":"https://safebooru.donmai.us/wiki_pages/string_bikini_panties"}
+    ]
+  },
+  "decisions": [
+    {"tag":"argyle panties","id":"argyle_panties","add":true,"aliases":[],"category":"panties","notes":"Panties have a repeated argyle pattern of interlocking or overlapping diamonds. Checkered, plaid, isolated diamond emblems, seams, and an argyle garment elsewhere are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Argyle Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/argyle_panties","summary":"The maintained page defines panties with an argyle pattern and associates the pattern with the broader argyle-clothing vocabulary."}},
+    {"tag":"bat ear panties","id":"bat_ear_panties","add":true,"aliases":[],"category":"panties","notes":"Panties incorporate protruding bat-ear or bat-wing-like shapes, usually at the waistband or back. Flat bat prints, actual bat ears or wings, and unrelated pointed trim are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Bat Ear Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/bat_ear_panties","summary":"The maintained page defines a bat-motif analogue of cat ear panties."}},
+    {"tag":"denim panties","id":"denim_panties","add":true,"aliases":[],"category":"panties","notes":"Panties are visibly made primarily from denim, supported by twill texture, jean-like seams, pockets, rivets, or characteristic construction. Blue fabric alone, denim-print fabric, and denim shorts are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Denim Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/denim_panties","summary":"The maintained page defines panties made from denim."}},
+    {"tag":"mask panties","id":"mask_panties","add":true,"aliases":[],"category":"panties","notes":"One or more mouth masks are visibly repurposed as panties, using ear loops as leg openings or tying masks together around the hips. A panty worn over the face, ordinary fabric panties, and masks elsewhere are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Mask Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/mask_panties","summary":"The maintained page defines one or more mouth masks worn as improvised panties and distinguishes the inverse panty-mask concept."}},
+    {"tag":"panties under panties","id":"panties_under_panties","add":true,"aliases":[],"category":"panties","notes":"Two distinct pairs of panties are visibly worn in layers, with one pair beneath another. One multi-panel garment, panties under buruma or shorts, and layered bikini bottoms are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Panties Under Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/panties_under_panties","summary":"The maintained page defines wearing multiple distinct pairs of panties in layers."}},
+    {"tag":"pinstripe panties","id":"pinstripe_panties","add":true,"aliases":[],"category":"panties","notes":"Panties have repeated very narrow, closely spaced parallel stripes. Broad stripes, ribbing, seams, one contrasting waistband, and unrelated pinstriped clothing are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Pinstripe Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/pinstripe_panties","summary":"The maintained page defines panties with a pinstripe pattern."}},
+    {"tag":"rainbow panties","id":"rainbow_panties","add":true,"aliases":[],"category":"panties","notes":"Panties display several colors in recognizable chromatic rainbow order. Arbitrarily multicolored panties, an actual rainbow, rainbow lighting, and stripes without ordered rainbow colors are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Rainbow Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/rainbow_panties","summary":"The maintained page defines a chromatically ordered subtype of multicolored panties."}},
+    {"tag":"rabbit ear panties","id":"rabbit_ear_panties","add":true,"aliases":[],"category":"panties","notes":"Panties incorporate protruding rabbit-ear shapes, usually at the waistband or back. Rabbit-print panties, actual rabbit ears, separate tail accessories, and a complete bunny costume are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Rabbit Ear Panties Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/rabbit_ear_panties","summary":"The maintained page defines panties with rabbit-ear-shaped attachments."}}
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"argyle panties","targets":["panties"],"reason":"The argyle-patterned garment remains panties while the pattern stays scoped to it."},
+    {"kind":"specificity","source":"bat ear panties","targets":["panties"],"reason":"The bat-ear-shaped construction remains panties without establishing anatomical ears or wings."},
+    {"kind":"specificity","source":"denim panties","targets":["panties"],"reason":"The denim garment remains panties while the material stays scoped to it."},
+    {"kind":"specificity","source":"mask panties","targets":["panties"],"reason":"The repurposed mask construction functions visibly as panties without manufacturing a detached face-mask fact."},
+    {"kind":"entailment","source":"panties under panties","targets":["panties","multiple panties"],"reason":"The exact layered arrangement necessarily contains at least two distinct visible pairs of panties."},
+    {"kind":"specificity","source":"pinstripe panties","targets":["striped panties"],"reason":"The fine pinstripe pattern is a visually specific subtype of striped panties."},
+    {"kind":"specificity","source":"rainbow panties","targets":["multicolored panties"],"reason":"The chromatically ordered garment remains multicolored panties without implying an actual rainbow."},
+    {"kind":"specificity","source":"rabbit ear panties","targets":["panties"],"reason":"The rabbit-ear-shaped construction remains panties without establishing anatomical rabbit ears."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [
+    {"tag":"argyle panties","base":"panties","family":"modifier_pattern","value":"argyle"},
+    {"tag":"denim panties","base":"panties","family":"modifier_material","value":"denim"}
+  ],
+  "holds": [
+    {"subject":"argyle panties","field":"Automation","candidates":["argyle clothes","checkered panties"],"reason":"The modifier composition keeps argyle scoped to the panties and does not create an unspecified clothing fact; checks are a different pattern."},
+    {"subject":"bat ear panties","field":"Automation","candidates":["bat ears","bat wings","animal ears","print panties"],"reason":"Garment-shaped ornaments do not establish anatomical ears or wings, and protruding shapes differ from a flat printed motif."},
+    {"subject":"denim panties","field":"Automation","candidates":["blue panties","denim shorts"],"reason":"The modifier composition keeps denim scoped to the panties and does not establish an exact color or another garment."},
+    {"subject":"mask panties","field":"Automation","candidates":["mouth mask","panty mask"],"reason":"Repurposed mask material does not establish a face-worn mask or the inverse face disguise."},
+    {"subject":"panties under panties","field":"Related Tags","candidates":["panties under buruma","panties under shorts","layered bikini"],"reason":"Layered pairs of panties differ from underwear beneath another garment or layered swimwear."},
+    {"subject":"pinstripe panties","field":"Automation","candidates":["pinstripe pattern","vertical-striped panties","striped"],"reason":"The fine scoped panty pattern should not become a detached scene pattern; stripe direction requires separate visible evidence."},
+    {"subject":"rainbow panties","field":"Automation","candidates":["rainbow","rainbow gradient","striped panties"],"reason":"Ordered garment colors do not establish a physical rainbow, a continuous gradient, or visible stripe construction."},
+    {"subject":"rabbit ear panties","field":"Automation","candidates":["rabbit ears","animal ears","rabbit print panties","playboy bunny"],"reason":"Garment-shaped ornaments do not establish anatomical ears, a flat print, or a complete bunny costume role."}
+  ],
+  "identity_reviews": [
+    {"tags":["bat ear panties","cat ear panties"],"decision":"keep_separate","reason":"The attached shapes encode visibly different bat-like and cat-like silhouettes useful to recognition and generation."},
+    {"tags":["mask panties","panty mask"],"decision":"keep_separate","reason":"Mask panties repurpose masks as underwear, while a panty mask repurposes panties over the face."},
+    {"tags":["pinstripe panties","striped panties"],"decision":"keep_separate","reason":"Pinstripes preserve a fine narrow-stripe specialization while ordinary striped panties remain the broader identity."},
+    {"tags":["rabbit ear panties","rabbit print panties"],"decision":"keep_separate","reason":"Protruding rabbit-ear construction and a flat printed rabbit motif are visibly different garment features."}
+  ],
+  "merge_candidates": []
+}

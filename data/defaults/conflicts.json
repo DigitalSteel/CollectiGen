@@ -1,0 +1,235 @@
+{
+  "rules": [
+    {
+      "id": "female_exact_subject_count",
+      "label": "Conflicting female subject counts",
+      "notes": "An image cannot contain two different exact female subject counts.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.female.exact.contrary",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "male_exact_subject_count",
+      "label": "Conflicting male subject counts",
+      "notes": "An image cannot contain two different exact male subject counts.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.male.exact.contrary",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "other_exact_subject_count",
+      "label": "Conflicting other-gender subject counts",
+      "notes": "An image cannot contain two different exact or terminal-range other-gender subject counts.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.other.exact.contrary",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_2girls",
+      "label": "Solo and 2girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.2girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_3girls",
+      "label": "Solo and 3girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.3girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_4girls",
+      "label": "Solo and 4girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.4girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_2boys",
+      "label": "Solo and 2boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.2boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_3boys",
+      "label": "Solo and 3boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.3boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_4boys",
+      "label": "Solo and 4boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.4boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_multiple_girls",
+      "label": "Solo and multiple girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.multiple_girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_multiple_boys",
+      "label": "Solo and multiple boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.multiple_boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_multiple_characters",
+      "label": "Solo and multiple characters",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.multiple_characters",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_5girls",
+      "label": "Solo and 5girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.5girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_6_plus_girls",
+      "label": "Solo and 6+girls",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.6+girls",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_5boys",
+      "label": "Solo and 5boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.5boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_6_plus_boys",
+      "label": "Solo and 6+boys",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.6+boys",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_2others",
+      "label": "Solo and 2others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.2others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_3others",
+      "label": "Solo and 3others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.3others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_4others",
+      "label": "Solo and 4others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.4others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_5others",
+      "label": "Solo and 5others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.5others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_6_plus_others",
+      "label": "Solo and 6+others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.6+others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_multiple_others",
+      "label": "Solo and multiple others",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.multiple_others",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "solo_solo_focus",
+      "label": "Solo and solo focus",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_count.solo.contrary.solo_focus",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "gender_focus",
+      "label": "Conflicting gender focus",
+      "notes": "Only one gender group can be the exclusive or overwhelmingly emphasized focus.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_focus.gender.contrary",
+      "scope": "image",
+      "severity": "warning"
+    },
+    {
+      "id": "shared_bathing_gender",
+      "label": "Conflicting shared-bathing gender groups",
+      "relation": "mutually_exclusive",
+      "relationship_id": "subject_relationship.bathing_gender.contrary",
+      "scope": "image",
+      "severity": "error"
+    },
+    {
+      "id": "hair_length_same_character",
+      "label": "Conflicting hair lengths on one character",
+      "notes": "Uses the reviewed Hair Length branches. Values on one specificity branch are compatible; different branches conflict only for the same character.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "hair.length.contrary_branches",
+      "scope": "same_character",
+      "severity": "warning"
+    },
+    {
+      "id": "animal_ear_species_same_character",
+      "label": "Conflicting animal-ear species on one character",
+      "notes": "Specific animal-ear species normally describe one choice for a character. Multiple-character images may validly contain different species, so unknown ownership is review-only. Generic animal ears and narrower variants such as lop rabbit ears are not included.",
+      "relation": "mutually_exclusive",
+      "relationship_id": "appearance.animal_ear_species.contrary",
+      "scope": "same_character",
+      "severity": "warning"
+    },
+    {
+      "id": "rating",
+      "label": "Conflicting content ratings",
+      "relation": "mutually_exclusive",
+      "relationship_id": "content_rating.contrary",
+      "scope": "image",
+      "severity": "error"
+    }
+  ],
+  "schema_version": 3
+}

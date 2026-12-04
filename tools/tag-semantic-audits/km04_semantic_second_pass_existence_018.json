@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_018",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T23:20:00-04:00",
+  "research_source": {
+    "name": "Reviewed current fur-marking and horn definitions, public example counts, and wild-cat coat references",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/horns",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages, reviewed public examples, and cited conservation references"
+  },
+  "selection": {
+    "description": "Resolves the complete nine-name Fur Markings and Horns existence queues. Four maintained, visible, and promptable horn identities become canonical Tags; horned hood is already complete. Four zero-use or polysemous fur names remain unshipped in favor of precise rosette, spotted-fur, facial-mark, or garment-print vocabulary.",
+    "effective_tag_count": 13828,
+    "effective_family_count": 2,
+    "ranked_tags": [
+      "leopard spots", "jaguar spots", "cheetah markings", "spotted coat",
+      "horned hood", "inconvenient horns", "gold horns", "silver horns", "two-tone horns"
+    ],
+    "source_family_cohorts": ["km04_semantic_family_fur_markings_001", "km04_semantic_family_horns_001"],
+    "modifier_policy_cohorts": ["km04_semantic_family_horns_001"],
+    "missing_tag_additions": ["inconvenient horns", "gold horns", "silver horns", "two-tone horns"],
+    "retirement_candidates": [],
+    "deliberately_unshipped": ["leopard spots", "jaguar spots", "cheetah markings", "spotted coat"],
+    "existence_dispositions": [
+      {"candidate":"leopard spots","action":"do_not_add","alternatives":["leopard rosettes","spotted fur"],"reason":"The name has no maintained definition or active examples and blurs open leopard rosettes with the solid spots also present on parts of a leopard. Use the exact visible rosette structure when resolved, or spotted fur when it is not.","evidence_url":"https://safebooru.donmai.us/wiki_pages/leopard_spots"},
+      {"candidate":"jaguar spots","action":"do_not_add","alternatives":["jaguar rosettes","spotted fur"],"reason":"The name has no maintained definition or active examples and loses the internal spots that distinguish jaguar rosettes from leopard rosettes. Use jaguar rosettes when that structure is visible, or spotted fur when it is not.","evidence_url":"https://safebooru.donmai.us/wiki_pages/jaguar_spots"},
+      {"candidate":"cheetah markings","action":"do_not_add","alternatives":["cheetah spots","facial mark"],"reason":"The zero-use undefined umbrella can mean solid coat spots, dark facial tear stripes, or another cheetah-associated feature. The exact visible coat or facial marking is more reliable for identification and training.","evidence_url":"https://safebooru.donmai.us/wiki_pages/cheetah_markings"},
+      {"candidate":"spotted coat","action":"do_not_add","alternatives":["spotted fur","print coat"],"reason":"The phrase is polysemous between an animal's spotted biological coat and a spotted outer garment; the two active examples do not establish a stable shared meaning. Use the exact fur or apparel identity instead.","evidence_url":"https://safebooru.donmai.us/posts?tags=spotted_coat"},
+      {"candidate":"horned hood","action":"already_present","target":"horned hood","reason":"The earlier Hood audit already added the maintained exact garment identity with its reviewed note, Category, horned-headwear entailment, and natural-versus-artificial boundary.","evidence_url":"https://safebooru.donmai.us/wiki_pages/horned_hood"},
+      {"candidate":"inconvenient horns","action":"add_canonical","target":"inconvenient horns","reason":"The maintained definition, concrete obstruction examples, and 107 active posts support a visible event state in which a character's horns impede movement, clothing, nearby objects, or other characters.","evidence_url":"https://safebooru.donmai.us/wiki_pages/inconvenient_horns"},
+      {"candidate":"gold horns","action":"add_canonical","target":"gold horns","reason":"The maintained definition and 670 active examples support horns with a salient golden or metallic-gold appearance. Exact gold material remains intentionally unprojected because appearance alone does not prove composition.","evidence_url":"https://safebooru.donmai.us/wiki_pages/gold_horns"},
+      {"candidate":"silver horns","action":"add_canonical","target":"silver horns","reason":"Forty active examples consistently support a pale metallic or silver-colored horn appearance distinct from ordinary grey or white, despite the exact page lacking explanatory prose.","evidence_url":"https://safebooru.donmai.us/posts?tags=silver_horns"},
+      {"candidate":"two-tone horns","action":"add_canonical","target":"two-tone horns","reason":"The maintained definition, explicit implication to multicolored horns, and more than 3,000 active examples support horns with exactly two distinct visible colors.","evidence_url":"https://safebooru.donmai.us/wiki_pages/two-tone_horns"}
+    ]
+  },
+  "decisions": [
+    {"tag":"inconvenient horns","id":"inconvenient_horns","add":true,"aliases":[],"category":"action","notes":"A character's horns visibly impede them, their clothing, a nearby object, or another character, such as becoming stuck, snagging or damaging something, blocking movement, or knocking into someone. Large horns without a shown consequence and an inferred offscreen inconvenience are insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Inconvenient Horns Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/inconvenient_horns","summary":"The maintained definition, enumerated obstruction cases, and 107 active examples support an exact visible event-state identity."}},
+    {"tag":"gold horns","id":"gold_horns","add":true,"aliases":[],"category":"horns","notes":"One or more horns have a salient golden or metallic-gold appearance. Plain yellow horns, warm lighting, glow, gold ornaments attached to horns, and assuming actual gold material from color alone are insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Gold Horns Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/gold_horns","summary":"The maintained gold-colored-horns definition and 670 active examples support a stable scoped appearance identity without proving material."}},
+    {"tag":"silver horns","id":"silver_horns","add":true,"aliases":[],"category":"horns","notes":"One or more horns have a salient silver-colored or pale metallic appearance. Ordinary grey or white horns, bright glare, reflective armor near the head, and assuming actual silver material are insufficient.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Silver Horns current tag and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/posts?tags=silver_horns","summary":"Forty active examples consistently use the exact name for visibly silver-colored or metallic-looking horns despite the missing standalone wiki body."}},
+    {"tag":"two-tone horns","id":"two-tone_horns","add":true,"aliases":[],"category":"horns","notes":"One or more horns visibly use exactly two substantial colors with a clear boundary. A smooth gradient, repeated stripes, a black tip on an otherwise uniform horn, arbitrary multicolor design, and an entire left horn differing from the right use their more precise identities when visible.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Two-Tone Horns Wiki and public example review","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/two-tone_horns","summary":"The maintained exact definition, multicolored-horns implication, and more than 3,000 active examples support the two-color horn layout."}}
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"inconvenient horns","targets":["horns"],"reason":"A visible horn-caused obstruction necessarily retains horn identity without inferring exact size, damage, or object interaction."},
+    {"kind":"specificity","source":"gold horns","targets":["horns"],"reason":"The golden appearance specializes horns without detaching gold or asserting exact material."},
+    {"kind":"specificity","source":"silver horns","targets":["horns"],"reason":"The silver-colored appearance specializes horns without detaching silver or asserting exact material."},
+    {"kind":"specificity","source":"two-tone horns","targets":["multicolored horns"],"reason":"Exactly two visible horn colors narrow the broader multiple-color horn identity without choosing constituent colors."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"inconvenient horns","field":"Automation","candidates":["huge horns","long horns","horns through headwear","broken horn"],"reason":"A shown inconvenience does not determine horn size, length, passage through clothing, or damage unless that exact cause or result is also visible."},
+    {"subject":"gold horns","field":"Allowed Details","candidates":["gold","yellow horns","glowing horns"],"reason":"Golden appearance does not prove gold material, ordinary yellow, or visible light emission and must not detach a generic gold fact."},
+    {"subject":"silver horns","field":"Allowed Details","candidates":["grey horns","white horns"],"reason":"Silver-colored horn appearance remains distinct from ordinary grey or white. The scoped silver modifier composition records the reviewed horn detail without asserting exact material or an image-wide detached fact."},
+    {"subject":"two-tone horns","field":"Automation","candidates":["mismatched horns","gradient horns","striped horns","black tipped horns"],"reason":"Exactly two colors within the horn design do not establish different left/right designs, a smooth transition, repeated bands, or the exact black-tip layout; the scoped two-tone modifier remains reviewed separately."}
+  ],
+  "identity_reviews": [
+    {"tags":["inconvenient horns","huge horns"],"decision":"keep_separate","reason":"Inconvenient horns requires a visible obstructive consequence, while huge horns records relative mass or span whether or not they cause difficulty."},
+    {"tags":["gold horns","yellow horns"],"decision":"keep_separate","reason":"Metallic-gold or golden appearance and ordinary yellow color remain visually and generatively distinct horn treatments."},
+    {"tags":["silver horns","grey horns"],"decision":"keep_separate","reason":"Silver horns preserve a pale metallic appearance, while grey horns describe ordinary neutral grey without requiring reflectivity."},
+    {"tags":["two-tone horns","mismatched horns"],"decision":"keep_separate","reason":"Two-tone horns use exactly two colors within the horn design, while mismatched horns describe different colors or designs between horns."}
+  ],
+  "merge_candidates": []
+}

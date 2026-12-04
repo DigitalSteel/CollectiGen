@@ -1,0 +1,1480 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_sleeves_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-14T19:30:00-04:00",
+  "research_source": {
+    "name": "Danbooru community wiki export plus reviewed current sleeve-group, alias, and tag-status records",
+    "version": "2026-04-28 export / external review 2026-08-14",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "selection": {
+    "description": "The next already-categorized apparel pass completes all 46 unresolved direct Sleeves records, eight unresolved sleeve or sleeveless companions, and 32 collision-free maintained sleeve colors, patterns, lengths, constructions, absence states, wear states, and actions. It preserves scoped facts for Image Knowledge while preventing sleeve colors, patterns, costume contexts, anatomy, or completed states from becoming detached suggestions or assumed training facts.",
+    "effective_tag_count": 13063,
+    "effective_family_count": 54,
+    "exact_wiki_match_count": 83,
+    "ranked_tags": [
+      "asymmetrical sleeves",
+      "black sleeves",
+      "blue sleeves",
+      "brown sleeves",
+      "cross-laced sleeves",
+      "detached sleeves",
+      "feather-trimmed sleeves",
+      "frilled sleeves",
+      "fur-trimmed sleeves",
+      "green sleeves",
+      "grey sleeves",
+      "juliet sleeves",
+      "lace-trimmed sleeves",
+      "layered sleeves",
+      "long sleeves",
+      "mismatched sleeves",
+      "orange sleeves",
+      "pinching sleeves",
+      "pink sleeves",
+      "print sleeves",
+      "puff and slash sleeves",
+      "puffy detached sleeves",
+      "puffy long sleeves",
+      "puffy short sleeves",
+      "puffy sleeves",
+      "purple sleeves",
+      "raglan sleeves",
+      "red sleeves",
+      "ribbed sleeves",
+      "short over long sleeves",
+      "short sleeves",
+      "single detached sleeve",
+      "single sleeve",
+      "sleeve garter",
+      "sleeves past elbows",
+      "sleeves past fingers",
+      "sleeves past wrists",
+      "sleeves pushed up",
+      "sleeves rolled up",
+      "striped sleeves",
+      "torn sleeves",
+      "uneven sleeves",
+      "very long sleeves",
+      "white sleeves",
+      "wide sleeves",
+      "yellow sleeves"
+    ],
+    "corrective_companion_tags": [
+      "sleeve bow",
+      "sleeve grab",
+      "sleeveless",
+      "sleeveless coat",
+      "sleeveless hoodie",
+      "sleeveless kimono",
+      "sleeveless sweater",
+      "sleeveless turtleneck leotard"
+    ],
+    "family_companion_tags": [
+      "arm garter",
+      "arm warmers",
+      "asymmetrical sleeves",
+      "bodysuit",
+      "bow",
+      "clothes grab",
+      "clothes pull",
+      "coat",
+      "cross-laced clothes",
+      "detached sleeves",
+      "elbow gloves",
+      "feathers",
+      "frills",
+      "fur trim",
+      "gloves over sleeves",
+      "holding unworn clothes",
+      "hoodie",
+      "kimono",
+      "lace trim",
+      "leotard",
+      "long sleeves",
+      "paw gloves",
+      "short sleeves",
+      "sleeveless",
+      "sweater",
+      "unworn clothes",
+      "wide sleeves"
+    ],
+    "reviewed_graph_anchors": [
+      "arm garter",
+      "arm warmers",
+      "bodysuit",
+      "bow",
+      "clothes grab",
+      "clothes pull",
+      "coat",
+      "elbow gloves",
+      "frills",
+      "fur trim",
+      "gloves over sleeves",
+      "holding unworn clothes",
+      "hoodie",
+      "kimono",
+      "lace trim",
+      "leotard",
+      "paw gloves",
+      "sweater",
+      "unworn clothes"
+    ],
+    "previously_reviewed_tags": [
+      "arm garter",
+      "arm warmers",
+      "bodysuit",
+      "bow",
+      "elbow sleeve",
+      "gloves over sleeves",
+      "hands in opposite sleeves",
+      "ribbon-trimmed sleeves",
+      "see-through sleeves",
+      "short-sleeved jacket",
+      "sleeve cuffs",
+      "sleeve ribbon",
+      "sleeveless dress",
+      "sleeveless jacket",
+      "sleeveless shirt",
+      "sleeveless turtleneck"
+    ],
+    "missing_tag_additions": [
+      "aqua sleeves",
+      "gradient sleeves",
+      "two-tone sleeves",
+      "multicolored sleeves",
+      "checkered sleeves",
+      "plaid sleeves",
+      "polka dot sleeves",
+      "three-quarter sleeves",
+      "bell sleeves",
+      "compression sleeve",
+      "fishnet sleeves",
+      "furisode sleeves",
+      "paw sleeves",
+      "thumb hole sleeves",
+      "rolling sleeves up",
+      "sleeveless duster",
+      "sleeved leotard",
+      "short-sleeved sweater",
+      "nipple sleeves",
+      "no detached sleeves",
+      "up sleeve",
+      "fur sleeves",
+      "lace sleeves",
+      "water sleeves",
+      "gloved sleeves",
+      "single wide sleeve",
+      "single sleeve past wrist",
+      "single sleeve past fingers",
+      "holding detached sleeve",
+      "unworn sleeves",
+      "sleeve pull",
+      "sleeveless bodysuit"
+    ],
+    "source_less_tags": [
+      "sleeves past elbows",
+      "multicolored sleeves",
+      "rolling sleeves up"
+    ],
+    "existence_review_candidates": [
+      "sleeves past elbows",
+      "very long sleeves",
+      "short-sleeved coat",
+      "sleeveless leotard"
+    ],
+    "excluded_missing_candidates": [
+      "short-sleeved coat",
+      "sleeveless leotard"
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "asymmetrical sleeves",
+      "category": "sleeves_2",
+      "notes": "A garment intentionally uses different sleeve designs on its left and right sides. Use uneven sleeves for length differences and mismatched sleeves for color or pattern differences when those exact distinctions are visible."
+    },
+    {
+      "tag": "black sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly black. Keep the color scoped to the sleeves; ordinary black sleeves matching a black garment do not need this Tag."
+    },
+    {
+      "tag": "blue sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly blue. Do not detach blue as an image-level suggestion or apply this to matching sleeves on a blue garment."
+    },
+    {
+      "tag": "brown sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly brown. The scoped garment color does not establish an overall brown palette."
+    },
+    {
+      "tag": "cross-laced sleeves",
+      "add_aliases": [
+        "lace-up sleeves"
+      ],
+      "category": "sleeves_2",
+      "notes": "Sleeves are joined, closed, or decorated by visible laces, strings, or ribbons crossing in a repeated criss-cross pattern, sometimes over cutouts. Ordinary seams, corset lacing elsewhere, and a single tied ribbon are distinct."
+    },
+    {
+      "tag": "detached sleeves",
+      "category": "sleeves_2",
+      "notes": "Separate sleeve-like garments cover the arms without being attached to the torso garment. Arm warmers, long gloves, shrug sleeves, bare arms, and attached sleeves are distinct; sleeveless or strapless clothing is not automatic."
+    },
+    {
+      "tag": "feather-trimmed sleeves",
+      "category": "sleeves_2",
+      "notes": "Visible feathers form trim along sleeve cuffs, openings, or edges. Sleeves made predominantly from feathers and feather motifs printed on fabric are distinct."
+    },
+    {
+      "tag": "frilled sleeves",
+      "category": "sleeves_2",
+      "notes": "Gathered fabric or lace forms visible ruffles along sleeves or their cuffs. Frills on another garment region and ordinary loose sleeve folds are distinct."
+    },
+    {
+      "tag": "fur-trimmed sleeves",
+      "category": "sleeves_2",
+      "notes": "Visible fur or convincing faux fur forms trim along sleeve openings, cuffs, or edges. Sleeves made predominantly from fur are fur sleeves instead."
+    },
+    {
+      "tag": "green sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly green. Keep the color scoped to the sleeves rather than suggesting a general green image."
+    },
+    {
+      "tag": "grey sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly grey. Lighting or shadow alone is insufficient."
+    },
+    {
+      "tag": "juliet sleeves",
+      "category": "sleeves_2",
+      "notes": "Long fitted sleeves have a pronounced puff at each shoulder, creating the historical Juliet-sleeve silhouette. Uniformly puffy sleeves and puff-and-slash openings are distinct."
+    },
+    {
+      "tag": "lace-trimmed sleeves",
+      "category": "sleeves_2",
+      "notes": "A narrow decorative lace border visibly finishes sleeve cuffs, openings, or edges. Sleeves made largely from lace and unrelated lace elsewhere on the garment are distinct."
+    },
+    {
+      "tag": "layered sleeves",
+      "category": "sleeves_2",
+      "notes": "Two or more visible sleeve layers overlap on the same arm, including short sleeves worn over long sleeves or deliberately nested sleeve lengths. A single thick cuff or printed layer effect is insufficient."
+    },
+    {
+      "tag": "long sleeves",
+      "category": "sleeves_2",
+      "notes": "Attached garment sleeves cover the arms at least to the wrists. Sleeves ending around the forearm, detached arm coverings, and sleeves merely hidden by framing are distinct."
+    },
+    {
+      "tag": "mismatched sleeves",
+      "category": "sleeves_2",
+      "notes": "The left and right sleeves visibly differ in color, pattern, or construction. Different sleeve lengths are uneven sleeves, while a single-sleeved garment uses its exact identity."
+    },
+    {
+      "tag": "orange sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly orange. Borderline brown or red-orange should use the closest visible color consistently."
+    },
+    {
+      "tag": "pinching sleeves",
+      "category": "grabbing",
+      "notes": "A character pinches or grips the cuff or fabric of their own sleeve, often to keep a long sleeve raised. Grabbing another person's sleeve and merely hiding hands inside sleeves are distinct."
+    },
+    {
+      "tag": "pink sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly pink. Small pink trim alone is insufficient."
+    },
+    {
+      "tag": "print sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves patterned differently from the rest of their garment, carry a recognizable printed design. Keep the pattern scoped to the sleeves and use a more exact pattern Tag when identifiable."
+    },
+    {
+      "tag": "puff and slash sleeves",
+      "category": "sleeves_2",
+      "notes": "Puffy sleeves contain repeated narrow slits that reveal a contrasting underlayer or lining. Ordinary striped fabric, cross-lacing, and unslit puffy sleeves are distinct."
+    },
+    {
+      "tag": "puffy detached sleeves",
+      "category": "sleeves_2",
+      "notes": "Separate unattached sleeves have a rounded, gathered, or inflated puffy construction. Detached straight sleeves and attached puffy sleeves are distinct."
+    },
+    {
+      "tag": "puffy long sleeves",
+      "category": "sleeves_2",
+      "notes": "Long sleeves extending toward the wrists have a visibly gathered, rounded, or inflated puffy construction. A small shoulder puff on otherwise fitted sleeves may be Juliet sleeves."
+    },
+    {
+      "tag": "puffy short sleeves",
+      "category": "sleeves_2",
+      "notes": "Short sleeves ending near the upper arm or elbow have a visibly gathered, rounded, or inflated puffy construction. Long puffy sleeves and ordinary cap sleeves are distinct."
+    },
+    {
+      "tag": "puffy sleeves",
+      "category": "sleeves_2",
+      "notes": "Sleeves have a visibly gathered, rounded, or inflated silhouette created by excess fabric. Wide openings without gathered volume and ordinary loose folds are distinct."
+    },
+    {
+      "tag": "purple sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly purple. Keep the color attached to the sleeve fact."
+    },
+    {
+      "tag": "raglan sleeves",
+      "category": "sleeves_2",
+      "notes": "Sleeves join the neckline with diagonal seams running from the underarm rather than using a conventional shoulder seam. Contrasting sportswear colors are common but not required."
+    },
+    {
+      "tag": "red sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly red. Red cuffs or trim alone are insufficient."
+    },
+    {
+      "tag": "ribbed sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves textured differently from the rest of their garment, show repeated raised knit ribs or rib-like channels. Printed stripes and ordinary fabric folds are distinct."
+    },
+    {
+      "tag": "short over long sleeves",
+      "category": "sleeves_2",
+      "notes": "A short-sleeved garment layer is visibly worn over a separate long-sleeved layer on the same arms. Printed bands, detached cuffs, and one garment with layered-looking trim are distinct."
+    },
+    {
+      "tag": "short sleeves",
+      "category": "sleeves_2",
+      "notes": "Attached garment sleeves end at or above the elbow and leave most of the forearm uncovered. Rolled or pushed-up long sleeves and sleeveless garments are distinct."
+    },
+    {
+      "tag": "single detached sleeve",
+      "category": "sleeves_2",
+      "notes": "Exactly one detached sleeve is worn while the other arm lacks a matching detached sleeve. This does not mean single sleeve unless the garment also has one attached sleeve."
+    },
+    {
+      "tag": "single sleeve",
+      "category": "sleeves_2",
+      "notes": "A garment is constructed with exactly one attached sleeve. One detached sleeve, a hidden sleeve, and two sleeves of different lengths are distinct."
+    },
+    {
+      "tag": "sleeve garter",
+      "category": "clothing_accessories",
+      "notes": "A fitted band is worn over a sleeve to hold or gather its fabric, commonly above the elbow. A band worn directly on bare skin is an arm garter, while a decorative bow or ribbon around a sleeve is distinct."
+    },
+    {"tag": "sleeves past elbows", "research_basis": {"kind": "reviewed_local_concept", "name": "Maintainer-requested retirement correction under maximal Image Knowledge", "version": "2026-09-09", "summary": "Review the retained original meaning against the user-requested correction and IMGK-05: a broad, combined, or context-confirmed fact may remain useful without a narrower subtype or visual-only inference. Preserve exact identity and require independently supported details."}, "category": "sleeves_2", "notes": "Sleeves extend below the wearer's elbows. This broad length fact does not select three-quarter sleeves, wrist-length sleeves, or sleeves extending over the hands. Record a more exact visible length when known without requiring it to preserve the below-elbow coverage.", "reviewed_at": "2026-09-09T20:00:00-04:00"},
+    {
+      "tag": "sleeves past fingers",
+      "category": "sleeves_2",
+      "notes": "Sleeves extend beyond the fingertips and cover the hands completely. This is more specific than sleeves past wrists; hidden hands, gloves, and perspective alone are insufficient."
+    },
+    {
+      "tag": "sleeves past wrists",
+      "category": "sleeves_2",
+      "notes": "Long sleeves extend beyond the wrist onto part of the hand. Sleeves ending at the wrist and hands merely tucked into ordinary cuffs are distinct."
+    },
+    {
+      "tag": "sleeves pushed up",
+      "category": "sleeves_2",
+      "notes": "Long sleeves are bunched or shoved upward on the arms without deliberate folded rolls. Sleeves designed to end at that height and neatly rolled-up sleeves are distinct."
+    },
+    {
+      "tag": "sleeves rolled up",
+      "category": "sleeves_2",
+      "notes": "Long sleeves are deliberately folded back one or more times so they end higher on the arm. Pushed-up bunching and naturally short sleeves are distinct."
+    },
+    {
+      "tag": "striped sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves patterned differently from the rest of their garment, show repeated stripes. Keep the stripe pattern scoped to the sleeves; ribbing and arm warmers are distinct."
+    },
+    {
+      "tag": "torn sleeves",
+      "category": "sleeves_2",
+      "notes": "Sleeves have visible rips, tears, or missing fabric, whether intentionally designed or damaged. Do not infer the cause, struggle, age, or condition of the rest of the garment."
+    },
+    {
+      "tag": "uneven sleeves",
+      "category": "sleeves_2",
+      "notes": "The left and right sleeves visibly have different lengths. Color or pattern differences alone are mismatched sleeves, and a garment with only one sleeve uses single sleeve."
+    },
+    {
+      "tag": "very long sleeves",
+      "category": "uncategorized",
+      "notes": "A deprecated ambiguous compatibility phrase formerly used for sleeves extending far beyond the hands or having an unusually wide silhouette. Preserve imported matches, but prefer sleeves past fingers or wide sleeves and exclude this Tag from suggestions."
+    },
+    {
+      "tag": "white sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly white. Ordinary white sleeves matching a white garment do not need this scoped contrast Tag."
+    },
+    {
+      "tag": "wide sleeves",
+      "category": "sleeves_2",
+      "notes": "Sleeves have an unusually broad opening or roomy width. Bell sleeves flare specifically at the cuff, while furisode sleeves hang deeply and ordinary oversized clothing alone is insufficient."
+    },
+    {
+      "tag": "yellow sleeves",
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly yellow. Keep the color scoped to the sleeve construction."
+    },
+    {
+      "tag": "sleeve bow",
+      "category": "bow",
+      "notes": "A decorative bow is tied to or around a garment sleeve. Sleeve ribbons without a formed bow, ribbon trim threaded through an edge, and bows elsewhere on the garment are distinct."
+    },
+    {
+      "tag": "sleeve grab",
+      "canonical_name": "grabbing another's sleeve",
+      "add_aliases": [
+        "sleeve tug",
+        "sleeves grab"
+      ],
+      "category": "grabbing",
+      "notes": "A character grabs or tugs another character's sleeve, usually to gain attention or restrain their movement. Gripping one's own sleeve and generic clothing grabs elsewhere are distinct."
+    },
+    {
+      "tag": "sleeveless",
+      "add_aliases": [
+        "no sleeves"
+      ],
+      "category": "sleeves_2",
+      "notes": "A garment has fabric around the neck or shoulders but no attached sleeves, leaving the arms uncovered unless separate armwear is present. Strapless, off-shoulder, and spaghetti-strap constructions are distinct."
+    },
+    {
+      "tag": "sleeveless coat",
+      "category": "coat",
+      "notes": "A coat retains recognizable coat structure but is constructed without sleeves. A vest, sleeveless jacket, hidden sleeves, and a coat with removed arms are distinct."
+    },
+    {
+      "tag": "sleeveless hoodie",
+      "category": "hoodie",
+      "notes": "A hoodie retains its hood and torso construction but has no attached sleeves. A hooded vest, cropped arm openings, and a hoodie with sleeves merely hidden are distinct."
+    },
+    {
+      "tag": "sleeveless kimono",
+      "category": "kimono",
+      "notes": "A kimono-derived garment has no attached sleeves while retaining its wrap-front robe construction. A sideless garment, ordinary sleeveless robe, and kimono with sleeves outside the frame are distinct."
+    },
+    {
+      "tag": "sleeveless sweater",
+      "category": "sweater",
+      "notes": "A knitted sweater construction has no attached sleeves. Sweater vests are a related but more specific layered garment form, and a sleeveless turtleneck may use its exact identity."
+    },
+    {
+      "tag": "sleeveless turtleneck leotard",
+      "category": "leotard",
+      "notes": "A close-fitting leotard combines a high turtleneck collar with uncovered arms and no attached sleeves. A sleeveless turtleneck top and an ordinary leotard with a separate collar are distinct."
+    },
+    {
+      "tag": "aqua sleeves",
+      "add": true,
+      "id": "aqua_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves visibly different from the rest of their garment, are predominantly aqua. Keep this blue-green color scoped to the sleeves."
+    },
+    {
+      "tag": "gradient sleeves",
+      "add": true,
+      "id": "gradient_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached or visually distinct sleeves change gradually between colors or values across their fabric. A lighting gradient, hard two-color boundary, and a uniformly colored sleeve are distinct."
+    },
+    {
+      "tag": "two-tone sleeves",
+      "add": true,
+      "id": "two_tone_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached or visually distinct sleeves use exactly two substantial colors in their design. Tiny trim and lighting do not count, while three or more colors use multicolored sleeves."
+    },
+    {
+      "tag": "multicolored sleeves",
+      "add": true,
+      "id": "multicolored_sleeves",
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current sleeve-group listing and multicolored-sleeves tag status",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Asleeves",
+        "summary": "The maintained sleeve group lists multicolored sleeves among contrast-scoped sleeve colors, and the active current tag has substantial use despite lacking its own definition page."
+      },
+      "category": "sleeves_2",
+      "notes": "Detached or visually distinct sleeves use multiple substantial colors in one design. Tiny trim, lighting, and separate garments do not count."
+    },
+    {
+      "tag": "checkered sleeves",
+      "add": true,
+      "id": "checkered_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves patterned differently from the rest of their garment, show a regular grid of alternating squares. Plaid linework and ordinary woven texture are distinct."
+    },
+    {
+      "tag": "plaid sleeves",
+      "add": true,
+      "id": "plaid_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves patterned differently from the rest of their garment, show overlapping horizontal and vertical bands in a plaid or tartan design. Simple checks or stripes are distinct."
+    },
+    {
+      "tag": "polka dot sleeves",
+      "add": true,
+      "id": "polka_dot_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached sleeves, or sleeves patterned differently from the rest of their garment, show repeated circular dots. Spots caused by texture, damage, or lighting are distinct."
+    },
+    {
+      "tag": "three-quarter sleeves",
+      "add": true,
+      "id": "three_quarter_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Attached sleeves end around the middle of the forearm, covering the elbow but not reaching the wrist. Rolled or pushed-up long sleeves and ordinary short sleeves are distinct."
+    },
+    {
+      "tag": "bell sleeves",
+      "add": true,
+      "id": "bell_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Sleeves are fitted or moderate near the upper arm and flare broadly toward their lower openings like bells. Uniformly wide sleeves and deeply hanging furisode sleeves are distinct."
+    },
+    {
+      "tag": "compression sleeve",
+      "add": true,
+      "id": "compression_sleeve",
+      "aliases": [
+        "compression sleeves"
+      ],
+      "category": "clothing_accessories",
+      "notes": "A tight elastic fabric tube covers part of an arm or leg to provide compression or support. Arm warmers, bandages, ordinary garment sleeves, and rigid guards are distinct; sport or medical context is not automatic."
+    },
+    {
+      "tag": "fishnet sleeves",
+      "add": true,
+      "id": "fishnet_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Sleeves are made from open diamond-mesh fishnet fabric. Fishnet gloves, a fishnet top whose sleeves are not distinct, and printed net patterns are separate facts."
+    },
+    {
+      "tag": "furisode sleeves",
+      "add": true,
+      "id": "furisode_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Non-furisode clothing has exceptionally long hanging sleeve panels modeled after furisode construction. Use the garment's furisode identity instead when an actual furisode is visible."
+    },
+    {
+      "tag": "paw sleeves",
+      "add": true,
+      "id": "paw_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Garment sleeves continue into integrated paw-shaped coverings over the hands. Separate paw gloves, natural animal paws, and ordinary oversized cuffs are distinct."
+    },
+    {
+      "tag": "thumb hole sleeves",
+      "add": true,
+      "id": "thumb_hole_sleeves",
+      "aliases": [
+        "thumbhole sleeves"
+      ],
+      "category": "sleeves_2",
+      "notes": "Sleeves extend over the wrist and include an opening through which the thumb passes. Fingerless gloves, ordinary cuffs, and torn holes are distinct."
+    },
+    {
+      "tag": "rolling sleeves up",
+      "add": true,
+      "id": "rolling_sleeves_up",
+      "aliases": [],
+      "research_basis": {
+        "kind": "reviewed_external_evidence",
+        "name": "Current rolling-sleeves-up tag status and sleeve-group action listing",
+        "version": "reviewed 2026-08-14",
+        "url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Asleeves",
+        "summary": "The maintained sleeve group lists rolling sleeves up as the active action counterpart to the completed rolled-up state, and the current tag remains actively used despite lacking its own page."
+      },
+      "category": "adjusting",
+      "notes": "A character is actively folding or rolling a sleeve upward. The completed sleeves rolled up state, merely pushed-up fabric, and adjusting a different garment are distinct."
+    },
+    {
+      "tag": "sleeveless duster",
+      "add": true,
+      "id": "sleeveless_duster",
+      "aliases": [],
+      "category": "coat",
+      "notes": "A long loose duster coat is constructed without sleeves. A short vest, sleeveless jacket, cleaning duster, and coat with sleeves hidden by framing are distinct."
+    },
+    {
+      "tag": "sleeved leotard",
+      "add": true,
+      "id": "sleeved_leotard",
+      "aliases": [],
+      "category": "leotard",
+      "notes": "A leotard is constructed with attached sleeves of any length. Ordinary sleeveless leotards, bodysuits, and a leotard layered over a separate shirt are distinct."
+    },
+    {
+      "tag": "short-sleeved sweater",
+      "add": true,
+      "id": "short_sleeved_sweater",
+      "aliases": [],
+      "category": "sweater",
+      "notes": "A knitted sweater has attached sleeves ending at or above the elbow. Rolled sweater sleeves, sweater vests, and short-sleeved shirts are distinct."
+    },
+    {
+      "tag": "nipple sleeves",
+      "add": true,
+      "id": "nipple_sleeves",
+      "aliases": [],
+      "content_sensitivity": {
+        "minimum_rating": "questionable",
+        "content_flags": [
+          "nudity"
+        ]
+      },
+      "category": "jewelry",
+      "notes": "Non-piercing ring-like accessories encircle and partly cover the nipples. Nipple rings through piercings, clamps, pasties, and garment sleeves are distinct."
+    },
+    {
+      "tag": "no detached sleeves",
+      "add": true,
+      "id": "no_detached_sleeves",
+      "aliases": [],
+      "category": "missing_clothing",
+      "notes": "A known character or outfit normally includes detached sleeves, but those specific accessories are visibly absent in this depiction. Use only with trusted character or outfit context; ordinary bare arms do not establish it."
+    },
+    {
+      "tag": "up sleeve",
+      "add": true,
+      "id": "up_sleeve",
+      "aliases": [],
+      "category": "camera_angle",
+      "notes": "The composition looks upward through the opening of a worn sleeve. An exposed armpit, generic low angle, torn sleeve, and view beneath another garment are separate facts."
+    },
+    {
+      "tag": "fur sleeves",
+      "add": true,
+      "id": "fur_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Detached sleeves are made predominantly from fur or convincing faux fur. Fur limited to their edges is fur-trimmed sleeves, while natural furry arms are distinct."
+    },
+    {
+      "tag": "lace sleeves",
+      "add": true,
+      "id": "lace_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Sleeves are made predominantly from open decorative lace fabric. Lace limited to an edge is lace-trimmed sleeves, and a printed lace motif is distinct."
+    },
+    {
+      "tag": "water sleeves",
+      "add": true,
+      "id": "water_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Long white silk cuff extensions used in Chinese opera create flowing ribbon-like movements beyond the hands. Do not infer opera performance, nationality, liquid, or magical water from the garment alone."
+    },
+    {
+      "tag": "gloved sleeves",
+      "add": true,
+      "id": "gloved_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Garment sleeves continue seamlessly into fitted hand and finger coverings as one integrated construction. Separate gloves worn over sleeves, paw sleeves, and sleeves merely covering the hands are distinct."
+    },
+    {
+      "tag": "single wide sleeve",
+      "add": true,
+      "id": "single_wide_sleeve",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Exactly one sleeve has an unusually broad opening or width while the other sleeve does not. Two wide sleeves and a single sleeve whose width is ordinary are distinct."
+    },
+    {
+      "tag": "single sleeve past wrist",
+      "add": true,
+      "id": "single_sleeve_past_wrist",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Exactly one sleeve extends beyond the wrist onto part of the hand. Cropping or a hidden second cuff is insufficient to establish the asymmetry."
+    },
+    {
+      "tag": "single sleeve past fingers",
+      "add": true,
+      "id": "single_sleeve_past_fingers",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "Exactly one sleeve extends beyond the fingertips and completely covers that hand. A hand hidden by pose or an equally long second sleeve is distinct."
+    },
+    {
+      "tag": "holding detached sleeve",
+      "add": true,
+      "id": "holding_detached_sleeve",
+      "aliases": [],
+      "category": "holding",
+      "notes": "A character directly holds a detached sleeve that is not currently worn. A worn sleeve being pinched, sleeve pulling, and detached sleeves lying nearby are distinct."
+    },
+    {
+      "tag": "unworn sleeves",
+      "add": true,
+      "id": "unworn_sleeves",
+      "aliases": [],
+      "category": "sleeves_2",
+      "notes": "One or more detached sleeves are visibly present but not worn on the arms. Sleeves attached to unworn clothing and armwear hidden by framing are distinct."
+    },
+    {
+      "tag": "sleeve pull",
+      "add": true,
+      "id": "sleeve_pull",
+      "aliases": [],
+      "category": "clothes_pull",
+      "notes": "A character pulls at a sleeve opening or its fabric while the sleeve remains part of worn clothing. Rolling, pinching, removing an arm from a sleeve, and grabbing another person's sleeve are distinct."
+    },
+    {
+      "tag": "sleeveless bodysuit",
+      "add": true,
+      "id": "sleeveless_bodysuit",
+      "aliases": [],
+      "category": "clothing_2",
+      "notes": "A close-fitting one-piece bodysuit covers the torso and crotch but has no attached sleeves. Strapless bodysuits, leotards, and bodysuits whose sleeves are merely hidden are distinct."
+    }
+  ],
+  "relationships": [
+    {
+      "kind": "specificity",
+      "source": "cross-laced sleeves",
+      "targets": [
+        "cross-laced clothes"
+      ],
+      "reason": "The criss-cross closure is a sleeve-specific instance of cross-laced clothing."
+    },
+    {
+      "kind": "specificity",
+      "source": "feather-trimmed sleeves",
+      "targets": [
+        "feathers"
+      ],
+      "reason": "Visible feather trim necessarily includes recognizable feathers while retaining sleeve placement."
+    },
+    {
+      "kind": "specificity",
+      "source": "frilled sleeves",
+      "targets": [
+        "frills"
+      ],
+      "reason": "Sleeve-specific frilling necessarily contains visible garment frills."
+    },
+    {
+      "kind": "specificity",
+      "source": "fur-trimmed sleeves",
+      "targets": [
+        "fur trim"
+      ],
+      "reason": "The sleeve placement specializes the generic visible fur-trim fact."
+    },
+    {
+      "kind": "specificity",
+      "source": "lace-trimmed sleeves",
+      "targets": [
+        "lace trim"
+      ],
+      "reason": "The sleeve placement specializes the generic visible lace-trim fact."
+    },
+    {
+      "kind": "entailment",
+      "source": "juliet sleeves",
+      "targets": [
+        "puffy long sleeves"
+      ],
+      "reason": "Juliet sleeves are long fitted sleeves with a distinctive shoulder puff."
+    },
+    {
+      "kind": "specificity",
+      "source": "pinching sleeves",
+      "targets": [
+        "clothes grab"
+      ],
+      "reason": "Pinching one's own sleeve is a placement-specific clothes grab."
+    },
+    {
+      "kind": "specificity",
+      "source": "puff and slash sleeves",
+      "targets": [
+        "puffy sleeves"
+      ],
+      "reason": "The slashed construction is a specific form of puffy sleeve."
+    },
+    {
+      "kind": "entailment",
+      "source": "puffy detached sleeves",
+      "targets": [
+        "puffy sleeves",
+        "detached sleeves"
+      ],
+      "reason": "The compound necessarily preserves both the puffy construction and detached wear state."
+    },
+    {
+      "kind": "entailment",
+      "source": "puffy long sleeves",
+      "targets": [
+        "puffy sleeves",
+        "long sleeves"
+      ],
+      "reason": "The compound necessarily preserves both puffy construction and long length."
+    },
+    {
+      "kind": "entailment",
+      "source": "puffy short sleeves",
+      "targets": [
+        "puffy sleeves",
+        "short sleeves"
+      ],
+      "reason": "The compound necessarily preserves both puffy construction and short length."
+    },
+    {
+      "kind": "entailment",
+      "source": "short over long sleeves",
+      "targets": [
+        "short sleeves",
+        "long sleeves",
+        "layered sleeves"
+      ],
+      "reason": "The exact layered state visibly contains a short outer sleeve and a long inner sleeve."
+    },
+    {
+      "kind": "entailment",
+      "source": "single detached sleeve",
+      "targets": [
+        "detached sleeves",
+        "asymmetrical sleeves"
+      ],
+      "reason": "One worn detached sleeve is both detached armwear and an intentional left-right sleeve asymmetry."
+    },
+    {
+      "kind": "specificity",
+      "source": "single sleeve",
+      "targets": [
+        "asymmetrical sleeves"
+      ],
+      "reason": "A one-sleeved garment is a specific intentional left-right sleeve asymmetry."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeves past fingers",
+      "targets": [
+        "sleeves past wrists"
+      ],
+      "reason": "A sleeve extending beyond the fingertips necessarily passes the wrist first."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeves past wrists",
+      "targets": [
+        "long sleeves"
+      ],
+      "reason": "Sleeves extending onto the hands necessarily meet the long-sleeve length threshold."
+    },
+    {
+      "kind": "specificity",
+      "source": "uneven sleeves",
+      "targets": [
+        "asymmetrical sleeves"
+      ],
+      "reason": "Different left-right sleeve lengths are a specific sleeve asymmetry."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeve bow",
+      "targets": [
+        "bow"
+      ],
+      "reason": "A sleeve bow is a placement-specific decorative bow."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeve grab",
+      "targets": [
+        "clothes grab"
+      ],
+      "reason": "Grabbing another person's sleeve is a placement-specific clothes grab."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless coat",
+      "targets": [
+        "sleeveless",
+        "coat"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and coat identity."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless hoodie",
+      "targets": [
+        "sleeveless",
+        "hoodie"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and hoodie identity."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless kimono",
+      "targets": [
+        "sleeveless",
+        "kimono"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and kimono identity."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless sweater",
+      "targets": [
+        "sleeveless",
+        "sweater"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and sweater identity."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless turtleneck leotard",
+      "targets": [
+        "sleeveless",
+        "leotard"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and leotard identity."
+    },
+    {
+      "kind": "specificity",
+      "source": "bell sleeves",
+      "targets": [
+        "wide sleeves"
+      ],
+      "reason": "Bell sleeves are a specific flared-at-the-opening form of wide sleeve."
+    },
+    {
+      "kind": "specificity",
+      "source": "thumb hole sleeves",
+      "targets": [
+        "sleeves past wrists"
+      ],
+      "reason": "A wearable thumb opening requires the sleeve to extend beyond the wrist."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless duster",
+      "targets": [
+        "sleeveless",
+        "coat"
+      ],
+      "reason": "A sleeveless duster is both a sleeveless garment and a long loose coat form."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeved leotard",
+      "targets": [
+        "leotard"
+      ],
+      "reason": "Sleeves specialize but do not replace the underlying leotard identity."
+    },
+    {
+      "kind": "entailment",
+      "source": "short-sleeved sweater",
+      "targets": [
+        "short sleeves",
+        "sweater"
+      ],
+      "reason": "The compound necessarily preserves both short sleeve length and sweater identity."
+    },
+    {
+      "kind": "specificity",
+      "source": "fur sleeves",
+      "targets": [
+        "detached sleeves"
+      ],
+      "reason": "The maintained fur-sleeves identity describes detached sleeves made predominantly from fur."
+    },
+    {
+      "kind": "entailment",
+      "source": "single wide sleeve",
+      "targets": [
+        "asymmetrical sleeves",
+        "wide sleeves"
+      ],
+      "reason": "One wide sleeve is both an intentional sleeve asymmetry and a wide-sleeve fact."
+    },
+    {
+      "kind": "specificity",
+      "source": "single sleeve past wrist",
+      "targets": [
+        "sleeves past wrists"
+      ],
+      "reason": "The single-sided state is a more specific form of a sleeve extending past the wrist."
+    },
+    {
+      "kind": "entailment",
+      "source": "single sleeve past fingers",
+      "targets": [
+        "single sleeve past wrist",
+        "sleeves past fingers"
+      ],
+      "reason": "Passing the fingertips also passes the wrist while retaining the one-sided state."
+    },
+    {
+      "kind": "entailment",
+      "source": "holding detached sleeve",
+      "targets": [
+        "holding unworn clothes",
+        "unworn sleeves"
+      ],
+      "reason": "A held detached sleeve is both held unworn clothing and an unworn sleeve."
+    },
+    {
+      "kind": "specificity",
+      "source": "unworn sleeves",
+      "targets": [
+        "unworn clothes"
+      ],
+      "reason": "Visible unworn sleeves are a garment-specific instance of unworn clothes."
+    },
+    {
+      "kind": "specificity",
+      "source": "sleeve pull",
+      "targets": [
+        "clothes pull"
+      ],
+      "reason": "Pulling a sleeve is a placement-specific clothes-pull action."
+    },
+    {
+      "kind": "entailment",
+      "source": "sleeveless bodysuit",
+      "targets": [
+        "sleeveless",
+        "bodysuit"
+      ],
+      "reason": "The exact garment identity preserves both sleeveless construction and bodysuit identity."
+    }
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {
+      "subject": "black sleeves",
+      "field": "Automation",
+      "candidates": [
+        "black"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "blue sleeves",
+      "field": "Automation",
+      "candidates": [
+        "blue"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "brown sleeves",
+      "field": "Automation",
+      "candidates": [
+        "brown"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "green sleeves",
+      "field": "Automation",
+      "candidates": [
+        "green"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "grey sleeves",
+      "field": "Automation",
+      "candidates": [
+        "grey"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "orange sleeves",
+      "field": "Automation",
+      "candidates": [
+        "orange"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "pink sleeves",
+      "field": "Automation",
+      "candidates": [
+        "pink"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "purple sleeves",
+      "field": "Automation",
+      "candidates": [
+        "purple"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "red sleeves",
+      "field": "Automation",
+      "candidates": [
+        "red"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "white sleeves",
+      "field": "Automation",
+      "candidates": [
+        "white"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "yellow sleeves",
+      "field": "Automation",
+      "candidates": [
+        "yellow"
+      ],
+      "reason": "A sleeve-scoped contrast color should remain inside the compound rather than becoming a detached image-level color suggestion."
+    },
+    {
+      "subject": "striped sleeves",
+      "field": "Automation",
+      "candidates": [
+        "striped"
+      ],
+      "reason": "The pattern is scoped to visibly distinct sleeves and should not become a detached image-level stripe suggestion."
+    },
+    {
+      "subject": "detached sleeves",
+      "field": "Automation",
+      "candidates": [
+        "sleeveless",
+        "strapless",
+        "bare shoulders"
+      ],
+      "reason": "Detached armwear can coexist with many torso constructions, so none of these nearby visibility facts is guaranteed."
+    },
+    {
+      "subject": "juliet sleeves",
+      "field": "Related Tags",
+      "candidates": [
+        "puff and slash sleeves"
+      ],
+      "reason": "Both can be historical puffy designs, but Juliet sleeves require a shoulder puff while slash sleeves require visible openings."
+    },
+    {
+      "subject": "sleeves past elbows",
+      "field": "Existence and Automation",
+      "candidates": [
+        "three-quarter sleeves",
+        "long sleeves"
+      ],
+      "reason": "The zero-use source-less phrase does not define a stable boundary between the maintained forearm-length and wrist-length identities."
+    },
+    {
+      "subject": "very long sleeves",
+      "field": "Existence and Automation",
+      "candidates": [
+        "sleeves past fingers",
+        "wide sleeves"
+      ],
+      "reason": "The deprecated phrase conflates extreme length and width; retain it only for compatibility until final existence disposition."
+    },
+    {
+      "subject": "sleeve garter",
+      "field": "Related Tags",
+      "candidates": [
+        "arm garter"
+      ],
+      "reason": "Sleeve garters sit over garment fabric, while arm garters may sit directly on bare skin; image evidence should preserve the distinction."
+    },
+    {
+      "subject": "sleeveless",
+      "field": "Related Tags",
+      "candidates": [
+        "strapless",
+        "off shoulder",
+        "spaghetti strap"
+      ],
+      "reason": "These describe different upper-edge and shoulder constructions and should not be inferred from absence of attached sleeves."
+    },
+    {
+      "subject": "sleeveless sweater",
+      "field": "Related Tags",
+      "candidates": [
+        "sweater vest"
+      ],
+      "reason": "They overlap, but sweater vests conventionally form a more specific standalone or layered vest construction."
+    },
+    {
+      "subject": "compression sleeve",
+      "field": "Related Tags",
+      "candidates": [
+        "arm warmers"
+      ],
+      "reason": "Compression support and casual warmth are different functions and fits even when both appear as tight arm tubes."
+    },
+    {
+      "subject": "paw sleeves",
+      "field": "Related Tags",
+      "candidates": [
+        "paw gloves"
+      ],
+      "reason": "Paw sleeves integrate the hand covering into the garment sleeve, while paw gloves are separate accessories."
+    },
+    {
+      "subject": "gloved sleeves",
+      "field": "Related Tags",
+      "candidates": [
+        "elbow gloves",
+        "gloves over sleeves",
+        "sleeves past fingers"
+      ],
+      "reason": "Integrated hand coverings are structurally distinct from separate gloves or ordinary sleeves merely extending over the hands."
+    },
+    {
+      "subject": "nipple sleeves",
+      "field": "Related Tags",
+      "candidates": [
+        "nipple rings",
+        "nipple piercing",
+        "nipple clamps"
+      ],
+      "reason": "These non-piercing encircling accessories are visually and physically distinct from pierced jewelry and clamps."
+    },
+    {
+      "subject": "no detached sleeves",
+      "field": "Automation",
+      "candidates": [
+        "bare arms",
+        "sleeveless"
+      ],
+      "reason": "The absence is meaningful only against trusted character or outfit knowledge and must never be inferred from ordinary bare arms."
+    },
+    {
+      "subject": "up sleeve",
+      "field": "Automation",
+      "candidates": [
+        "armpits",
+        "from below"
+      ],
+      "reason": "The sleeve-opening view does not guarantee a visible armpit or a globally low camera angle."
+    },
+    {
+      "subject": "water sleeves",
+      "field": "Automation",
+      "candidates": [
+        "china dress",
+        "water"
+      ],
+      "reason": "The costume component alone does not establish nationality, performance context, or literal water."
+    },
+    {
+      "subject": "rolling sleeves up",
+      "field": "Related Tags",
+      "candidates": [
+        "sleeves rolled up"
+      ],
+      "reason": "An action in progress does not guarantee that the completed rolled-up state is already visibly established."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": [
+        "asymmetrical sleeves",
+        "uneven sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Asymmetrical sleeves are the broad intentional design family, while uneven sleeves specifically require different left-right lengths."
+    },
+    {
+      "tags": [
+        "asymmetrical sleeves",
+        "mismatched sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Mismatched sleeves specifically differ in color, pattern, or construction, while asymmetry also includes single or uneven length designs."
+    },
+    {
+      "tags": [
+        "detached sleeves",
+        "arm warmers"
+      ],
+      "decision": "keep_separate",
+      "reason": "Detached sleeves function as sleeve-like costume pieces, while arm warmers are freestanding warming tubes with different garment semantics."
+    },
+    {
+      "tags": [
+        "feather-trimmed sleeves",
+        "fur-trimmed sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Feathers and fur have visibly different structures and should remain separately learnable trim materials."
+    },
+    {
+      "tags": [
+        "fur-trimmed sleeves",
+        "fur sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Trim limits fur to edges or cuffs, while fur sleeves are made predominantly from the material."
+    },
+    {
+      "tags": [
+        "lace-trimmed sleeves",
+        "lace sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Trim limits lace to an edge, while lace sleeves use lace as the main sleeve fabric."
+    },
+    {
+      "tags": [
+        "juliet sleeves",
+        "puff and slash sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Juliet sleeves require a shoulder puff and fitted length; puff-and-slash sleeves require visible slits revealing an underlayer."
+    },
+    {
+      "tags": [
+        "bell sleeves",
+        "wide sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Bell sleeves flare toward the cuff, while wide sleeves may remain broadly cut throughout without a bell silhouette."
+    },
+    {
+      "tags": [
+        "bell sleeves",
+        "furisode sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Furisode-style sleeves hang in deep panels, while bell sleeves expand around the lower opening."
+    },
+    {
+      "tags": [
+        "short sleeves",
+        "three-quarter sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Short sleeves end at or above the elbow, while three-quarter sleeves cover the elbow and stop around mid-forearm."
+    },
+    {
+      "tags": [
+        "three-quarter sleeves",
+        "long sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Three-quarter sleeves stop around mid-forearm, while long sleeves reach at least the wrist."
+    },
+    {
+      "tags": [
+        "sleeves pushed up",
+        "sleeves rolled up"
+      ],
+      "decision": "keep_separate",
+      "reason": "Pushed sleeves bunch without deliberate folds, while rolled sleeves show one or more folded turns."
+    },
+    {
+      "tags": [
+        "single sleeve",
+        "single detached sleeve"
+      ],
+      "decision": "keep_separate",
+      "reason": "Single sleeve describes one attached garment sleeve, while single detached sleeve describes one separate worn arm covering."
+    },
+    {
+      "tags": [
+        "sleeve garter",
+        "arm garter"
+      ],
+      "decision": "keep_separate",
+      "reason": "Sleeve garters hold or gather sleeve fabric, while arm garters may be worn directly on bare skin."
+    },
+    {
+      "tags": [
+        "sleeveless",
+        "strapless"
+      ],
+      "decision": "keep_separate",
+      "reason": "Sleeveless garments retain neck or shoulder fabric, while strapless garments have no shoulder support."
+    },
+    {
+      "tags": [
+        "sleeveless sweater",
+        "sweater vest"
+      ],
+      "decision": "keep_separate",
+      "reason": "A sleeveless sweater is the broad construction; sweater vest denotes a more specific vest-like knitted garment and layering convention."
+    },
+    {
+      "tags": [
+        "gloved sleeves",
+        "elbow gloves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Gloved sleeves integrate hand coverings into sleeves, while elbow gloves are separate accessories worn over hands and arms."
+    },
+    {
+      "tags": [
+        "paw sleeves",
+        "paw gloves"
+      ],
+      "decision": "keep_separate",
+      "reason": "Paw sleeves are integrated garment extensions, while paw gloves are separate handwear."
+    },
+    {
+      "tags": [
+        "compression sleeve",
+        "arm warmers"
+      ],
+      "decision": "keep_separate",
+      "reason": "Compression sleeves are tight support garments, while arm warmers primarily provide warmth or styling."
+    },
+    {
+      "tags": [
+        "nipple sleeves",
+        "nipple rings"
+      ],
+      "decision": "keep_separate",
+      "reason": "Nipple sleeves encircle without piercing, while nipple rings pass through a nipple piercing."
+    },
+    {
+      "tags": [
+        "sleeves past elbows",
+        "three-quarter sleeves"
+      ],
+      "decision": "keep_separate",
+      "reason": "The source-less phrase lacks a stable endpoint and remains compatibility-only rather than being silently merged into the maintained mid-forearm identity."
+    },
+    {
+      "tags": [
+        "very long sleeves",
+        "sleeves past fingers"
+      ],
+      "decision": "keep_separate",
+      "reason": "The deprecated wording can also refer to excessive width, so imported history must not be irreversibly collapsed before final existence review."
+    }
+  ]
+}

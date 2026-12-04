@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_024",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T17:30:00-04:00",
+  "research_source": {
+    "name": "Reviewed current garment construction, garment state, public usage, and generation-language evidence",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/howto%3Atag",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages, public tag records, and reviewed garment-language evidence"
+  },
+  "selection": {
+    "description": "Resolves all seventeen remaining Accessories, Dresses, General Apparel, Gloves, Sleeves, and Swimsuit existence candidates as one garment-language milestone. Three stable visible constructions become canonical, three already-live concepts receive final semantic placement, one approved duplicate is recorded as merged, one deprecated ambiguous dress remains unshipped, and nine unsupported or ambiguous live routers become recoverable retirement candidates. Search-useful umbrella vocabulary remains distinct from conservative target-specific training output.",
+    "effective_tag_count": 13867,
+    "effective_family_count": 6,
+    "ranked_tags": [
+      "feather armlet", "cake dress", "feather dress", "half-dress",
+      "egyptian attire", "floating clothes", "greek clothes",
+      "through clothes", "untied", "santa gloves",
+      "short-sleeved coat", "sleeves past elbows", "very long sleeves",
+      "bikini lift", "front zipper swimsuit", "highleg swimsuit",
+      "o-ring swimsuit"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_clothing_accessories_001",
+      "km04_semantic_family_dress_001",
+      "km04_semantic_family_general_apparel_001",
+      "km04_semantic_family_gloves_001",
+      "km04_semantic_family_sleeves_001",
+      "km04_semantic_family_swimsuit_bikini_001"
+    ],
+    "missing_tag_additions": [
+      "cake dress", "feather dress", "short-sleeved coat"
+    ],
+    "retirement_candidates": [
+      "feather armlet", "greek clothes", "untied", "santa gloves",
+      "sleeves past elbows", "very long sleeves", "bikini lift",
+      "highleg swimsuit", "o-ring swimsuit"
+    ],
+    "deliberately_unshipped": ["half-dress"],
+    "existence_dispositions": [
+      {
+        "candidate": "feather armlet",
+        "action": "retire_candidate",
+        "alternatives": ["armlet", "feathers", "feather bracelet", "feather-trimmed sleeves"],
+        "reason": "No maintained page, current public Tag, or stable example set supports this exact compound. It can describe feathers attached to an armlet, a feather bracelet, feathered sleeves, body plumage, or a costume piece, so the live compatibility record should remain recoverable but non-emitting until retirement is applied.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=feather_armlet"
+      },
+      {
+        "candidate": "cake dress",
+        "action": "add_canonical",
+        "target": "cake dress",
+        "reason": "The maintained identity describes a literal dress constructed from recognizable cake and has current public examples. This surreal food-garment concept is visually distinct from a cake print, cake-themed styling, an ordinary dress beside cake, and a dress-shaped cake sculpture that is not worn.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/cake_dress"
+      },
+      {
+        "candidate": "feather dress",
+        "action": "add_canonical",
+        "target": "feather dress",
+        "reason": "A maintained page and substantial current use support a dress whose visible surface or principal construction is made from feathers. The identity is promptable and visually distinct from feather trim confined to an edge, a feather boa, printed feather imagery, or ordinary fur.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/feather_dress"
+      },
+      {
+        "candidate": "half-dress",
+        "action": "do_not_add",
+        "alternatives": ["high-low dress", "showgirl skirt", "overskirt", "open dress", "bodice"],
+        "reason": "The maintained source marks the phrase deprecated and ambiguous across five materially different garment constructions. Those alternatives create different silhouettes and generation results, so the umbrella should not become canonical training vocabulary.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/half-dress"
+      },
+      {
+        "candidate": "egyptian attire",
+        "action": "already_merged",
+        "target": "egyptian clothes",
+        "reason": "The reviewed identity workflow already redirects the attire wording to Egyptian clothes. The canonical record preserves broad recognizably Egyptian clothing without asserting nationality, location, historical period, religion, or a specific ancient construction.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=egyptian_attire"
+      },
+      {
+        "candidate": "floating clothes",
+        "action": "already_present",
+        "target": "floating clothes",
+        "reason": "The current maintained definition consistently covers identifiable garments visibly blowing, suspended, or otherwise not held down by ordinary gravity, whether worn or separate. It is a useful apparel-state identity but does not by itself establish wind, water, magic, levitation, a deliberate clothes lift, or garment ownership.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/floating_clothes"
+      },
+      {
+        "candidate": "greek clothes",
+        "action": "retire_candidate",
+        "alternatives": ["ancient greek clothes", "traditional greek clothes"],
+        "reason": "The maintained source explicitly marks the unqualified label ambiguous between ancient and traditional Greek clothing, while the live record has no current observations. Keep its history recoverable, but require the visually supported cultural or period-specific identity.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/greek_clothes"
+      },
+      {
+        "candidate": "through clothes",
+        "action": "already_present",
+        "target": "through clothes",
+        "reason": "Maintained usage treats this as a broad umbrella for visible sexual activity performed through clothing rather than direct skin contact. It remains useful for search and organization, while exact acts should be preferred for training and it must not be confused with clothed sex generally or visual transparency through fabric.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/through_clothes"
+      },
+      {
+        "candidate": "untied",
+        "action": "retire_candidate",
+        "alternatives": ["untied bikini top", "untied bikini bottom", "untied panties", "untied ribbon", "untied shoelaces", "undone necktie", "open bra"],
+        "reason": "The maintained source deprecates the bare state because it omits the item that is untied. Exact garment, ribbon, footwear, or neckwear states are visually different and should remain separate for identification and generation.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/untied"
+      },
+      {
+        "candidate": "santa gloves",
+        "action": "retire_candidate",
+        "alternatives": ["red gloves", "white gloves"],
+        "reason": "The maintained source deprecates this zero-use router in favor of the visible red and white glove facts. Those colors do not establish Santa identity or a complete Santa costume, so the live compatibility record should not remain canonical.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/santa_gloves"
+      },
+      {
+        "candidate": "short-sleeved coat",
+        "action": "add_canonical",
+        "target": "short-sleeved coat",
+        "reason": "Current public examples consistently depict an identifiable coat whose attached sleeves end at or above the elbows. The construction is visually and generatively distinct from a sleeveless coat, vest, jacket, rolled or pushed-up long sleeves, and a short coat with long sleeves.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=short-sleeved_coat"
+      },
+      {
+        "candidate": "sleeves past elbows",
+        "action": "retire_candidate",
+        "alternatives": ["three-quarter sleeves", "short sleeves", "long sleeves"],
+        "reason": "No maintained page or current observations establish a stable boundary for the phrase. It can overlap sleeves ending just below the elbow, three-quarter sleeves ending around mid-forearm, or ordinary long sleeves, so exact sleeve-length identities are more reproducible.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=sleeves_past_elbows"
+      },
+      {
+        "candidate": "very long sleeves",
+        "action": "retire_candidate",
+        "alternatives": ["sleeves past fingers", "wide sleeves"],
+        "reason": "The maintained source deprecates the phrase because it conflates sleeve length extending beyond the hands with an unusually wide sleeve silhouette. Those are independent visible dimensions that should train and prompt separately.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/very_long_sleeves"
+      },
+      {
+        "candidate": "bikini lift",
+        "action": "retire_candidate",
+        "alternatives": ["bikini top lift", "bikini bottom lift"],
+        "reason": "The maintained source deprecates this zero-use router because it does not identify which bikini component moved. Upper- and lower-garment lifts expose different anatomy and produce materially different training and generation results.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/bikini_lift"
+      },
+      {
+        "candidate": "front zipper swimsuit",
+        "action": "already_present",
+        "target": "front zipper swimsuit",
+        "reason": "The generic front-zip construction is visually reproducible and established in ordinary swimwear language, even though current community-Tag use is sparse. It remains distinct from the branded Realise competition design, and neither the zipper position nor generic swimsuit identity establishes one-piece structure, brand, cleavage exposure, or an open zipper.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=front_zipper_swimsuit"
+      },
+      {
+        "candidate": "highleg swimsuit",
+        "action": "retire_candidate",
+        "alternatives": ["highleg bikini", "highleg one-piece swimsuit"],
+        "reason": "The maintained source deprecates this zero-use router in favor of construction-specific highleg swimwear. A bikini and one-piece have materially different topology, so the unresolved umbrella should not be canonical training output.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/highleg_swimsuit"
+      },
+      {
+        "candidate": "o-ring swimsuit",
+        "action": "retire_candidate",
+        "alternatives": ["o-ring bikini", "o-ring one-piece swimsuit", "o-ring"],
+        "reason": "No maintained page or current observations support this broad compound, while exact bikini and one-piece identities plus the reusable O-ring hardware identity already preserve the visible evidence. Retaining another zero-use router would add redundant training language without a distinct boundary.",
+        "evidence_url": "https://safebooru.donmai.us/tags?search%5Bname_matches%5D=o-ring_swimsuit"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "cake dress",
+      "id": "cake_dress",
+      "add": true,
+      "aliases": [],
+      "category": "clothing_dresses",
+      "notes": "A worn dress is visibly constructed from recognizable cake, such as layered sponge, icing, frosting, or cake tiers forming the garment. A cake print, cake-themed color scheme, ordinary dress beside cake, cake-shaped costume made from fabric, and unworn dress-shaped cake sculpture are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Cake Dress definition and usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/cake_dress","summary":"The maintained current page defines a literal dress made from cake and current examples support a stable surreal food-garment identity."}
+    },
+    {
+      "tag": "feather dress",
+      "id": "feather_dress",
+      "add": true,
+      "aliases": [],
+      "category": "clothing_dresses",
+      "notes": "A dress is made principally from feathers or has feathers covering substantial garment panels as its defining visible construction. Feather trim limited to an edge, a feather boa, feather print, detached feathers, wings, and ordinary fur are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Current Feather Dress public and garment-language usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/feather_dress","summary":"A maintained definition, hundreds of current examples, and ordinary garment usage support a dress whose defining surface or construction uses feathers rather than only trim."}
+    },
+    {
+      "tag": "short-sleeved coat",
+      "id": "short-sleeved_coat",
+      "add": true,
+      "aliases": [],
+      "category": "coat",
+      "notes": "An identifiable coat has attached sleeves ending at or above the elbows, leaving most of the forearms uncovered. A sleeveless coat, vest, short coat with long sleeves, jacket, cape, and rolled or pushed-up long sleeves are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Current Short-Sleeved Coat public usage","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/posts?tags=short-sleeved_coat","summary":"Dozens of current examples consistently combine recognizable coat construction with attached short sleeves despite the absence of a maintained explanatory page."}
+    }
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"cake dress","targets":["dress"],"reason":"The surreal cake construction remains visibly shaped and worn as a dress."},
+    {"kind":"specificity","source":"feather dress","targets":["dress"],"reason":"The feather-built garment remains visibly a dress rather than a boa, skirt, or detached plumage."},
+    {"kind":"specificity","source":"short-sleeved coat","targets":["coat"],"reason":"Sleeve length specializes an otherwise identifiable coat."},
+    {"kind":"entailment","source":"short-sleeved coat","targets":["short sleeves"],"reason":"The exact construction necessarily depicts attached sleeves ending at or above the elbows."},
+    {"kind":"specificity","source":"front zipper swimsuit","targets":["swimsuit"],"reason":"A front zipper specializes an otherwise identifiable item of swimwear without choosing bikini or one-piece structure."},
+    {"kind":"entailment","source":"front zipper swimsuit (realise)","targets":["front zipper swimsuit"],"reason":"The branded Realise design necessarily depicts the broader visible front-zip swimsuit construction."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"cake dress","field":"Automation","candidates":["cake","food","food-themed clothes","costume"],"reason":"The literal garment construction does not establish a separate cake object, generic food scene, fabric theme, or costume material."},
+    {"subject":"feather dress","field":"Automation","candidates":["feathers","feather-trimmed dress","feather boa","bird","wings","fur"],"reason":"The exact garment should not detach material, substitute edge-only trim or another accessory, or infer anatomy, species, or fur."},
+    {"subject":"short-sleeved coat","field":"Automation","candidates":["jacket","vest","sleeveless","sleeves rolled up","sleeves pushed up"],"reason":"The visible coat and attached short sleeves do not establish a different outerwear identity or a reversible sleeve action."},
+    {"subject":"floating clothes","field":"Automation","candidates":["wind","floating object","clothes lift","wind lift","water","magic","levitation"],"reason":"A floating garment state does not identify its cause, exact lift action, medium, whether the garment is worn or separate, or a generic floating-object fact in every image."},
+    {"subject":"through clothes","field":"Automation","candidates":["clothed sex","fingering through clothes","clitoral stimulation through clothes","masturbation through clothes","see-through clothes"],"reason":"The broad search umbrella does not choose an exact act, participant structure, penetration, self-contact, or visual transparency and should be suppressed when a target requires discriminative training labels."},
+    {"subject":"front zipper swimsuit","field":"Automation","candidates":["front zipper swimsuit (realise)","competition swimsuit","one-piece swimsuit","unzipped","cleavage cutout"],"reason":"A generic front-zip construction does not establish garment topology, brand, competition purpose, zipper state, or resulting exposure."}
+  ],
+  "identity_reviews": [
+    {"tags":["cake dress","food-themed clothes"],"decision":"keep_separate","reason":"Literal cake forming a worn dress is more specific than clothing merely decorated around a food theme."},
+    {"tags":["feather dress","feather-trimmed dress"],"decision":"keep_separate","reason":"A substantially feather-built surface and feather decoration limited to garment edges are visually and generatively distinct."},
+    {"tags":["short-sleeved coat","coat"],"decision":"keep_separate","reason":"The exact sleeve-length construction is useful for prompting and recognition while coat remains the broader garment identity."},
+    {"tags":["floating clothes","clothes lift"],"decision":"keep_separate","reason":"Gravity-defying drape or suspension does not require that a garment has been raised from its normal body coverage."},
+    {"tags":["through clothes","clothed sex"],"decision":"keep_separate","reason":"Through-clothing contact is about the contact barrier and can include solo acts, while clothed sex is about participants remaining dressed during partnered activity."}
+  ],
+  "merge_candidates": []
+}

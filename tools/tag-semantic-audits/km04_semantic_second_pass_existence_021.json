@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_021",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T09:14:15-04:00",
+  "research_source": {
+    "name": "Reviewed current body-contact, gripping, supported-animal placement, public usage, and generation-language evidence",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Aactions",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed public usage evidence"
+  },
+  "selection": {
+    "description": "Resolves all ten deferred Grabbing candidates, all six deferred On-body Support candidates, and the two overlapping single-limb shoulder-contact candidates shared by the Pose queues. Stable visible grips, guided contact, animal placements, and one-foot or one-leg shoulder contacts become exact reusable identities; eleven ownership-, count-, target-, or garment-ambiguous routers remain silent. Five obvious exact replacements and the maintained Animal on Leg parent close the resulting vocabulary gaps without inferring force, motive, sexuality, pain, species, or consent context.",
+    "effective_tag_count": 13840,
+    "effective_family_count": 4,
+    "ranked_tags": [
+      "antler grab", "neck grab", "throat grab", "shoulder grab",
+      "foot grab", "knee grab", "body grab", "tummy grab",
+      "legs grab", "guided thigh grab", "clothes on shoulders",
+      "hand on shoulder", "hands on shoulder", "hamster on shoulder",
+      "insect on shoulder", "bird on leg", "foot on another's shoulder",
+      "leg on another's shoulder"
+    ],
+    "source_family_cohorts": [
+      "km04_semantic_family_grabbing_001",
+      "km04_semantic_family_on_body_support_001",
+      "km04_semantic_family_pose_001",
+      "km04_semantic_family_pose_003"
+    ],
+    "missing_tag_additions": [
+      "antler grab", "guided thigh grab", "hamster on shoulder",
+      "insect on shoulder", "animal on leg", "bird on leg",
+      "hand on another's knee", "hands on another's knees",
+      "pinching own belly", "pinching another's belly"
+    ],
+    "retirement_candidates": [],
+    "deliberately_unshipped": [
+      "neck grab", "throat grab", "shoulder grab", "foot grab",
+      "knee grab", "body grab", "tummy grab", "legs grab",
+      "clothes on shoulders", "hand on shoulder", "hands on shoulder"
+    ],
+    "existence_dispositions": [
+      {
+        "candidate": "antler grab",
+        "action": "add_canonical",
+        "target": "antler grab",
+        "reason": "The action has a stable visible boundary: one character grips antlers belonging to another subject. It remains distinct from horn contact, touching without a grip, and antlers used to hook or carry someone.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/antler_grab"
+      },
+      {
+        "candidate": "neck grab",
+        "action": "do_not_add",
+        "alternatives": ["hand on another's neck", "hands on another's neck", "hand on own neck", "hands on own neck", "arm around neck", "arms around neck", "tentacle around neck", "strangling"],
+        "reason": "The maintained page marks the label ambiguous because it does not identify actor, recipient, hand count, appendage, contact geometry, or whether pressure constitutes strangling. Exact ownership and action Tags train differently.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/neck_grab"
+      },
+      {
+        "candidate": "throat grab",
+        "action": "do_not_add",
+        "alternatives": ["hand on another's neck", "hands on another's neck", "strangling"],
+        "reason": "The maintained page marks this phrase ambiguous between hand placement and constricting pressure. A still image should use the exact visible neck-contact or strangling identity rather than infer force from the word throat.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/throat_grab"
+      },
+      {
+        "candidate": "shoulder grab",
+        "action": "do_not_add",
+        "alternatives": ["hand on another's shoulder", "hands on another's shoulder", "hands on another's shoulders", "hand on own shoulder", "hands on own shoulders"],
+        "reason": "The deprecated wording omits ownership, hand count, shoulder count, and whether the contact is a rest or firm grip. The maintained qualified shoulder-contact Tags preserve those visible distinctions.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/shoulder_grab"
+      },
+      {
+        "candidate": "foot grab",
+        "action": "do_not_add",
+        "alternatives": ["holding another's foot", "holding own foot", "holding another's ankle", "holding another's ankles", "holding own ankle", "holding own ankles"],
+        "reason": "The maintained page deprecates the phrase because it does not identify ownership, foot versus ankle contact, or one-versus-two targets. Those geometries are separately visible and promptable.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/foot_grab"
+      },
+      {
+        "candidate": "knee grab",
+        "action": "do_not_add",
+        "alternatives": ["hand on another's knee", "hands on another's knees", "hand on own knee", "hands on own knees"],
+        "reason": "The deprecated shorthand omits ownership and hand or knee count and does not reliably distinguish a resting hand from a forceful grip. Exact qualified knee-contact Tags are more useful for review and training.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/knee_grab"
+      },
+      {
+        "candidate": "body grab",
+        "action": "do_not_add",
+        "alternatives": ["torso grab", "head grab", "grabbing another's arm", "grabbing another's thighs"],
+        "reason": "The maintained page deprecates this whole-body umbrella in favor of torso grab or the exact contacted body part. A generic body label cannot reconstruct where or how the contact occurs.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/body_grab"
+      },
+      {
+        "candidate": "tummy grab",
+        "action": "do_not_add",
+        "alternatives": ["pinching own belly", "pinching another's belly", "torso grab", "hand on own stomach", "hand on another's stomach"],
+        "reason": "The maintained page marks the label ambiguous between self and other contact and routes it to ownership-specific belly pinching. Whole-torso gripping and a resting hand on the stomach remain different actions.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/tummy_grab"
+      },
+      {
+        "candidate": "legs grab",
+        "action": "do_not_add",
+        "alternatives": ["holding another's legs", "holding own legs", "grabbing another's thighs", "grabbing own thigh", "hugging own legs"],
+        "reason": "The maintained page deprecates this umbrella because it mixes actor and recipient ownership, one or both legs, exact contact region, holding, gripping, and hugging. Those interactions train as separate visible arrangements.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/legs_grab"
+      },
+      {
+        "candidate": "guided thigh grab",
+        "action": "add_canonical",
+        "target": "guided thigh grab",
+        "reason": "The visible interaction is stable and independently promptable: a character holds another person's hand or wrist and deliberately guides that hand onto the guiding character's thigh or thighs.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/guided_thigh_grab"
+      },
+      {
+        "candidate": "clothes on shoulders",
+        "action": "do_not_add",
+        "alternatives": ["jacket on shoulders", "shirt on shoulders", "coat on shoulders", "haori on shoulders", "jacket over shoulder", "cape", "cloak", "shawl", "carrying over shoulder"],
+        "reason": "The maintained page marks the phrase ambiguous across garment identity, one-versus-two shoulder support, worn versus unworn state, and over-shoulder carrying. Exact garment placement is needed for identification and generation.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/clothes_on_shoulders"
+      },
+      {
+        "candidate": "hand on shoulder",
+        "action": "do_not_add",
+        "alternatives": ["hand on own shoulder", "hand on another's shoulder"],
+        "reason": "The deprecated phrase omits whether the hand and shoulder belong to the same character. Ownership changes the visible interaction and must remain explicit.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/hand_on_shoulder"
+      },
+      {
+        "candidate": "hands on shoulder",
+        "action": "do_not_add",
+        "alternatives": ["hand on own shoulder", "hands on own shoulders", "hand on another's shoulder", "hands on another's shoulder", "hands on another's shoulders"],
+        "reason": "The ambiguous wording does not establish ownership, hand count in inconsistent source usage, or whether one or both shoulders are contacted. The fully qualified Tags preserve each reproducible geometry.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/hands_on_shoulder"
+      },
+      {
+        "candidate": "hamster on shoulder",
+        "action": "add_canonical",
+        "target": "hamster on shoulder",
+        "reason": "A living hamster resting or perching on a character's shoulder is a maintained species-specific placement and a useful narrower identity beneath Animal on Shoulder.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/hamster_on_shoulder"
+      },
+      {
+        "candidate": "insect on shoulder",
+        "action": "add_canonical",
+        "target": "insect on shoulder",
+        "reason": "A real insect visibly resting on a character's shoulder is a stable placement distinct from a spider or other non-insect arthropod, print, ornament, fictional bug-like creature, or an insect merely flying nearby.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/insect_on_shoulder"
+      },
+      {
+        "candidate": "bird on leg",
+        "action": "add_canonical",
+        "target": "bird on leg",
+        "reason": "A living bird resting on a person's leg or legs is a maintained visible placement. The supported Animal on Leg parent keeps it distinct from birds on the lap, arm, hand, shoulder, or merely nearby.",
+        "evidence_url": "https://safebooru.donmai.us/wiki_pages/bird_on_leg"
+      },
+      {
+        "candidate": "foot on another's shoulder",
+        "action": "already_present",
+        "target": "foot on another's shoulder",
+        "reason": "Although no prose wiki exists, 41 maintained public examples consistently use the tag for one character's foot or sole contacting another character's shoulder. That exact foot contact is visibly distinct from a broader leg resting across the shoulder, both legs on shoulders, standing on a person, kicking, or a shoulder carry.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=foot_on_another%27s_shoulder"
+      },
+      {
+        "candidate": "leg on another's shoulder",
+        "action": "already_present",
+        "target": "leg on another's shoulder",
+        "reason": "Although no prose wiki exists, 166 maintained public examples consistently use the tag when one leg rests across or is supported by another character's shoulder. It remains distinct from foot-only contact, both legs on shoulders, standing, or a two-shoulder carry.",
+        "evidence_url": "https://safebooru.donmai.us/posts?tags=leg_on_another%27s_shoulder"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "antler grab",
+      "id": "antler_grab",
+      "add": true,
+      "aliases": [],
+      "category": "grabbing",
+      "notes": "A character firmly grips one or more antlers belonging to another subject. Holding horns, touching antlers without a grip, grabbing one's own antlers, antlers hooking or carrying someone, pulling, pain, restraint, and antler damage are distinct unless separately visible.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Antler-grab action review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/antler_grab","summary":"The maintained positive-use identity denotes gripping another subject by visible antlers and implicates antlers without collapsing the action into horn contact or narrative consequences."}
+    },
+    {
+      "tag": "guided thigh grab",
+      "id": "guided_thigh_grab",
+      "add": true,
+      "aliases": [],
+      "category": "grabbing",
+      "notes": "One character holds another character's hand or wrist and deliberately guides that hand into gripping the guiding character's thigh or thighs. An unguided thigh grab, merely pointing or reaching, ordinary hand-holding, accidental contact, exact hand count, sexual activity, dominance, coercion, and consent context are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Guided thigh-grab interaction review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/guided_thigh_grab","summary":"The maintained definition requires both deliberate hand guidance and completed contact with the guiding character's thigh or thighs."}
+    },
+    {
+      "tag": "hamster on shoulder",
+      "id": "hamster_on_shoulder",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_shoulder",
+      "notes": "A living hamster rests or perches on a person's shoulder. A mouse or other rodent, hamster-shaped toy or ornament, fictional hamster-like creature, hamster ears, an animal merely held near the shoulder, and petting are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Hamster-on-shoulder placement review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/hamster_on_shoulder","summary":"The maintained exact placement implicates both Animal on Shoulder and the visible hamster species."}
+    },
+    {
+      "tag": "insect on shoulder",
+      "id": "insect_on_shoulder",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_shoulder",
+      "notes": "A real insect rests on a person's shoulder. A spider or other non-insect arthropod, an insect merely flying nearby, a print, tattoo, ornament, toy, fictional bug-like creature, exact insect species, fear, and infestation are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Insect-on-shoulder placement review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/insect_on_shoulder","summary":"The maintained page uses the colloquial word bug, while the exact canonical label and local training boundary retain true insects and leave spiders or other arthropods to their own visible identities."}
+    },
+    {
+      "tag": "animal on leg",
+      "id": "animal_on_leg",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_leg",
+      "notes": "A real animal sits, stands, lies, or otherwise rests on a person's leg or legs. Use an exact species placement when known; an animal on the lap, foot, or nearby ground, an animal being held, a fictional creature, person, stuffed toy, print, and exact interaction are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_multi_source_evidence","name":"Animal-on-leg placement review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/animal_on_leg","summary":"The maintained definition and more than two hundred current public examples support a stable real-animal placement parent for exact species-on-leg identities."}
+    },
+    {
+      "tag": "bird on leg",
+      "id": "bird_on_leg",
+      "add": true,
+      "aliases": [],
+      "category": "animal_on_leg",
+      "notes": "A living bird rests on a person's leg or legs. A bird on the lap, foot, arm, hand, shoulder, or nearby ground, a bird being held, a print or toy, and a bird merely flying near the legs are distinct.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Bird-on-leg placement review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/bird_on_leg","summary":"The maintained exact page defines a bird resting on one or both legs and distinguishes adjacent body-placement vocabulary."}
+    },
+    {
+      "tag": "hand on another's knee",
+      "id": "hand_on_anothers_knee",
+      "add": true,
+      "aliases": [],
+      "category": "pose",
+      "notes": "Exactly one hand belonging to one character visibly rests or presses on one knee belonging to another character. Both hands on the knees, self-contact, thigh or lower-leg contact, a firm grip, massage, injury, affection, and sexual context are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"One-hand other-knee contact review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/hand_on_another's_knee","summary":"The maintained definition requires one character's hand on another character's knee and explicitly routes both-hand contact to the plural identity."}
+    },
+    {
+      "tag": "hands on another's knees",
+      "id": "hands_on_anothers_knees",
+      "add": true,
+      "aliases": [],
+      "category": "pose",
+      "notes": "Both hands belonging to one character visibly rest or press on the knees of another character. One-hand contact, both hands on one knee, self-contact, thigh or lower-leg contact, a firm grip, massage, injury, affection, and sexual context are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Both-hands other-knees contact review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/hands_on_another's_knees","summary":"The maintained definition requires both hands on another character's knees and explicitly routes one-hand contact to the singular identity."}
+    },
+    {
+      "tag": "pinching own belly",
+      "id": "pinching_own_belly",
+      "add": true,
+      "aliases": ["grabbing own belly", "grabbing own stomach", "grabbing own tummy", "pinching own tummy"],
+      "category": "action",
+      "notes": "A character visibly pinches or grasps a fold of their own belly flesh between fingers or within a hand. A hand merely resting on the stomach, holding the whole torso, pinching another character, body size, pregnancy, hunger, pain, weight concern, humor, and emotional intent are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Self belly-pinching review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/pinching_own_belly","summary":"The maintained identity and aliases establish visible self-directed belly grasping while nearby motive and body-size labels remain contextual rather than entailed."}
+    },
+    {
+      "tag": "pinching another's belly",
+      "id": "pinching_anothers_belly",
+      "add": true,
+      "aliases": ["grabbing another's belly", "grabbing another's stomach", "grabbing another's tummy", "pinching another's tummy"],
+      "category": "action",
+      "notes": "A character visibly pinches or grasps a fold of another character's belly flesh between fingers or within a hand. A hand merely resting on the stomach, gripping the whole torso, self-contact, body size, pregnancy, pain, teasing, bullying, sexual activity, restraint, and consent context are separate facts.",
+      "content_sensitivity": {"minimum_rating":"general","content_flags":[]},
+      "research_basis": {"kind":"reviewed_external_evidence","name":"Other-character belly-pinching review","version":"reviewed 2026-08-18","url":"https://safebooru.donmai.us/wiki_pages/pinching_another's_belly","summary":"The maintained identity and aliases establish visible other-directed belly grasping while motive, reaction, body size, and consent remain independent evidence."}
+    }
+  ],
+  "relationships": [
+    {"kind":"entailment","source":"antler grab","targets":["antlers"],"reason":"The exact grip necessarily depicts visible antlers without implying horns, species, pain, restraint, or damage."},
+    {"kind":"specificity","source":"guided thigh grab","targets":["grabbing another's thighs"],"reason":"The guided action is a more specific case in which one character's hand is deliberately placed into a grip on another character's thigh or thighs."},
+    {"kind":"entailment","source":"guided thigh grab","targets":["guiding hand"],"reason":"The exact interaction necessarily includes deliberate guidance of another character's hand or wrist."},
+    {"kind":"specificity","source":"hamster on shoulder","targets":["animal on shoulder"],"reason":"The real animal resting on the shoulder is specifically a hamster."},
+    {"kind":"entailment","source":"hamster on shoulder","targets":["hamster"],"reason":"The exact placement necessarily depicts a visible living hamster."},
+    {"kind":"specificity","source":"insect on shoulder","targets":["animal on shoulder"],"reason":"The real animal resting on the shoulder is specifically an insect."},
+    {"kind":"entailment","source":"insect on shoulder","targets":["bug"],"reason":"A true insect necessarily belongs to the reviewed broad Bug identity, while the reverse relationship is not asserted."},
+    {"kind":"specificity","source":"bird on leg","targets":["animal on leg"],"reason":"The real animal resting on the leg or legs is specifically a bird."},
+    {"kind":"entailment","source":"bird on leg","targets":["bird"],"reason":"The exact placement necessarily depicts a visible living bird."},
+    {"kind":"specificity","source":"pinching own belly","targets":["pinching"],"reason":"The self-directed belly action is pinching specialized by body region and ownership."},
+    {"kind":"specificity","source":"pinching another's belly","targets":["pinching"],"reason":"The other-directed belly action is pinching specialized by body region and ownership."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"antler grab","field":"Automation","candidates":["holding another's horns","head grab","pulling","pain","restrained","deer"],"reason":"Gripping antlers does not establish horn anatomy, a whole-head grip, pulling tension, pain, restraint, damage, or the subject's exact species."},
+    {"subject":"guided thigh grab","field":"Automation","candidates":["sex","restrained","femdom","pain"],"reason":"Deliberate hand guidance onto a thigh does not establish sexual activity, restraint, dominance, coercion, pain, or consent context."},
+    {"subject":"hamster on shoulder","field":"Automation","candidates":["petting","holding animal","mouse"],"reason":"The exact species placement does not establish touching, holding, or a different rodent."},
+    {"subject":"insect on shoulder","field":"Automation","candidates":["spider","butterfly","beetle","scared","creature"],"reason":"The broad bug placement does not choose exact species, infer a reaction, or establish a fictional creature."},
+    {"subject":"animal on leg","field":"Automation","candidates":["bird on leg","cat","petting","holding animal","animal on lap"],"reason":"The broad real-animal placement does not choose species, interaction, or a nearby lap placement."},
+    {"subject":"bird on leg","field":"Automation","candidates":["bird on lap","bird on arm","bird on hand","bird on shoulder","holding animal","petting"],"reason":"The exact leg support does not establish another body placement or an interaction with the bird."},
+    {"subject":"hand on another's knee","field":"Automation","candidates":["hands on another's knees","grabbing","massage","pain","sex"],"reason":"One resting or pressing hand does not establish two-hand contact, a firm grip, massage, injury, affection, or sexual activity."},
+    {"subject":"hands on another's knees","field":"Automation","candidates":["hand on another's knee","grabbing","massage","pain","sex"],"reason":"Two-hand knee contact does not establish the singular geometry, a firm grip, massage, injury, affection, or sexual activity."},
+    {"subject":"pinching own belly","field":"Automation","candidates":["plump","weight conscious","pain","pregnant","stomach bulge"],"reason":"The visible self-directed pinch does not establish body size, pregnancy, a bulge, pain, weight concern, humor, or emotional motive."},
+    {"subject":"pinching another's belly","field":"Automation","candidates":["plump","weight conscious","pain","torso grab","restrained","sex"],"reason":"The visible pinch does not establish body size, reaction, motive, a whole-torso grip, restraint, sexual activity, or consent context."},
+    {"subject":"foot on another's shoulder","field":"Automation","candidates":["leg on another's shoulder","standing on person","stepped on","kicking","shoulder carry","pain","sex","restrained"],"reason":"Foot-to-shoulder contact does not establish broader leg support, body weight, standing, being stepped on, a kick, carrying, pain, sexual activity, restraint, dominance, or consent context."},
+    {"subject":"leg on another's shoulder","field":"Automation","candidates":["foot on another's shoulder","legs on another's shoulders","standing on person","shoulder carry","pain","sex","restrained"],"reason":"One leg resting across a shoulder does not establish foot-only contact, both legs, standing, carrying, pain, sexual activity, restraint, dominance, or consent context."}
+  ],
+  "identity_reviews": [
+    {"tags":["antler grab","holding another's horns"],"decision":"keep_separate","reason":"Antlers are branching bony structures distinct from horns, so the two grip targets remain separately identifiable and promptable."},
+    {"tags":["guided thigh grab","grabbing another's thighs"],"decision":"keep_separate","reason":"The guided identity requires one character to direct another character's hand into the grip; an ordinary thigh grab lacks that reproducible participant interaction."},
+    {"tags":["hamster on shoulder","animal on shoulder"],"decision":"keep_separate","reason":"The hamster placement preserves exact species for identification and generation while the parent supports unknown real animals."},
+    {"tags":["insect on shoulder","animal on shoulder"],"decision":"keep_separate","reason":"The insect placement preserves an exact animal class while the parent remains species-agnostic."},
+    {"tags":["bird on leg","animal on leg"],"decision":"keep_separate","reason":"The bird placement preserves exact species class while the parent supports unidentified real animals on the legs."},
+    {"tags":["animal on leg","animal on lap"],"decision":"keep_separate","reason":"Support on a leg or legs is visibly distinct from occupancy of the upward-facing lap area and models may generate the two arrangements differently."},
+    {"tags":["foot on another's shoulder","standing on person"],"decision":"keep_separate","reason":"A single foot may touch a shoulder without the character's weight being supported in a standing pose."},
+    {"tags":["leg on another's shoulder","legs on another's shoulders"],"decision":"keep_separate","reason":"One leg supported across a shoulder and both legs supported on the shoulders are distinct count and contact geometries."},
+    {"tags":["hand on another's knee","hands on another's knees"],"decision":"keep_separate","reason":"One-hand contact on one knee and two-hand contact on the knees are independently visible and promptable participant arrangements."},
+    {"tags":["pinching own belly","pinching another's belly"],"decision":"keep_separate","reason":"Ownership changes whether the action is self-contact or an interpersonal interaction and must remain explicit in training data."},
+    {"tags":["pinching another's belly","torso grab"],"decision":"keep_separate","reason":"Pinching a fold of belly flesh is a localized finger or hand action, while a torso grab grips the character's broader trunk."}
+  ],
+  "merge_candidates": []
+}

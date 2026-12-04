@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_second_pass_existence_004",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-17T21:00:00+00:00",
+  "research_source": {
+    "name": "CollectiGen Footwear existence reconciliation plus maintained community pages",
+    "version": "reviewed 2026-08-17",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/tag_group%3Aattire",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and reviewed local concept analysis"
+  },
+  "selection": {
+    "description": "Resolves all 25 Footwear-family candidates that remained after the black knee boots outcome. Twenty-three broad routers are explicitly deprecated in favor of exact visible footwear types, spats is already a reviewed Other Name of bike shorts, and winged slippers is the sole distinct image-grounded addition.",
+    "effective_tag_count": 13657,
+    "effective_family_count": 1,
+    "ranked_tags": [
+      "aqua footwear", "black footwear", "blue footwear", "brown footwear", "cross-laced footwear", "fur-trimmed footwear", "gold footwear", "green footwear", "grey footwear", "multicolored footwear", "orange footwear", "pink footwear", "platform footwear", "pointy footwear", "purple footwear", "red footwear", "toeless footwear", "two-tone footwear", "white footwear", "winged footwear", "yellow footwear", "holding footwear", "santa boots", "spats", "winged slippers"
+    ],
+    "source_family_cohort": "km04_semantic_family_footwear_001",
+    "missing_tag_additions": ["winged slippers"],
+    "retirement_candidates": [
+      "aqua footwear", "black footwear", "blue footwear", "brown footwear", "cross-laced footwear", "fur-trimmed footwear", "gold footwear", "green footwear", "grey footwear", "multicolored footwear", "orange footwear", "pink footwear", "platform footwear", "pointy footwear", "purple footwear", "red footwear", "toeless footwear", "two-tone footwear", "white footwear", "winged footwear", "yellow footwear", "holding footwear", "santa boots"
+    ],
+    "existence_dispositions": [
+      {"candidate":"aqua footwear","action":"retire_candidate","alternatives":["aqua sneakers","aqua boots","aqua shoes","aqua sandals","aqua slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/aqua_footwear"},
+      {"candidate":"black footwear","action":"retire_candidate","alternatives":["black sneakers","black boots","black shoes","black sandals","black slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/black_footwear"},
+      {"candidate":"blue footwear","action":"retire_candidate","alternatives":["blue sneakers","blue boots","blue shoes","blue sandals","blue slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms. The 2026-09-08 image-editor review adds blue sneakers as a user-chosen precise alternative; it requires explicit creation if unavailable and is not an automatic equivalence.","evidence_url":"https://safebooru.donmai.us/wiki_pages/blue_footwear"},
+      {"candidate":"brown footwear","action":"retire_candidate","alternatives":["brown sneakers","brown boots","brown shoes","brown sandals","brown slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/brown_footwear"},
+      {"candidate":"cross-laced footwear","action":"retire_candidate","alternatives":["ankle lace-up","cross-laced shoes","lace-up boots"],"reason":"The maintained page explicitly deprecates this construction router in favor of the visible lacing form and footwear type.","evidence_url":"https://safebooru.donmai.us/wiki_pages/cross-laced_footwear"},
+      {"candidate":"fur-trimmed footwear","action":"retire_candidate","alternatives":["fur-trimmed boots","fur-trimmed shoes","fur-trimmed sandals","fur-trimmed slippers"],"reason":"The maintained page explicitly deprecates this unspecified router and distinguishes fur trim from footwear made primarily from fur.","evidence_url":"https://safebooru.donmai.us/wiki_pages/fur-trimmed_footwear"},
+      {"candidate":"gold footwear","action":"retire_candidate","alternatives":["gold boots","gold shoes","gold sandals","gold slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/gold_footwear"},
+      {"candidate":"green footwear","action":"retire_candidate","alternatives":["green sneakers","green boots","green shoes","green sandals","green slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/green_footwear"},
+      {"candidate":"grey footwear","action":"retire_candidate","alternatives":["grey sneakers","grey boots","grey shoes","grey sandals","grey slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/grey_footwear"},
+      {"candidate":"multicolored footwear","action":"retire_candidate","alternatives":["multicolored boots","multicolored shoes","multicolored sandals","multicolored slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/multicolored_footwear"},
+      {"candidate":"orange footwear","action":"retire_candidate","alternatives":["orange sneakers","orange boots","orange shoes","orange sandals","orange slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/orange_footwear"},
+      {"candidate":"pink footwear","action":"retire_candidate","alternatives":["pink sneakers","pink boots","pink shoes","pink sandals","pink slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms. The 2026-09-08 image-editor review adds pink sneakers as a user-chosen precise alternative; it requires explicit creation if unavailable and is not an automatic equivalence.","evidence_url":"https://safebooru.donmai.us/wiki_pages/pink_footwear"},
+      {"candidate":"platform footwear","action":"retire_candidate","alternatives":["platform boots","platform shoes","platform sandals","okobo"],"reason":"The maintained page explicitly deprecates the broad sole-construction router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/platform_footwear"},
+      {"candidate":"pointy footwear","action":"retire_candidate","alternatives":["pointy boots","pointy shoes"],"reason":"The maintained page explicitly deprecates the broad toe-shape router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/pointy_footwear"},
+      {"candidate":"purple footwear","action":"retire_candidate","alternatives":["purple sneakers","purple boots","purple shoes","purple sandals","purple slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/purple_footwear"},
+      {"candidate":"red footwear","action":"retire_candidate","alternatives":["red sneakers","red boots","red shoes","red sandals","red slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/red_footwear"},
+      {"candidate":"toeless footwear","action":"retire_candidate","alternatives":["open-toe boots","open-toe shoes","sandals"],"reason":"The maintained page explicitly deprecates the broad open-toe router in favor of the visible footwear construction.","evidence_url":"https://safebooru.donmai.us/wiki_pages/toeless_footwear"},
+      {"candidate":"two-tone footwear","action":"retire_candidate","alternatives":["two-tone boots","two-tone shoes","two-tone sandals","two-tone slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/two-tone_footwear"},
+      {"candidate":"white footwear","action":"retire_candidate","alternatives":["white sneakers","white boots","white shoes","white sandals","white slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/white_footwear"},
+      {"candidate":"winged footwear","action":"retire_candidate","alternatives":["winged boots","winged shoes","winged sandals","winged slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified decoration router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/winged_footwear"},
+      {"candidate":"yellow footwear","action":"retire_candidate","alternatives":["yellow sneakers","yellow boots","yellow shoes","yellow sandals","yellow slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified color router in favor of exact footwear forms.","evidence_url":"https://safebooru.donmai.us/wiki_pages/yellow_footwear"},
+      {"candidate":"holding footwear","action":"retire_candidate","alternatives":["holding unworn boots","holding unworn shoes","holding unworn sandals","holding unworn slippers"],"reason":"The maintained page explicitly deprecates the type-unspecified holding router in favor of exact visible objects.","evidence_url":"https://safebooru.donmai.us/wiki_pages/holding_footwear"},
+      {"candidate":"santa boots","action":"retire_candidate","alternatives":["red boots","fur-trimmed boots"],"reason":"The maintained page deprecates the holiday-role router and directs annotation to the visible boot color, trim, and construction.","evidence_url":"https://safebooru.donmai.us/wiki_pages/santa_boots"},
+      {"candidate":"spats","action":"already_alias","target":"bike shorts","reason":"The current maintained index aliases this generator/community spelling to the reviewed bike shorts identity, and the shipped Tag already owns it as an Other Name.","evidence_url":"https://safebooru.donmai.us/wiki_pages/spats"},
+      {"candidate":"winged slippers","action":"add_canonical","target":"winged slippers","reason":"The maintained winged-footwear router explicitly names slippers as an exact visible subtype, and the construction remains distinct from boots, shoes, and sandals.","evidence_url":"https://safebooru.donmai.us/wiki_pages/winged_footwear"}
+    ]
+  },
+  "decisions": [
+    {"tag":"winged slippers","id":"winged_slippers","add":true,"aliases":[],"category":"clothing_footwear","notes":"Soft indoor slippers have decorative wings attached directly to them. Natural ankle or foot wings, wing prints, winged boots, winged shoes, winged sandals, and loose wing ornaments are distinct.","content_sensitivity":{"minimum_rating":"general","content_flags":[]},"research_basis":{"kind":"reviewed_external_evidence","name":"Winged Footwear Wiki","version":"reviewed 2026-08-17","url":"https://safebooru.donmai.us/wiki_pages/winged_footwear","summary":"The maintained deprecated router explicitly enumerates winged slippers as one exact footwear-specific replacement alongside boots, shoes, and sandals."}}
+  ],
+  "relationships": [
+    {"kind":"specificity","source":"winged slippers","targets":["slippers"],"reason":"The attached wing decoration specializes slippers without emitting a detached anatomical wing fact."}
+  ],
+  "constraints": [],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject":"winged slippers","field":"Automation","candidates":["wings","flying"],"reason":"Decorative footwear wings do not establish anatomical wings or flight."}
+  ],
+  "identity_reviews": [],
+  "merge_candidates": []
+}

@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_004",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-11T23:45:12+00:00",
+  "selection": {
+    "description": "The next 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus 17 immediate semantic-family companions and 11 categorized anchors needed to review plural and count distinctions, prompt-safe identity boundaries, broader relationships, and exact modifier composition.",
+    "effective_tag_count": 11681,
+    "effective_uncategorized_count": 2508,
+    "exact_wiki_match_count": 2436,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "pov hands",
+      "paper",
+      "teacup",
+      "plump",
+      "falling petals",
+      "stubble",
+      "drinking straw",
+      "tentacle hair",
+      "broom",
+      "double v",
+      "mini person",
+      "black serafuku",
+      "dual wielding",
+      "lolita fashion",
+      "steaming body",
+      "facing away",
+      "mug",
+      "wooden floor",
+      "mirror",
+      "open book",
+      "injury",
+      "lollipop",
+      "short eyebrows",
+      "sideburns",
+      "drawstring",
+      "rabbit",
+      "heart hands",
+      "enmaided",
+      "shield",
+      "can",
+      "glint",
+      "legs together",
+      "center frills",
+      "teddy bear",
+      "tiles",
+      "bishounen",
+      "music",
+      "stairs",
+      "popsicle",
+      "reaching towards viewer",
+      "sheathed",
+      "sign",
+      "strawberry",
+      "skull",
+      "spoon",
+      "crystal",
+      "rigging",
+      "fork",
+      "water drop",
+      "sand"
+    ],
+    "family_companion_tags": [
+      "papers",
+      "paper stack",
+      "coffee mug",
+      "serafuku",
+      "blue serafuku",
+      "brown serafuku",
+      "green serafuku",
+      "grey serafuku",
+      "purple serafuku",
+      "white serafuku",
+      "floor",
+      "tile floor",
+      "beard stubble",
+      "sideburns stubble",
+      "minigirl",
+      "miniboy",
+      "maid"
+    ],
+    "anchor_tags": [
+      "pov",
+      "sparkle",
+      "gem",
+      "water",
+      "armor",
+      "frills",
+      "book",
+      "bone",
+      "fruit",
+      "v",
+      "petals"
+    ],
+    "foundation_tags_sha256": "fc1c4e93eb30a9e577c163cfd213426df07a873bc03bc036219ee363285ac468",
+    "community_tags_sha256": "128a63cd71a7974b5757da6e5abe16c177867f0a0d8eae498565f4e249df46d1",
+    "promoted_tags_sha256": "4fd2c471d6e7332b28734fd75b1cb7fea9606ee5d277c8a901a026eaadf774d2"
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "pov hands",
+      "category": "composition",
+      "notes": "One or both hands belonging to the implied first-person viewer are visible in frame. Do not use it for an ordinary character hand merely reaching toward the camera."
+    },
+    {
+      "tag": "paper",
+      "category": "objects",
+      "notes": "One or more paper sheets are visibly present as objects for writing, drawing, printing, or packaging. Do not infer paper merely because the artwork uses traditional media."
+    },
+    {
+      "tag": "teacup",
+      "category": "objects",
+      "notes": "A short, usually ceramic handled cup is intended for tea or another hot beverage. Distinguish it from a taller cylindrical mug and from handleless yunomi or chawan forms."
+    },
+    {
+      "tag": "plump",
+      "category": "appearance_body",
+      "notes": "A visibly soft, slightly chubby body has more fullness and belly than a merely curvy figure but is not large enough for fat or obese. Treat these body-shape Tags as distinct ranges."
+    },
+    {
+      "tag": "falling petals",
+      "category": "effects",
+      "notes": "Detached flower petals are visibly falling or blowing through the air. Do not apply it to petals resting on the ground, body, or another surface."
+    },
+    {
+      "tag": "stubble",
+      "category": "appearance_hair",
+      "notes": "Very short, coarse facial hair is visibly growing after shaving, often as a five-o'clock shadow. Use a placement-specific stubble Tag when the covered area is clear."
+    },
+    {
+      "tag": "drinking straw",
+      "category": "objects",
+      "notes": "A narrow tube is used to draw a beverage or other liquid into the mouth. Record placement or interaction separately when the straw is held or visibly in the mouth."
+    },
+    {
+      "tag": "tentacle hair",
+      "category": "appearance_hair",
+      "notes": "The character's hair is physically composed of tentacles. Do not assume the tentacles are independently controllable; that separate behavior is prehensile hair."
+    },
+    {
+      "tag": "broom",
+      "category": "objects",
+      "notes": "A long handle ends in stiff fibers or a brush intended for sweeping. Add broom riding or another interaction only when that action is visibly depicted."
+    },
+    {
+      "tag": "double v",
+      "category": "pose",
+      "notes": "The subject makes a two-finger V sign with both hands. Use the ordinary V Tag when only one hand forms the gesture."
+    },
+    {
+      "tag": "mini person",
+      "category": "appearance_body",
+      "notes": "A living person is extraordinarily small relative to normal surroundings or other characters. Use minigirl or miniboy when the depicted gender is clear, and do not apply it to dolls."
+    },
+    {
+      "tag": "black serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily black. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "dual wielding",
+      "category": "pose",
+      "notes": "A person holds one weapon in each hand, usually two of the same type. Use asymmetrical dual wielding when the two weapons are visibly different types."
+    },
+    {
+      "tag": "lolita fashion",
+      "category": "clothing_2",
+      "notes": "Japanese fashion uses a Victorian- or Rococo-influenced knee-length silhouette with coordinated dress or skirt, blouse, petticoat, legwear, headwear, and shoes. Frills alone do not establish the style."
+    },
+    {
+      "tag": "steaming body",
+      "category": "effects",
+      "notes": "Visible steam or vapor emanates from a character's body rather than an environmental source. Use head steam for embarrassment vapor confined to the head, and do not confuse this with visible breath."
+    },
+    {
+      "tag": "facing away",
+      "category": "pose",
+      "notes": "The main subject faces away so only the back of the head is visible. If the body is viewed from behind but the face remains clearly visible, use from behind instead."
+    },
+    {
+      "tag": "mug",
+      "category": "objects",
+      "notes": "A sturdy, tall cylindrical drinking vessel has a handle and is suitable for hot or cold beverages. Distinguish it from the shorter rounded form of a teacup."
+    },
+    {
+      "tag": "wooden floor",
+      "category": "scene_background",
+      "notes": "An indoor floor is visibly constructed from adjacent wooden planks or boards. Do not use it for wood-colored flooring whose material or plank construction is not apparent."
+    },
+    {
+      "tag": "mirror",
+      "category": "objects",
+      "notes": "A polished object or surface is specifically intended for viewing reflections. Add reflection separately only when a reflected image is actually visible."
+    },
+    {
+      "tag": "open book",
+      "category": "objects",
+      "notes": "A bound book is visibly open so pages or the interior are exposed. Do not use it for a closed book, loose papers, or an image merely shaped like a book."
+    },
+    {
+      "tag": "injury",
+      "category": "appearance_body",
+      "notes": "A character visibly shows bodily harm such as a wound, bruise, cut, bleeding, or a clearly supported recent trauma. Pain or distress alone does not prove an injury."
+    },
+    {
+      "tag": "lollipop",
+      "category": "food",
+      "notes": "Hard sugar candy is mounted on a small stick, commonly in a round, flat, shaped, or swirled form. Distinguish it from a frozen popsicle or an ice-cream bar."
+    },
+    {
+      "tag": "short eyebrows",
+      "category": "appearance_face",
+      "notes": "Eyebrows are unusually short and cover only part of the brow ridges. Do not use it merely because hair, cropping, or an angle hides part of otherwise ordinary eyebrows."
+    },
+    {
+      "tag": "sideburns",
+      "category": "appearance_hair",
+      "notes": "Patches of facial hair extend down the sides of the face from the scalp hairline toward or below the ears. Use a length- or stubble-specific Tag when clearly visible."
+    },
+    {
+      "tag": "drawstring",
+      "category": "clothing_accessories",
+      "notes": "A cord threaded through fabric gathers or tightens a hood, waistband, bag opening, or similar item when pulled. Distinguish it from decorative laces that do not cinch material."
+    },
+    {
+      "tag": "rabbit",
+      "add_aliases": ["bunny", "rabbits"],
+      "remove_aliases": ["うさぎと女の子"],
+      "category": "mammal_animal",
+      "notes": "A live rabbit or hare with long ears, powerful hind legs, and a short tail is depicted. Do not use it for rabbit-eared people, costumes, or stuffed rabbit toys."
+    },
+    {
+      "tag": "heart hands",
+      "category": "pose",
+      "notes": "Two hands or the fingers of both hands form a visible heart shape. A heart formed with a single hand is a finger heart instead."
+    },
+    {
+      "tag": "enmaided",
+      "category": "character_outfit",
+      "notes": "A known character who is not normally a maid wears a Western-style maid costume. This requires source-character knowledge and should not be inferred from the outfit alone."
+    },
+    {
+      "tag": "shield",
+      "category": "objects",
+      "notes": "A broad defensive object is carried by hand or worn on the forearm to block attacks. Use a specific shield type when its construction is identifiable."
+    },
+    {
+      "tag": "can",
+      "category": "objects",
+      "notes": "A cylindrical metal container holds food or a beverage. Prefer drink can, soda can, beer can, canned coffee, or another specific type when visually supported."
+    },
+    {
+      "tag": "glint",
+      "category": "effects",
+      "notes": "A small bright radiating highlight reflects from a solid polished, metallic, or sharp object, usually alone or in small numbers. General airborne or liquid shimmer is sparkle instead."
+    },
+    {
+      "tag": "legs together",
+      "category": "pose",
+      "notes": "Both legs are held together with no or minimal separation along their visible length, whether standing, sitting, or lying. Knees together with feet apart is a different pose."
+    },
+    {
+      "tag": "center frills",
+      "category": "clothing_2",
+      "notes": "Decorative frills run down the vertical center of a shirt or dress, usually from the collarbone toward the lower chest or waist."
+    },
+    {
+      "tag": "teddy bear",
+      "category": "objects",
+      "notes": "A soft stuffed animal is made in the recognizable form of a bear. Do not use it for a living bear, a generic character doll, or a non-bear plush toy."
+    },
+    {
+      "tag": "tiles",
+      "category": "objects",
+      "notes": "Visible flat or curved pieces of clay, stone, glass, or concrete are used to cover or decorate a surface. Use tile floor, wall, roof, or ceiling when that installation is identifiable."
+    },
+    {
+      "tag": "bishounen",
+      "category": "appearance",
+      "notes": "A male character is emphasized as a delicate, youthful pretty-boy archetype, often with slender features, flowing hair, and refined styling. Do not treat it as an age or gender-identity Tag."
+    },
+    {
+      "tag": "music",
+      "category": "action",
+      "notes": "A character is visibly performing music by singing or playing an instrument. A printed musical-note symbol or an instrument merely present in the scene does not establish performance."
+    },
+    {
+      "tag": "stairs",
+      "category": "scene",
+      "notes": "A fixed sequence of raised steps connects different heights in a building or environment. Distinguish stairs from a moving escalator, a ladder, and a single platform."
+    },
+    {
+      "tag": "popsicle",
+      "category": "food",
+      "notes": "A frozen flavored ice snack is served on a stick. Distinguish it from an ice-cream bar containing dairy ice cream and from hard candy such as a lollipop."
+    },
+    {
+      "tag": "reaching towards viewer",
+      "category": "pose",
+      "notes": "A subject extends an arm or hand toward the viewer as if reaching out of the image. Do not use it for an arm merely foreshortened in another direction."
+    },
+    {
+      "tag": "sheathed",
+      "category": "weapon",
+      "notes": "A sword, dagger, or similar bladed weapon remains visibly enclosed in its sheath or case, commonly carried at the hip or back. The separate sheath object may also be tagged when useful."
+    },
+    {
+      "tag": "sign",
+      "category": "objects",
+      "notes": "A usually flat object is designed to display information, directions, warnings, or identification. Record visible writing or a specific sign type separately when identifiable."
+    },
+    {
+      "tag": "strawberry",
+      "category": "food",
+      "notes": "A strawberry fruit is visibly depicted, typically red with many small surface seeds and a leafy green cap. Do not apply it to strawberry flavor or decoration without the fruit form."
+    },
+    {
+      "tag": "skull",
+      "category": "objects",
+      "notes": "The bony structure or remains of a head are visibly depicted. Use animal skull for a clearly nonhuman skull and skeleton when a substantially complete skeleton is present."
+    },
+    {
+      "tag": "spoon",
+      "category": "objects",
+      "notes": "A utensil has a shallow rounded bowl on a handle for eating liquids or soft foods, stirring, or measuring. Distinguish it from a deeper ladle and from a fork or spork."
+    },
+    {
+      "tag": "crystal",
+      "category": "objects",
+      "notes": "A translucent or transparent solid has multiple flat facets and clearly defined edges. Use gem for a smooth rounded precious stone and add a gemstone type when identifiable."
+    },
+    {
+      "tag": "rigging",
+      "category": "objects",
+      "notes": "Ship-like weapons and equipment are worn on a shipgirl's back or limbs, as in naval personification settings. Do not use it for ordinary ropes, masts, or real-world sailing rigging."
+    },
+    {
+      "tag": "fork",
+      "category": "objects",
+      "notes": "A handled eating utensil ends in multiple prongs used to pierce food or twirl noodles. Distinguish it from a carving fork, pitchfork, and combined spoon-fork."
+    },
+    {
+      "tag": "water drop",
+      "category": "effects",
+      "notes": "A small distinct amount of water is held by surface tension in a roughly round or teardrop shape. Do not use the broad water Tag when only isolated drops are visible."
+    },
+    {
+      "tag": "sand",
+      "category": "scene_background",
+      "notes": "Loose fine mineral grains are visibly present as ground, beach, desert, seabed, or another scene material. Do not infer sand solely from a tan color or an unspecified dusty surface."
+    },
+    {
+      "tag": "papers",
+      "category": "objects",
+      "notes": "Many separate sheets of paper are visibly present, usually loose or scattered. Use paper for the general object and paper stack when the sheets are arranged in an orderly pile."
+    },
+    {
+      "tag": "paper stack",
+      "category": "objects",
+      "notes": "Multiple individual sheets of paper are arranged in a visible stack, whether held or resting on a surface. Scattered sheets use papers instead."
+    },
+    {
+      "tag": "coffee mug",
+      "category": "objects",
+      "notes": "A thick cylindrical handled mug is designed for hot drinks, especially coffee. Distinguish it from a shorter rounded teacup and from a disposable coffee cup."
+    },
+    {
+      "tag": "serafuku",
+      "category": "sailor_uniform",
+      "notes": "A Japanese sailor-style school uniform combines a sailor-collared top with a skirt. A sailor top worn with shorts is a sailor shirt, while a one-piece sailor garment is a sailor dress."
+    },
+    {
+      "tag": "blue serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily blue. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "brown serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily brown. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "green serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily green. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "grey serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily grey. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "purple serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily purple. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "white serafuku",
+      "category": "sailor_uniform",
+      "notes": "A serafuku has both its shirt and skirt primarily white. The sailor collar and neckerchief colors do not determine this Tag."
+    },
+    {
+      "tag": "floor",
+      "category": "scene_background",
+      "notes": "The bottom walking surface of an interior room or vehicle is visibly depicted as a meaningful scene element. Use a material- or pattern-specific floor Tag when supported."
+    },
+    {
+      "tag": "tile floor",
+      "category": "scene_background",
+      "notes": "An indoor floor is covered with visible square tiles, commonly stone, glass, ceramic, or clay. Outdoor tiled surfaces are better described as pavement."
+    },
+    {
+      "tag": "beard stubble",
+      "category": "beard",
+      "notes": "Short coarse regrowth covers the beard area after partial shaving. Use mustache, goatee, or sideburns stubble instead when the short hair is confined to that region."
+    },
+    {
+      "tag": "sideburns stubble",
+      "category": "appearance_hair",
+      "notes": "Short coarse regrowth is confined to the temple and sideburn areas. Do not use it for stubble limited to the jaw, upper lip, or chin."
+    },
+    {
+      "tag": "minigirl",
+      "category": "appearance_body",
+      "notes": "A female character is extraordinarily small relative to normal surroundings or other characters. Ordinary petite stature, chibi stylization, and nonliving dolls do not qualify."
+    },
+    {
+      "tag": "miniboy",
+      "category": "appearance_body",
+      "notes": "A male character is extraordinarily small relative to normal surroundings or other characters. Ordinary short stature, chibi stylization, and nonliving dolls do not qualify."
+    },
+    {
+      "tag": "maid",
+      "category": "subject_role",
+      "notes": "A person wears a recognizable Western-style maid uniform, typically with a maid apron and headdress. The visual Tag does not prove that maid work is the character's canonical occupation."
+    },
+    {
+      "tag": "pov",
+      "category": "composition",
+      "notes": "The scene is composed from a first-person viewpoint, normally established by a visible body part or shadow belonging to the implied viewer. Eye contact with the camera alone is not POV."
+    },
+    {
+      "tag": "sparkle",
+      "category": "effects",
+      "notes": "One or more small star- or diamond-like bright shimmers appear in the air, eyes, liquids, or particulate matter. A highlight confined to a polished solid object is usually a glint."
+    },
+    {
+      "tag": "gem",
+      "category": "objects",
+      "notes": "A smooth, rounded, or polished precious stone is visibly depicted, often as jewelry or decoration. A solid defined by multiple flat facets is a crystal instead."
+    },
+    {
+      "tag": "water",
+      "category": "scene_background",
+      "notes": "A meaningful visible amount of liquid water forms a body, pool, puddle, stream, drink, or similar scene element. Do not use it for isolated drops, light rain, ice, snow, or steam."
+    },
+    {
+      "tag": "armor",
+      "category": "armor",
+      "notes": "Protective clothing or body covering is worn to reduce injury, usually made from hard metal, wood, leather, or comparable material. Handheld shields remain a separate object type."
+    },
+    {
+      "tag": "frills",
+      "category": "clothing",
+      "notes": "Gathered fabric or lace forms loose decorative ruffles along a garment or accessory. Prefer a placement- or garment-specific frill Tag when the location is clear."
+    },
+    {
+      "tag": "book",
+      "category": "objects",
+      "notes": "Bound sheets hinge along one edge to form a book containing writing, print, or pictures. Use open book when its pages are visibly spread and book stack for an arranged pile."
+    },
+    {
+      "tag": "bone",
+      "category": "objects",
+      "notes": "A visible piece of skeletal material or an individual bone is depicted. Use skull for the bony structure of a head and skeleton for a substantially connected set of bones."
+    },
+    {
+      "tag": "fruit",
+      "category": "food",
+      "notes": "One or more sweet edible seed-bearing plant parts are visibly depicted as food or produce. Prefer the specific fruit type when identifiable."
+    },
+    {
+      "tag": "v",
+      "category": "pose",
+      "notes": "One hand forms a V or peace sign by extending the index and middle fingers while the other fingers remain folded. Use double V when both hands make the gesture."
+    },
+    {
+      "tag": "petals",
+      "category": "objects",
+      "notes": "Detached flower petals are visibly depicted. Do not use it for an intact flower, and add a location, motion, color, or source-flower Tag only when that detail is supported."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "pov hands", "targets": ["pov"], "reason": "Visible viewer-owned hands are a specific first-person viewpoint cue."},
+    {"kind": "specificity", "source": "papers", "targets": ["paper"], "reason": "Papers is the many-loose-sheets form of the general paper object."},
+    {"kind": "specificity", "source": "paper stack", "targets": ["paper"], "reason": "A paper stack is paper distinguished by an orderly multi-sheet arrangement."},
+    {"kind": "specificity", "source": "teacup", "targets": ["cup"], "reason": "A teacup is a drinking cup distinguished by its hot-beverage purpose and short rounded form."},
+    {"kind": "specificity", "source": "mug", "targets": ["cup"], "reason": "A mug is a sturdy handled subtype of drinking cup."},
+    {"kind": "specificity", "source": "coffee mug", "targets": ["mug"], "reason": "A coffee mug is a mug designed for hot beverages, especially coffee."},
+    {"kind": "specificity", "source": "falling petals", "targets": ["petals"], "reason": "Falling petals are detached petals distinguished by visible downward or windblown motion."},
+    {"kind": "specificity", "source": "stubble", "targets": ["facial hair"], "reason": "Stubble is the very-short-regrowth form of facial hair."},
+    {"kind": "specificity", "source": "beard stubble", "targets": ["stubble"], "reason": "Beard stubble is stubble distinguished by its beard-area placement."},
+    {"kind": "specificity", "source": "sideburns stubble", "targets": ["stubble"], "reason": "Sideburns stubble is stubble distinguished by its temple and sideburn placement."},
+    {"kind": "specificity", "source": "tentacle hair", "targets": ["hair"], "reason": "Tentacle hair is hair distinguished by its physical tentacle composition."},
+    {"kind": "specificity", "source": "double v", "targets": ["v"], "reason": "Double V is the both-hands form of the V gesture."},
+    {"kind": "specificity", "source": "minigirl", "targets": ["mini person"], "reason": "Minigirl is the reviewed female form of a miniature person."},
+    {"kind": "specificity", "source": "miniboy", "targets": ["mini person"], "reason": "Miniboy is the reviewed male form of a miniature person."},
+    {"kind": "specificity", "source": "black serafuku", "targets": ["serafuku"], "reason": "Black serafuku is a serafuku distinguished by the shared black color of its shirt and skirt."},
+    {"kind": "specificity", "source": "blue serafuku", "targets": ["serafuku"], "reason": "Blue serafuku is a serafuku distinguished by the shared blue color of its shirt and skirt."},
+    {"kind": "specificity", "source": "brown serafuku", "targets": ["serafuku"], "reason": "Brown serafuku is a serafuku distinguished by the shared brown color of its shirt and skirt."},
+    {"kind": "specificity", "source": "green serafuku", "targets": ["serafuku"], "reason": "Green serafuku is a serafuku distinguished by the shared green color of its shirt and skirt."},
+    {"kind": "specificity", "source": "grey serafuku", "targets": ["serafuku"], "reason": "Grey serafuku is a serafuku distinguished by the shared grey color of its shirt and skirt."},
+    {"kind": "specificity", "source": "purple serafuku", "targets": ["serafuku"], "reason": "Purple serafuku is a serafuku distinguished by the shared purple color of its shirt and skirt."},
+    {"kind": "specificity", "source": "white serafuku", "targets": ["serafuku"], "reason": "White serafuku is a serafuku distinguished by the shared white color of its shirt and skirt."},
+    {"kind": "specificity", "source": "steaming body", "targets": ["steam"], "reason": "Steaming body is visible steam distinguished by its source on a character's body."},
+    {"kind": "specificity", "source": "wooden floor", "targets": ["floor"], "reason": "A wooden floor is a floor distinguished by visible plank construction and wood material."},
+    {"kind": "specificity", "source": "tile floor", "targets": ["floor"], "reason": "A tile floor is an indoor floor distinguished by its tiled surface."},
+    {"kind": "specificity", "source": "open book", "targets": ["book"], "reason": "An open book is a book distinguished by its visible open state."},
+    {"kind": "specificity", "source": "lollipop", "targets": ["candy"], "reason": "A lollipop is hard candy distinguished by being mounted on a stick."},
+    {"kind": "specificity", "source": "sideburns", "targets": ["facial hair"], "reason": "Sideburns are facial hair distinguished by their placement beside the ears."},
+    {"kind": "specificity", "source": "rabbit", "targets": ["animal"], "reason": "A rabbit is a reviewed real-animal type that also covers visually similar hares."},
+    {"kind": "specificity", "source": "enmaided", "targets": ["maid"], "reason": "Enmaided is a maid depiction distinguished by the known character not normally wearing that role's outfit."},
+    {"kind": "specificity", "source": "center frills", "targets": ["frills"], "reason": "Center frills are garment frills distinguished by their vertical central placement."},
+    {"kind": "specificity", "source": "teddy bear", "targets": ["stuffed animal"], "reason": "A teddy bear is the bear-shaped subtype of stuffed animal."},
+    {"kind": "specificity", "source": "strawberry", "targets": ["fruit"], "reason": "A strawberry is a visually identifiable fruit type."}
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "serafuku",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "blue", "brown", "green", "grey", "purple", "white"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-serafuku Tags for these values, each requiring both shirt and skirt to share the color."
+    }
+  ],
+  "modifier_values": [
+    {"tag": "black serafuku", "base": "serafuku", "family": "modifier_color", "value": "black"},
+    {"tag": "blue serafuku", "base": "serafuku", "family": "modifier_color", "value": "blue"},
+    {"tag": "brown serafuku", "base": "serafuku", "family": "modifier_color", "value": "brown"},
+    {"tag": "green serafuku", "base": "serafuku", "family": "modifier_color", "value": "green"},
+    {"tag": "grey serafuku", "base": "serafuku", "family": "modifier_color", "value": "grey"},
+    {"tag": "purple serafuku", "base": "serafuku", "family": "modifier_color", "value": "purple"},
+    {"tag": "white serafuku", "base": "serafuku", "family": "modifier_color", "value": "white"}
+  ],
+  "holds": [
+    {
+      "subject": "paper",
+      "field": "Suggestion",
+      "candidates": ["traditional media"],
+      "reason": "A visible paper object and artwork created on paper are different claims; neither should automatically suggest the other."
+    },
+    {
+      "subject": "plump",
+      "field": "Broader Tag",
+      "candidates": ["curvy", "fat"],
+      "reason": "Curvy describes emphasized proportions while plump and fat represent distinct body-shape or size ranges rather than a safe implication chain."
+    },
+    {
+      "subject": "tentacle hair",
+      "field": "Suggestion",
+      "candidates": ["prehensile hair"],
+      "reason": "Tentacle composition does not guarantee that the hair moves under conscious control, so prehensile behavior needs separate visible evidence."
+    },
+    {
+      "subject": "dual wielding",
+      "field": "Broader Tag",
+      "candidates": ["multiple weapons"],
+      "reason": "Two matching weapons qualify as dual wielding but not as multiple weapons, whose same-type threshold is more than two."
+    },
+    {
+      "subject": "lolita fashion",
+      "field": "Suggestion",
+      "candidates": ["loli"],
+      "reason": "Lolita fashion is a clothing style that can be worn at any age, while loli is an age or body-presentation claim."
+    },
+    {
+      "subject": "facing away",
+      "field": "Broader Tag",
+      "candidates": ["from behind"],
+      "reason": "Facing away describes head direction, while from behind describes camera placement and may still show the character's face."
+    },
+    {
+      "subject": "shield",
+      "field": "Broader Tag",
+      "candidates": ["armor"],
+      "reason": "Shield is a carried defensive object, while the broad armor Tag is used for protective clothing or body coverings."
+    },
+    {
+      "subject": "glint",
+      "field": "Broader Tag",
+      "candidates": ["sparkle"],
+      "reason": "The visual shapes overlap, but glint is reserved for highlights on solid objects and sparkle covers air, eyes, liquids, and particles."
+    },
+    {
+      "subject": "bishounen",
+      "field": "Suggestion",
+      "candidates": ["androgynous"],
+      "reason": "The pretty-boy archetype may retain clearly male presentation, while androgynous requires genuinely ambiguous or mixed gendered appearance."
+    },
+    {
+      "subject": "music",
+      "field": "Suggestion",
+      "candidates": ["musical note"],
+      "reason": "A musical-note symbol may be decoration without performed music, and a performance need not include a visible note symbol."
+    },
+    {
+      "subject": "crystal",
+      "field": "Broader Tag",
+      "candidates": ["gem"],
+      "reason": "The tagging vocabulary separates faceted crystal-like solids from smooth rounded gems instead of treating one as the other's ancestor."
+    },
+    {
+      "subject": "water drop",
+      "field": "Broader Tag",
+      "candidates": ["water"],
+      "reason": "The broad water Tag explicitly requires a meaningful visible amount and excludes isolated small drops."
+    },
+    {
+      "subject": "skull",
+      "field": "Broader Tag",
+      "candidates": ["bone"],
+      "reason": "Skull identifies the connected bony structure of a head, while bone identifies skeletal material or an individual bone; material composition does not make bone a separately taggable image fact whenever a skull is visible."
+    }
+  ],
+  "identity_reviews": [
+    {
+      "tags": ["paper", "papers"],
+      "decision": "keep_separate",
+      "reason": "Paper is the generic object Tag, while papers adds the useful visible claim that many loose sheets are present."
+    },
+    {
+      "tags": ["papers", "paper stack"],
+      "decision": "keep_separate",
+      "reason": "Papers describes many loose or scattered sheets, while paper stack requires an orderly piled arrangement."
+    },
+    {
+      "tags": ["teacup", "mug"],
+      "decision": "keep_separate",
+      "reason": "A teacup is typically short and rounded, while a mug is taller, cylindrical, and more heavily built."
+    },
+    {
+      "tags": ["coffee mug", "teacup"],
+      "decision": "keep_separate",
+      "reason": "Both hold hot beverages, but their reviewed construction and silhouette remain visually useful distinctions."
+    },
+    {
+      "tags": ["plump", "curvy"],
+      "decision": "keep_separate",
+      "reason": "Curvy emphasizes breasts, hips, and thighs, while plump requires visibly softer overall fullness and usually a fuller belly."
+    },
+    {
+      "tags": ["plump", "fat"],
+      "decision": "keep_separate",
+      "reason": "The source vocabulary treats plump as a lighter body-size range than fat, supporting more precise identification and prompting."
+    },
+    {
+      "tags": ["tentacle hair", "prehensile hair"],
+      "decision": "keep_separate",
+      "reason": "Tentacle hair identifies what the hair is made from, while prehensile hair identifies controlled movement independent of material."
+    },
+    {
+      "tags": ["mini person", "doll"],
+      "decision": "keep_separate",
+      "reason": "Mini person is a living person at extraordinary relative scale, while doll is a nonliving toy representation."
+    },
+    {
+      "tags": ["dual wielding", "multiple weapons"],
+      "decision": "keep_separate",
+      "reason": "Dual wielding describes one weapon in each hand, while multiple weapons uses different count and variety rules and need not depict wielding."
+    },
+    {
+      "tags": ["lolita fashion", "loli"],
+      "decision": "keep_separate",
+      "reason": "Lolita fashion is an age-independent clothing style, while loli describes youthful age or body presentation."
+    },
+    {
+      "tags": ["facing away", "from behind"],
+      "decision": "keep_separate",
+      "reason": "Facing away requires the back of the head, while from behind is a camera angle that can still reveal the face."
+    },
+    {
+      "tags": ["heart hands", "finger heart"],
+      "decision": "keep_separate",
+      "reason": "Heart hands uses both hands to form a heart, while finger heart is a distinct single-hand gesture."
+    },
+    {
+      "tags": ["enmaided", "maid"],
+      "decision": "keep_separate",
+      "reason": "Maid identifies the visible outfit or role, while enmaided additionally asserts that a known character does not normally wear it."
+    },
+    {
+      "tags": ["shield", "armor"],
+      "decision": "keep_separate",
+      "reason": "A shield is a carried or forearm-mounted object, while armor is protective clothing or body covering."
+    },
+    {
+      "tags": ["glint", "sparkle"],
+      "decision": "keep_separate",
+      "reason": "Glint retains the useful solid-object highlight context, while sparkle covers similar radiating light in air, eyes, liquids, and particles."
+    },
+    {
+      "tags": ["tiles", "tile floor"],
+      "decision": "keep_separate",
+      "reason": "Tiles identifies the material pieces on any surface, while tile floor specifically identifies an indoor walking surface."
+    },
+    {
+      "tags": ["bishounen", "androgynous"],
+      "decision": "keep_separate",
+      "reason": "Bishounen is a male beauty archetype that may be clearly gendered, while androgynous describes appearance that crosses or obscures gendered presentation."
+    },
+    {
+      "tags": ["popsicle", "lollipop"],
+      "decision": "keep_separate",
+      "reason": "A popsicle is frozen flavored ice, while a lollipop is hard sugar candy; their stick-mounted silhouettes do not make them aliases."
+    },
+    {
+      "tags": ["crystal", "gem"],
+      "decision": "keep_separate",
+      "reason": "Crystal uses visible flat facets and edges, while gem is reserved for smooth rounded or polished precious stones."
+    },
+    {
+      "tags": ["water drop", "water"],
+      "decision": "keep_separate",
+      "reason": "Water drop captures isolated small droplets, while water requires a meaningful visible amount of liquid."
+    }
+  ]
+}

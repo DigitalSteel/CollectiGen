@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_feral_conflict_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-09-13",
+  "research_source": {
+    "name": "User-requested feral conflict review against existing shipped body-type definitions",
+    "version": "2026-09-13",
+    "scope": "Diagnostic System Knowledge only; no per-image fact confirmation"
+  },
+  "selection": {
+    "description": "Pairwise same-character constraints distinguish natural-species feral anatomy from furry and explicitly reviewed humanlike animal-featured identities. Existing specificity links cover feral female/male and furry female/male/hybrid. Separate pairwise rules keep compatible humanoid identities from conflicting with one another. This bounded cohort does not classify every fantasy species or infer body type from words, categories, pose, clothing, ears, or tails.",
+    "reviewed_graph_anchors": ["feral", "furry", "kemonomimi", "cat girl", "cat boy", "dog girl", "dog boy", "fox girl", "fox boy", "wolf girl", "wolf boy"]
+  },
+  "decisions": [],
+  "constraints": [
+    {"id":"body.feral_vs_furry.contrary","endpoints":["feral","furry"],"scope":"same_character","label":"Conflicting feral and furry body types","dimension":"animal_body_type","reason":"A natural-species feral body and a humanlike furry body are competing descriptions of the same character. Existing narrower feral and furry forms inherit this diagnostic; a broad Tag and its own derivative remain compatible. Separate characters, distinct portrayals, or transformations may justify ownership separation or a deliberate image exception."},
+    {"id":"body.feral_vs_kemonomimi.contrary","endpoints":["feral","kemonomimi"],"scope":"same_character","label":"Conflicting feral and kemonomimi body types","dimension":"animal_body_type","reason":"A feral natural-species body and a primarily humanlike kemonomimi design are competing descriptions of the same character. Separate subjects may validly coexist; assign ownership or deliberately accept an exception for distinct portrayals or transformations."},
+    {"id":"body.feral_vs_cat_girl.contrary","endpoints":["feral","cat girl"],"scope":"same_character","label":"Conflicting feral and cat girl body types","dimension":"animal_body_type","reason":"The reviewed cat girl identity is a female humanoid with intrinsic cat traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_cat_boy.contrary","endpoints":["feral","cat boy"],"scope":"same_character","label":"Conflicting feral and cat boy body types","dimension":"animal_body_type","reason":"The reviewed cat boy identity is a male humanoid with intrinsic cat traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_dog_girl.contrary","endpoints":["feral","dog girl"],"scope":"same_character","label":"Conflicting feral and dog girl body types","dimension":"animal_body_type","reason":"The reviewed dog girl identity is a female humanoid with intrinsic dog traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_dog_boy.contrary","endpoints":["feral","dog boy"],"scope":"same_character","label":"Conflicting feral and dog boy body types","dimension":"animal_body_type","reason":"The reviewed dog boy identity is a male humanoid with intrinsic dog traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_fox_girl.contrary","endpoints":["feral","fox girl"],"scope":"same_character","label":"Conflicting feral and fox girl body types","dimension":"animal_body_type","reason":"The reviewed fox girl identity is a female humanoid with intrinsic fox traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_fox_boy.contrary","endpoints":["feral","fox boy"],"scope":"same_character","label":"Conflicting feral and fox boy body types","dimension":"animal_body_type","reason":"The reviewed fox boy identity is a male humanoid with intrinsic fox traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_wolf_girl.contrary","endpoints":["feral","wolf girl"],"scope":"same_character","label":"Conflicting feral and wolf girl body types","dimension":"animal_body_type","reason":"The reviewed wolf girl identity is a female humanoid with intrinsic wolf traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."},
+    {"id":"body.feral_vs_wolf_boy.contrary","endpoints":["feral","wolf boy"],"scope":"same_character","label":"Conflicting feral and wolf boy body types","dimension":"animal_body_type","reason":"The reviewed wolf boy identity is a male humanoid with intrinsic wolf traits, distinct from a feral natural-species body. Separate characters or distinct portrayals require ownership review or a deliberate exception."}
+  ],
+  "holds": [
+    {"subject":"feral","field":"Contrary Values","candidates":["anthropomorphic"],"reason":"CollectiGen defines anthropomorphic broadly enough to include humanlike expression, behavior, or agency. A natural-bodied feral character can speak or show human intelligence, so the broad identity is not mutually exclusive."},
+    {"subject":"feral","field":"Contrary Values","candidates":["animal ears","wolf ears","wolf tail","body fur","all fours","animal","wolf"],"reason":"Visible anatomy, natural species, and pose can coexist with a feral body. They do not establish a humanoid or furry body type."},
+    {"subject":"feral","field":"Contrary Values","candidates":["feral with kemonomimi","furry with furry","furry with non-furry","furry with human","furry with kemonomimi","furrification","animalization"],"reason":"Scene-level relationships and transformation themes do not assign competing anatomy to one subject or portrayal. Name substrings and entailments must not become body-type ancestry."}
+  ]
+}

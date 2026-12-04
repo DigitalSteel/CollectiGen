@@ -1,0 +1,51 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Local environments and editor state
+.venv/
+venv/
+.idea/
+.vscode/
+
+# User-owned knowledge, settings, and runtime state
+data/user/
+data/settings.json
+data/tasks.json
+data/tags.json
+data/characters.json
+data/series.json
+data/discovered_tags.json
+saved_rules.json
+logs/
+backups/
+**/.tagmanager-backups/
+exports/
+diagnostics/
+.codex-bug-inbox/
+feedback/
+
+# Dataset artifacts and local packages
+archive/
+dist/
+*.tags.json
+TagManager_*_KnowledgePack_*.zip
+TagManager_*_Diagnostics_*.zip
+TagManager_*_SupportBundle_*.zip
+CollectiGen_Diagnostics_*.zip
+CollectiGen_Report_CBR-*.zip
+CollectiGen_Feedback_Archive_*.zip
+CBR-*/
+CBR-*.zip
+
+# Temporary files
+*.tmp
+*.bak
+*~
+data/models/
+data/optional-components/
+data/runtime/
+data/cache/

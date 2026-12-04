@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_semantic_family_bird_animals_second_pass_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-18T18:25:00+00:00",
+  "research_source": {
+    "name": "Reviewed current community bird vocabulary plus ornithological identification references",
+    "version": "reviewed 2026-08-18",
+    "dataset_url": "https://safebooru.donmai.us/wiki_pages/bird",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "license": "community reference pages and public educational ornithological references"
+  },
+  "selection": {
+    "description": "Second-pass review of the real-bird neighborhood. A Birds child category organizes exact whole-bird identities, visible juvenile forms, a bird-group state, and a maintained whole-bird color class without treating Category membership as an image fact. Sixteen visually distinguishable and prompt-useful identities fill common gaps around waterfowl, raptors, long-legged birds, flightless birds, and conspicuous bill or plumage forms. Exact identity supports identification and training; broad bird taxonomy remains search structure, while humanoid species, isolated anatomy, colors, prints, folklore, characters, food, and objects never follow automatically.",
+    "effective_tag_count": 13894,
+    "effective_family_count": 34,
+    "ranked_tags": [
+      "bird", "chick", "chicken", "crane (animal)", "crow", "dove",
+      "duck", "duckling", "eagle", "falcon", "flamingo", "flock",
+      "goose", "hawk", "heron", "hummingbird", "ostrich", "owl",
+      "parrot", "peacock", "peafowl", "pelican", "penguin", "pigeon",
+      "raven (animal)", "rooster", "seagull", "sparrow", "stork", "swan",
+      "toucan", "turkey (animal)", "vulture", "white bird"
+    ],
+    "category_additions": ["bird_animal"],
+    "missing_tag_additions": [
+      "raven (animal)", "hawk", "falcon", "vulture", "goose", "swan",
+      "peafowl", "peacock", "flamingo", "ostrich", "heron",
+      "hummingbird", "pelican", "stork", "toucan", "turkey (animal)"
+    ],
+    "previously_reviewed_tags": [
+      "bird", "chick", "chicken", "crane (animal)", "crow", "dove",
+      "duck", "duckling", "eagle", "flock", "owl", "parrot", "penguin",
+      "pigeon", "rooster", "seagull", "sparrow", "white bird"
+    ],
+    "family_companion_tags": [
+      "animal", "phoenix", "fenghuang", "paper crane", "peacock print",
+      "raven (dc)", "hawks (boku no hero academia)",
+      "smart falcon (umamusume)", "chicken (food)"
+    ],
+    "reviewed_graph_anchors": ["animal", "bird", "duck", "chicken", "peafowl"],
+    "deliberately_unshipped": [
+      {
+        "candidate": "avian",
+        "reason": "The adjective can mean a real bird, a humanoid species, isolated anatomy, a costume, or merely birdlike styling. The organizational Category plus exact bird identity is more reliable for identification and training."
+      },
+      {
+        "candidate": "combinatorial bird-color expansion",
+        "reason": "The source vocabulary contains many color-plus-bird forms, but this pass does not manufacture an entire palette from the maintained white bird record. Add exact visible compounds only through later evidence-driven cohorts."
+      },
+      {
+        "candidate": "unbounded species, breed, sex, and life-stage expansion",
+        "reason": "Community bird vocabulary contains hundreds of narrower identities. This pass adds conspicuous common prompt targets, while peahens, cygnets, goslings, raptor species, and other narrow forms await direct evidence rather than automatic taxonomy growth."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "tag": "raven (animal)",
+      "id": "raven_animal",
+      "add": true,
+      "aliases": ["raven", "ravens"],
+      "category": "bird_animal",
+      "notes": "A living raven is depicted as a very large black corvid with a heavy bill, shaggy throat, long wings, and a tapered or wedge-shaped tail in flight. Smaller crows with squarer tails, generic black birds, the Raven character from DC, raven-haired people, motifs, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current raven compatibility usage and Cornell crow-raven identification", "version": "reviewed 2026-08-18", "url": "https://www.allaboutbirds.org/news/similar-species-crows-and-ravens/", "summary": "Community vocabulary historically collapsed raven (animal) into crow, while Cornell documents stable visible differences including the raven's larger body and bill, longer wings, and tapered tail. A separate whole-animal identity improves image identification and training specificity."}
+    },
+    {
+      "tag": "hawk",
+      "id": "hawk",
+      "add": true,
+      "category": "bird_animal",
+      "notes": "A living hawk is depicted as a medium-sized accipitrid bird of prey, typically with broad rounded wings, a hooked bill, strong talons, and a relatively broad tail. Falcons, eagles, vultures, hawk people, the character Hawks, falconry equipment, symbols, and bird-shaped objects are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current hawk community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/hawk", "summary": "The maintained community page defines hawk as a medium-sized bird of prey in Accipitridae and keeps it distinct from falcons and eagles."}
+    },
+    {
+      "tag": "falcon",
+      "id": "falcon",
+      "add": true,
+      "aliases": ["falcons"],
+      "category": "bird_animal",
+      "notes": "A living falcon is depicted as a fast bird of prey with long pointed tapered wings, a hooked beak, and a compact aerodynamic body. Hawks, eagles, vultures, falcon people, the Smart Falcon character, falconry gloves, aircraft, and emblems are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current falcon community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/falcon", "summary": "The maintained community page identifies falcons through thin tapered wings and high-speed flight and explicitly distinguishes them from hawks and eagles."}
+    },
+    {
+      "tag": "vulture",
+      "id": "vulture",
+      "add": true,
+      "aliases": ["vultures"],
+      "category": "bird_animal",
+      "notes": "A living vulture is depicted as a large carrion-feeding bird with broad soaring wings and commonly a bare or sparsely feathered head and neck. Eagles, hawks, condors when specifically identifiable, visible corpses, vulture people, costumes, and emblems are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current vulture community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/vulture", "summary": "The maintained community page defines vultures as carrion-scavenging birds of prey and notes the commonly bald unfeathered head as a characteristic visual distinction."}
+    },
+    {
+      "tag": "goose",
+      "id": "goose",
+      "add": true,
+      "aliases": ["geese"],
+      "category": "bird_animal",
+      "notes": "A living goose is depicted as a large sturdy waterfowl with a long neck, broad bill, webbed feet, and heavier body than most ducks. Ducks, swans, goose people, prepared goose food, toys, logos, and character identities are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current goose community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/goose", "summary": "The maintained community page places geese between ducks and most swans in size and defines them as large Anatidae waterfowl."}
+    },
+    {
+      "tag": "swan",
+      "id": "swan",
+      "add": true,
+      "aliases": ["swans"],
+      "category": "bird_animal",
+      "notes": "A living swan is depicted as a very large waterfowl with a long often curved neck, heavy body, broad wings, and webbed feet; plumage may be white, black, or mixed by species. Geese, ducks, swan people, heart symbolism, ballet costumes, boats, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_multi_source_evidence", "name": "Current swan community usage and Cornell swan identification", "version": "reviewed 2026-08-18", "url": "https://www.allaboutbirds.org/guide/Mute_Swan/overview", "summary": "Community vocabulary maintains swan as a whole-bird identity, while Cornell supports the familiar large waterfowl form with a long curved neck and separates swans from shorter-necked geese."}
+    },
+    {
+      "tag": "peafowl",
+      "id": "peafowl",
+      "add": true,
+      "aliases": ["peafowls"],
+      "category": "bird_animal",
+      "notes": "A living peafowl is depicted when the broad species group is identifiable but an adult male peacock is not established, including brown peahens and immature birds with crested heads and peafowl body form. Peacock-specific display trains, peacock prints, generic colorful birds, people, costumes, and characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current peacock and peafowl community distinction", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/peacock", "summary": "The maintained page distinguishes peafowl as the broader group, peacock as the adult male, and peahen as the female, supporting separate broad and male identities."}
+    },
+    {
+      "tag": "peacock",
+      "id": "peacock",
+      "add": true,
+      "aliases": ["peacocks"],
+      "category": "bird_animal",
+      "notes": "A living adult male peafowl is depicted, commonly with an iridescent blue or green neck, crested head, and elongated eye-spotted display train. Peahens or unresolved peafowl, detached feathers, peacock print, colorful clothing, people, costumes, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current peacock community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/peacock", "summary": "The maintained page identifies a peacock as male peafowl and describes the characteristic iridescent neck, crest, and elongated eye-spotted train."}
+    },
+    {
+      "tag": "flamingo",
+      "id": "flamingo",
+      "add": true,
+      "aliases": ["flamingos"],
+      "category": "bird_animal",
+      "notes": "A living flamingo is depicted as a tall wading bird with extremely long legs and neck, webbed feet, a strongly down-bent bill, and usually pink to scarlet plumage. Herons, cranes, storks, pink bird ornaments, lawn decorations, people, costumes, and characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current flamingo community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/flamingo", "summary": "The maintained page identifies flamingos through their very long legs and neck, webbed feet, down-bent bill, and characteristically pink-to-scarlet plumage."}
+    },
+    {
+      "tag": "ostrich",
+      "id": "ostrich",
+      "add": true,
+      "aliases": ["ostriches"],
+      "category": "bird_animal",
+      "notes": "A living ostrich is depicted as a very large flightless bird with a long sparsely feathered neck, small head, bulky feathered body, and powerful two-toed legs. Emus, cassowaries, ordinary long-necked birds, ostrich people, riding scenes, feather products, toys, and costumes are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current ostrich community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/ostrich", "summary": "The maintained page defines the ostrich as a large African flightless bird distinguished by its long sparsely feathered neck and powerful two-toed legs."}
+    },
+    {
+      "tag": "heron",
+      "id": "heron",
+      "add": true,
+      "aliases": ["herons"],
+      "category": "bird_animal",
+      "notes": "A living heron is depicted as a long-legged wading bird with a long neck, heavy spear-like bill, and commonly grey or multicolored plumage; it typically retracts its neck into an S shape in flight. Cranes, storks, white egrets when identifiable, heron people, scenery, motifs, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current heron community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/heron", "summary": "The maintained page distinguishes herons by a heavy bill and an S-curved retracted neck in flight from straight-necked cranes and storks."}
+    },
+    {
+      "tag": "hummingbird",
+      "id": "hummingbird",
+      "add": true,
+      "aliases": ["hummingbirds"],
+      "category": "bird_animal",
+      "notes": "A living hummingbird is depicted as a tiny bird with a slender bill and rapidly beating wings, often hovering near flowers or feeders and sometimes showing iridescent plumage. Kingfishers, butterflies, hummingbird people, detached iridescent colors, ornaments, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current hummingbird community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/hummingbird", "summary": "The maintained page identifies hummingbirds as exceptionally small birds renowned for hovering and backward flight and warns against kingfisher confusion."}
+    },
+    {
+      "tag": "pelican",
+      "id": "pelican",
+      "add": true,
+      "aliases": ["pelicans"],
+      "category": "bird_animal",
+      "notes": "A living pelican is depicted as a large water bird with an exceptionally long bill and a conspicuous expandable throat pouch. Seagulls, storks, fish being eaten, pelican people, bags, toys, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current pelican community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/pelican", "summary": "The maintained page identifies pelicans through the elongated beak and supporting throat pouch used to swallow prey."}
+    },
+    {
+      "tag": "stork",
+      "id": "stork",
+      "add": true,
+      "aliases": ["storks"],
+      "category": "bird_animal",
+      "notes": "A living stork is depicted as a very large long-legged, long-necked bird with a large straight bill and a neck held straight in flight, often with white and black plumage. Cranes, herons, baby-delivery symbolism, stork people, toys, logos, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current stork community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/stork", "summary": "The maintained page defines storks as large long-legged and long-necked birds and separates the animal from cranes and baby-delivery association."}
+    },
+    {
+      "tag": "toucan",
+      "id": "toucan",
+      "add": true,
+      "aliases": ["toucans"],
+      "category": "bird_animal",
+      "notes": "A living toucan is depicted as a tropical American bird with an exceptionally large often brightly colored bill and a compact dark-bodied form. Parrots, hornbills, generic colorful birds, toucan people, fruit branding, toys, and named characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Current toucan community definition", "version": "reviewed 2026-08-18", "url": "https://safebooru.donmai.us/wiki_pages/toucan", "summary": "The maintained page defines toucans as conspicuously large-billed South American birds and links the identity to bird."}
+    },
+    {
+      "tag": "turkey (animal)",
+      "id": "turkey_animal",
+      "add": true,
+      "aliases": ["turkey bird", "turkeys"],
+      "category": "bird_animal",
+      "notes": "A living turkey is depicted as a very large ground bird with a small bare head, fleshy wattles, long legs, dark iridescent body plumage, and often a broad fanned tail on a displaying male. Prepared turkey food, chickens, peacocks, the country Türkiye, hand-turkey drawings, costumes, and characters are distinct.",
+      "content_sensitivity": {"minimum_rating": "general", "content_flags": []},
+      "research_basis": {"kind": "reviewed_external_evidence", "name": "Cornell Wild Turkey identification", "version": "reviewed 2026-08-18", "url": "https://www.allaboutbirds.org/guide/wild_turkey/id", "summary": "Cornell identifies the living turkey through its very large ground-bird form, long legs and neck, small bare head, wattles, dark iridescent body, and fanned male tail, supporting a qualified animal identity separate from food and country meanings."}
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "raven (animal)", "targets": ["bird"], "reason": "A raven is an exact real corvid bird rather than a synonym for crow."},
+    {"kind": "specificity", "source": "hawk", "targets": ["bird"], "reason": "A hawk is a broad exact bird-of-prey identity distinct from falcons and eagles."},
+    {"kind": "specificity", "source": "falcon", "targets": ["bird"], "reason": "A falcon is a pointed-winged bird-of-prey identity."},
+    {"kind": "specificity", "source": "vulture", "targets": ["bird"], "reason": "A vulture is a carrion-adapted bird identity."},
+    {"kind": "specificity", "source": "goose", "targets": ["bird"], "reason": "A goose is a large waterfowl bird."},
+    {"kind": "specificity", "source": "swan", "targets": ["bird"], "reason": "A swan is a large long-necked waterfowl bird."},
+    {"kind": "specificity", "source": "peafowl", "targets": ["bird"], "reason": "Peafowl is the broad whole-bird identity for the species group."},
+    {"kind": "specificity", "source": "peacock", "targets": ["peafowl"], "reason": "A peacock is specifically an adult male peafowl."},
+    {"kind": "specificity", "source": "flamingo", "targets": ["bird"], "reason": "A flamingo is an exact long-legged filter-feeding bird identity."},
+    {"kind": "specificity", "source": "ostrich", "targets": ["bird"], "reason": "An ostrich is an exact large flightless bird identity."},
+    {"kind": "specificity", "source": "heron", "targets": ["bird"], "reason": "A heron is an exact long-legged wading-bird identity."},
+    {"kind": "specificity", "source": "hummingbird", "targets": ["bird"], "reason": "A hummingbird is an exact tiny hovering-bird identity."},
+    {"kind": "specificity", "source": "pelican", "targets": ["bird"], "reason": "A pelican is an exact large-billed water-bird identity."},
+    {"kind": "specificity", "source": "stork", "targets": ["bird"], "reason": "A stork is an exact long-legged, straight-necked bird identity."},
+    {"kind": "specificity", "source": "toucan", "targets": ["bird"], "reason": "A toucan is an exact large-billed tropical bird identity."},
+    {"kind": "specificity", "source": "turkey (animal)", "targets": ["bird"], "reason": "A living turkey is an exact large ground-bird identity distinct from food and country meanings."}
+  ],
+  "allowed_dimensions": [],
+  "modifier_values": [],
+  "holds": [
+    {"subject": "raven (animal)", "field": "Automation", "candidates": ["crow", "black", "raven (dc)", "flock"], "reason": "The exact raven identity does not substitute crow, detach its color, identify a named character, or establish multiple birds."},
+    {"subject": "hawk", "field": "Automation", "candidates": ["eagle", "falcon", "hawks (boku no hero academia)", "falconry glove"], "reason": "The living hawk does not substitute neighboring raptors, identify the named character, or establish falconry equipment."},
+    {"subject": "falcon", "field": "Automation", "candidates": ["hawk", "eagle", "smart falcon (umamusume)", "falconry glove"], "reason": "The living falcon does not substitute neighboring raptors, identify the named character, or establish falconry equipment."},
+    {"subject": "vulture", "field": "Automation", "candidates": ["eagle", "hawk", "dead animal", "corpse"], "reason": "A vulture does not substitute another raptor or establish visible carrion or a corpse in the image."},
+    {"subject": "goose", "field": "Automation", "candidates": ["duck", "swan", "swimming", "flock"], "reason": "A goose does not substitute neighboring waterfowl or establish swimming or multiple birds."},
+    {"subject": "swan", "field": "Automation", "candidates": ["goose", "duck", "white", "heart"], "reason": "A swan does not substitute neighboring waterfowl, detach plumage color, or establish heart symbolism."},
+    {"subject": "peafowl", "field": "Automation", "candidates": ["peacock", "peacock print", "colorful"], "reason": "Broad peafowl identity does not establish an adult male, a printed surface, or a detached palette judgment."},
+    {"subject": "peacock", "field": "Automation", "candidates": ["peacock print", "blue", "green", "colorful"], "reason": "A living peacock does not detach its visible colors or turn the animal into a reusable print or broad palette judgment."},
+    {"subject": "flamingo", "field": "Automation", "candidates": ["pink", "water", "standing on one leg", "flock"], "reason": "Flamingo identity does not detach color, establish scenery or pose, or imply multiple birds."},
+    {"subject": "ostrich", "field": "Automation", "candidates": ["running", "desert", "long neck"], "reason": "Ostrich identity does not establish an action, habitat, or detached body proportion."},
+    {"subject": "heron", "field": "Automation", "candidates": ["crane (animal)", "stork", "water", "flying"], "reason": "A heron does not substitute similar long-legged birds or establish water or flight in the current image."},
+    {"subject": "hummingbird", "field": "Automation", "candidates": ["butterfly", "flower", "flying", "small"], "reason": "A hummingbird does not substitute an insect or establish a flower, flight action, or detached scale judgment."},
+    {"subject": "pelican", "field": "Automation", "candidates": ["fish", "water", "eating"], "reason": "A pelican does not establish visible prey, water scenery, or an eating action."},
+    {"subject": "stork", "field": "Automation", "candidates": ["crane (animal)", "heron", "baby"], "reason": "A stork does not substitute similar long-legged birds or establish baby-delivery symbolism."},
+    {"subject": "toucan", "field": "Automation", "candidates": ["parrot", "colorful", "beak"], "reason": "A toucan does not substitute a parrot or detach broad color and anatomy Tags from the whole animal."},
+    {"subject": "turkey (animal)", "field": "Automation", "candidates": ["chicken", "rooster", "food", "meat"], "reason": "A living turkey does not substitute chicken identities or establish prepared food or meat."}
+  ],
+  "identity_reviews": [
+    {"tags": ["raven (animal)", "crow"], "decision": "keep_separate", "reason": "Ravens are substantially larger and heavier-billed with shaggy throats and wedge-shaped tails; crows are smaller with square or rounded tails. The distinction is visually useful for training even though legacy community vocabulary collapsed them."},
+    {"tags": ["hawk", "falcon"], "decision": "keep_separate", "reason": "Hawks have broader rounded wings and broad tails, while falcons have long pointed wings and a more compact aerodynamic form."},
+    {"tags": ["hawk", "eagle"], "decision": "keep_separate", "reason": "Hawk and eagle are stable neighboring accipitrid identities, with eagles generally requiring the larger, heavier-billed and more powerful body form."},
+    {"tags": ["falcon", "eagle"], "decision": "keep_separate", "reason": "Falcons have pointed high-speed wings and compact bodies, while eagles have broad wings, heavier bills, and more massive proportions."},
+    {"tags": ["vulture", "eagle"], "decision": "keep_separate", "reason": "Vultures are carrion-adapted soaring birds commonly showing bare heads, while eagles are powerful feather-headed hunting raptors."},
+    {"tags": ["goose", "duck"], "decision": "keep_separate", "reason": "Geese are generally larger, longer-necked, and heavier-bodied than ducks, preserving distinct common prompt meanings."},
+    {"tags": ["goose", "swan"], "decision": "keep_separate", "reason": "Geese are generally smaller and shorter-necked than swans, preserving distinct common waterfowl identities."},
+    {"tags": ["duck", "swan"], "decision": "keep_separate", "reason": "Ducks are smaller compact waterfowl with much shorter necks than the large long-necked swan identity."},
+    {"tags": ["peafowl", "peacock"], "decision": "keep_separate", "reason": "Peafowl is the broad identity for males, females, and unresolved birds; peacock specifically requires an adult male."},
+    {"tags": ["peacock", "peacock print"], "decision": "keep_separate", "reason": "Peacock is a living male bird, while peacock print is a repeated decorative surface motif derived from its feathers."},
+    {"tags": ["ostrich", "penguin"], "decision": "keep_separate", "reason": "Both are flightless birds, but ostriches are long-legged terrestrial runners while penguins are compact aquatic birds with flipper-like wings."},
+    {"tags": ["heron", "crane (animal)"], "decision": "keep_separate", "reason": "Herons commonly fly with retracted S-curved necks and heavier bills, while cranes hold their more slender necks straight."},
+    {"tags": ["heron", "stork"], "decision": "keep_separate", "reason": "Herons retract the neck in flight, while storks retain a straight neck and commonly show a much larger bill and white-and-black plumage."},
+    {"tags": ["crane (animal)", "stork"], "decision": "keep_separate", "reason": "Cranes generally have more delicate bills and rounder heads, while storks are heavier birds with substantially larger bills."},
+    {"tags": ["hummingbird", "butterfly"], "decision": "keep_separate", "reason": "Hummingbird is a tiny feathered vertebrate with a bill, while butterfly is a six-legged scaled-wing insect despite overlapping flower and hovering imagery."},
+    {"tags": ["pelican", "seagull"], "decision": "keep_separate", "reason": "Pelicans have an unmistakable long bill and throat pouch; gulls have ordinary seabird bills and much smaller body proportions."},
+    {"tags": ["toucan", "parrot"], "decision": "keep_separate", "reason": "Toucans have an exceptionally oversized lightweight bill and distinct body form; parrots have a shorter strongly hooked bill and zygodactyl feet."},
+    {"tags": ["turkey (animal)", "chicken"], "decision": "keep_separate", "reason": "A turkey is a much larger ground bird with a bare wattled head and broad display tail, while chicken is the separate domestic fowl identity."}
+  ]
+}

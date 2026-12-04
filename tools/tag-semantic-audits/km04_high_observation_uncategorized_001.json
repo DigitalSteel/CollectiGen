@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "cohort_id": "km04_high_observation_uncategorized_001",
+  "roadmap_id": "KM-04",
+  "reviewed_at": "2026-08-11T18:45:57+00:00",
+  "selection": {
+    "description": "The 50 highest-observation effectively Uncategorized shipped Tags with exact records in the licensed 2026-04-28 Danbooru wiki export, plus six categorized anchors required to review their immediate families.",
+    "effective_tag_count": 11681,
+    "effective_uncategorized_count": 2710,
+    "exact_wiki_match_count": 2638,
+    "ranked_uncategorized_limit": 50,
+    "ranked_tags": [
+      "monochrome",
+      "greyscale",
+      "virtual youtuber",
+      "one eye closed",
+      "speech bubble",
+      "halo",
+      "signature",
+      "twitter username",
+      "chibi",
+      "sweatdrop",
+      "character name",
+      "hands up",
+      "dated",
+      "multiple views",
+      "cup",
+      "two side up",
+      "strapless",
+      "pokemon (creature)",
+      "loli",
+      "sketch",
+      "muscular",
+      "copyright name",
+      "turtleneck",
+      "facial hair",
+      "highleg",
+      "low twintails",
+      "siblings",
+      "white border",
+      "bird",
+      "wavy hair",
+      "phone",
+      "rose",
+      "white flower",
+      "thick eyebrows",
+      "bob cut",
+      "muscular male",
+      "cellphone",
+      "flying sweatdrops",
+      "traditional media",
+      "stuffed toy",
+      "oral",
+      "smartphone",
+      "white apron",
+      "pink bow",
+      "parody",
+      "military",
+      "yaoi",
+      "red flower",
+      "magical girl",
+      "trembling"
+    ],
+    "foundation_tags_sha256": "fc1c4e93eb30a9e577c163cfd213426df07a873bc03bc036219ee363285ac468",
+    "community_tags_sha256": "128a63cd71a7974b5757da6e5abe16c177867f0a0d8eae498565f4e249df46d1",
+    "promoted_tags_sha256": "98b8bc953be56cb66e690e35bba64a0872d646f56df54eb1cf58ace153d0f798"
+  },
+  "research_source": {
+    "name": "Danbooru community wiki export",
+    "version": "2026-04-28",
+    "dataset_url": "https://huggingface.co/datasets/kierarkia/danbooru-wiki-2026",
+    "wiki_page_base_url": "https://safebooru.donmai.us/wiki_pages/",
+    "sha256": "a68a0da07dd233dafd3fe449af40a8687b1b8eb9cecfa912d10da78d31b3fb10",
+    "license": "WTFPL-2.0"
+  },
+  "decisions": [
+    {
+      "tag": "monochrome",
+      "category": "color_theme",
+      "notes": "An image rendered predominantly in one hue, using shades of that hue and possibly small accents. Use greyscale for an otherwise colorless black-white-grey image."
+    },
+    {
+      "tag": "greyscale",
+      "category": "color_theme",
+      "notes": "An image composed primarily of black, white, and grey, allowing only small color accents. Do not infer black hair or eyes solely from greyscale rendering."
+    },
+    {
+      "tag": "virtual youtuber",
+      "category": "subject_role",
+      "notes": "A creator or performer represented by a 2D or 3D digital avatar for videos or livestreams, regardless of platform."
+    },
+    {
+      "tag": "one eye closed",
+      "category": "expression",
+      "notes": "A character has exactly one eye shut, whether as a deliberate wink or an involuntary reaction."
+    },
+    {
+      "tag": "speech bubble",
+      "category": "text",
+      "notes": "A pointed bubble showing spoken content; it may contain text, an object, or be blank. Use thought bubble for thoughts or dreams."
+    },
+    {
+      "tag": "halo",
+      "category": "appearance",
+      "notes": "A luminous or symbolic ring or circle hovering above or behind a character's head; not a photographic lens flare."
+    },
+    {
+      "tag": "signature",
+      "category": "artist",
+      "notes": "A prominent signature written on the image by its artist, performer, or an in-story character."
+    },
+    {
+      "tag": "twitter username",
+      "category": "artist",
+      "notes": "A social-media account name or handle written on the image, usually to identify or credit the creator."
+    },
+    {
+      "tag": "chibi",
+      "category": "artstyle",
+      "notes": "A super-deformed character design with an oversized head, very small body, stubby limbs, and simplified details for a cute effect."
+    },
+    {
+      "tag": "sweatdrop",
+      "category": "emote",
+      "notes": "A single large comic-symbol sweat drop indicating nervousness, embarrassment, or discomfort; not ordinary perspiration."
+    },
+    {
+      "tag": "character name",
+      "category": "text",
+      "notes": "The written name, surname, nickname, abbreviation, or initials of a depicted character appear in the image."
+    },
+    {
+      "tag": "hands up",
+      "category": "pose",
+      "notes": "Both hands are raised from the upper torso to below eye level. Use hand up for exactly one hand in that range and arms up when both hands reach roughly eye level or higher."
+    },
+    {
+      "tag": "dated",
+      "category": "text",
+      "notes": "A creation date is visibly written on the image, usually near the artist's name; this does not refer to file or upload metadata."
+    },
+    {
+      "tag": "multiple views",
+      "category": "composition",
+      "notes": "The same character is depicted two or more times from different viewpoints, in different outfits, or in different poses; ordinary comic panels do not qualify."
+    },
+    {
+      "tag": "cup",
+      "category": "objects",
+      "notes": "A vessel intended for drinking, including mugs, drinking glasses, teacups, and other cup forms."
+    },
+    {
+      "tag": "two side up",
+      "category": "hair_style",
+      "notes": "Two side locks are tied up while the back of the hair hangs loose. In twintails, essentially all back hair is gathered into the two tails."
+    },
+    {
+      "tag": "strapless",
+      "category": "modifications",
+      "notes": "A top or dress has no shoulder straps, neckline support, or attached sleeves. Distinguish it from sleeveless and off-shoulder garments."
+    },
+    {
+      "tag": "pokemon (creature)",
+      "remove_aliases": [
+        "伝説ポケモン", "草御三家", "パートナーポケモン", "炎御三家",
+        "未進化ポケモン", "ブイズ", "幻のポケモン", "水御三家", "水タイプ"
+      ],
+      "category": "fantasy_creature",
+      "notes": "A creature species from the Pokemon franchise is depicted; use the Character Source record separately for the franchise itself."
+    },
+    {
+      "tag": "loli",
+      "category": "age",
+      "notes": "A content-sensitive tag for sexually suggestive or explicit depictions of a girl who visually appears preadolescent, regardless of stated age; do not use it for general nonsexual child depictions."
+    },
+    {
+      "tag": "sketch",
+      "category": "artstyle",
+      "notes": "A visibly rough or undetailed drawing, often with loose lines, simple coloring, or construction marks; apply it from appearance rather than the creator's label alone."
+    },
+    {
+      "tag": "muscular",
+      "category": "appearance_body",
+      "notes": "A character has a visibly bulky, bodybuilding-level physique. Use toned for an athletic build that is defined but not bulky."
+    },
+    {
+      "tag": "copyright name",
+      "category": "text",
+      "notes": "The title or recognizable abbreviation of a franchise, series, game, manga, or anime is visibly written in the image."
+    },
+    {
+      "tag": "turtleneck",
+      "category": "clothing_tops",
+      "notes": "A garment with a soft high collar that closely covers the neck and can usually be rolled down; not a stiff high or mandarin collar."
+    },
+    {
+      "tag": "facial hair",
+      "category": "appearance_hair",
+      "notes": "Hair growing from the face, including beards, moustaches, sideburns, and related facial-hair styles."
+    },
+    {
+      "tag": "highleg",
+      "category": "modifications",
+      "notes": "A garment has a high legline, with its leg opening or side straps resting high on the hips."
+    },
+    {
+      "tag": "low twintails",
+      "category": "hair_style",
+      "notes": "Twintails tied low on the head, at or below ear level, rather than near the crown."
+    },
+    {
+      "tag": "siblings",
+      "category": "subject_relationship",
+      "notes": "Two or more depicted people share at least one parent; use a narrower sibling relationship as well when it is known."
+    },
+    {
+      "tag": "white border",
+      "category": "composition",
+      "notes": "A white margin or frame surrounds the image edges. Check the original image so a transparent preview background is not mistaken for a white border."
+    },
+    {
+      "tag": "bird",
+      "add_aliases": [
+        "birds"
+      ],
+      "remove_aliases": [
+        "鳥ポケモン",
+        "鳥と女の子",
+        "观鸟",
+        "野鳥",
+        "スズメ目"
+      ],
+      "category": "bird_animal",
+      "notes": "A feathered, winged animal is depicted. Use simple bird for a distant bird represented only by a minimal V-like shape."
+    },
+    {
+      "tag": "wavy hair",
+      "category": "hair_style",
+      "notes": "Hair follows a repeated wave pattern, distinct from fully straight or tightly curled hair."
+    },
+    {
+      "tag": "phone",
+      "category": "objects",
+      "notes": "A device for real-time voice communication across distance, including mobile phones and landline telephones."
+    },
+    {
+      "tag": "rose",
+      "category": "objects",
+      "notes": "A rose flower is visibly depicted; add a color-specific rose or flower Tag when the color is meaningful and supported."
+    },
+    {
+      "tag": "white flower",
+      "category": "objects",
+      "notes": "A flower whose visible petals or bloom are predominantly white."
+    },
+    {
+      "tag": "thick eyebrows",
+      "category": "appearance_face",
+      "notes": "Eyebrows that are noticeably thicker and heavier than ordinary eyebrows."
+    },
+    {
+      "tag": "bob cut",
+      "category": "hair_style",
+      "notes": "A short haircut whose weighted ends fall between the ears and chin, often with a blunt outline."
+    },
+    {
+      "tag": "muscular male",
+      "category": "appearance_body",
+      "notes": "A male character has a visibly bulky, bodybuilding-level physique; use toned when the build is athletic but not bulky."
+    },
+    {
+      "tag": "cellphone",
+      "category": "objects",
+      "notes": "A portable handheld mobile phone, including basic mobile phones and smartphones."
+    },
+    {
+      "tag": "flying sweatdrops",
+      "category": "emote",
+      "notes": "Stylized sweatdrop marks appear to fly away from a character, usually expressing nervousness or embarrassment."
+    },
+    {
+      "tag": "traditional media",
+      "category": "artstyle",
+      "notes": "Artwork made with physical tools such as pencil, ink, markers, or paint. Use it only when the physical medium is known or visibly supported, not for a digital imitation."
+    },
+    {
+      "tag": "stuffed toy",
+      "category": "objects",
+      "notes": "A fabric toy filled with soft stuffing, including plush animals, character dolls, and stuffed inanimate objects."
+    },
+    {
+      "tag": "oral",
+      "category": "sex",
+      "notes": "Sexual stimulation of a person's genitals using the mouth or tongue; use a more specific act Tag as well when known."
+    },
+    {
+      "tag": "smartphone",
+      "category": "objects",
+      "notes": "A mobile phone with advanced pocket-computer functions, usually a flat touch-screen device."
+    },
+    {
+      "tag": "white apron",
+      "category": "clothing",
+      "notes": "An apron whose visible fabric is predominantly white."
+    },
+    {
+      "tag": "pink bow",
+      "category": "bow",
+      "notes": "A decorative tied bow that is predominantly pink; this does not refer to a weapon or musical bow."
+    },
+    {
+      "tag": "parody",
+      "category": "theme",
+      "notes": "An image deliberately imitates or references another work, scene, line, or style, often for comic effect."
+    },
+    {
+      "tag": "military",
+      "category": "theme",
+      "notes": "A realistic or contextually appropriate depiction of armed-forces personnel, uniforms, equipment, or operations; military hardware alone does not always make the whole image military-themed."
+    },
+    {
+      "tag": "yaoi",
+      "category": "subject_relationship",
+      "notes": "A romantic or sexual interaction between male characters, whether mutual or one-sided; content sensitivity is recorded separately."
+    },
+    {
+      "tag": "red flower",
+      "category": "objects",
+      "notes": "A flower whose visible petals or bloom are predominantly red."
+    },
+    {
+      "tag": "magical girl",
+      "category": "subject_role",
+      "notes": "A girl depicted in a magical-girl role or genre, typically with transformation attire, magical powers, or an explicit magical duty; not every fantasy girl qualifies."
+    },
+    {
+      "tag": "trembling",
+      "category": "action",
+      "notes": "A character or object is visibly shaking, often shown with short motion lines and caused by cold, fear, nervousness, excitement, or instability."
+    },
+    {
+      "tag": "border",
+      "category": "composition",
+      "notes": "A visible margin or frame runs along the image edges. Letterboxing and pillarboxing do not count as decorative borders."
+    },
+    {
+      "tag": "flower",
+      "category": "objects",
+      "notes": "The blossom of a plant or tree is visibly depicted; use a species-specific flower Tag when the kind is identifiable."
+    },
+    {
+      "tag": "apron",
+      "category": "clothing",
+      "notes": "An outer garment worn over the front of the body to protect clothing or for a uniform or decorative role."
+    },
+    {
+      "tag": "bow",
+      "category": "bow",
+      "notes": "A decorative knot with two loops and loose ends, usually made from tied fabric or ribbon; use bow (weapon) or bow (music) for those distinct objects."
+    },
+    {
+      "tag": "twintails",
+      "category": "hair_style",
+      "notes": "Hair divided into two tied tails with essentially all back hair gathered. Use two side up when loose back hair remains."
+    },
+    {
+      "tag": "short hair",
+      "category": "appearance_hair_length",
+      "notes": "Hair shorter than shoulder length, typically ending around the neck or above. Ear-length or shorter hair may also qualify as very short hair."
+    }
+  ],
+  "relationships": [
+    {"kind": "specificity", "source": "blonde hair", "targets": ["hair"], "reason": "The reviewed Hair Color family identifies blonde hair as hair with a color detail."},
+    {"kind": "specificity", "source": "white hair", "targets": ["hair"], "reason": "The reviewed Hair Color family identifies white hair as hair with a color detail."},
+    {"kind": "specificity", "source": "short hair", "targets": ["hair"], "reason": "The reviewed Hair Length family identifies short hair as hair with a length detail."},
+    {"kind": "specificity", "source": "long hair", "targets": ["hair"], "reason": "The reviewed Hair Length family identifies long hair as hair with a length detail."},
+    {"kind": "specificity", "source": "greyscale", "targets": ["monochrome"], "reason": "Greyscale is the black-white-grey branch of predominantly single-hue rendering."},
+    {"kind": "specificity", "source": "cellphone", "targets": ["phone"], "reason": "A cellphone is a portable mobile phone."},
+    {"kind": "specificity", "source": "smartphone", "targets": ["cellphone"], "reason": "A smartphone is an advanced cellphone."},
+    {"kind": "specificity", "source": "low twintails", "targets": ["twintails"], "reason": "Low twintails are twintails distinguished by their low tie position."},
+    {"kind": "specificity", "source": "white flower", "targets": ["flower"], "reason": "A white flower is a flower with a reviewed color detail."},
+    {"kind": "specificity", "source": "red flower", "targets": ["flower"], "reason": "A red flower is a flower with a reviewed color detail."},
+    {"kind": "specificity", "source": "rose", "targets": ["flower"], "reason": "A rose is a type of flower."},
+    {"kind": "specificity", "source": "white apron", "targets": ["apron"], "reason": "A white apron is an apron with a reviewed color detail."},
+    {"kind": "specificity", "source": "pink bow", "targets": ["bow"], "reason": "A pink bow is a decorative bow with a reviewed color detail."},
+    {"kind": "specificity", "source": "muscular male", "targets": ["muscular"], "reason": "Muscular male is the male-specific form of the muscular physique Tag."},
+    {"kind": "specificity", "source": "flying sweatdrops", "targets": ["sweatdrop"], "reason": "Flying sweatdrops are a stylized multi-mark form of the sweatdrop emote."},
+    {"kind": "specificity", "source": "bob cut", "targets": ["short hair"], "reason": "A bob cut is a short hairstyle ending between the ears and chin."},
+    {"kind": "specificity", "source": "white border", "targets": ["border"], "reason": "A white border is a border with a reviewed color detail."}
+  ],
+  "allowed_dimensions": [
+    {
+      "tag": "flower",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "white", "red", "blue", "green", "yellow", "orange", "purple", "pink", "brown"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-flower Tags for these values."
+    },
+    {
+      "tag": "apron",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "white", "red", "blue", "green", "yellow", "pink", "brown", "grey"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-apron Tags for these values."
+    },
+    {
+      "tag": "bow",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["aqua", "black", "blue", "brown", "green", "grey", "orange", "pink", "purple", "red", "white", "yellow"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-bow Tags for these values."
+    },
+    {
+      "tag": "bow",
+      "family": "modifier_pattern",
+      "mode": "only",
+      "values": ["striped", "plaid", "checkered", "polka dot", "multicolored", "two-tone"],
+      "reason": "The shipped vocabulary contains exact reviewed pattern-plus-bow Tags for these values."
+    },
+    {
+      "tag": "border",
+      "family": "modifier_color",
+      "mode": "only",
+      "values": ["black", "white", "red", "blue", "yellow", "pink", "grey"],
+      "reason": "The shipped vocabulary contains exact reviewed color-plus-border Tags for these values."
+    }
+  ],
+  "modifier_values": [
+    {"tag": "white flower", "base": "flower", "family": "modifier_color", "value": "white"},
+    {"tag": "red flower", "base": "flower", "family": "modifier_color", "value": "red"},
+    {"tag": "white apron", "base": "apron", "family": "modifier_color", "value": "white"},
+    {"tag": "pink bow", "base": "bow", "family": "modifier_color", "value": "pink"},
+    {"tag": "white border", "base": "border", "family": "modifier_color", "value": "white"}
+  ]
+}
