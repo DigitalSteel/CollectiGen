@@ -82,7 +82,15 @@ class GenerationTranslation:
 def _number(value: Any) -> int | float | str:
     if isinstance(value, bool):
         return str(value)
+    if isinstance(value, int):
+        return value
     text = str(value).strip()
+    # Seeds can exceed binary64's exact integer range. Parse integer text
+    # directly so metadata normalization does not change generator evidence.
+    try:
+        return int(text)
+    except ValueError:
+        pass
     try:
         number = float(text)
         return int(number) if number.is_integer() else number
@@ -114,8 +122,6 @@ def _exact_seed_text(text: str) -> int | str | None:
 
 
 def _seed_number(value: Any) -> int | float | str:
-    if isinstance(value, int) and not isinstance(value, bool):
-        return value
     if isinstance(value, str):
         exact = _exact_seed_text(value)
         if exact is not None:

@@ -1,7 +1,7 @@
 """Save the user's verified trainer and chosen local training-resource folders."""
 from pathlib import Path
 
-from PySide6.QtWidgets import QDialog,QHBoxLayout,QLabel
+from PySide6.QtWidgets import QDialog
 from .components import ContextHelpButton
 from .help_content import section_help
 from .dialog_lifetime import settle_learning_action,learning_dialog_choices
@@ -16,12 +16,13 @@ from .workers import CoordinatedCallTask
 class TrainingSetupResourcesDialog(FeedbackEnabledDialog):
     feedback_workflow='Saved local training resources'
 
-    def __init__(self,executor,reference,selection_path,jobs,*,default_tokenizers='',default_output='',parent=None):
+    def __init__(self,executor,reference,selection_path,jobs,*,default_tokenizers='',default_output='',parent=None, validate_paths=None):
         super().__init__(parent)
         self._instruction_initializing=True
         self._instruction_returned=False
         self.finished.connect(lambda _result:setattr(self,"_instruction_returned",True))
         self.executor,self.reference,self.selection_path,self.jobs=executor,dict(reference),Path(selection_path),jobs
+        self.validate_paths = validate_paths
         self._task=None;self._revision=None;self._closing=False
         self.setWindowTitle('Save Local Training Setup');self.resize(780,350)
         layout=QVBoxLayout(self)
@@ -46,7 +47,13 @@ class TrainingSetupResourcesDialog(FeedbackEnabledDialog):
         buttons=QDialogButtonBox(QDialogButtonBox.Save|QDialogButtonBox.Cancel);layout.addWidget(buttons)
         self.save_button=buttons.button(QDialogButtonBox.Save);self.save_button.setText('Verify and Save Setup')
         buttons.accepted.connect(self._save);buttons.rejected.connect(self.reject)
-        self._start('Loading saved trainer resources',lambda job:TrainingSetupSelectionService(self.selection_path).snapshot(),self._loaded)
+        for field in self.fields.values():
+            field.textChanged.connect(self._update_save)
+        def load(job):
+            if self.validate_paths is not None:
+                self.validate_paths(self.selection_path)
+            return TrainingSetupSelectionService(self.selection_path).snapshot()
+        self._start('Loading saved trainer resources',load,self._loaded)
         self._instruction_origin=self._instruction_source()
         self._instruction_initializing=False
 
@@ -73,26 +80,31 @@ class TrainingSetupResourcesDialog(FeedbackEnabledDialog):
         self._task=None
         if self._closing:super().reject();return
         complete(result)
-        self.save_button.setEnabled(self._revision is not None)
+        self._update_save()
         for field in (*self.fields.values(),*self.choose_buttons):field.setEnabled(True)
+
+    def _update_save(self):
+        ready = all(Path(field.text().strip()).is_absolute() for field in self.fields.values())
+        self.save_button.setEnabled(ready and self._task is None and self._revision is not None and not self._closing)
 
     def _loaded(self,result):
         selected,self._revision=result
         if selected is not None:
             self.fields['tokenizers'].setText(selected.tokenizers_root)
             self.fields['output'].setText(selected.output_root)
-        self.status.setText('Review these folders, then save this verified trainer for future training runs.')
+        self.status.setText('Choose both folders or review the saved locations, then verify and save this trainer for future runs.')
 
     def _failed(self,error):self.status.setText(str(error)[:2000])
 
     def _save(self):
-        if not self._instruction_allowed():return
-        if self._task is not None or self._revision is None:return
+        if not self.save_button.isEnabled():return
         tokens=self.fields['tokenizers'].text().strip();output=self.fields['output'].text().strip();revision=self._revision
         def work(job):
             if not tokens or not output or not Path(tokens).is_absolute() or not Path(output).is_absolute():
                 raise ValueError('Choose absolute tokenizer and training output folders.')
             if job.cancel_requested:raise InterruptedError('Setup saving cancelled.')
+            if self.validate_paths is not None:
+                self.validate_paths(self.selection_path, tokens, output)
             from core.training_source_io import _assert_unredirected
             _assert_unredirected(Path(output));Path(output).mkdir(parents=True,exist_ok=True)
             return self.executor.save_resources(self.reference,self.selection_path,tokens,output,revision,

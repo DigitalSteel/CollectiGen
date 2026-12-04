@@ -128,7 +128,8 @@ class SavedGenerationWorkDialog(QDialog):
 
     def __init__(self, jobs, storage_root, kind, parent=None, *, settings=None,
                  settings_path=None, registry=None, protected_model_roots=(),
-                 selection_only=False):
+                 selection_only=False, allow_draft_transfer=False, allow_setup_transfer=False, prompt_catalog=False,
+                 file_transfer_allowed=None):
         super().__init__(parent)
         if kind not in {"groups", "recipes", "drafts", "prompt_presets"}:
             raise ValueError("Choose saved groups, recipes, drafts or prompt presets.")
@@ -141,6 +142,10 @@ class SavedGenerationWorkDialog(QDialog):
         self.storage_root = Path(storage_root).absolute()
         self.kind = kind
         self.selection_only = bool(selection_only)
+        self._file_picker_open = False
+        self._file_transfer_allowed = file_transfer_allowed
+        self._allow_setup_transfer = kind == "recipes" and allow_setup_transfer
+        self._allow_draft_transfer = kind == "drafts" and allow_draft_transfer
         self.selected_path = None
         self.selected_digest = None
         self.requested_action = ""
@@ -183,9 +188,16 @@ class SavedGenerationWorkDialog(QDialog):
             "These are local saved items. Open one to review it; no generation starts here. "
             "Import and Export work on one explicitly chosen file at a time."
         )
+        if prompt_catalog:
+            self.setWindowTitle("Use Organizer Prompt Catalog")
+            heading.setText("Start an image with your Organizer prompt choices")
+            explanation.setText(
+                "In Organizer, choose Knowledge > Prompt Catalog, then Knowledge > Prompt Choices > Export Prompt Catalog for Generate. "
+                "Use Import File here, then choose the imported draft. A local copy opens as a new image draft; "
+                "your other drafts and the exported file stay unchanged. No generation starts here.")
         explanation.setWordWrap(True); layout.addWidget(explanation)
         self.swarm_setup_button = QPushButton("Create from SwarmUI Preset…")
-        self.swarm_setup_button.setVisible(kind == "recipes" and not self.selection_only)
+        self.swarm_setup_button.setVisible(kind == "recipes" and (not self.selection_only or self._allow_setup_transfer))
         self.swarm_setup_button.clicked.connect(self.import_swarm_setup)
         self.import_details_button = QPushButton("Review Import Details…")
         self.import_details_button.setVisible(False)
@@ -239,7 +251,7 @@ class SavedGenerationWorkDialog(QDialog):
         self.create_setup_button = QPushButton("Create Setup…")
         if self.selection_only and kind == "drafts":
             self.create_setup_button.setText("Start New Image…")
-        self.create_setup_button.setVisible(self.selection_only)
+        self.create_setup_button.setVisible(self.selection_only and not prompt_catalog)
         self.create_setup_button.clicked.connect(self.create_setup)
         self.recovery_button = QPushButton("Review Recovery…")
         self.recovery_button.setVisible(kind == "prompt_presets")
@@ -262,9 +274,10 @@ class SavedGenerationWorkDialog(QDialog):
         for button in (self.create_setup_button, self.create_button, self.refresh_button, self.import_button, self.export_button, self.recovery_button,
                        self.cancel_button, self.open_button, self.close_button):
             controls.addWidget(button)
-        if self.selection_only:
-            self.import_button.hide()
-            self.export_button.hide()
+        if self.selection_only and not self._allow_draft_transfer:
+            if not self._allow_setup_transfer:
+                self.import_button.hide()
+                self.export_button.hide()
         layout.addLayout(controls)
         self.refresh_button.clicked.connect(self.restart)
         self.import_button.clicked.connect(self.import_file)
@@ -480,7 +493,11 @@ class SavedGenerationWorkDialog(QDialog):
                            "No saved Generation Setups yet. Choose Create Setup to make one, or Close without starting a draft")
             if imported_path:
                 imported = self._items.get(imported_path)
-                if imported and imported["available"]:
+                if self.kind == "recipes":
+                    message = ("Setup imported and selected. Choose Review in New Image to use it"
+                               if imported and imported["available"] else
+                               "Setup imported. Refresh or browse to select it")
+                elif imported and imported["available"]:
                     message = f"Draft imported and selected. Choose {self.open_button.text()} to open it"
                 else:
                     message = "Draft imported. Refresh or browse the folder to select it"
@@ -643,8 +660,7 @@ class SavedGenerationWorkDialog(QDialog):
                     self.status.setText("Recovery checked: " + result["state"].replace("_", " ") + ". Review again before any new save.")
                     child.accept(); self.refresh()
                 self._run("Reconcile selected preset save", lambda cancelled: collection.recover(
-                    operation, confirmed=True, cancelled=cancelled), complete,
-                          effect="reconcile_preset_save")
+                    operation, confirmed=True, cancelled=cancelled), complete)
                 recovery_task = self._task
             def cancel_recovery():
                 if recovery_task is not None and self._task is recovery_task:
@@ -655,17 +671,28 @@ class SavedGenerationWorkDialog(QDialog):
             child.setWindowModality(Qt.WindowModal); child.show()
         self._run("Read retained preset recovery", lambda cancelled: collection.pending_operations(item_id), show)
 
+    def _can_transfer_file(self):
+        if self._closing:
+            return False
+        if self._file_transfer_allowed is not None and not self._file_transfer_allowed():
+            self.status.setText("The Manager session ended. Reopen Saved Generation Setups to transfer a file.")
+            return False
+        return True
+
     def import_file(self):
-        if self._task is not None or not self._settle_reading(): return
-        context = self._saved_work_context()
-        path, _ = QFileDialog.getOpenFileName(self, "Import One Saved Item", "", "Saved JSON (*.json)")
-        if not path or not self._settle_reading() or self._saved_work_context() != context: return
+        if self._task is not None or not self._can_transfer_file(): return
+        self._file_picker_open = self._allow_setup_transfer
+        try:
+            path, _ = QFileDialog.getOpenFileName(self, "Import One Saved Item", "", "Saved JSON (*.json)")
+        finally:
+            self._file_picker_open = False
+        if not path or not self._can_transfer_file(): return
         self._run("Import selected saved item",
             lambda cancelled: import_selected_saved_work(self.storage_root, self.kind, path, cancelled=cancelled),
             self._imported, effect="import_saved_item")
 
     def import_swarm_setup(self):
-        if self.kind != "recipes" or self._task is not None or not self._settle_reading():
+        if self.kind != "recipes" or self._task is not None or not self._can_transfer_file():
             return
         context = self._saved_work_context()
         from .swarm_setup_file_dialog import SwarmSetupFileDialog
@@ -674,35 +701,39 @@ class SavedGenerationWorkDialog(QDialog):
             settings=self.settings, protected_model_roots=self.protected_model_roots,
             parent=self,
         )
-        result = dialog.exec()
-        saved_path = dialog.saved_path
-        if saved_path is not None:
-            self._saved_setup_handoff = {"dialog": dialog, "saved_path": saved_path, "result": result}
-        if (result != QDialog.Accepted or saved_path is None or not self._settle_reading()
-                or self._saved_work_context() != context):
+        if dialog.exec() != QDialog.Accepted or not self._can_transfer_file() or dialog.saved_path is None:
             return
         choice = QMessageBox(self)
         choice.setWindowTitle("Generation Setup saved")
         choice.setText(f'"{dialog.name.text()}" is saved for reuse.')
+        destination = "a new image draft" if self._allow_setup_transfer else "this image draft"
         choice.setInformativeText(
-            "Review it against this image draft now, or keep it in Saved Generation Setups. "
+            f"Review it against {destination} now, or keep it in Saved Generation Setups. "
             "Nothing has been generated. The original SwarmUI file was not changed."
         )
-        review = choice.addButton("Review in This Draft", QMessageBox.AcceptRole)
+        review = choice.addButton(
+            "Review in New Image" if self._allow_setup_transfer else "Review in This Draft",
+            QMessageBox.AcceptRole,
+        )
         later = choice.addButton("Keep for Later", QMessageBox.RejectRole)
         choice.setDefaultButton(later)
         choice.exec()
-        if not self._settle_reading() or self._saved_work_context() != context: return
+        if not self._can_transfer_file():
+            return
         if choice.clickedButton() is review:
-            from core.generation_recipes import recipe_storage_digest
+            if self._allow_setup_transfer:
+                from core.generation_recipes import recipe_storage_digest
 
-            self.done(QDialog.Accepted, choice=(saved_path, recipe_storage_digest(dialog.recipe), "open"))
+                self.selected_digest = recipe_storage_digest(dialog.recipe)
+            self.selected_path = dialog.saved_path
+            self.requested_action = "open"
+            self.accept()
         else:
             self.refresh()
 
     def _imported(self, path):
         self.search.clear()
-        if self.kind == "drafts":
+        if self.kind == "drafts" or self._allow_setup_transfer:
             self._load_page(0, [], "", imported_path=path)
         else:
             self.restart()
@@ -710,17 +741,20 @@ class SavedGenerationWorkDialog(QDialog):
     def export_selected(self):
         item = self._selected_item()
         if (self._task is not None or not item or not item.get("exportable", item["available"])
-                or not self._settle_reading()): return
-        context = self._saved_work_context()
+                or not self._can_transfer_file()): return
         if self.kind == "recipes":
             self._run("Read selected setup for export",
                 lambda _cancelled: review_setup_export(
                     self.storage_root, item["path"], selected_digest=item.get("content_digest")),
                 lambda review: self._review_setup_export(item, review))
             return
-        path, _ = QFileDialog.getSaveFileName(self, "Export One Saved Item", Path(item["path"]).name,
-            "Saved JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
-        if not path or not self._settle_reading() or self._saved_work_context() != context: return
+        self._file_picker_open = True
+        try:
+            path, _ = QFileDialog.getSaveFileName(self, "Export One Saved Item", Path(item["path"]).name,
+                "Saved JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
+        finally:
+            self._file_picker_open = False
+        if not path or not self._can_transfer_file(): return
         self._run("Export selected saved item",
             lambda cancelled: export_selected_saved_work(self.storage_root, self.kind,
                 item["path"], path, selected_digest=item.get("content_digest"), cancelled=cancelled),
@@ -738,14 +772,21 @@ class SavedGenerationWorkDialog(QDialog):
         if result != QDialog.Accepted:
             self.status.setText("Export cancelled. The saved setup is unchanged.")
             return
+        if not self._can_transfer_file():
+            return
         format = dialog.format.currentData()
         include_prompts = dialog.include_prompts.isChecked()
-        path, _ = QFileDialog.getSaveFileName(self, "Export Reviewed Setup to a New File",
-            Path(item["path"]).stem + ("-swarmui.json" if format == "swarmui" else ".json"),
-            "JSON (*.json)")
-        if not self._settle_reading() or self._saved_work_context() != context: return
+        self._file_picker_open = self._allow_setup_transfer
+        try:
+            path, _ = QFileDialog.getSaveFileName(self, "Export Reviewed Setup to a New File",
+                Path(item["path"]).stem + ("-swarmui.json" if format == "swarmui" else ".json"),
+                "JSON (*.json)", options=QFileDialog.DontConfirmOverwrite)
+        finally:
+            self._file_picker_open = False
         if not path:
             self.status.setText("Export cancelled. No export file was created.")
+            return
+        if not self._can_transfer_file():
             return
         self._run("Export reviewed setup",
             lambda cancelled: export_reviewed_setup(self.storage_root, item["path"], path, review,
@@ -779,7 +820,8 @@ class SavedGenerationWorkDialog(QDialog):
         return self.has_active_background_work()
 
     def reject(self):
-        if not self._settle_reading(allow_closing=True): return
+        if self._file_picker_open:
+            return
         if self._recovery_dialog is not None: self._recovery_dialog.reject()
         if self._task is not None:
             self.request_background_shutdown(); return
@@ -795,6 +837,9 @@ class SavedGenerationWorkDialog(QDialog):
         QDialog.done(self, result)
 
     def closeEvent(self, event):
+        if self._file_picker_open:
+            event.ignore()
+            return
         if self._task is not None:
             event.ignore(); self.reject()
         else:

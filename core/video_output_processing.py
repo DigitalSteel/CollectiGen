@@ -93,18 +93,36 @@ def _hash_source(path: Path, asset: VideoSourceAsset, cancel, deadline: float) -
         os.close(descriptor)
 
 
-def _launch_worker():
-    if getattr(sys, "frozen", False):
+def _launch_worker(encoder_binding=None, *, check=None):
+    if encoder_binding is None and getattr(sys, "frozen", False):
         raise VideoOutputProcessingError("Video output processing needs an admitted worker interpreter in this installed app.")
     script = Path(__file__).with_name("video_output_processing_worker.py")
-    return subprocess.Popen([sys.executable, "-I", "-u", str(script)],
+    arguments = [sys.executable, "-I", "-B", "-u", str(script)]
+    if encoder_binding is not None:
+        from .video_decoder import _runtime_payload
+        payload = _runtime_payload(encoder_binding, check=check, encoder=True)
+        encoded = json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
+        if len(encoded) > 16384:
+            raise VideoOutputProcessingError("Video encoder runtime binding exceeds its bound.")
+        if check is not None:
+            check()
+        arguments = [payload["interpreter_path"], "-I", "-B", "-u", str(script), "--runtime-binding", encoded]
+    return subprocess.Popen(arguments,
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
-def _encode_child(spec: dict, *, should_cancel, deadline: float) -> dict:
+def _encode_child(spec: dict, *, should_cancel, deadline: float, encoder_binding=None) -> dict:
+    def check():
+        if should_cancel is not None and should_cancel():
+            raise InterruptedError("Video resize cancelled safely.")
+        _remaining(deadline)
+
     try:
-        child = _launch_worker()
+        child = (_launch_worker() if encoder_binding is None else
+                 _launch_worker(encoder_binding, check=check))
+    except InterruptedError:
+        raise
     except OSError as exc:
         raise VideoOutputProcessingError("The isolated video encoder could not start.") from exc
     records: Queue = Queue(maxsize=2)
@@ -284,6 +302,8 @@ def resize_verified_video(
     timeout_seconds: float = 120,
     runtime_binding=None,
     decoder_lifetime=None,
+    encoder_binding=None,
+    allow_recovery: bool = True,
 ) -> VideoResizeResult:
     """Fit without cropping, black-pad and publish one separate verified derivative.
 
@@ -311,6 +331,8 @@ def resize_verified_video(
             or source.resolve(strict=True) == target.resolve(strict=False)):
         raise VideoOutputProcessingError("Choose a new MP4 destination inside the allowed output root.")
     receipt = _receipt_path(target)
+    if not allow_recovery and (not target.is_file() or not receipt.is_file()):
+        raise VideoOutputProcessingError("Reopen this incomplete resize in its original Generate workspace.")
     if os.path.lexists(target) and not os.path.lexists(receipt):
         raise VideoOutputProcessingError("Choose a new MP4 destination inside the allowed output root.")
     if should_cancel is not None and should_cancel():
@@ -333,6 +355,8 @@ def resize_verified_video(
         payload, receipt_state = _read_receipt(receipt, target, source_asset, recipe)
         old_stage = target.with_name(payload["stage_name"])
         candidate = target if os.path.lexists(target) else old_stage
+        if not allow_recovery and candidate != target:
+            raise VideoOutputProcessingError("The completed resize disappeared. Reopen it in Generate.")
         if os.path.lexists(candidate):
             if candidate == old_stage:
                 _assert_unredirected(old_stage)
@@ -352,11 +376,13 @@ def resize_verified_video(
                 os.link(old_stage, target)
                 _after_publish(target)
             _hash_source(target, verified.asset, should_cancel, deadline)
-            if (os.path.lexists(old_stage)
+            if (allow_recovery and os.path.lexists(old_stage)
                     and old_stage.stat(follow_symlinks=False).st_ino == payload["stage_id"]
                     and stat.S_ISREG(old_stage.stat(follow_symlinks=False).st_mode)):
                 old_stage.unlink()
             return result
+        if not allow_recovery:
+            raise VideoOutputProcessingError("The completed resize is unavailable. Reopen it in Generate.")
         # An owned prepublication receipt with no output or stage proves no
         # derivative was published. Retire only this exact receipt and retry.
         current_receipt = receipt.stat(follow_symlinks=False)
@@ -384,7 +410,7 @@ def resize_verified_video(
             "stage_id": stage_id, "source_max_bytes": MAX_VIDEO_BYTES,
             "output_max_bytes": output_limit,
             "timeout_seconds": _remaining(deadline)},
-            should_cancel=should_cancel, deadline=deadline)
+            should_cancel=should_cancel, deadline=deadline, encoder_binding=encoder_binding)
         if result.get("source_sha256") != source_asset.sha256:
             raise VideoOutputProcessingError("The encoder did not retain the exact source identity.")
         if (result.get("fitted_width") != recipe["fitted_width"]

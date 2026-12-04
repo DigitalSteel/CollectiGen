@@ -6,6 +6,7 @@ from .help_content import section_help
 from .dialog_lifetime import settle_learning_action,learning_dialog_choices
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout,
     QLabel, QLineEdit, QPushButton, QSpinBox, QSplitter, QTabWidget, QTreeWidget, QTreeWidgetItem,
@@ -14,9 +15,9 @@ from PySide6.QtWidgets import (
 
 from core.training_adapter_preview import (
     ADAPTER_VERSION, SOURCE_REVISION, SdScriptsSdxlLoraPreviewService, SdxlLoraRecipe,
-    verified_adapter_image_path,
+    verified_adapter_image,
 )
-from .gallery import EmbeddedGallery
+from .gallery import ProtectedImageView, content_safety_policy
 from .modal_feedback import FeedbackEnabledDialog
 from .training_caption_review_view import PagedCaptionText
 from .workers import CoordinatedCallTask
@@ -203,13 +204,12 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
         self.caption = PagedCaptionText("Exact training caption, image effects and identity")
         image_details_layout.addWidget(self.caption, 1)
         image_split.addWidget(image_details)
-        self.image_preview = EmbeddedGallery(page_size=1, card_width=180, show_open_dataset=False)
+        policy = content_safety_policy()
+        self.image_preview = ProtectedImageView(policy=policy, settings=getattr(policy, "settings", None))
         self.image_preview.setAccessibleName("Selected verified packaged training image")
         # The one-image gallery already shows its loading, empty and error text
         # in the card area; the adjacent count would truncate this task title.
-        self.image_preview.status.hide()
-        self.image_preview.set_unavailable("Choose a packaged image to review it beside its exact caption.",
-                                           "Packaged training image")
+        self.image_preview.clear("Choose a packaged image to review it beside its exact caption.")
         self.image_preview.setMinimumWidth(220)
         self.image_preview.setMaximumWidth(285)
         image_split.addWidget(self.image_preview)
@@ -364,11 +364,8 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
             return preview, search, recipe, availability_error
         task = CoordinatedCallTask(self.jobs, "Review trainer settings", work, resource="io")
         self._task = task
-        def show_progress(_done, _total, message):
-            if self._task is task and not self._closing:
-                self.status.setText(message)
-
-        task.signals.progress.connect(show_progress)
+        task.signals.progress.connect(
+            lambda _done, _total, message: self._show_progress(task, message))
         task.signals.complete.connect(lambda value: self._finish(task, self._completed, value))
         task.signals.failed.connect(lambda message: self._finish(task, self._failed, message))
         task.signals.cancelled.connect(lambda: self._finish(task, self._failed, "Preview cancelled. The package remains unchanged."))
@@ -377,6 +374,10 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
             task.start()
         except RuntimeError:
             self._finish(task, self._failed, "Trainer preview could not start. Choose Update Preview to retry.")
+
+    def _show_progress(self, task, message):
+        if self._task is task and not self._closing:
+            self.status.setText(message)
 
     def _finish(self, task, callback, value):
         if self._task is not task:
@@ -439,7 +440,7 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
         self.status.setText(
             "Review the training images and captions, then explicitly prepare the local run. No files were changed and no training was started."
             if self._local_training_available else
-            f"{availability_error} The manual package remains available; no files were changed and no training was started.")
+            "Local training is unavailable. The manual package remains available.")
 
     def _failed(self, message):
         self._clear()
@@ -494,7 +495,8 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
         self.next.setEnabled(start + self.PAGE_SIZE < len(self._filtered))
 
     def _select_image(self):
-        if self._closing or not self._instruction_allowed():return
+        if self._closing:
+            return
         self._clear_image_preview()
         item = self.images.currentItem()
         if item is None or self.preview is None:
@@ -503,14 +505,20 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
         value = self.preview.images[index]
         current_preview = self.preview
         self.caption.set_text("Checking this packaged image and exact caption…")
-        self.image_preview.set_loading("Packaged training image")
+        self.image_preview.clear("Checking packaged training image…")
         self._image_selection = (self.preview, index)
         def work(job):
-            return verified_adapter_image_path(self.package, current_preview, value,
+            if value.width * value.height > 32_000_000:
+                raise ValueError("The packaged image exceeds the preview pixel limit.")
+            path, payload = verified_adapter_image(self.package, current_preview, value,
                 should_cancel=lambda: job.cancel_requested)
+            image = QImage.fromData(payload)
+            if image.isNull():
+                raise ValueError("The verified packaged image cannot be decoded.")
+            return path, image
         task = CoordinatedCallTask(self.jobs, "Check packaged training image", work, resource="io")
         self._image_task = task
-        task.signals.complete.connect(lambda path: self._finish_image(task, path=path))
+        task.signals.complete.connect(lambda image: self._finish_image(task, verified=image))
         task.signals.failed.connect(lambda message: self._finish_image(task, error=message))
         task.signals.cancelled.connect(lambda: self._finish_image(task, error="Image preview cancelled."))
         try:
@@ -529,10 +537,9 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
             self._image_task = None
             self.jobs.cancel(task.job_id)
         self._image_selection = None
-        self.image_preview.set_unavailable("Choose a packaged image to review it beside its exact caption.",
-                                           "Packaged training image")
+        self.image_preview.clear("Choose a packaged image to review it beside its exact caption.")
 
-    def _finish_image(self, task, *, path=None, error=None):
+    def _finish_image(self, task, *, verified=None, error=None):
         if task in self._superseded_image_tasks:
             self._superseded_image_tasks.remove(task)
             if self._closing:
@@ -552,18 +559,13 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
             return
         if error:
             self.caption.set_text("This packaged image and caption could not be rechecked. Verify or rebuild the training package before reviewing them.")
-            self.image_preview.set_unavailable(
-                f"Image unavailable: {error} Recheck or rebuild the training package.",
-                "Packaged training image")
+            self.image_preview.clear(f"Image unavailable: {error} Recheck or rebuild the training package.")
             return
         value = self.preview.images[selection[1]]
         assessment = value.effects.detail() if value.effects else "Image effects remain unverified."
         self.caption.set_text(f"Exact package caption (no additional prefix):\n{value.caption}\n\nImage effects and readiness:\n{assessment}\n\nTechnical identity:\n{value.stable_id}\nImage SHA-256: {value.image_sha256}\nCaption SHA-256: {value.caption_sha256}\nRole: {value.role}")
-        def configure(_path, card):
-            card.set_compact_mode(True)
-            card.allow_data_edit = False
-            card.set_note("Read-only packaged image")
-        self.image_preview.set_paths((path,), context="Packaged training image", configure=configure)
+        path, image = verified
+        self.image_preview.set_image(QPixmap.fromImage(image), path)
 
     def _filter_settings(self, *_):
         self.settings.clear(); self.setting_detail.set_text("")
@@ -600,9 +602,6 @@ class TrainingAdapterPreviewDialog(FeedbackEnabledDialog):
         self._finish_close()
 
     def closeEvent(self, event):
-        if not self._instruction_allowed():
-            event.ignore()
-            return
         if self._task is not None or self._image_task is not None or self._superseded_image_tasks:
             event.ignore(); self.reject()
         else:

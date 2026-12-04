@@ -320,6 +320,8 @@ class TagAliasResolution:
     tag_id: str=""
     owner_ids: tuple[str,...]=()
     relationship_ids: tuple[str,...]=()
+    retired_ids: tuple[str,...]=()
+    unavailable_ids: tuple[str,...]=()
 
     @property
     def resolved(self) -> bool:

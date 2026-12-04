@@ -21,7 +21,7 @@ from core import ImageTagRemovalApplyResult, ImageTagRemovalPreview, ImageTagRem
 
 from .components import bind_status_footer,compact_button,counted_noun,set_progress_bar
 from .modal_feedback import FeedbackEnabledDialog
-from .history_task_lifetime import HistoryTaskLifetime
+from .history_workflow import HistoryTaskLifetime
 from .dialog_lifetime import learning_dialog_choices, settle_learning_action
 from .components import ContextHelpButton
 from .help_content import section_help

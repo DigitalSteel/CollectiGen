@@ -22,6 +22,7 @@ from .video_generation import VideoGenerationRequest, VideoSourceAsset
 
 _LOCK = threading.RLock()
 _ID = re.compile(r"[a-f0-9]{32}\Z")
+_MAX_RECEIPT_BYTES = 32 * 1024 * 1024
 _USAGE_OWNER = "collectigen.video-generation"
 _USAGE_VERSION = "1"
 _USAGE_STATES = {"attempting", "admitted", "disabled", "unavailable", "stale", "history_full",
@@ -41,12 +42,14 @@ class VideoExecutionService:
     """The adapter owns exact runtime/resources; the verifier owns full decoding."""
 
     def __init__(self, storage_root, jobs, *, verify_output, poll_interval=1.0, timeout=1800,
-                 registry=None, protected_roots=(), runtime_binding=None, decoder_lifetime=None):
+                 registry=None, protected_roots=(), runtime_binding=None, decoder_lifetime=None,
+                 encoder_binding=None):
         self.root = Path(storage_root).absolute()
         self.jobs = jobs
         self.verify_output = verify_output
         self.runtime_binding = runtime_binding
         self.decoder_lifetime = decoder_lifetime
+        self.encoder_binding = encoder_binding
         self.poll_interval = poll_interval
         self.timeout = timeout
         self._usage_admissions, self._usage_proofs = {}, {}
@@ -64,11 +67,7 @@ class VideoExecutionService:
 
     def _load(self, job_id):
         path = self._directory(job_id) / "receipt.json"
-        if path.stat().st_size > 32 * 1024 * 1024:
-            raise ValueError("The retained video receipt exceeds the supported size.")
-        raw, _ = read_stable_training_source(path)
-        if len(raw) > 32 * 1024 * 1024:
-            raise ValueError("The retained video receipt exceeds the supported size.")
+        raw, _ = read_stable_training_source(path, max_bytes=_MAX_RECEIPT_BYTES)
         receipt = strict_json(raw)
         if (not isinstance(receipt, dict) or receipt.get("schema_id") != "collectigen.video-execution.v1"
                 or receipt.get("job_id") != job_id):
@@ -79,7 +78,7 @@ class VideoExecutionService:
     def _save(self, receipt, *, expected=None):
         with _LOCK:
             self._validate_receipt(receipt)
-            if len(json.dumps(receipt, ensure_ascii=False, allow_nan=False).encode()) > 32 * 1024 * 1024:
+            if len(json.dumps(receipt, ensure_ascii=False, allow_nan=False).encode()) > _MAX_RECEIPT_BYTES:
                 raise ValueError("The video receipt exceeds the supported size.")
             path = self._directory(receipt["job_id"]) / "receipt.json"
             _assert_unredirected(path)
@@ -498,7 +497,7 @@ class VideoExecutionService:
                 self._directory(receipt["job_id"]) / "result.mp4", allowed_root=self.root,
                 width=output_goal["final_width"], height=output_goal["final_height"],
                 should_cancel=should_cancel, runtime_binding=self.runtime_binding,
-                decoder_lifetime=self.decoder_lifetime)
+                decoder_lifetime=self.decoder_lifetime, encoder_binding=self.encoder_binding)
             native_output = {"path": str(path), "sha256": sha, "byte_length": len(raw),
                 "source_asset": asset.to_dict(), "recipe": resized.recipe,
                 "timeline": resized.lineage.to_dict()}
@@ -541,7 +540,14 @@ class VideoExecutionService:
             return receipt  # Missing history never authorizes resubmission.
         return self._accept_history(receipt, history[receipt["prompt_id"]], adapter)
 
-    def verified_video_outputs(self, expected_receipt):
+    def verified_video_outputs_from_receipt(self, receipt_path):
+        """Reopen one explicitly selected result in the already admitted job store."""
+        selected = Path(receipt_path)
+        if not selected.is_absolute() or selected != self._directory(selected.parent.name) / "receipt.json":
+            raise ValueError("Select a video receipt from the admitted result store.")
+        return self.verified_video_outputs(self._load(selected.parent.name), allow_resize_recovery=False)
+
+    def verified_video_outputs(self, expected_receipt, *, allow_resize_recovery=True):
         if not isinstance(expected_receipt, dict):
             raise ValueError("A retained verified video receipt is required.")
         current = self._load(expected_receipt["job_id"])
@@ -580,15 +586,14 @@ class VideoExecutionService:
             mapping = DerivedClipMapping.from_dict(native["timeline"])
             checked = resize_verified_video(expected_native, original_asset, request, Path(output["path"]),
                 allowed_root=self.root, width=goal["final_width"], height=goal["final_height"],
-                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime,
+                encoder_binding=self.encoder_binding, allow_recovery=allow_resize_recovery)
             if (checked.source_sha256 != native["sha256"] or checked.output_sha256 != output["sha256"]
                     or checked.recipe != native["recipe"] or checked.lineage.to_dict() != mapping.to_dict()
                     or checked.verification.asset.to_dict() != output["source_asset"]):
                 raise ValueError("The retained final-video timeline or recipe differs from its exact resize receipt.")
         receipt_path = self._directory(current["job_id"]) / "receipt.json"
-        if receipt_path.stat().st_size > 32 * 1024 * 1024:
-            raise ValueError("The retained video receipt exceeds the supported size.")
-        receipt_raw, _ = read_stable_training_source(receipt_path)
+        receipt_raw, _ = read_stable_training_source(receipt_path, max_bytes=_MAX_RECEIPT_BYTES)
         if strict_json(receipt_raw) != current:
             raise ValueError("The video receipt changed before Ingest handoff.")
         result = deepcopy(current["outputs"])

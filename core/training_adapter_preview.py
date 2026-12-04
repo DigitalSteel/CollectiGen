@@ -5,12 +5,16 @@ import hashlib
 import json
 import math
 import stat
-from dataclasses import asdict, dataclass, fields
+from copy import deepcopy
+from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path, PurePosixPath
 
 from .model_resource_registry import ModelResourceRegistry, ResourceResolution
 from .training_configuration import TrainingConfiguration
-from .training_package import MANIFEST_NAME, TrainingPackageService, TrainingPackageVerification, _child, _inspection_read
+from .training_package import (
+    MANIFEST_NAME, TrainingPackageInspectionLimit, TrainingPackageService, TrainingPackageVerification,
+    _child, _inspection_read,
+)
 from .training_source_io import _assert_unredirected, _identity
 from .training_runtime_contract import ADAPTER_ID, ADAPTER_VERSION, validate_configuration
 from . import training_package_effects as effects
@@ -122,7 +126,13 @@ class TrainingAdapterPreview:
 def verified_adapter_image_path(package: TrainingPackageVerification,
                                 preview: TrainingAdapterPreview,
                                 image: AdapterImage, *, should_cancel=None) -> Path:
-    """Resolve one exact packaged image only after a fresh bounded byte check.
+    return verified_adapter_image(package, preview, image, should_cancel=should_cancel)[0]
+
+
+def verified_adapter_image(package: TrainingPackageVerification,
+                           preview: TrainingAdapterPreview,
+                           image: AdapterImage, *, should_cancel=None) -> tuple[Path, bytes]:
+    """Return the exact verified packaged image bytes for a read-only view.
 
     This is a viewing check, not permission to alter the frozen package or the
     source Image Knowledge. The caller must discard the path when selection or
@@ -144,21 +154,28 @@ def verified_adapter_image_path(package: TrainingPackageVerification,
             or by_path[image.caption_path].get("kind") != "caption"
             or by_path[image.caption_path].get("sha256") != image.caption_sha256):
         raise ValueError("The selected image or caption differs from the reviewed package inventory.")
+    image_size = by_path[image.image_path].get("size")
+    caption_size = by_path[image.caption_path].get("size")
+    if any(type(size) is not int or not 0 <= size <= 64 * 1024 * 1024
+           for size in (image_size, caption_size)):
+        raise ValueError("The selected image or caption exceeds the viewing limit. Verify or rebuild the package.")
     path = _child(Path(package.destination).absolute(), image.image_path)
     caption_path = _child(Path(package.destination).absolute(), image.caption_path)
+    cancel = should_cancel or (lambda: False)
     try:
-        payload, _state = _inspection_read(path, 64 * 1024 * 1024,
-            should_cancel or (lambda: False))
-        caption_payload, _caption_state = _inspection_read(caption_path, 64 * 1024 * 1024,
-            should_cancel or (lambda: False))
+        payload, _state = _inspection_read(path, image_size, cancel)
+        caption_payload, _caption_state = _inspection_read(caption_path, caption_size, cancel)
     except InterruptedError:
         raise
+    except TrainingPackageInspectionLimit as exc:
+        raise ValueError("The selected packaged image or caption changed. Verify or rebuild the package before viewing it.") from exc
     except OSError as exc:
         raise ValueError("The selected packaged image is missing or unavailable. Verify or rebuild the package.") from exc
-    if (hashlib.sha256(payload).hexdigest() != image.image_sha256
+    if (len(payload) != image_size or len(caption_payload) != caption_size
+            or hashlib.sha256(payload).hexdigest() != image.image_sha256
             or hashlib.sha256(caption_payload).hexdigest() != image.caption_sha256):
         raise ValueError("The selected packaged image or caption changed. Verify or rebuild the package before viewing it.")
-    return path
+    return path, bytes(payload)
 
 
 def _package_states(package: TrainingPackageVerification, cancel=None):
@@ -211,25 +228,42 @@ class SdScriptsSdxlLoraPreviewService:
     The prior result is an expected snapshot, never trusted as current evidence.
     No package, source, registry, config, environment or output file is written.
     """
+    def __init__(self, *, package_limits=None):
+        self._package_limits = package_limits
+
+    @staticmethod
+    def require_supported_configuration(config: TrainingConfiguration) -> None:
+        config.require_single_checkpoint_adapter()
+        if config.target_model_family.casefold() != "sdxl" or config.target_model_version not in {"", "1.0", "base-1.0"} or config.output_kind != "lora":
+            raise ValueError("This proposal covers SDXL 1.0 ordinary LoRA only. The manual package remains available.")
+
     def preview(self, package: TrainingPackageVerification, registry: ModelResourceRegistry,
                 recipe: SdxlLoraRecipe = SdxlLoraRecipe(), *, progress=None, should_cancel=None) -> TrainingAdapterPreview:
         recipe.validate()
         if not package.valid or not isinstance(package.manifest, dict) or not isinstance(package.package_fingerprint, str) or len(package.package_fingerprint) != 64:
             raise ValueError("Start from a verified training package.")
+        _cancel(should_cancel)
+        package = replace(package, manifest=deepcopy(package.manifest))
         before = _package_states(package, should_cancel)
         if progress:
             progress(0, 0, "Verifying the exact training package")
         _cancel(should_cancel)
         current = TrainingPackageService().verify(package.destination, should_cancel=should_cancel)
         _cancel(should_cancel)
+        current = TrainingPackageService().verify(
+            package.destination, should_cancel=should_cancel,
+            expected_package_fingerprint=package.package_fingerprint,
+            limits=self._package_limits,
+        )
+        _cancel(should_cancel)
+        if current.inspection_limited:
+            raise ValueError("The package exceeds the Training preview inspection limits. Review a smaller package.")
         if not current.valid or current.package_fingerprint != package.package_fingerprint:
             raise ValueError("The training package changed or failed verification. Verify or rebuild it first.")
         if current.manifest != package.manifest:
             raise ValueError("The cached package inventory differs from its verified manifest. Verify it again.")
         config = TrainingConfiguration.from_dict(current.manifest["training_configuration"])
-        config.require_single_checkpoint_adapter()
-        if config.target_model_family.casefold() != "sdxl" or config.target_model_version not in {"", "1.0", "base-1.0"} or config.output_kind != "lora":
-            raise ValueError("This proposal covers SDXL 1.0 ordinary LoRA only. The manual package remains available.")
+        self.require_supported_configuration(config)
         if progress:
             progress(0, 0, "Verifying the exact registered base model")
         _cancel(should_cancel)

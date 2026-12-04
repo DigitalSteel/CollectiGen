@@ -117,7 +117,8 @@ def test_hash_pool_is_bounded_and_drains_before_cancellation_returns(software, m
         return peak >= 2
     with pytest.raises(InterruptedError):
         service.capture(root, should_cancel=cancel)
-    assert 2 <= peak <= 4 and active == 0
+    # The qualified suite inventory uses at most eight hashing workers.
+    assert 2 <= peak <= 8 and active == 0
 
 
 def test_directory_allocation_size_is_not_a_content_identity(software, monkeypatch):

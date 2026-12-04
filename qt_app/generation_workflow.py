@@ -9,6 +9,9 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QDialog
 from .status_notifications import FooterMessageBox as QMessageBox
 from core.annotation import GenerationResource
+from core.generation_planning import (
+    _assert_portable_provenance, _registered_resource_with_label, _resource_display_label, _resource_label_key, _safe_model_label, _updated_resource_labels
+)
 from core.generation_execution import GenerationIngestHandoff, digest
 from core.image_record import ImageRecord
 from core.model_resource_registry import ModelResourceRegistry
@@ -38,6 +41,25 @@ def _setup_window(host):
     return None
 
 
+def _generation_workspace_host(host):
+    """Find the existing workspace owner without enrolling a Setup/runtime host."""
+    current = host
+    while current is not None:
+        page = getattr(current, "generation_page", None)
+        if page is not None and callable(getattr(page, "add_workspace", None)):
+            return current
+        current = current.parent()
+    return None
+
+
+def _show_generation_workspace_home(window):
+    route = getattr(window, "show_generate_workspace", None)
+    if callable(route):
+        return route()
+    window.navigation.setCurrentRow(7)
+    return window.navigation.currentRow() == 7
+
+
 def _generation_data_root(host):
     root = getattr(host.state, "generation_data_root", None)
     if root is None:
@@ -46,6 +68,13 @@ def _generation_data_root(host):
     if not root.is_absolute():
         raise ValueError("Generation data root must be absolute.")
     return root
+
+
+def _generation_model_registry(host):
+    """Use the same scoped registry for setup review and image planning."""
+    path = (MODEL_RESOURCES_PATH if getattr(host.state, "generation_data_root", None) is None
+            else _generation_data_root(host) / MODEL_RESOURCES_PATH.name)
+    return ModelResourceRegistry(path)
 
 
 def _saved_runtime_connection(setup_window, data_root=None):
@@ -158,33 +187,7 @@ def _connect_setup_return(window, dialog, *, generator_setup_allowed=True):
             window.navigation.setCurrentRow(origin)
             dialog.show(); review.show()
             review.raise_(); review.activateWindow()
-            review.refresh_suggestion_goals()
-            review.review_description_setup_button.hide()
-            try:
-                source_current=(
-                    review.source_current_provider()
-                    if callable(review.source_current_provider)
-                    else review.source_identity
-                )
-                if source_current!=review.source_identity:
-                    review.suggest_button.setEnabled(False)
-                    review.save_button.setEnabled(False)
-                    review.suggestion_status.setText(
-                        "The selected image changed while Setup was open. Close this review, "
-                        "reselect the image, and start a fresh setup. Your unsaved choices were not applied."
-                    )
-                else:
-                    review.suggestion_status.setText(
-                        "Returned from Setup with your choices retained. Choose Suggest Text from Image "
-                        "for a fresh local check, or continue with manual and saved text."
-                    )
-            except Exception as exc:
-                review.suggest_button.setEnabled(False)
-                review.save_button.setEnabled(False)
-                review.suggestion_status.setText(
-                    f"The selected image could not be rechecked: {exc} Reselect it before saving."
-                )
-            review.suggest_button.setFocus()
+            review.resume_description_setup()
             return True
 
         window._image_setup_return=resume
@@ -220,29 +223,6 @@ def _source_identity(paths, *, frame_reference_provider=None):
     return identity
 
 
-def _assert_portable_provenance(value, *, location="registered resource", depth=0, budget=None):
-    """Fail closed before machine-local registry detail enters a portable plan."""
-    if budget is None:
-        budget = [20_000]
-    budget[0] -= 1
-    if budget[0] < 0 or depth > 64:
-        raise ValueError("The registered model provenance is too complex for a portable generation plan.")
-    if isinstance(value, dict):
-        for key, item in value.items():
-            _assert_portable_provenance(key, location=f"{location} field name", depth=depth + 1, budget=budget)
-            _assert_portable_provenance(item, location=f"{location}.{key}", depth=depth + 1, budget=budget)
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            _assert_portable_provenance(item, location=f"{location}[{index}]", depth=depth + 1, budget=budget)
-    elif isinstance(value, str):
-        without_urls = re.sub(r"https?://\S+", "", value, flags=re.IGNORECASE)
-        if (re.search(r"(?<![a-zA-Z0-9])[a-zA-Z]:[\\/]", value)
-                or re.search(r"\\\\[^\\\s]+[\\/]", value)
-                or re.search(r"(?<![a-zA-Z0-9])/(?:[^/\s]+)(?:/[^\s]*)?", without_urls)):
-            raise ValueError(
-                f"The registered model provenance contains a machine-local path at {location}. "
-                "Review its lineage in Models before creating a portable generation plan."
-            )
 
 
 def _registered_resource(registry, resource_id, *, selected_role="", selected_family=""):
@@ -252,91 +232,14 @@ def _registered_resource(registry, resource_id, *, selected_role="", selected_fa
     return resource
 
 
-def _registered_resource_with_label(registry, resource_id, *, selected_role="", selected_family=""):
-    """Read one exact resource and a path-free presentation label together."""
-    if not re.fullmatch(r"sha256:[0-9a-f]{64}", str(resource_id)):
-        raise ValueError("This generation adapter requires a single-file SHA-256 resource; preparation packs stay in Setup.")
-    value, _revision = registry.snapshot()
-    record = value["resources"].get(resource_id)
-    if record is None:
-        raise ValueError("The selected registered model is no longer in the model registry.")
-    declarations = deepcopy(record.get("declarations", []))
-    if selected_role:
-        declarations = [item for item in declarations if item.get("role") == selected_role
-            and (not selected_family or item.get("family") == selected_family)]
-    roles = {str(item.get("role", "")).strip() for item in declarations if item.get("role")}
-    if len(roles) != 1:
-        raise ValueError("The selected registered model does not have one unambiguous resource role.")
-    role = roles.pop()
-    families = sorted({str(item.get("family", "")).strip() for item in declarations
-                       if item.get("role") == role and str(item.get("family", "")).strip()})
-    lineage = deepcopy(record.get("lineage", []))
-    _assert_portable_provenance({"declarations": declarations, "lineage": lineage})
-    sha256 = resource_id.removeprefix("sha256:")
-    resource = GenerationResource(
-        id=resource_id,
-        role=role,
-        name=f"Registered {role.replace('_', ' ').title()}",
-        hashes={"sha256": sha256},
-        source_id=resource_id,
-        compatibility=families,
-        provenance={
-            "authority": "model_resource_registry",
-            "resource_id": resource_id,
-            "declarations": declarations,
-            "lineage": lineage,
-        },
-    )
-    user = record.get("user", {})
-    custom = str(user.get("display_name", "") or "").strip() if isinstance(user, dict) else ""
-    locations = record.get("locations", ())
-    basename = next((Path(item["path"]).name for item in locations
-                     if isinstance(item, dict) and item.get("path")), "")
-    label = custom if _safe_model_label(custom) else basename if _safe_model_label(basename) else resource_id
-    return resource, label
 
 
-def _safe_model_label(value):
-    return isinstance(value, str) and bool(value) and len(value) <= 160 and not any(
-        char in value for char in ("/", "\\", "\r", "\n", "\t")) and all(ord(char) >= 32 for char in value)
 
 
-def _resource_label_key(resource):
-    compatibility = resource.get("compatibility", ())
-    family = compatibility[0] if isinstance(compatibility, (list, tuple)) and len(compatibility) == 1 else ""
-    return resource.get("id", ""), resource.get("role", ""), family
 
 
-def _updated_resource_labels(context, resources, *, selected=None, label=""):
-    """Retain only labels tied to current exact declarations; never alter request resources."""
-    target = dict(context)
-    current = {_resource_label_key(item) for item in resources}
-    previous = target.get("resource_display_labels", ())
-    entries = [item for item in previous if isinstance(item, dict) and
-               (item.get("resource_id"), item.get("role"), item.get("family")) in current and
-               _safe_model_label(item.get("label"))] if isinstance(previous, (list, tuple)) else []
-    if selected is not None and _safe_model_label(label):
-        key = _resource_label_key(selected)
-        entries = [item for item in entries if
-                   (item["resource_id"], item["role"], item["family"]) != key]
-        entries.append(dict(resource_id=key[0], role=key[1], family=key[2], label=label))
-    if entries:
-        target["resource_display_labels"] = entries
-    else:
-        target.pop("resource_display_labels", None)
-    return target
 
 
-def _resource_display_label(resource, context):
-    key = _resource_label_key(resource.to_dict())
-    values = context.get("resource_display_labels", ())
-    if isinstance(values, (list, tuple)):
-        for item in values:
-            if isinstance(item, dict) and (item.get("resource_id"), item.get("role"), item.get("family")) == key:
-                label = item.get("label")
-                if isinstance(label, str) and _safe_model_label(label):
-                    return label
-    return resource.name
 
 
 def _apply_finishing_draft(target, value):
@@ -361,7 +264,7 @@ def _apply_finishing_draft(target, value):
     target._refresh_from_plan("Winner opened for refinement at its source size. Review the final size, then preview and apply its output stages.")
 
 
-def choose_generation_draft(parent):
+def choose_generation_draft(parent, *, allow_draft_transfer=False, selection_allowed=None, prompt_catalog_only=False):
     """Choose and validate a saved request before adding a Generate workspace."""
     from core.generation_planning import load_plan_with_digest
     from .generation_saved_work_dialog import SavedGenerationWorkDialog
@@ -369,19 +272,33 @@ def choose_generation_draft(parent):
     host = _host(parent)
     browser = SavedGenerationWorkDialog(
         host.state.jobs, _generation_data_root(host) / "generation", "drafts",
-        parent=parent, selection_only=True,
+        parent=parent, selection_only=True, allow_draft_transfer=allow_draft_transfer,
+        file_transfer_allowed=selection_allowed,
+        prompt_catalog=prompt_catalog_only,
     )
-    if browser.exec() != QDialog.Accepted:
+    try:
+        if browser.exec() != QDialog.Accepted:
+            return
+        requested_action = browser.requested_action
+        selected_path = browser.selected_path
+        selected_digest = browser.selected_digest
+    finally:
+        browser.deleteLater()
+    if selection_allowed is not None and not selection_allowed():
         return
-    if browser.requested_action == "create":
+    if requested_action == "create":
         open_generation_workspace(parent, force_new=True)
         return
-    if not browser.selected_path:
+    if not selected_path:
         return
-    target = Path(browser.selected_path).absolute()
+    target = Path(selected_path).absolute()
     try:
         plan, token = load_plan_with_digest(target)
-        if not browser.selected_digest or token != browser.selected_digest:
+        if prompt_catalog_only:
+            from core.generation_prompt_catalog import catalog_from_plan
+            if catalog_from_plan(plan) is None:
+                raise ValueError("Choose an Organizer prompt catalog, or a saved image draft that includes one.")
+        if not selected_digest or token != selected_digest:
             raise ValueError("This saved draft changed since the list was shown. Refresh and choose it again.")
     except (OSError, ValueError, RuntimeError, TypeError, KeyError) as exc:
         QMessageBox.information(
@@ -394,7 +311,7 @@ def choose_generation_draft(parent):
                               preloaded_draft=(plan, target, token))
 
 
-def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", selected_role="", selected_family="", remix=False, force_new=False, on_opened=None, initial_plan=None, source_context=None, initial_task="remix", initial_image_intent=None, repair_context=None, setup_from_image=False, preloaded_draft=None):
+def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", selected_role="", selected_family="", remix=False, force_new=False, on_opened=None, initial_plan=None, source_context=None, initial_task="remix", initial_image_intent=None, repair_context=None, setup_from_image=False, preloaded_draft=None, source_result_allowed=None, resource_guard=None):
     """Bounded selected-image context; source hashing and loading use shared I/O."""
     if repair_context is not None:
         allowed = {"reason", "original_location", "source_workspace"}
@@ -406,6 +323,7 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
         repair_context = {key: repair_context.get(key, "")[:4096] for key in allowed}
     host = _host(parent)
     setup_window = _setup_window(host)
+    workspace_host = _generation_workspace_host(host)
     requested_scope = bool(paths or record is not None or resource_id or remix or force_new or initial_plan is not None or setup_from_image or preloaded_draft is not None)
     if callable(getattr(setup_window,"_image_setup_return",None)):
         setup_window.navigation.setCurrentRow(6)
@@ -422,16 +340,15 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
     dialog = getattr(host, "_generation_dialog", None)
     if dialog is not None and not dialog._closed:
         if not requested_scope:
-            window = _setup_window(host)
-            if window is not None and hasattr(window, "generation_page"):
-                window.navigation.setCurrentRow(7)
-                window.generation_page.show_workspace(dialog)
+            if workspace_host is not None:
+                _show_generation_workspace_home(workspace_host)
+                workspace_host.generation_page.show_workspace(dialog)
             else:
                 dialog.show(); dialog.raise_(); dialog.activateWindow()
             if callable(on_opened):
                 on_opened(dialog)
             return
-        if setup_window is None or not hasattr(setup_window,"generation_page"):
+        if workspace_host is None:
             dialog.status.setText("The requested source or model was not applied. Finish, save, or close this generation workspace, then choose it again.")
             dialog.show(); dialog.raise_(); dialog.activateWindow()
             return
@@ -469,8 +386,12 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
             admitted = {Path(path).resolve() for path in verifier()}
             if not selected or any(path.resolve() not in admitted for path in selected):
                 raise ValueError("The selected finishing image is no longer a verified generation result.")
-        return _source_identity(selected,
+        identity = _source_identity(selected,
             frame_reference_provider=(source_context or {}).get("frame_reference_provider"))
+        expected = (source_context or {}).get("verified_source_evidence")
+        if expected is not None and identity["collection"] != [expected]:
+            raise ValueError("The verified image or its sidecar changed. Review the result again.")
+        return identity
 
     def source_image():
         if initial_plan is not None:
@@ -484,11 +405,7 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
         return {"bytes": raw, "sha256": metadata["sha256"]}
 
     data_root = _generation_data_root(host)
-    registry_path = (
-        MODEL_RESOURCES_PATH if getattr(state, "generation_data_root", None) is None
-        else data_root / MODEL_RESOURCES_PATH.name
-    )
-    model_registry = ModelResourceRegistry(registry_path)
+    model_registry = _generation_model_registry(host)
 
     def prepare():
         if initial_plan is not None:
@@ -512,7 +429,8 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
                     "reviewed": True, "included": False, "scope": f"selected image {index + 1}",
                     "source": "reviewed_image_knowledge", "provenance": identity["collection"][index]})
         resource, resource_label = _registered_resource_with_label(model_registry, resource_id,
-            selected_role=selected_role, selected_family=selected_family) if resource_id else (None, "")
+            selected_role=selected_role, selected_family=selected_family,
+            resource_guard=resource_guard) if resource_id else (None, "")
         image_bytes = None
         if remix:
             from core.generation_inputs import freeze_init_image
@@ -531,10 +449,15 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
                     "text": ", ".join(o.sdxl_tags), "reviewed": True}
                    for o in getattr(character_db, "outfits", {}).values()][:1000]
         runtime_allowed = getattr(state, "generation_runtime_allowed", True)
+        provider = getattr(state, "checked_image_connection", None)
+        checked_connection = provider() if not runtime_allowed and callable(provider) else None
         endpoint, connection_issue = (
             _saved_runtime_connection(setup_window, data_root) if runtime_allowed else
             ("", "Generator access is unavailable in this workspace.")
         )
+        if checked_connection is not None:
+            endpoint, connection_issue = checked_connection[0], ""
+        session_state = getattr(state, "generation_session_state", None)
         dialog = GenerationDialog(state.jobs, registry=model_registry,
             storage_root=data_root / "generation", source_record=source,
             source_identity=identity, knowledge_fragments=fragments,
@@ -547,7 +470,14 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
             setup_available=setup_window is not None and runtime_allowed,
             initial_endpoint=endpoint, connection_issue=connection_issue,
             prompt_knowledge=getattr(state, "knowledge", None),
-            characters=characters, outfits=outfits, runtime_allowed=runtime_allowed, parent=host)
+            characters=characters, outfits=outfits, runtime_allowed=runtime_allowed,
+            checked_connection=checked_connection, checked_connection_provider=provider,
+            review_verified_results=getattr(state, "review_verified_generation_results", False),
+            checked_image_submission=getattr(state, "checked_image_submission", False),
+            review_generator_connection=getattr(state, "review_generator_connection", None),
+            offline_alternatives=getattr(state, "offline_generation_alternatives", False),
+            file_selection_allowed=(lambda: session_state() is state) if callable(session_state) else None,
+            parent=host)
         dialog.source_records = saved_records
         if preloaded_draft is not None:
             plan, target, token = preloaded_draft
@@ -580,6 +510,8 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
                 dialog._refresh_from_plan("Repair candidate from Problems. Choose how much to change and describe the correction in the prompt. "
                                           "Generated candidates return to Ingest unreviewed; the original stays in Problems.")
         if initial_plan is not None:
+            from core.generation_prompt_catalog import catalog_from_plan
+            dialog._adopt_prompt_catalog(catalog_from_plan(initial_plan))
             dialog.plan = initial_plan
             dialog.remix_source = any(item.kind in {"init_image", "reference_image", "control_image"} for stage in initial_plan.request.stages for item in stage.inputs)
             if (source_context or {}).get("additional_references"):
@@ -590,6 +522,11 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
             dialog._refresh_from_plan("Created an independent iteration. Review its seed and prepare it before submitting.")
         if setup_window is not None:
             _connect_setup_return(setup_window, dialog, generator_setup_allowed=runtime_allowed)
+        else:
+            description_setup = getattr(state, "review_image_description_setup", None)
+            if callable(description_setup):
+                dialog.image_setup_requested.connect(lambda review: description_setup(dialog, review))
+        dialog.image_setup_suggestion_provider = getattr(state, "image_setup_suggestion_provider", None)
         if resource is not None:
             resources = [item.to_dict() for item in dialog.plan.request.resources
                          if item.hashes.get("sha256") != resource.hashes["sha256"]]
@@ -694,6 +631,13 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
             (dialog.ingest_button if ready else dialog.ingest_folder_button).setFocus()
         dialog.ingest_folder_requested.connect(choose_ingest_folder)
         def result_action(value):
+            retain_remix = getattr(state, "retain_verified_result_remix", None)
+            if value["action"] == "remix" and not runtime_allowed and callable(retain_remix):
+                retain_remix(value["paths"], value["verified_source"], value["verified_source_evidence"])
+                dialog.status.setText(
+                    "Verified image selected. In Generate, choose Plan Remix from Verified Result to open a separate draft."
+                )
+                return
             if value["plan"] is not None:
                 context = {"current_provider": dialog.source_current_provider,
                            "image_provider": dialog.source_image_provider, "image_bytes": dialog.source_image_bytes,
@@ -723,15 +667,15 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
             # has ever been opened. Load its canonical home before attaching
             # this workspace instead of leaving an orphan floating dialog.
             setup_window.navigation.setCurrentRow(7)
-        if setup_window is not None and hasattr(setup_window,"generation_page"):
-            setup_window.navigation.setCurrentRow(7)
-            if setup_window.navigation.currentRow()==7:
+        workspace_host = _generation_workspace_host(host)
+        if workspace_host is not None:
+            if _show_generation_workspace_home(workspace_host):
                 draft_label = "Image Draft"
                 if preloaded_draft is not None:
                     title = " ".join(dialog.plan.goal.split()) or " ".join(dialog.plan.request.positive_prompt.split())
                     if title:
                         draft_label = f"Draft · {title[:80]}"
-                setup_window.generation_page.add_workspace(dialog,
+                workspace_host.generation_page.add_workspace(dialog,
                     label=(f"{initial_task.title()}: {selected[0].name}" if remix and selected else
                            "Iteration" if initial_plan is not None else
                            draft_label if preloaded_draft is not None else "New Image"),
@@ -756,13 +700,14 @@ def open_generation_workspace(parent, *, paths=(), record=None, resource_id="", 
     host._generation_source_task = task
     def completed(result):
         host._generation_source_task = None
-        show(result)
+        if source_result_allowed is None or source_result_allowed():
+            show(result)
     def failed(error):
         host._generation_source_task = None
-        QMessageBox.information(parent, "Generation planning unavailable", error)
+        if source_result_allowed is None or source_result_allowed():
+            QMessageBox.information(parent, "Generation planning unavailable", error)
     def cancelled():
-        host._generation_source_task = None
-        QMessageBox.information(parent, "Generation planning unavailable", "Source preparation was cancelled. Choose the source again when ready.")
+        failed("Source preparation was cancelled. Choose the source again when ready.")
     task.signals.complete.connect(completed)
     task.signals.failed.connect(failed)
     task.signals.cancelled.connect(cancelled)

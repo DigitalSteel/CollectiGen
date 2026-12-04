@@ -8,7 +8,9 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
+import stat
 import subprocess
 import sys
 import sysconfig
@@ -30,8 +32,9 @@ from .ai_interrogation import (
     Florence2Backend,JoyCaptionBackend,WDEva02Backend,_record_model_installation,
     installed_model_revision,
 )
-from .paths import APP_ROOT, DATA_DIR
+from .paths import APP_ROOT, DATA_DIR, PROGRAM_ROOT
 from .settings import AppSettings
+from .external_write_transaction import unredirected_directory
 
 
 _NO_CONSOLE={"creationflags":getattr(subprocess,"CREATE_NO_WINDOW",0)}
@@ -44,7 +47,7 @@ OPTIONAL_COMPONENT_INVENTORY = OPTIONAL_COMPONENT_ROOT / "installed-components.j
 LEGACY_OPTIONAL_COMPONENT_INVENTORY = (
     Path(sys.executable).resolve().parent / "tag-manager-installed-components.json"
 )
-OPTIONAL_AI_PROFILES = APP_ROOT / "tools" / "optional-ai-profiles.json"
+OPTIONAL_AI_PROFILES = PROGRAM_ROOT / "tools" / "optional-ai-profiles.json"
 MODEL_PACK_MANIFEST = "collectigen-model-pack.json"
 MODEL_PACK_SCHEMA_VERSION = 1
 MODEL_PACK_FREE_SPACE_RESERVE = 256 * 1024 * 1024
@@ -64,6 +67,7 @@ WINDOWS_RESERVED_FILE_STEMS = {
     "con","prn","aux","nul",*(f"com{value}" for value in range(1,10)),*(f"lpt{value}" for value in range(1,10)),
 }
 _EXIFTOOL_JUNCTION_LOCK = threading.Lock()
+_MANAGER_VIDEO_STORE_LOCK = threading.Lock()
 _EXIFTOOL_JUNCTION_ROOT: Path | None = None
 _EXIFTOOL_JUNCTION_SOURCE: Path | None = None
 
@@ -85,6 +89,45 @@ class OptionalRuntimeImportCheck:
     summary: str
     version: str = ""
     providers: tuple[str,...] = ()
+
+
+class _DependencyVerificationInterrupted(Exception):
+    def __init__(self,error: Exception) -> None:
+        self.error=error
+
+
+@dataclass(frozen=True)
+class VideoInstallPlan:
+    profile_id: str
+    reviewed_profile_sha256: str
+    component_site: Path
+    destination_root: Path
+    inventory_sha256: str
+    interpreter_path: Path
+    interpreter_sha256: str
+    python_version: str
+
+
+@dataclass(frozen=True)
+class VideoRuntimeBinding(VideoInstallPlan):
+    version: str
+
+
+@dataclass(frozen=True)
+class VideoEncoderRuntimeBinding(VideoRuntimeBinding):
+    """Exact Manager encoder software admitted by the dependency owner."""
+
+
+@dataclass(frozen=True)
+class VideoAdmission:
+    """Fresh durable component admission; consumers must recheck before launch."""
+
+    ready: bool
+    issues: tuple[str,...]
+    profile_id: str = "organizer-video-windows"
+    site_path: Path | None = None
+    inventory_sha256: str = ""
+    binding: VideoRuntimeBinding | None = None
 
 
 @dataclass(frozen=True)
@@ -293,7 +336,8 @@ def _activate_optional_component_site() -> None:
         sys.path.insert(0, site_path)
 
 
-_activate_optional_component_site()
+if not getattr(sys, "frozen", False):
+    _activate_optional_component_site()
 
 
 def _ascii_path(path: Path) -> bool:
@@ -455,6 +499,11 @@ class DependencyService:
     JOY_BASE_PACKAGES = JOY_PACKAGES-{"BitsAndBytes"}
     JOY_HARDWARE_COMPONENT = "NVIDIA GPU"
     JOY_COMPONENTS = {*JOY_PACKAGES, JOY_HARDWARE_COMPONENT}
+    CAPABILITY_PROFILES = frozenset({"collectigen-core","organizer-image"})
+    VIDEO_PROFILE_ID = "organizer-video-windows"
+    OPTIONAL_SOURCE_INDEXES = frozenset({
+        "https://pypi.org/simple","https://download.pytorch.org/whl/cu128",
+    })
     CORE_DISTRIBUTIONS = {"pillow","pyside6","pyside6-essentials","shiboken6","pip","av"}
     WD_REMOVABLE_DISTRIBUTIONS = ("onnxruntime-gpu","onnxruntime")
     JOY_REMOVABLE_DISTRIBUTIONS = (
@@ -529,6 +578,12 @@ class DependencyService:
         return issues
 
     def optional_profile_id(self,capability: str) -> str:
+        if capability=="video":
+            if self.capability_profile!="organizer-image":
+                raise ValueError("Video setup requires the Organizer image service context.")
+            if sys.platform!="win32" or sys.maxsize<=2**32 or sys.version_info<(3,11):
+                raise RuntimeError("The Video profile requires Windows x64 and Python 3.11+.")
+            return self.VIDEO_PROFILE_ID
         if capability=="joy": return "joycaption"
         if capability=="wd":
             preference=str(getattr(self.settings,"wd_execution_provider","auto") or "auto")
@@ -539,7 +594,9 @@ class DependencyService:
 
     def optional_profile(self,capability: str) -> tuple[str,dict]:
         profile_id=self.optional_profile_id(capability)
-        profile=self._optional_profile_contract().get("profiles",{}).get(profile_id)
+        profile=self._optional_profile_contract(
+            validate_runtime=capability!="video",
+        ).get("profiles",{}).get(profile_id)
         if not isinstance(profile,dict) or profile.get("support")!="supported":
             raise RuntimeError(f"The {profile_id} optional-AI profile has not passed compatibility verification.")
         if profile.get("hardware",{}).get("requires_nvidia_gpu") and not shutil.which("nvidia-smi"):
@@ -560,7 +617,13 @@ class DependencyService:
             normalized.add(key)
         return profile_id,profile
 
-    def __init__(self, settings: AppSettings | None = None) -> None:
+    def __init__(
+        self, settings: AppSettings | None = None, *,
+        capability_profile: str = "collectigen-core",
+    ) -> None:
+        if capability_profile not in self.CAPABILITY_PROFILES:
+            raise ValueError("Unsupported dependency service capability profile.")
+        self.capability_profile=capability_profile
         self.settings = settings or AppSettings.load()
         self._component_cache: dict[str,DependencyComponent] | None = None
         self._component_sizes_loaded = False
@@ -571,6 +634,361 @@ class DependencyService:
         ).exists()
         self.recovered_removals=self._recover_interrupted_removals()
         self.recovered_installs=self._recover_interrupted_installs()
+
+    def preview_video_install(self,*,check_interrupt=None) -> VideoInstallPlan:
+        """Bind a review to the exact current destination without installing anything."""
+        if getattr(sys, "frozen", False):
+            raise RuntimeError("Video setup needs an explicitly admitted Python interpreter in this installed app.")
+        if check_interrupt is not None: check_interrupt()
+        profile_id=self.optional_profile_id("video")
+        profile = self._reviewed_video_profile(profile_id)
+        root=OPTIONAL_COMPONENT_ROOT
+        pin = self._video_store_inventory_pin(root, check_interrupt=check_interrupt)
+        interpreter=Path(sys.executable).resolve(strict=True)
+        return VideoInstallPlan(
+            profile_id,self._profile_sha256(profile),(root/"python").resolve(),root.resolve(),
+            pin,interpreter,self._sha256_file(interpreter,check_interrupt=check_interrupt),sys.version.split()[0],
+        )
+
+    @classmethod
+    def _reviewed_video_profile(cls, profile_id: str) -> dict:
+        profile=cls._optional_profile_contract(validate_runtime=False).get("profiles",{}).get(profile_id)
+        if not isinstance(profile,dict):
+            raise RuntimeError("The reviewed Video profile is unavailable.")
+        packages=profile.get("packages",[])
+        if (len(packages)!=1 or packages[0].get("name")!="av"
+            or packages[0].get("version")!="18.1.0"
+            or packages[0].get("filename")!="av-18.1.0-cp311-abi3-win_amd64.whl"):
+            raise RuntimeError("The finite Video profile has an unsupported package closure.")
+        cls._optional_acquisition_groups(packages)
+        return profile
+
+    @classmethod
+    def review_manager_video_runtime(cls, manager_data_root: Path, *, worker_root: Path,
+                                     interpreter: Path, interpreter_sha256: str, python_version: str,
+                                     check_interrupt=None, include_encoder: bool = False) -> VideoInstallPlan:
+        """Review an installed Manager store using a caller-pinned worker, without launching it."""
+        interpreter = cls._review_manager_video_worker(worker_root, interpreter, interpreter_sha256,
+                                                       check_interrupt=check_interrupt)
+        profile = cls._reviewed_video_profile(cls.VIDEO_PROFILE_ID)
+        store, inventory = cls.review_manager_video_store(
+            manager_data_root, python_version=python_version, check_interrupt=check_interrupt,
+            include_encoder=include_encoder,
+        )
+        cls._review_manager_video_worker(worker_root, interpreter, interpreter_sha256,
+                                         check_interrupt=check_interrupt)
+        return VideoInstallPlan(
+            cls.VIDEO_PROFILE_ID, cls._profile_sha256(profile), store / "python", store,
+            inventory, interpreter, interpreter_sha256, python_version,
+        )
+
+    @classmethod
+    def _review_manager_video_worker(cls, worker_root, interpreter, interpreter_sha256, *, check_interrupt=None):
+        worker_root, interpreter = Path(worker_root), Path(interpreter)
+        if not worker_root.is_absolute() or not interpreter.is_absolute() or ".." in (*worker_root.parts, *interpreter.parts):
+            raise ValueError("Absolute Manager worker paths are required.")
+        if not interpreter.is_relative_to(worker_root) or interpreter.suffix.casefold() != ".exe":
+            raise ValueError("The Python interpreter must be inside the admitted Manager worker root.")
+        if check_interrupt is not None:
+            check_interrupt()
+        interpreter = cls._safe_component_file(interpreter, worker_root)
+        if cls._sha256_file(interpreter, check_interrupt=check_interrupt) != interpreter_sha256:
+            raise RuntimeError("The reviewed Manager worker interpreter changed.")
+        return interpreter
+
+    @classmethod
+    def review_manager_video_store(cls, manager_data_root: Path, *, python_version: str,
+                                   check_interrupt=None, include_encoder: bool = False) -> tuple[Path, str]:
+        """Read the Manager profile's exact Video store without setup or recovery."""
+        root = Path(manager_data_root)
+        if not root.is_absolute() or ".." in root.parts:
+            raise ValueError("An absolute Manager data root is required.")
+        if not isinstance(python_version, str) or re.fullmatch(r"3\.\d+\.\d+", python_version) is None:
+            raise ValueError("An exact reviewed worker Python version is required.")
+        store = root / "optional-components"
+        profiles = (cls.VIDEO_PROFILE_ID,)
+        if include_encoder:
+            profiles += ("manager-video-encoder-windows",)
+            cls._profile_union(profiles)
+        pin = cls._video_store_inventory_pin(store, check_interrupt=check_interrupt,
+                                             python_version=python_version, expected_profiles=profiles)
+        return store, pin
+
+    @classmethod
+    def commit_manager_video_store(cls, manager_data_root: Path, stage: Path, *,
+                                   python_version: str, expected_stage_sha256: str,
+                                   expected_current_sha256: str, check_interrupt=None) -> bool:
+        """Swap a reviewed combined Video stage into the Manager-owned store."""
+        manager_data_root, stage = Path(manager_data_root), Path(stage)
+        if not manager_data_root.is_absolute() or ".." in manager_data_root.parts:
+            raise ValueError("An absolute Manager data root is required.")
+        if not isinstance(python_version, str) or re.fullmatch(r"3\.\d+\.\d+", python_version) is None:
+            raise ValueError("An exact reviewed worker Python version is required.")
+        root = manager_data_root / "optional-components"
+        if stage.parent != manager_data_root or not re.fullmatch(r"\.optional-components-install-[a-f0-9]{32}", stage.name):
+            raise ValueError("Use the reviewed sibling Manager Video stage.")
+        profiles = (cls.VIDEO_PROFILE_ID, "manager-video-encoder-windows")
+        cls._profile_union(profiles)
+        with _MANAGER_VIDEO_STORE_LOCK:
+            staged_pin = cls._video_store_inventory_pin(
+                stage, python_version=python_version, expected_profiles=profiles, check_interrupt=check_interrupt,
+            )
+            if staged_pin != expected_stage_sha256:
+                raise RuntimeError("The Manager Video stage changed. Review the installation again.")
+            current_pin = cls._video_store_inventory_pin(
+                root, python_version=python_version, check_interrupt=check_interrupt)
+            if current_pin != expected_current_sha256:
+                raise RuntimeError("The Manager Video store changed. Review the installation again.")
+            if current_pin:
+                current_profiles = cls._read_optional_inventory(root).get("profile_ids", [])
+                if sorted(current_profiles) not in ([cls.VIDEO_PROFILE_ID], sorted(profiles)):
+                    raise RuntimeError("The Manager Video store contains other components. Review it before replacing it.")
+            if check_interrupt is not None:
+                check_interrupt()
+            return cls._commit_optional_stage(stage, target_root=root)
+
+    @classmethod
+    def stage_manager_video_store(cls, manager_data_root: Path, *, worker_root: Path,
+                                  interpreter: Path, interpreter_sha256: str,
+                                  check_interrupt=None) -> tuple[Path, str]:
+        """Acquire the reviewed video wheels using the packaged pip wheel and worker."""
+        from .training_source_io import read_stable_training_source
+
+        root = Path(manager_data_root)
+        if not root.is_absolute() or ".." in root.parts:
+            raise ValueError("An absolute Manager data root is required.")
+        cls._safe_component_directory(root)
+        interpreter = cls._review_manager_video_worker(
+            worker_root, interpreter, interpreter_sha256, check_interrupt=check_interrupt)
+        pins_raw, _ = read_stable_training_source(PROGRAM_ROOT / "tools/runtime-pins.json", max_bytes=64 * 1024)
+        pins = json.loads(pins_raw)
+        python_version = pins["python"]["version"]
+        wheel = pins["pip_wheel"]
+        if pins.get("schema_version") != 2 or not re.fullmatch(r"pip-[\d.]+-py3-none-any\.whl", wheel["filename"]):
+            raise RuntimeError("The packaged pip wheel pin is invalid.")
+        wheel_path = cls._safe_component_file(Path(worker_root) / wheel["filename"], Path(worker_root))
+        wheel_bytes, _ = read_stable_training_source(wheel_path, max_bytes=8 * 1024**2)
+        if hashlib.sha256(wheel_bytes).hexdigest() != wheel["sha256"]:
+            raise RuntimeError("The packaged pip wheel changed.")
+        profile_ids = (cls.VIDEO_PROFILE_ID, "manager-video-encoder-windows")
+        profiles, packages = cls._profile_union(profile_ids)
+        stage = root / f".optional-components-install-{uuid.uuid4().hex}"
+        site = stage / "python"
+        stage.mkdir(parents=True)
+        try:
+            site.mkdir()
+            pinned_wheel = stage / wheel_path.name
+            with pinned_wheel.open("xb") as target:
+                target.write(wheel_bytes)
+            bootstrap = (
+                "import runpy,sys; "
+                "assert sys.version.split()[0] == sys.argv.pop(1), 'Reviewed Python version changed'; "
+                "sys.path.insert(0, sys.argv.pop(1)); runpy.run_module('pip', run_name='__main__')"
+            )
+            if check_interrupt is not None:
+                check_interrupt()
+            cls._acquire_optional_packages(packages, site, stage, pip_command=[
+                str(interpreter), "-I", "-B", "-c", bootstrap, python_version, str(pinned_wheel),
+            ])
+            pinned_wheel.unlink()
+            cls._review_manager_video_worker(
+                worker_root, interpreter, interpreter_sha256, check_interrupt=check_interrupt)
+            for distribution in metadata.distributions(path=[str(site)]):
+                if check_interrupt is not None:
+                    check_interrupt()
+                cls._normalize_staged_distribution_record(distribution, site)
+            cls._write_installed_component_inventory(profile_ids, profiles, component_site=site,
+                                                       target_root=stage, python_version=python_version)
+            pin = cls._video_store_inventory_pin(
+                stage, python_version=python_version, expected_profiles=profile_ids, check_interrupt=check_interrupt)
+            return stage, pin
+        except Exception:
+            shutil.rmtree(stage, ignore_errors=True)
+            raise
+
+    @classmethod
+    def recover_manager_video_store(cls, manager_data_root: Path) -> bool:
+        """Restore an interrupted Manager Video swap before starting a fresh review."""
+        root = Path(manager_data_root)
+        if not root.is_absolute() or ".." in root.parts:
+            raise ValueError("An absolute Manager data root is required.")
+        with _MANAGER_VIDEO_STORE_LOCK:
+            return cls._recover_interrupted_optional_install(target_root=root / "optional-components")
+
+    @classmethod
+    def _video_store_inventory_pin(cls, root, *, check_interrupt=None, python_version=None, expected_profiles=()):
+        if check_interrupt is not None:
+            check_interrupt()
+        site = root / "python"
+        inventory = root / "installed-components.json"
+        cls._safe_component_directory(root)
+        cls._safe_component_directory(site)
+        if inventory.exists() or inventory.is_symlink():
+            cls._safe_component_file(inventory, root)
+            pin = cls._sha256_file(inventory, check_interrupt=check_interrupt)
+            if expected_profiles:
+                payload = cls._read_optional_inventory(root)
+                if (payload.get("storage_layout") != "durable-optional-python-v1"
+                    or not isinstance(payload.get("profile_ids"), list)
+                    or any(not isinstance(item, str) for item in payload["profile_ids"])
+                    or sorted(payload["profile_ids"]) != sorted(expected_profiles)):
+                    raise RuntimeError("The Manager Video store must contain exactly the reviewed Video profiles.")
+            issues = cls._optional_environment_issues(root, check_interrupt=check_interrupt,
+                                                      python_version=python_version)
+            if issues:
+                raise RuntimeError("The recorded optional environment is inconsistent: " + "; ".join(issues))
+            if cls._sha256_file(inventory, check_interrupt=check_interrupt) != pin:
+                raise RuntimeError("The Video store inventory changed during review.")
+            return pin
+        if expected_profiles or (root.exists() and any(root.iterdir())):
+            raise RuntimeError("Optional component payload has no verified inventory; recovery is required.")
+        return ""
+
+    def setup_video(self,*,progress=None,expected_plan: VideoInstallPlan | None=None) -> str:
+        return self.install_profile("video",progress=progress,expected_plan=expected_plan)
+
+    def admit_video_runtime(self,*,check_interrupt=None) -> VideoRuntimeBinding:
+        """Check cancellation/deadline between reads; propagate caller exceptions."""
+        if check_interrupt is None:
+            return self._admit_video_runtime()
+        def guarded_check():
+            try:
+                check_interrupt()
+            except Exception as exc:
+                raise _DependencyVerificationInterrupted(exc) from exc
+        try:
+            return self._admit_video_runtime(check_interrupt=guarded_check)
+        except _DependencyVerificationInterrupted as exc:
+            raise exc.error
+
+    def _admit_video_runtime(self,*,check_interrupt=None) -> VideoRuntimeBinding:
+        """Fresh durable admission and isolated native load; never load DLLs in the UI."""
+        if getattr(sys, "frozen", False):
+            raise RuntimeError("Video setup needs an explicitly admitted Python interpreter in this installed app.")
+        if check_interrupt is not None: check_interrupt()
+        try:
+            self.optional_profile("video")  # Proposed/unqualified profiles always refuse.
+        except ValueError as exc:
+            raise RuntimeError(str(exc)) from exc
+        plan=self.preview_video_install(check_interrupt=check_interrupt)
+        root=plan.destination_root
+        payload=self._read_optional_inventory(root)
+        issues=list(self._optional_environment_issues(root,check_interrupt=check_interrupt))
+        if payload.get("storage_layout")!="durable-optional-python-v1":
+            issues.append("The Video component storage layout is unsupported.")
+        if plan.profile_id not in payload.get("profile_ids",[]):
+            issues.append("The reviewed Video profile is not installed in durable storage.")
+        if issues:
+            raise RuntimeError("Video component admission refused: "+"; ".join(dict.fromkeys(issues)))
+        self._probe_video_runtime(plan, check_interrupt=check_interrupt)
+        if plan != self.preview_video_install(check_interrupt=check_interrupt) or self._optional_environment_issues(root, check_interrupt=check_interrupt):
+            raise RuntimeError("The Video runtime changed during admission.")
+        return VideoRuntimeBinding(**vars(plan), version="18.1.0")
+
+    @classmethod
+    def admit_manager_video_runtime(cls, manager_data_root: Path, *, worker_root: Path,
+                                    interpreter: Path, interpreter_sha256: str, python_version: str,
+                                    check_interrupt=None, include_encoder: bool = False) -> VideoRuntimeBinding:
+        """Admit a qualified decoder for an explicitly reviewed Manager worker."""
+        profile = cls._reviewed_video_profile(cls.VIDEO_PROFILE_ID)
+        if profile.get("support") != "supported":
+            raise RuntimeError(f"The {cls.VIDEO_PROFILE_ID} profile has not passed compatibility verification.")
+        profile_sha256 = cls._profile_sha256(profile)
+
+        def review():
+            return cls.review_manager_video_runtime(
+                manager_data_root, worker_root=worker_root, interpreter=interpreter,
+                interpreter_sha256=interpreter_sha256, python_version=python_version,
+                check_interrupt=check_interrupt, include_encoder=include_encoder,
+            )
+
+        plan = review()
+        if plan.reviewed_profile_sha256 != profile_sha256:
+            raise RuntimeError("The Manager Video profile changed before admission.")
+        cls._probe_video_runtime(plan, check_interrupt=check_interrupt, require_python_version=True)
+        if plan != review():
+            raise RuntimeError("The Manager Video runtime changed during admission.")
+        return VideoRuntimeBinding(**vars(plan), version="18.1.0")
+
+    @staticmethod
+    def _probe_video_runtime(plan: VideoInstallPlan, *, check_interrupt=None,
+                             require_python_version: bool = False) -> None:
+        probe=r"""
+import importlib.machinery,json,sys
+from pathlib import Path
+if len(sys.argv) == 3 and sys.version.split()[0] != sys.argv[2]:
+    raise RuntimeError("Video worker Python version differs from the reviewed version")
+site=Path(sys.argv[1]).resolve(strict=True)
+sys.path.insert(0,str(site))
+import av
+from av import _core
+for module in (av,_core):
+    if not Path(module.__file__).resolve(strict=True).is_relative_to(site):
+        raise RuntimeError("Video module origin is outside the admitted site")
+if not any(str(_core.__file__).endswith(s) for s in importlib.machinery.EXTENSION_SUFFIXES):
+    raise RuntimeError("Video native extension did not load")
+if av.__version__!="18.1.0" or not av.library_versions:
+    raise RuntimeError("Video version or linked libraries are unavailable")
+av.VideoFrame(2,2,"rgb24")
+print(json.dumps({"version":av.__version__}))
+"""
+        if check_interrupt is not None: check_interrupt()
+        try:
+            arguments = [str(plan.interpreter_path), "-I", "-B", "-c", probe, str(plan.component_site)]
+            if require_python_version:
+                arguments.append(plan.python_version)
+            result=subprocess.run(
+                arguments,
+                check=True,capture_output=True,text=True,timeout=20,**_NO_CONSOLE,
+            )
+            if result.returncode!=0 or json.loads(result.stdout).get("version")!="18.1.0":
+                raise ValueError("Unexpected Video native probe version")
+        except (OSError,ValueError,subprocess.SubprocessError) as exc:
+            raise RuntimeError("The isolated Video native load failed.") from exc
+        if check_interrupt is not None:
+            check_interrupt()
+
+    @classmethod
+    def admit_manager_video_encoder(cls, decoder_binding, *, check_interrupt=None) -> VideoEncoderRuntimeBinding:
+        """Derive an encoder binding from the exact admitted Manager worker environment."""
+        from .video_decoder import _runtime_payload
+
+        _runtime_payload(decoder_binding, check=check_interrupt)
+        profile_id = "manager-video-encoder-windows"
+        profile = cls._optional_profile_contract(validate_runtime=False).get("profiles", {}).get(profile_id)
+        if not isinstance(profile, dict) or profile.get("support") != "supported":
+            raise RuntimeError("The Manager Video encoder profile is not qualified.")
+        values = dict(vars(decoder_binding), profile_id=profile_id,
+                      reviewed_profile_sha256=cls._profile_sha256(profile))
+        binding = VideoEncoderRuntimeBinding(**values)
+        _runtime_payload(binding, check=check_interrupt, encoder=True)
+        return binding
+
+    def video_admission(self) -> VideoAdmission:
+        try:
+            binding=self.admit_video_runtime()
+        except (ValueError,RuntimeError,OSError) as exc:
+            return VideoAdmission(False,(str(exc),))
+        return VideoAdmission(True,(),binding.profile_id,binding.component_site,
+                              binding.inventory_sha256,binding)
+
+    def _video_component(self,include_sizes: bool=False) -> DependencyComponent:
+        organizer=self.capability_profile=="organizer-image"
+        admission=self.video_admission() if organizer else None
+        return DependencyComponent(
+            "PyAV","Video" if organizer else "Core application",
+            "Local video verification and playback",
+            admission.ready if admission is not None else self._loadable("av"),
+            "; ".join(admission.issues) if admission is not None and admission.issues
+            else "Python package: PyAV with FFmpeg libraries",
+            "" if organizer else "av==18.1.0",not organizer,"package",
+            "18.1.0" if admission is not None and admission.ready else self._distribution_version("av"),
+            str(admission.site_path) if admission is not None and admission.ready else self._distribution_location("av"),
+            self._installed_distribution_size("av") if include_sizes else 0,
+            license_name="BSD-3-Clause; bundled FFmpeg licenses apply",
+            license_url="https://github.com/PyAV-Org/PyAV/blob/main/LICENSE.txt",
+            source_url="https://pypi.org/project/av/18.1.0/",
+        )
 
     @staticmethod
     def _required_model_files(model_id: str) -> tuple[str,...]:
@@ -680,7 +1098,7 @@ class DependencyService:
         script=(
             "import json,sys; "
             "sys.path.insert(0,sys.argv[1]); "
-            "import onnxruntime as runtime; "
+            "import numpy; from PIL import Image; import onnxruntime as runtime; "
             "print(json.dumps({'version':runtime.__version__,"
             "'providers':runtime.get_available_providers(),"
             "'origin':runtime.__file__}))"
@@ -746,10 +1164,14 @@ class DependencyService:
         ).hexdigest()
 
     @staticmethod
-    def _sha256_file(path: Path) -> str:
+    def _sha256_file(path: Path,*,check_interrupt=None) -> str:
         digest=hashlib.sha256()
+        if check_interrupt is not None: check_interrupt()
         with path.open("rb") as stream:
-            for block in iter(lambda:stream.read(1024*1024),b""):
+            while True:
+                if check_interrupt is not None: check_interrupt()
+                block=stream.read(1024*1024)
+                if not block: break
                 digest.update(block)
         return digest.hexdigest()
 
@@ -772,15 +1194,89 @@ class DependencyService:
                 return distribution
         return None
 
+    @staticmethod
+    def _safe_component_directory(path: Path) -> Path:
+        try:
+            return unredirected_directory(path)
+        except (OSError,RuntimeError) as exc:
+            raise RuntimeError("Optional component directory is redirected or invalid.") from exc
+
     @classmethod
-    def _distribution_record_valid(cls,distribution: metadata.Distribution) -> bool:
-        record=distribution.read_text("RECORD")
+    def _safe_component_file(cls,path: Path,root: Path) -> Path:
+        admitted=cls._safe_component_directory(root)
+        parent=cls._safe_component_directory(path.parent)
+        if not parent.is_relative_to(admitted):
+            raise RuntimeError("Optional component file escapes its admitted root.")
+        try:
+            info=path.lstat()
+        except OSError as exc:
+            raise RuntimeError("Optional component file is unavailable.") from exc
+        if (not stat.S_ISREG(info.st_mode)
+            or getattr(info,"st_file_attributes",0)&0x400):
+            raise RuntimeError("Optional component file is redirected or not regular.")
+        absolute=Path(os.path.abspath(path))
+        if absolute.resolve(strict=True)!=absolute:
+            raise RuntimeError("Optional component file resolves elsewhere.")
+        return absolute
+
+    @classmethod
+    def _verified_component_files(cls,site: Path,*,check_interrupt=None) -> dict[str,dict]:
+        """Retain installation-authored bytes, independently of editable RECORDs."""
+        if check_interrupt is not None: check_interrupt()
+        admitted=cls._safe_component_directory(site)
+        files={}
+        if not site.is_dir():
+            raise RuntimeError("The optional component site is unavailable.")
+        for directory,subdirectories,names in os.walk(site,followlinks=False):
+            if check_interrupt is not None: check_interrupt()
+            cls._safe_component_directory(Path(directory))
+            for name in subdirectories:
+                if check_interrupt is not None: check_interrupt()
+                cls._safe_component_directory(Path(directory)/name)
+            for name in names:
+                if check_interrupt is not None: check_interrupt()
+                path=cls._safe_component_file(Path(directory)/name,admitted)
+                relative=path.relative_to(admitted).as_posix()
+                files[relative]={"sha256":cls._sha256_file(path,check_interrupt=check_interrupt),"size_bytes":path.stat().st_size}
+        return files
+
+    @classmethod
+    def _retained_install_issues(cls,payload: dict,site: Path,*,check_interrupt=None) -> tuple[str,...]:
+        try:
+            actual=cls._verified_component_files(site,check_interrupt=check_interrupt)
+        except RuntimeError as exc:
+            return (str(exc),)
+        recorded=payload.get("verified_install_files")
+        if recorded is None:
+            if cls.VIDEO_PROFILE_ID in payload.get("profile_ids",[]):
+                return ("Video requires retained verified-install file evidence; recovery is required.",)
+            return ()  # Existing AI-only inventories remain readable, never Video-admitted.
+        if not isinstance(recorded,dict) or not recorded:
+            return ("The retained verified-install file evidence is invalid.",)
+        if actual!=recorded:
+            return ("Optional component files differ from retained verified-install evidence.",)
+        return ()
+
+    @classmethod
+    def _distribution_record_valid(cls,distribution: metadata.Distribution,*,check_interrupt=None,
+                                   allow_runtime_scripts=True) -> bool:
+        if check_interrupt is not None: check_interrupt()
+        try:
+            root=cls._safe_component_directory(Path(distribution.locate_file("")))
+            info=getattr(distribution,"_path",None)
+            if not isinstance(info,Path):
+                return False
+            cls._safe_component_file(info/"RECORD",root)
+            record=distribution.read_text("RECORD")
+        except (OSError,RuntimeError):
+            return False
         if not record:
             return False
         verified=0
         try:
             rows=csv.reader(record.splitlines())
             for row in rows:
+                if check_interrupt is not None: check_interrupt()
                 if len(row)<2:
                     return False
                 relative,digest=row[0],row[1]
@@ -791,14 +1287,29 @@ class DependencyService:
                 algorithm,separator,encoded=digest.partition("=")
                 if separator!="=" or algorithm.casefold()!="sha256":
                     return False
-                source=Path(distribution.locate_file(PurePosixPath(relative)))
+                parts=PurePosixPath(relative)
+                if parts.is_absolute() or "\\" in relative:
+                    return False
+                file_root=root
+                if ".." in parts.parts:
+                    # Stock interpreter packages can record their Scripts entries.
+                    # Admit only those inside this exact interpreter environment;
+                    # durable component RECORDs may never escape their own site.
+                    runtime_root=Path(sys.executable).resolve().parent
+                    if runtime_root.name.casefold() in {"scripts","bin"}:
+                        runtime_root=runtime_root.parent
+                    if (not allow_runtime_scripts or not root.is_relative_to(runtime_root)
+                        or root.is_relative_to(OPTIONAL_COMPONENT_ROOT)):
+                        return False
+                    file_root=runtime_root
+                source=cls._safe_component_file(Path(distribution.locate_file(parts)),file_root)
                 if not source.is_file():
                     return False
                 expected=base64.urlsafe_b64decode(encoded+"="*(-len(encoded)%4)).hex()
-                if cls._sha256_file(source)!=expected:
+                if cls._sha256_file(source,check_interrupt=check_interrupt)!=expected:
                     return False
                 verified+=1
-        except (OSError,ValueError):
+        except (OSError,ValueError,RuntimeError):
             return False
         return verified>0
 
@@ -823,23 +1334,34 @@ class DependencyService:
 
     @classmethod
     def _read_optional_inventory(cls,root: Path | None=None) -> dict:
-        target=(root or OPTIONAL_COMPONENT_ROOT)/"installed-components.json"
+        directory=root or OPTIONAL_COMPONENT_ROOT
+        target=directory/"installed-components.json"
         try:
+            cls._safe_component_directory(directory)
+            cls._safe_component_file(target,directory)
             payload=json.loads(target.read_text(encoding="utf-8-sig"))
-        except (OSError,json.JSONDecodeError):
+        except (OSError,RuntimeError,json.JSONDecodeError):
             return {}
         return payload if isinstance(payload,dict) else {}
 
     @classmethod
-    def _optional_environment_issues(cls,root: Path) -> tuple[str,...]:
+    def _optional_environment_issues(cls,root: Path,*,check_interrupt=None,python_version=None) -> tuple[str,...]:
+        if check_interrupt is not None: check_interrupt()
         issues=[]
+        try:
+            cls._safe_component_directory(root)
+            cls._safe_component_directory(root/"python")
+            cls._safe_component_file(root/"installed-components.json",root)
+        except RuntimeError as exc:
+            return (str(exc),)
         payload=cls._read_optional_inventory(root)
         if payload.get("schema_version")!=2:
             issues.append("The installed-component inventory schema is missing or unsupported.")
-        if payload.get("python_version")!=sys.version.split()[0]:
+        expected_python = sys.version.split()[0] if python_version is None else python_version
+        if payload.get("python_version") != expected_python:
             issues.append(
-                "The optional-component Python version does not match this runtime "
-                f"({payload.get('python_version') or 'missing'} != {sys.version.split()[0]})."
+                "The optional-component Python version does not match the reviewed runtime "
+                f"({payload.get('python_version') or 'missing'} != {expected_python})."
             )
         if not isinstance(payload.get("profile_ids"),list):
             issues.append("The installed-component inventory has no profile list.")
@@ -851,9 +1373,13 @@ class DependencyService:
             return (str(exc),)
         profiles=contract.get("profiles",{})
         site=root/"python"
+        issues.extend(cls._retained_install_issues(payload,site,check_interrupt=check_interrupt))
+        if issues:
+            return tuple(issues)
         installed=cls._distribution_map(site)
         verified_records=set()
         for profile_id in payload["profile_ids"]:
+            if check_interrupt is not None: check_interrupt()
             profile=profiles.get(profile_id)
             if not isinstance(profile,dict):
                 issues.append(f"The {profile_id} optional profile is no longer in the reviewed contract.")
@@ -862,6 +1388,7 @@ class DependencyService:
                 f"{profile_id}: {value}" for value in cls._profile_issues_at_path(profile,site)
             )
             for package in profile.get("packages",[]):
+                if check_interrupt is not None: check_interrupt()
                 name=str(package.get("name") or "")
                 version=str(package.get("version") or "")
                 key=(cls._normalize_distribution(name),version)
@@ -871,7 +1398,8 @@ class DependencyService:
                 candidates=installed.get(key[0],[])
                 if not any(
                     str(value.version)==version
-                    and cls._distribution_record_valid(value)
+                    and cls._distribution_record_valid(value,check_interrupt=check_interrupt,
+                                                       allow_runtime_scripts=False)
                     for value in candidates
                 ):
                     issues.append(f"{name} {version}: installed-file RECORD verification failed.")
@@ -890,12 +1418,15 @@ class DependencyService:
         return not cls._optional_environment_issues(root)
 
     @classmethod
-    def _recover_interrupted_optional_install(cls) -> bool:
-        root=OPTIONAL_COMPONENT_ROOT
-        if root.is_symlink():
-            return False
+    def _recover_interrupted_optional_install(cls, *, target_root=None) -> bool:
+        root = OPTIONAL_COMPONENT_ROOT if target_root is None else target_root
         parent=root.parent
         backup=root.with_name(root.name+".previous")
+        try:
+            cls._safe_component_directory(root)
+            cls._safe_component_directory(backup)
+        except RuntimeError:
+            return False
         recovered=False
         try:
             if backup.is_dir() and not backup.is_symlink():
@@ -909,11 +1440,14 @@ class DependencyService:
                     # a multi-gigabyte verification and can block the UI thread.
                     shutil.rmtree(backup)
             for stage in parent.glob(f".{root.name}-install-*"):
-                if stage.is_dir() and not stage.is_symlink():
+                if target_root is not None and not re.fullmatch(r"\.optional-components-install-[a-f0-9]{32}", stage.name):
+                    continue
+                if stage.is_dir():
+                    cls._safe_component_directory(stage)
                     shutil.rmtree(stage)
-        except OSError:
+        except (OSError,RuntimeError):
             pass
-        if root.is_dir():
+        if target_root is None and root.is_dir():
             _activate_optional_component_site()
             importlib.invalidate_caches()
         return recovered
@@ -924,12 +1458,15 @@ class DependencyService:
         profiles=contract.get("profiles",{})
         payload=cls._read_optional_inventory()
         recorded=payload.get("profile_ids",[]) if payload.get("schema_version")==2 else []
-        active=[
-            value for value in recorded
-            if value in profiles and not cls._profile_issues_at_path(profiles[value],_optional_component_site())
-        ]
-        if active:
-            return tuple(dict.fromkeys(active))
+        inventory=OPTIONAL_COMPONENT_ROOT/"installed-components.json"
+        if inventory.exists() or inventory.is_symlink():
+            issues=cls._optional_environment_issues(OPTIONAL_COMPONENT_ROOT)
+            if issues:
+                raise RuntimeError("Recorded optional profiles cannot be silently discarded: "+"; ".join(issues))
+            return tuple(dict.fromkeys(recorded))
+        if OPTIONAL_COMPONENT_ROOT.exists() and any(OPTIONAL_COMPONENT_ROOT.iterdir()):
+            raise RuntimeError("Optional component payload has no inventory; recovery is required.")
+        active=[]
 
         try:
             legacy=json.loads(LEGACY_OPTIONAL_COMPONENT_INVENTORY.read_text(encoding="utf-8-sig"))
@@ -996,14 +1533,26 @@ class DependencyService:
     def _copy_distribution_to_site(
         cls,distribution: metadata.Distribution,target: Path,
     ) -> None:
-        source_root=Path(distribution.locate_file("")).resolve()
+        source_root=cls._safe_component_directory(Path(distribution.locate_file("")))
+        cls._safe_component_directory(target)
         files=tuple(distribution.files or ())
         if not files:
             raise RuntimeError(
                 f"Installed {distribution.metadata.get('Name') or 'package'} has no auditable file inventory."
             )
         for relative in files:
-            source=Path(distribution.locate_file(relative)).resolve()
+            original=Path(distribution.locate_file(relative))
+            # Installed script records outside site-packages are not payload copies.
+            # Refuse redirects in every copied path before resolving it.
+            if not Path(os.path.abspath(original)).is_relative_to(source_root):
+                continue
+            cls._safe_component_directory(original.parent)
+            if original.is_dir():
+                source=cls._safe_component_directory(original)
+            elif original.exists() or original.is_symlink():
+                source=cls._safe_component_file(original,source_root)
+            else:
+                continue
             try:
                 safe_relative=source.relative_to(source_root)
             except ValueError:
@@ -1027,11 +1576,14 @@ class DependencyService:
     def _normalize_staged_distribution_record(
         cls,distribution: metadata.Distribution,component_site: Path,
     ) -> None:
-        root=component_site.resolve()
+        root=cls._safe_component_directory(component_site)
         rows=[]
         record_paths=[]
         for relative in distribution.files or ():
-            candidate=Path(distribution.locate_file(relative)).resolve()
+            original=Path(distribution.locate_file(relative))
+            if not original.exists() and not original.is_symlink():
+                continue
+            candidate=cls._safe_component_file(original,root)
             try:
                 safe_relative=candidate.relative_to(root)
             except ValueError:
@@ -1274,7 +1826,7 @@ class DependencyService:
             DependencyComponent("Python 3.11+","Core application","Runs CollectiGen and its default video decoder",sys.version_info>=(3,11),f"Python {sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",required=True,version=f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",location=sys.executable),
             DependencyComponent("PySide6","Core application","Displays the unified interface",self._loadable("PySide6"),"Python package: PySide6 Essentials","PySide6_Essentials==6.11.2",True,"package",self._distribution_version("PySide6-Essentials","PySide6"),self._distribution_location("PySide6-Essentials","PySide6"),measured(lambda:self._installed_distribution_size("PySide6-Essentials","PySide6")),license_name="LGPL-3.0-only or GPL-3.0-only by Qt module",license_url="https://doc.qt.io/qt-6/licensing.html",source_url="https://download.qt.io/official_releases/QtForPython/pyside6/"),
             DependencyComponent("Pillow","Core application","Image previews and galleries",self._loadable("PIL"),"Python package: Pillow","Pillow==12.3.0",True,"package",self._distribution_version("Pillow"),self._distribution_location("Pillow"),measured(lambda:self._distribution_size("Pillow")),license_name="MIT-CMU",license_url="https://github.com/python-pillow/Pillow/blob/main/LICENSE",source_url="https://pypi.org/project/Pillow/"),
-            DependencyComponent("PyAV","Core application","Local video verification and playback",self._loadable("av"),"Python package: PyAV with FFmpeg libraries","av==18.1.0",True,"package",self._distribution_version("av"),self._distribution_location("av"),measured(lambda:self._installed_distribution_size("av")),license_name="BSD-3-Clause; bundled FFmpeg licenses apply",license_url="https://github.com/PyAV-Org/PyAV/blob/main/LICENSE.txt",source_url="https://pypi.org/project/av/18.1.0/"),
+            self._video_component(include_sizes),
             DependencyComponent("NumPy","AI tag suggestions","Prepares images for the WD tagger",bool(numpy_version) and wd_profile_ready,"Reviewed optional profile","numpy==2.2.5",action="package",version=numpy_version,location=self._distribution_location("numpy"),size_bytes=measured(lambda:self._distribution_size("numpy")),license_name="BSD-3-Clause and bundled notices",source_url="https://pypi.org/project/numpy/",network_notice="Installed from the exact reviewed PyPI wheel profile only after setup confirmation."),
             DependencyComponent("ONNX Runtime","AI tag suggestions","Runs the WD tagger locally",bool(onnx_version),"Reviewed optional profile","onnxruntime-gpu==1.26.0",action="package",version=onnx_version,location=self._distribution_location("onnxruntime-gpu","onnxruntime"),size_bytes=measured(lambda:self._installed_distribution_size("onnxruntime-gpu","onnxruntime")),license_name="MIT and bundled notices",source_url="https://pypi.org/project/onnxruntime-gpu/",network_notice="Installed from the exact reviewed PyPI wheel profile only after setup confirmation."),
             DependencyComponent("NVIDIA CUDA libraries","AI tag suggestions","Lets ONNX Runtime use an NVIDIA GPU",cuda_ready,("Not needed without an NVIDIA GPU" if not gpu_present else "Not selected for the CPU profile") if not gpu_requested else ("GPU runtime libraries" if cuda_ready else "CUDA/cuDNN libraries are missing"),"onnxruntime-gpu[cuda,cudnn]==1.26.0",action="package",version="Available" if cuda_ready and gpu_requested else ("Not needed" if not gpu_requested else "Missing"),license_name="NVIDIA proprietary software terms",license_url="https://docs.nvidia.com/cuda/eula/index.html",source_url="https://pypi.org/project/nvidia-cudnn-cu12/",network_notice="Optional proprietary GPU runtime packages are installed from the exact reviewed PyPI wheel profile only after setup confirmation."),
@@ -1329,6 +1881,8 @@ class DependencyService:
 
     def capability_ready(self,capability: str) -> bool:
         """Whether every configured local component for an AI capability is ready."""
+        if capability=="video":
+            return self.video_admission().ready
         components={item.name:item for item in self.components(include_sizes=False)}
         if capability=="wd":
             enabled=[
@@ -1574,10 +2128,11 @@ class DependencyService:
     @classmethod
     def _write_installed_component_inventory(
         cls,profile_ids: tuple[str,...],profiles: dict[str,dict],*,
-        component_site: Path,target_root: Path,
+        component_site: Path,target_root: Path,python_version=None,
     ) -> None:
         distributions=[]
-        inventory_root=component_site.resolve()
+        inventory_root=cls._safe_component_directory(component_site)
+        verified_files=cls._verified_component_files(component_site)
         for distribution in metadata.distributions(path=[str(component_site)]):
             values=distribution.metadata; name=str(values.get("Name") or "")
             if not name: continue
@@ -1624,7 +2179,8 @@ class DependencyService:
         payload={
             "schema_version":2,
             "storage_layout":"durable-optional-python-v1",
-            "python_version":sys.version.split()[0],
+            "verified_install_files":verified_files,
+            "python_version":python_version if python_version is not None else sys.version.split()[0],
             "requested_requirements":list(dict.fromkeys(str(value) for value in requested)),
             "profile_ids":list(profile_ids),
             "profiles":profile_records,
@@ -1648,6 +2204,73 @@ class DependencyService:
         importlib.invalidate_caches()
         return "Installed: " + ", ".join(packages)
 
+    @classmethod
+    def _optional_acquisition_groups(cls,packages: list[dict]) -> dict[str,list[dict]]:
+        groups: dict[str,list[dict]]={}
+        for package in packages:
+            source=str(package.get("source_index") or "")
+            if source not in cls.OPTIONAL_SOURCE_INDEXES:
+                raise RuntimeError("The optional package source is outside the finite official-source policy.")
+            name=str(package.get("name") or "")
+            version=str(package.get("version") or "")
+            digest=str(package.get("sha256") or "").casefold()
+            if (not name or not all(c.isalnum() or c in "-_." for c in name)
+                or not version or not all(c.isalnum() or c in ".+_-" for c in version)
+                or len(digest)!=64 or any(c not in "0123456789abcdef" for c in digest)):
+                raise RuntimeError("The optional package lock contains an invalid package record.")
+            if cls._normalize_distribution(name)=="av" and source!="https://pypi.org/simple":
+                raise RuntimeError("Video packages must use the official PyPI source.")
+            groups.setdefault(source,[]).append(package)
+        return groups
+
+    @classmethod
+    def _acquire_optional_packages(cls,packages: list[dict],site: Path,stage: Path,*,pip_command=None) -> None:
+        # Disable global/user/site configuration as well as inherited PIP_* options.
+        # Separate invocations prevent a retained AI extra index from sourcing Video.
+        groups=cls._optional_acquisition_groups(packages)
+        environment={key:value for key,value in os.environ.items()
+                     if not key.upper().startswith("PIP_")}
+        environment["PIP_CONFIG_FILE"]=os.devnull
+        for index,(source,locked) in enumerate(sorted(groups.items())):
+            lock=stage/f"missing-{index}.lock"
+            lock.write_text(
+                "\n".join(f"{p['name']}=={p['version']} --hash=sha256:{p['sha256']}"
+                          for p in locked)+"\n",encoding="utf-8",
+            )
+            command=[
+                *(pip_command if pip_command is not None else [sys.executable,"-I","-m","pip"]),
+                "--isolated","install",
+                "--disable-pip-version-check","--no-cache-dir","--require-hashes",
+                "--only-binary=:all:","--no-deps","--index-url",source,
+                "--target",str(site),"--requirement",str(lock),
+            ]
+            try:
+                subprocess.run(command,check=True,capture_output=True,text=True,
+                               env=environment,**_NO_CONSOLE)
+            except subprocess.CalledProcessError as exc:
+                detail=(exc.stderr or exc.stdout or str(exc)).strip()
+                raise RuntimeError(f"Reviewed profile installation failed:\n\n{detail}") from exc
+            finally:
+                lock.unlink(missing_ok=True)
+
+    @classmethod
+    def _verified_video_reuse_site(cls,profiles: dict[str,dict]) -> Path | None:
+        """Legacy AI readability never qualifies unrelated Video bytes for reuse."""
+        profile=profiles.get(cls.VIDEO_PROFILE_ID)
+        if not isinstance(profile,dict):
+            return None
+        payload=cls._read_optional_inventory()
+        if (cls.VIDEO_PROFILE_ID not in payload.get("profile_ids",[])
+            or not isinstance(payload.get("verified_install_files"),dict)
+            or not payload["verified_install_files"]):
+            return None
+        recorded=next((value for value in payload.get("profiles",[])
+                       if isinstance(value,dict) and value.get("id")==cls.VIDEO_PROFILE_ID),{})
+        if (recorded.get("sha256")!=cls._profile_sha256(profile)
+            or cls._optional_environment_issues(OPTIONAL_COMPONENT_ROOT)):
+            return None
+        return cls._safe_component_directory(_optional_component_site())
+
     def _stage_optional_profiles(
         self,profile_ids: tuple[str,...],*,allow_download: bool,progress=None,
     ) -> Path:
@@ -1656,8 +2279,7 @@ class DependencyService:
         self._recover_interrupted_optional_install()
         profiles,packages=self._profile_union(profile_ids)
         root=OPTIONAL_COMPONENT_ROOT
-        if root.is_symlink() or root.parent.is_symlink():
-            raise RuntimeError("The optional-component storage location cannot be a linked folder.")
+        self._safe_component_directory(root)
         root.parent.mkdir(parents=True,exist_ok=True)
         stage=root.parent/f".{root.name}-install-{uuid.uuid4().hex}"
         component_site=stage/"python"
@@ -1667,6 +2289,7 @@ class DependencyService:
             for trusted_root in self._trusted_optional_distribution_roots(profiles):
                 for key,values in self._distribution_map(trusted_root).items():
                     installed.setdefault(key,[]).extend(values)
+            verified_video_site=self._verified_video_reuse_site(profiles)
             reusable: list[metadata.Distribution]=[]
             missing=[]
             for package in packages:
@@ -1675,6 +2298,11 @@ class DependencyService:
                     (
                         value for value in candidates
                         if str(value.version)==str(package["version"])
+                        and (
+                            self._normalize_distribution(package["name"])!="av"
+                            or (verified_video_site is not None
+                                and Path(value.locate_file("")).absolute()==verified_video_site)
+                        )
                         and self._distribution_record_valid(value)
                     ),
                     None,
@@ -1695,35 +2323,7 @@ class DependencyService:
                         f"Acquiring {len(missing):,} missing reviewed AI package"
                         f"{'' if len(missing)==1 else 's'}…",
                     )
-                lock=stage/"missing.lock"
-                lock.write_text(
-                    "\n".join(
-                        f"{value['name']}=={value['version']} --hash=sha256:{value['sha256']}"
-                        for value in missing
-                    )+"\n",
-                    encoding="utf-8",
-                )
-                command=[
-                    sys.executable,"-m","pip","install","--disable-pip-version-check",
-                    "--no-cache-dir","--require-hashes","--only-binary=:all:","--no-deps",
-                    "--target",str(component_site),"--requirement",str(lock),
-                ]
-                sources=sorted({
-                    str(value.get("source_index") or "") for value in missing
-                    if str(value.get("source_index") or "") not in {"","https://pypi.org/simple"}
-                })
-                for source in sources:
-                    command.extend(["--extra-index-url",source])
-                try:
-                    subprocess.run(command,check=True,capture_output=True,text=True,**_NO_CONSOLE)
-                except subprocess.CalledProcessError as exc:
-                    detail=(exc.stderr or exc.stdout or str(exc)).strip()
-                    raise RuntimeError(f"Reviewed profile installation failed:\n\n{detail}") from exc
-                finally:
-                    try:
-                        lock.unlink()
-                    except OSError:
-                        pass
+                self._acquire_optional_packages(missing,component_site,stage)
             if reusable and progress is not None:
                 progress(1,0,"Rebuilding the combined AI environment from verified local packages…")
             for distribution in reusable:
@@ -1756,9 +2356,12 @@ class DependencyService:
             raise
 
     @classmethod
-    def _commit_optional_stage(cls,stage: Path) -> bool:
-        root=OPTIONAL_COMPONENT_ROOT
+    def _commit_optional_stage(cls, stage: Path, *, target_root=None) -> bool:
+        root = OPTIONAL_COMPONENT_ROOT if target_root is None else target_root
         backup=root.with_name(root.name+".previous")
+        cls._safe_component_directory(root)
+        cls._safe_component_directory(backup)
+        cls._safe_component_directory(stage)
         if backup.exists():
             raise RuntimeError("A previous optional-component recovery remains incomplete.")
         swapped=False
@@ -1776,11 +2379,23 @@ class DependencyService:
                 shutil.rmtree(backup)
             except OSError:
                 cleanup_pending=backup.exists()
-        _activate_optional_component_site()
-        importlib.invalidate_caches()
+        if target_root is None:
+            _activate_optional_component_site()
+            importlib.invalidate_caches()
         return cleanup_pending
 
-    def install_profile(self,capability: str,*,progress=None) -> str:
+    def install_profile(
+        self,capability: str,*,progress=None,expected_plan: VideoInstallPlan | None=None,
+    ) -> str:
+        if capability=="video":
+            if expected_plan is None:
+                raise ValueError("Video installation requires the reviewed install plan.")
+            try:
+                current_plan=self.preview_video_install()
+            except RuntimeError as exc:
+                raise RuntimeError(f"The reviewed Video install plan is stale or inconsistent: {exc}") from exc
+            if expected_plan!=current_plan:
+                raise RuntimeError("The reviewed Video install plan is stale; review again.")
         profile_id,profile=self.optional_profile(capability)
         active=list(self._active_optional_profile_ids())
         if profile_id.startswith("wd-"):
@@ -1992,11 +2607,13 @@ class DependencyService:
 
     @classmethod
     def component_pack_available(cls) -> bool:
-        return (
-            OPTIONAL_COMPONENT_ROOT.is_dir()
-            and not OPTIONAL_COMPONENT_ROOT.is_symlink()
-            and bool(cls._active_optional_profile_ids())
-        )
+        try:
+            return (
+                OPTIONAL_COMPONENT_ROOT.is_dir()
+                and bool(cls._active_optional_profile_ids())
+            )
+        except RuntimeError:
+            return False
 
     @classmethod
     def _read_component_pack_manifest(cls,archive: Path) -> tuple[dict,tuple[dict,...]]:

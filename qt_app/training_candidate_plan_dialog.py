@@ -1220,9 +1220,10 @@ class TrainingPlanDraftPickerDialog(FeedbackEnabledDialog):
 
     feedback_workflow="Training dataset draft resume"
 
-    def __init__(self,drafts,parent=None) -> None:
+    def __init__(self,drafts,parent=None,*,saved_details_only=False) -> None:
         super().__init__(parent)
         self.drafts=tuple(drafts)
+        self.saved_details_only = saved_details_only
         self.setWindowTitle("Resume Training Dataset Draft")
         self.resize(680,330)
         layout=QVBoxLayout(self)
@@ -1231,14 +1232,10 @@ class TrainingPlanDraftPickerDialog(FeedbackEnabledDialog):
             "recorded library identities and re-inspect the current source bytes."
         )
         intro.setWordWrap(True); intro.setObjectName("sectionTitle")
-        intro_row=QHBoxLayout()
-        intro_row.addWidget(intro,1)
-        self.help_button=ContextHelpButton(
-            'Resume Training Dataset Draft',section_help("training-plan-review"),self,
-            learning_context="training-plan-review",focus_scope=self,
-        )
-        intro_row.addWidget(self.help_button)
-        layout.addLayout(intro_row)
+        if saved_details_only:
+            self.setWindowTitle("Review Dataset Draft")
+            intro.setText("Review the saved plan before preparing Training. Source images and current readiness still need to be checked.")
+        layout.addWidget(intro)
         self.choice=QComboBox(); self.choice.setAccessibleName("Saved training draft")
         for draft in self.drafts:
             self.choice.addItem(
@@ -1246,11 +1243,16 @@ class TrainingPlanDraftPickerDialog(FeedbackEnabledDialog):
             )
         layout.addWidget(self.choice)
         self.detail=QLabel(); self.detail.setWordWrap(True)
+        if saved_details_only:
+            self.detail.setTextFormat(Qt.PlainText)
         self.detail.setObjectName("mutedLabel"); layout.addWidget(self.detail)
         layout.addStretch(1)
         buttons=QDialogButtonBox(QDialogButtonBox.Open|QDialogButtonBox.Cancel)
         self.open_button=buttons.button(QDialogButtonBox.Open)
         self.open_button.setText("Rebuild Draft from Current Sources")
+        if saved_details_only:
+            self.open_button.setText("Done")
+            buttons.button(QDialogButtonBox.Cancel).hide()
         self.open_button.setProperty("primary",True)
         buttons.accepted.connect(self.accept); buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
@@ -1270,6 +1272,46 @@ class TrainingPlanDraftPickerDialog(FeedbackEnabledDialog):
             self.detail.setText("No saved draft is available.")
             return
         profile=draft.profile
+        if self.saved_details_only:
+            goal = draft.goal
+            target = " ".join(filter(None, (
+                goal.target_model_family or profile.target_model_family, goal.target_model_version,
+            )))
+            candidates = draft.plan_manifest["candidates"]
+            counts = {"training": 0, "validation": 0, "holdout": 0, "excluded": 0}
+            for candidate in candidates:
+                role = candidate["role"] if candidate["decision"] == "include" else "excluded"
+                counts[role] += 1
+            blockers = []
+            for group in (draft.plan_manifest.get("issues"), draft.plan_manifest.get("training_configuration_issues"),
+                          *(candidate.get("issues") for candidate in candidates)):
+                if isinstance(group, list):
+                    blockers.extend(
+                        issue["summary"].strip()[:180] for issue in group
+                        if isinstance(issue, dict) and issue.get("level") == "blocking"
+                        and isinstance(issue.get("summary"), str) and issue["summary"].strip()
+                    )
+            pending = draft.candidate_count - len(candidates)
+            notes = []
+            if pending:
+                notes.append(f"{pending:,} selected image(s) were not assessed.")
+            if not counts["training"]:
+                notes.append("No images are assigned to training.")
+            unique_blockers = list(dict.fromkeys(blockers))
+            notes.extend(unique_blockers[:3])
+            if len(unique_blockers) > 3:
+                notes.append(f"{len(unique_blockers) - 3:,} more saved blocker(s).")
+            if not notes:
+                notes.append("No blockers were recorded in this draft.")
+            self.detail.setText(
+                f"Goal: {goal.text}\nTarget: {target or 'Not recorded'}\n"
+                f"Profile: {profile.name} v{profile.version}\n"
+                f"Saved selection: {draft.candidate_count:,} image(s)\n"
+                f"Training: {counts['training']:,} · Validation: {counts['validation']:,} · "
+                f"Holdout: {counts['holdout']:,} · Excluded: {counts['excluded']:,}\n\n"
+                "Saved checks\n" + "\n".join(notes)
+            )
+            return
         self.detail.setText(
             f"Goal: {draft.goal.text}\nProfile: {profile.name} v{profile.version} • "
             f"Updated {draft.updated_at}. Any changed source or knowledge evidence "

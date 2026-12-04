@@ -10,6 +10,35 @@ import ctypes as C
 from ctypes import wintypes as W
 import os
 import subprocess
+import sys
+import threading
+from contextlib import contextmanager
+
+
+_EXTERNAL_PROCESS_LAUNCH_LOCK = threading.RLock()
+
+
+@contextmanager
+def _external_dll_directory(api):
+    """Exclude the frozen host's bundled DLL directory from an external child.
+
+    SetDllDirectory is process-wide. Serialize reset/create/restore for every
+    external launch through this boundary; retain original handles before restore.
+    """
+    if getattr(sys,'frozen',False) is not True:
+        yield
+        return
+    with _EXTERNAL_PROCESS_LAUNCH_LOCK:
+        previous=C.create_unicode_buffer(32768)
+        C.set_last_error(0)
+        size=api.GetDllDirectoryW(len(previous),previous)
+        if size>=len(previous) or (size==0 and C.get_last_error()):
+            raise OSError('The frozen host DLL directory could not be saved.')
+        try:
+            _check(api.SetDllDirectoryW(None))
+            yield
+        finally:
+            _check(api.SetDllDirectoryW(previous.value or None))
 
 
 class _Security(C.Structure):
@@ -75,6 +104,8 @@ def _api():
         "WaitForSingleObject": ([W.HANDLE, W.DWORD], W.DWORD),
         "GetExitCodeProcess": ([W.HANDLE, C.POINTER(W.DWORD)], W.BOOL),
         "GetWindowsDirectoryW": ([W.LPWSTR, W.UINT], W.UINT),
+        "GetDllDirectoryW": ([W.DWORD, W.LPWSTR], W.DWORD),
+        "SetDllDirectoryW": ([W.LPCWSTR], W.BOOL),
         "GetDriveTypeW": ([W.LPCWSTR], W.UINT),
         "OpenProcess": ([W.DWORD, W.BOOL, W.DWORD], W.HANDLE),
         "IsProcessInJob": ([W.HANDLE, W.HANDLE, C.POINTER(W.BOOL)], W.BOOL),
@@ -106,7 +137,8 @@ def is_local_volume(anchor: str) -> bool:
 
 
 class WindowsTrainingJob:
-    def __init__(self, name: str):
+    def __init__(self, name: str, *, interactive: bool = False):
+        self.interactive = interactive is True
         self.api = _api()
         self.handle = _check(self.api.CreateJobObjectW(None, name))
         self._owns_handle = True
@@ -218,10 +250,16 @@ class WindowsTrainingJob:
         """Root-only optional restrictions; verifier members retain their owner."""
         return ()
 
-    def spawn_suspended(self, command: tuple[str, ...], cwd: str, environment: dict[str, str]):
+    def spawn_suspended(self, command: tuple[str, ...], cwd: str, environment: dict[str, str], *, workflow_control=None):
         import msvcrt
         if self.process is not None:
             raise RuntimeError("This process owner already has a root process.")
+        control_handles = ()
+        if workflow_control is not None:
+            from core.workflow_native_channel import WorkflowNativeChannel
+            if type(workflow_control) is not WorkflowNativeChannel:
+                raise RuntimeError("Typed workflow control endpoints required.")
+            control_handles = workflow_control.inherited_handles(self, command, cwd, environment)
         read, write = W.HANDLE(), W.HANDLE()
         security = _Security(C.sizeof(_Security), None, True)
         _check(self.api.CreatePipe(C.byref(read), C.byref(write), C.byref(security), 0))
@@ -232,7 +270,10 @@ class WindowsTrainingJob:
             with open(os.devnull, "rb", buffering=0) as null:
                 null_handle = msvcrt.get_osfhandle(null.fileno())
                 os.set_handle_inheritable(null_handle, True)
-                inherited = (W.HANDLE * 2)(null_handle, write.value)
+                handle_values = (null_handle, write.value, *control_handles)
+                if len(set(handle_values)) != len(handle_values) or self.handle in handle_values:
+                    raise RuntimeError("Exact inherited standard/control handles required.")
+                inherited = (W.HANDLE * len(handle_values))(*handle_values)
                 jobs = (W.HANDLE * 1)(self.handle)
                 extra = tuple(self.creation_attributes())
                 size = C.c_size_t()
@@ -247,16 +288,32 @@ class WindowsTrainingJob:
                     _check(self.api.UpdateProcThreadAttribute(attributes, 0, key, C.byref(value), C.sizeof(value), None, None))
                 startup = _StartupEx()
                 startup.startup.cb = C.sizeof(startup)
-                startup.startup.flags = 0x100 | 1  # standard handles + SW_HIDE
+                # Desktop readers must receive their ordinary first visible window.
+                # Existing trainer/runner callers retain hidden background startup.
+                startup.startup.flags = 0x100 if getattr(self, "interactive", False) else 0x100 | 1
                 startup.startup.stdin = null_handle
                 startup.startup.stdout = startup.startup.stderr = write.value
                 startup.attributes = C.cast(attributes, W.LPVOID)
                 info = _ProcessInfo()
                 env = C.create_unicode_buffer("\0".join(f"{k}={v}" for k, v in sorted(environment.items())) + "\0\0")
                 args = C.create_unicode_buffer(subprocess.list2cmdline(command))
-                _check(self.api.CreateProcessW(command[0], args, None, None, True,
-                    0x4 | 0x8000000 | 0x80000 | 0x400, env, cwd, C.byref(startup), C.byref(info)))
-                self.process, self.thread, self.pid = info.process, info.thread, info.pid
+                with _external_dll_directory(self.api):
+                    if workflow_control is None:
+                        _check(self.api.CreateProcessW(command[0], args, None, None, True,
+                            0x4 | 0x8000000 | 0x80000 | 0x400, env, cwd, C.byref(startup), C.byref(info)))
+                        # Preserve the existing default path and restoration ordering.
+                        self.process, self.thread, self.pid = info.process, info.thread, info.pid
+                    else:
+                        # Retain native output storage before entering creation.
+                        # Failed/uncertain returns never discard partial originals.
+                        self._workflow_process_info = info
+                        workflow_control.enter_creation(self)
+                        try:
+                            created = self.api.CreateProcessW(command[0], args, None, None, True,
+                                0x4 | 0x8000000 | 0x80000 | 0x400, env, cwd, C.byref(startup), C.byref(info))
+                        finally:
+                            self.process, self.thread, self.pid = info.process, info.thread, info.pid
+                        _check(created)
             descriptor = msvcrt.open_osfhandle(read.value, os.O_RDONLY | os.O_BINARY)
             read = W.HANDLE()
             self.stdout = os.fdopen(descriptor, "rb", buffering=0)

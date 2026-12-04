@@ -29,7 +29,7 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
     batchRequested = Signal(object)
     editorCloseReady = Signal()
 
-    def __init__(self, jobs, service, template_provider, *, settings=None, run_id="", parent=None):
+    def __init__(self, jobs, service, template_provider, *, settings=None, run_id="", parent=None, batch_review_only=False):
         super().__init__(parent)
         self.jobs, self.service, self.template_provider = jobs, service, template_provider
         self.run_id = run_id
@@ -57,6 +57,7 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
         self._closing = False
         self._serial = 0
         self._editor_selection = []
+        self._evaluation_source_held = False
         self._observation_baseline = (False, '')
         self._restoring_selection = False
         self._template_plan = None
@@ -146,25 +147,27 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
         self.batch = QComboBox(); self.batch.setAccessibleName('Comparison queue batch')
         self.batch.setMinimumContentsLength(14)
         self.batch.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
-        self.queue_missing = QPushButton('Queue Missing Samples…')
-        self.queue_missing.setToolTip('Prepare or reopen this batch in Generate. Review readiness and explicitly start its sequential queue there.')
+        self.batch_review_only = batch_review_only
+        self.queue_missing = QPushButton('Review Missing Samples…' if batch_review_only else 'Queue Missing Samples…')
+        self.queue_missing.setToolTip(
+            'Save or reopen the comparison batch and open its first sample in Generate.'
+            if batch_review_only else
+            'Prepare or reopen this batch in Generate. Review readiness and explicitly start its sequential queue there.'
+        )
         self.queue_missing.clicked.connect(self._queue_missing)
         self.cancel = QPushButton("Cancel Check"); self.cancel.clicked.connect(self._cancel)
         self.preview_button=QPushButton('Preview Comparison');self.preview_button.clicked.connect(self.preview_selected)
         close = QDialogButtonBox(QDialogButtonBox.Close); close.rejected.connect(self.reject)
-        for control in (self.queue_missing,self.batch,self.preview_button,self.refresh):actions.addWidget(control)
-        actions.addStretch()
+        for control in (self.refresh,self.batch,self.queue_missing,self.cancel,close): actions.addWidget(control)
         layout.addLayout(actions)
-        self.expert_toggle=QCheckBox('Show selected-image and recovery tools')
+        self.expert_toggle = QCheckBox("Show selected-image tools")
         self.expert_toggle.setToolTip(
-            'Select one row to review its exact prompt and seed in Generate. '
-            'Opening the draft does not start generation.'
+            "Select one row to review its exact prompt and seed in Generate. "
+            "Opening the draft does not start generation."
         )
+        self.expert_toggle.toggled.connect(self._update)
         layout.addWidget(self.expert_toggle)
-        self.expert_tools=QWidget();expert=QHBoxLayout(self.expert_tools);expert.setContentsMargins(0,0,0,0)
-        expert.addWidget(self.recover_saved);expert.addWidget(self.generate);expert.addStretch()
-        layout.addWidget(self.expert_tools);self.expert_tools.hide()
-        self.expert_toggle.toggled.connect(self.expert_tools.setVisible)
+        layout.addWidget(self.generate, 0, Qt.AlignLeft)
         self.status = QLabel("No evaluation loaded."); self.status.setWordWrap(True); self.status.setTextFormat(Qt.PlainText)
         layout.addWidget(self.status)
         footer=QHBoxLayout();footer.addWidget(self.cancel);footer.addStretch();footer.addWidget(close)
@@ -385,10 +388,15 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
         image_label = "1 fixed image" if count == 1 else f"{count} fixed images"
         preview_hint = ("Select a verified row to preview it, or two to compare."
                         if count > 1 else "Select the verified row to preview it.")
+        batch_hint = ("Review Missing Samples saves the batch and opens its first sample in offline Generate."
+                      if self.batch_review_only else
+                      "Queue batches contain at most 32 images and require review in Generate.")
         self.summary.setText(f"{image_label} · {self.path.name}\n{template_summary(self.session)}\n"
-                             f"{preview_hint} Queue batches contain at most 32 images and require review in Generate.")
+                             f"{preview_hint} {batch_hint}")
         self._render()
         self.status.setText(
+            "Saved comparison ready. Choose Review Missing Samples to open the first sample for review."
+            if self.batch_review_only else
             "Saved comparison ready. Queue missing samples in Generate, then refresh verified results here."
         )
         self._update()
@@ -561,36 +569,33 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
             updated=review_cell(self.session,selected[0],job_id=result['job_id'],output_sha256=result['sha256'],
                 favorite=self.favorite.isChecked(),notes=self.notes.text())
         except Exception as exc:self.status.setText(str(exc));return
-        expected=self.digest
-        submitted=(self.favorite.isChecked(),self.notes.text())
-        session,path=self.session,self.path
+        session, path, expected = self.session, self.path, self.digest
+        submitted = self.favorite.isChecked(), self.notes.text()
         def work(job):
             if job.cancel_requested:raise InterruptedError("Saving observation cancelled.")
             current=matched_results(session,self.service,should_cancel=lambda:job.cancel_requested)
             if result not in current[selected[0]]:raise ValueError("The reviewed result changed.")
+            if job.cancel_requested:raise InterruptedError("Saving observation cancelled.")
             return save_plan(path,updated,expected_digest=expected)
-        def acknowledge(digest):
-            self._saved_evaluation=(updated,path,digest)
-            if self.session is session and self.path==path and self.digest==expected:
-                self.session,self.digest=updated,digest
-                if list(self._editor_selection)==selected:self._observation_baseline=submitted
         def saved(digest):
+            same_source = self.session is session and self.path == path and self.digest == expected
+            same_editor = (list(self._editor_selection) == selected
+                           and (self.favorite.isChecked(), self.notes.text()) == submitted)
+            if same_source:
+                self.session, self.digest = updated, digest
+                if list(self._editor_selection) == selected:
+                    self._observation_baseline = submitted
+            if not same_source or not same_editor:
+                self._evaluation_source_held = True
+                self.status.setText("The observation was saved to its original comparison. "
+                                    "The current view changed. Close and reopen before continuing.")
+                return
             self.status.setText("Personal observation saved.")
-            if after_save is not None:
-                self._evaluation_saved_continuation=after_save
-                self._flush_evaluation_continuation()
-        self._launch("Save evaluation observation",work,saved,
-                     operation='observation',acknowledge=acknowledge)
+            if after_save is not None:after_save()
+        self._launch("Save evaluation observation",work,saved)
 
     def _update(self):
-        if self._evaluation_source_held:
-            self.summary.setText('Comparison actions are paused because the source changed. '
-                'Known saves and queues are retained; close and reopen the exact comparison to continue.')
-        idle=(self._task is None and not self._closing and not self._evaluation_finishing
-              and not self._evaluation_outcome_held and not self._evaluation_reading_busy
-              and not self._evaluation_completion_busy and not self._evaluation_observation_busy
-              and not self._evaluation_result_delivered and not self._evaluation_intent_busy
-              and not self._evaluation_source_held)
+        idle=self._task is None and not self._closing and not self._evaluation_source_held
         selected=self._selection()
         has_verified_result=any(row.get('path') for rows in self.results.values() for row in rows)
         selected_result=(self._result(selected[0]) if self.session is not None and len(selected)==1
@@ -615,6 +620,9 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
             if self.results and all(self.results.get(cell.key) for cell in self.cells):
                 self.no_results.setText("No verified comparison images yet. Review the existing jobs "
                                         "in Generate History, then refresh verified results here.")
+            elif self.batch_review_only:
+                self.no_results.setText("No verified comparison images yet. Review Missing Samples opens "
+                                        "the first sample for review. Batch submission is unavailable here.")
             else:
                 self.no_results.setText("No verified comparison images yet. Queue missing samples in Generate, "
                                         "review and start that queue there, then refresh verified results here.")
@@ -622,12 +630,18 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
         self.items.setEnabled(idle)
         self.refresh.setEnabled(idle and self.session is not None)
         self.generate.setEnabled(idle and len(selected)==1)
-        self.generate.setVisible(self.session is not None and len(selected)==1)
+        self.expert_toggle.setVisible(self.session is not None)
+        self.generate.setVisible(self.session is not None and self.expert_toggle.isChecked()
+                                 and len(selected) == 1)
         for control in (self.refresh, self.queue_missing):
             control.setVisible(self.session is not None)
         self.save_note.setEnabled(idle and selected_result is not None)
         self.favorite.setEnabled(self.save_note.isEnabled());self.notes.setEnabled(self.save_note.isEnabled())
         self.cancel.setVisible(self._task is not None and not self._closing)
+        if not hasattr(self,'preview_button'):
+            self.preview_button=QPushButton("Preview Comparison")
+            self.preview_button.clicked.connect(self.preview_selected)
+            self.layout().insertWidget(self.layout().count()-2,self.preview_button)
         self.preview_button.setVisible(self.session is not None and has_verified_result)
         self.preview_button.setEnabled(idle and 1<=len(selected)<=2 and all(self._result(k) for k in selected))
         for index,(title,view) in enumerate(zip(self.preview_titles,self.previews)):
@@ -784,29 +798,18 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
         if not self.has_unsaved_changes():
             return True
         if self._task is not None:return False
-        context=(self.session,self.path,self.digest,tuple(self._editor_selection),
-                 self.favorite.isChecked(),self.notes.text(),self._observation_baseline)
-        self._evaluation_observation_busy=True
-        try:
-            answer=QMessageBox.question(self,'Unsaved observation',
-                'Save this observation before leaving it?',
-                QMessageBox.Save|QMessageBox.Discard|QMessageBox.Cancel,QMessageBox.Cancel)
-            if not self._finish_evaluation_reading():return False
-            current=(self.session,self.path,self.digest,tuple(self._editor_selection),
-                     self.favorite.isChecked(),self.notes.text(),self._observation_baseline)
-            if current!=context or self._task is not None:
-                self.status.setText('The comparison or observation changed while choosing. '
-                    'Your current draft is preserved; choose the intended action again.')
-                return False
-            if answer==QMessageBox.Save:
-                self._save_note_after_reading(after_save=after_save)
-                return False
-            if answer!=QMessageBox.Discard:return False
-            self.favorite.setChecked(self._observation_baseline[0]);self.notes.setText(self._observation_baseline[1])
-            return True
-        finally:
-            self._evaluation_observation_busy=False
-            self._flush_evaluation_continuation()
+        buttons = QMessageBox.Discard | QMessageBox.Cancel
+        if not self._evaluation_source_held:
+            buttons |= QMessageBox.Save
+        prompt = ("Discard the unsaved edit and close this comparison?"
+                  if self._evaluation_source_held else "Save this observation before leaving it?")
+        answer=QMessageBox.question(self,'Unsaved observation',prompt,buttons,QMessageBox.Cancel)
+        if answer==QMessageBox.Save:
+            self._save_note(after_save=after_save)
+            return False
+        if answer!=QMessageBox.Discard:return False
+        self.favorite.setChecked(self._observation_baseline[0]);self.notes.setText(self._observation_baseline[1])
+        return True
 
     def has_unsaved_changes(self):
         return len(self._editor_selection)==1 and (self.favorite.isChecked(),self.notes.text())!=self._observation_baseline
@@ -821,7 +824,10 @@ class TrainingEvaluationDialog(FeedbackEnabledDialog):
             return prepare_missing_batch(session,self.service,self.service.root,
                 batch=batch,should_cancel=lambda:job.cancel_requested)
         def ready(value):
-            self.status.setText('Comparison queue retained. Review readiness and start it in Generate; reopening uses this same batch.')
+            self.status.setText(
+                'Comparison batch saved. Opening the first sample for review…' if self.batch_review_only else
+                'Comparison queue retained. Review readiness and start it in Generate; reopening uses this same batch.'
+            )
             self.batchRequested.emit(value)
         self._launch('Prepare missing comparison samples',work,ready,
                      operation='batch',acknowledge=self._acknowledge_prepared_comparison)

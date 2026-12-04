@@ -242,6 +242,7 @@ def list_recent_saved_work(storage_root, kind, *, limit=40, scan_limit=256, offs
                         value.get("prompt_parts") or "negative_prompt" in value else "")
                     item["content_digest"] = recipe_storage_digest(value)
                     item["has_import_evidence"] = has_recipe_import_evidence(storage_root, path)
+                    item["content_digest"] = recipe_storage_digest(value)
                 item["available"] = True
                 if kind == "prompt_presets":
                     item["exportable"] = True
@@ -337,13 +338,13 @@ def save_named_recipe(storage_root, recipe, *, operation_id=None, import_evidenc
             if operation_id is None or load_recipe(target) != recipe:
                 raise ValueError("This setup save target already contains different data.")
         evidence_path = _recipe_import_evidence_path(storage_root, target)
-        evidence_exists = evidence_path.exists()
-        if (receipt is None and evidence_exists) or (receipt is not None and already_saved and not evidence_exists):
+        has_evidence = evidence_path.exists()
+        if (receipt is None and has_evidence) or (already_saved and receipt is not None and not has_evidence):
             raise ValueError("This setup save operation has different local import details.")
         if receipt is not None:
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             _assert_unredirected(evidence_path.parent)
-            if evidence_exists:
+            if has_evidence:
                 if strict_json(_preset_bytes(evidence_path, maximum=MAX_IMPORT_EVIDENCE_BYTES,
                                              label="Setup import evidence")) != receipt:
                     raise ValueError("This setup save operation has different local import details.")
@@ -374,7 +375,8 @@ def export_draft_copy(destination, plan):
         raise OSError("Draft copy read-back failed.")
 
 
-def export_selected_saved_work(storage_root, kind, item_path, destination, *, selected_digest=None, cancelled=None):
+def export_selected_saved_work(storage_root, kind, item_path, destination, *, cancelled=None,
+                               selected_digest=None, selected_draft_digest=None):
     """Export one managed item to an explicitly chosen new path without replacing it."""
     source = _checked_managed_path(storage_root, kind, item_path)
     destination = Path(destination).absolute()
@@ -384,6 +386,10 @@ def export_selected_saved_work(storage_root, kind, item_path, destination, *, se
     if callable(cancelled) and cancelled():
         raise InterruptedError("Saved-work export was cancelled.")
     if kind == "drafts":
+        if selected_digest is None:
+            selected_digest = selected_draft_digest
+        elif selected_draft_digest is not None and selected_draft_digest != selected_digest:
+            raise ValueError("The selected draft version is ambiguous. Refresh the list and choose it again.")
         value, digest = load_plan_with_digest(source)
         if selected_digest is not None and digest != selected_digest:
             raise ValueError("The selected draft changed. Refresh the list and choose it again before exporting.")
@@ -429,7 +435,7 @@ def review_setup_export(storage_root, item_path, *, selected_digest=None):
     recipe = _validate_recipe(strict_json(raw))[0]
     digest = recipe_storage_digest(recipe)
     if selected_digest is not None and digest != selected_digest:
-        raise ValueError("The selected setup changed. Refresh the list and select it again before exporting.")
+        raise ValueError("The selected setup changed. Refresh the list and choose it again before exporting.")
     return {"recipe": recipe, "digest": digest}
 
 

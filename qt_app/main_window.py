@@ -5275,6 +5275,20 @@ class TagManagerWindow(QMainWindow):
                     self.statusBar().showMessage("Finishing the library refresh before closing…")
             event.ignore()
             return
+        def retire_dataset_preparation():
+            self._dataset_preparation_shutdown=True
+            dataset_task=getattr(self,"_dataset_page_task",None)
+            if dataset_task is not None:
+                dataset_task.cancel()
+            self._dataset_page_task=None
+            self._dataset_page_preparation=None
+            self._pending_dataset_page_actions.clear()
+
+        # The Suite wrapper settles dropped handoffs when native preparation
+        # retires, even if a different background owner delays window close.
+        hosted_reader=getattr(self,"_hosted_encyclopedia_entry",None) is not None
+        if hosted_reader:
+            retire_dataset_preparation()
         if not self.state.shutdown_background_jobs(wait=True,timeout=2.0):
             event.ignore()
             QMessageBox.warning(self,"Close needs attention",
@@ -5300,13 +5314,8 @@ class TagManagerWindow(QMainWindow):
             review_task.cancel()
             self._review_page_task=None
             self._review_page_preparation=None
-        self._dataset_preparation_shutdown=True
-        dataset_task=getattr(self,"_dataset_page_task",None)
-        if dataset_task is not None:
-            dataset_task.cancel()
-        self._dataset_page_task=None
-        self._dataset_page_preparation=None
-        self._pending_dataset_page_actions.clear()
+        if not hosted_reader:
+            retire_dataset_preparation()
         if hasattr(self,"knowledge_page"):
             self.knowledge_page.request_background_shutdown()
         self._finish_knowledge_editor_wait()

@@ -34,6 +34,7 @@ CancelCallback = Callable[[], bool]
 
 def capture_caption_authority(
     files: Mapping[Path, int], *, optional: frozenset[Path] = frozenset(),
+    checkpoint: Callable[[], None] | None = None,
 ) -> Callable[[], bool]:
     """Capture bounded fingerprints of the caller's already-admitted files."""
     limits = dict(files)
@@ -45,6 +46,8 @@ def capture_caption_authority(
     def snapshot():
         evidence = {}
         for path, max_bytes in limits.items():
+            if checkpoint is not None:
+                checkpoint()
             try:
                 _, state = read_stable_training_source(path, max_bytes=max_bytes)
             except FileNotFoundError:
@@ -59,13 +62,17 @@ def capture_caption_authority(
     def is_current() -> bool:
         try:
             return snapshot() == expected
+        except InterruptedError:
+            raise
         except (OSError, RuntimeError, ValueError):
             return False
 
     return is_current
 
 
-def capture_dataset_caption_authority(data_root: Path) -> Callable[[], bool]:
+def capture_dataset_caption_authority(
+    data_root: Path, *, checkpoint: Callable[[], None] | None = None,
+) -> Callable[[], bool]:
     """Capture the canonical defaults and user layers under an admitted data root."""
     from .knowledge_write_admission import MAX_PARTICIPANT_BYTES
 
@@ -73,20 +80,112 @@ def capture_dataset_caption_authority(data_root: Path) -> Callable[[], bool]:
     user = data_root / "user"
     required = (
         *(defaults / name for name in (
-            "automation_rules.json", "categories.json", "community_tags.json",
-            "concepts.json", "conflicts.json", "foundation_tags.json",
+            "categories.json", "community_tags.json",
+            "concepts.json", "foundation_tags.json",
             "modifiers.json", "promoted_tags.json", "relationships.json", "tag_aliases.json",
         )),
         user / "default_knowledge_state.json",
         user / "tags.json",
     )
-    optional = frozenset(user / name for name in (
+    # Public Organizer defaults may omit these stores; their absence is authority.
+    optional = frozenset(defaults / name for name in (
+        "automation_rules.json", "conflicts.json",
+    )) | frozenset(user / name for name in (
         "automation_rules.json", "categories.json", "characters.json", "outfits.json",
         "relationships.json", "series.json",
     ))
     return capture_caption_authority(
         dict.fromkeys((*required, *sorted(optional)), MAX_PARTICIPANT_BYTES),
-        optional=optional,
+        optional=optional, checkpoint=checkpoint,
+    )
+
+
+def admit_dataset_caption_root(data_root: Path, registry):
+    """Admit only a selected Dataset root within a recognized non-private library."""
+    from .library_profiles import LibraryPrivacyPolicy, _is_within
+    from suite_core.installation import _path
+
+    if not data_root.is_absolute() or ".." in data_root.parts:
+        raise ValueError("Choose an absolute Dataset data folder.")
+    profile = registry.profile_for_path(data_root)
+    if profile is None or not LibraryPrivacyPolicy.permits_derived_network_content(profile):
+        raise ValueError("Caption review requires a registered library outside Local Only storage.")
+    if any(
+        item.root and _is_within(item.root, data_root)
+        and not LibraryPrivacyPolicy.permits_derived_network_content(item)
+        for item in registry.profiles
+    ):
+        raise ValueError("The selected folder contains a restricted library.")
+    return _path(data_root)
+
+
+def prepare_dataset_caption_review(data_root: Path, *, cancel: CancelCallback | None = None):
+    """Prepare caption comparison for a caller-admitted read-only Dataset root."""
+    from functools import partial
+
+    from .automation_repository import automation_engine_for_caption_review
+    from .conflict_rules import ConflictRuleEngine
+    from .automation_rule_conversion import RuleConversionAdmissionError, RulePairAdmission
+    from .category_registry import CategoryRegistry
+    from .default_tag_identity import bind_saved_default_identity
+    from .knowledge_editor_context import PreparedCharacterDatabase
+    from .knowledge_relationships import KnowledgeRelationshipRegistry
+    from .relationship_evaluator import RelationshipEvaluator, _with_compatible_legacy_specificity
+    from .relationship_workspace import RelationshipWorkspaceService
+    from .tag_alias_relationships import TagAliasRelationshipService
+    from .tag_semantic_relationships import TagSemanticRelationshipService
+    from .tag_template_projection import active_tag_template_projection_service
+
+    defaults, user = data_root / "defaults", data_root / "user"
+    def checkpoint():
+        if cancel is not None and cancel():
+            raise InterruptedError("Caption check cancelled.")
+
+    checkpoint()
+    admission = RulePairAdmission(user)
+    admission.assert_clear()
+    current = capture_dataset_caption_authority(data_root, checkpoint=checkpoint)
+    checkpoint()
+
+    def context_is_current():
+        try:
+            admission.assert_clear()
+            unchanged = current()
+            admission.assert_clear()
+        except RuleConversionAdmissionError:
+            return False
+        return unchanged
+    tags = TagDatabase(admission.knowledge_path, rule_pair_admission=admission)
+    categories = CategoryRegistry(defaults / "categories.json", user / "categories.json")
+    default_relationships = defaults / "relationships.json"
+    user_relationships = user / "relationships.json"
+    checkpoint()
+    revision = bind_saved_default_identity(tags, defaults_root=defaults, relationships_path=user_relationships)
+    workspace = RelationshipWorkspaceService(default_relationships, user_relationships, tags=tags)
+    categories.configure_category_base_authority(workspace.effective)
+    tags.apply_category_ordering(categories)
+    bind_saved_default_identity(
+        tags, defaults_root=defaults, relationships_path=user_relationships, expected_revision=revision,
+    )
+    checkpoint()
+    TagAliasRelationshipService(tags, default_path=default_relationships, user_path=user_relationships, workspace=workspace)
+    TagSemanticRelationshipService(tags, default_path=default_relationships, user_path=user_relationships, workspace=workspace)
+    relationships = RelationshipEvaluator(_with_compatible_legacy_specificity(
+        KnowledgeRelationshipRegistry(workspace.effective, tags=tags), tags,
+    ))
+    checkpoint()
+    conflicts = ConflictRuleEngine.load(defaults / "conflicts.json", relationship_evaluator=relationships)
+    engine = automation_engine_for_caption_review(tags, defaults_path=defaults / "automation_rules.json", conflicts=conflicts)
+    templates = active_tag_template_projection_service(
+        tags, require_projection=True, authority_roots=(defaults, user),
+    )
+    checkpoint()
+    service = TrainingCandidateSelectionService(tags, PreparedCharacterDatabase(user), categories)
+    if not context_is_current():
+        raise ValueError("Dataset caption authority changed while it was being loaded.")
+    return partial(
+        service.review_saved_captions, automation_engine=engine,
+        relationship_evaluator=relationships, template_service=templates, context_is_current=context_is_current,
     )
 
 
@@ -515,6 +614,8 @@ class TrainingCandidatePlan:
             "limitations": list(self.limitations),
             "cancelled": self.cancelled,
         }
+        if self.assessment_context_fingerprint:
+            payload["assessment_context_fingerprint"] = self.assessment_context_fingerprint
         return {**payload, "plan_fingerprint": _stable_hash(payload)}
 
 

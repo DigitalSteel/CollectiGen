@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -826,6 +827,85 @@ class TrainingPlanDraft:
             paths.append(path); identities[path]=identity
         return TrainingDraftResolution(tuple(paths),identities,tuple(unresolved))
 
+    def recheck_source_files(
+        self, registry, *, should_cancel=None, on_verified_annotation=None,
+    ) -> tuple[int, int, int, int]:
+        """Check saved sources and optionally consume each verified annotation in memory.
+
+        A consumer must treat its results as provisional until the counts confirm
+        the entire selection passed. A later source can still fail or cancel.
+        """
+        from .annotation import ImageAnnotation
+        from .image_record import annotation_knowledge_fingerprint
+        from .library_profiles import LibraryPrivacyPolicy
+        from .training_source_io import read_stable_training_source
+
+        frozen = self.plan_manifest["selection_scope"]["frozen_selection"]
+        candidates = self.plan_manifest["candidates"]
+        expected = {}
+        for candidate in candidates:
+            source = candidate["source"]
+            if source.get("kind") == "library_image":
+                identity = (source["library_id"], source["relative_image_path"])
+                state = candidate.get("source_state")
+                evidence = state.get("file") if isinstance(state, dict) else None
+                if isinstance(evidence, dict) and re.fullmatch(r"[a-f0-9]{64}", str(evidence.get("sha256", ""))):
+                    expected[identity] = (
+                        evidence["sha256"], candidate.get("knowledge_fingerprint"), candidate["stable_id"],
+                    )
+
+        selected = []
+        for source in frozen:
+            profile = registry.get(source.get("library_id", ""))
+            if (source["kind"] != "library_image" or profile is None or not profile.root
+                    or not LibraryPrivacyPolicy.permits_derived_network_content(profile)):
+                raise TrainingPlanDraftError("Every saved image needs a registered library outside Local Only storage.")
+            root = Path(profile.root)
+            if not root.is_absolute():
+                raise TrainingPlanDraftError("The registered library must have an absolute root.")
+            relative = source["relative_image_path"]
+            path = root / relative
+            effective = registry.profile_for_path(path)
+            if effective is None or effective.stable_id != profile.stable_id:
+                raise TrainingPlanDraftError("The saved image is outside its registered library.")
+            evidence = expected.get((profile.stable_id, relative))
+            if evidence is None:
+                raise TrainingPlanDraftError("The draft lacks source-file evidence for part of the saved selection.")
+            selected.append((path, *evidence))
+
+        changed = 0
+        knowledge_changed = 0
+        knowledge_unavailable = 0
+        for path, digest, expected_knowledge, stable_id in selected:
+            if should_cancel is not None and should_cancel():
+                raise TrainingPlanDraftError("Source recheck cancelled.")
+            try:
+                _, observed = read_stable_training_source(path, max_bytes=64 * 1024 * 1024)
+            except (OSError, RuntimeError, ValueError) as exc:
+                raise TrainingPlanDraftError("A saved source is missing, unstable, redirected or exceeds 64 MiB.") from exc
+            image_matches = observed["sha256"] == digest
+            changed += not image_matches
+            if not isinstance(expected_knowledge, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_knowledge):
+                knowledge_unavailable += 1
+                continue
+            try:
+                raw, _ = read_stable_training_source(path.with_suffix(".tags.json"), max_bytes=8 * 1024 * 1024)
+                payload = json.loads(raw.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Invalid Image Knowledge sidecar.")
+                annotation = ImageAnnotation.from_dict(payload, path.name)
+                current = annotation_knowledge_fingerprint(annotation)
+            except (OSError, RuntimeError, ValueError, TypeError):
+                knowledge_unavailable += 1
+            else:
+                knowledge_matches = current == expected_knowledge
+                knowledge_changed += not knowledge_matches
+                if on_verified_annotation is not None and image_matches and knowledge_matches:
+                    if should_cancel is not None and should_cancel():
+                        raise TrainingPlanDraftError("Source recheck cancelled.")
+                    on_verified_annotation(stable_id, annotation)
+        return len(selected), changed, knowledge_changed, knowledge_unavailable
+
     def to_dict(self) -> dict[str,object]:
         payload={
             "draft_id":self.draft_id,
@@ -835,6 +915,41 @@ class TrainingPlanDraft:
             "updated_at":self.updated_at,
         }
         return {**payload,"draft_fingerprint":_stable_hash(payload)}
+
+    @classmethod
+    def read_transfer(cls, path: Path) -> "TrainingPlanDraft":
+        """Read one user-selected canonical draft without resolving its source paths."""
+        from .training_source_io import read_stable_training_source
+
+        def unique_fields(pairs):
+            fields = {}
+            for key, value in pairs:
+                if key in fields:
+                    raise TrainingPlanDraftError("The Dataset draft contains duplicate JSON fields.")
+                fields[key] = value
+            return fields
+
+        def reject_constant(_value):
+            raise TrainingPlanDraftError("The Dataset draft contains a non-finite JSON value.")
+
+        def finite_float(value):
+            parsed = float(value)
+            if not math.isfinite(parsed):
+                reject_constant(value)
+            return parsed
+
+        try:
+            raw, _ = read_stable_training_source(path, max_bytes=16 * 1024 * 1024)
+        except (OSError, ValueError, RuntimeError) as exc:
+            raise TrainingPlanDraftError(
+                "Choose a regular Dataset draft of at most 16 MiB at a stable, unredirected path."
+            ) from exc
+        try:
+            value = json.loads(raw, object_pairs_hook=unique_fields, parse_constant=reject_constant,
+                               parse_float=finite_float)
+            return cls.from_dict(value)
+        except (UnicodeError, ValueError, RecursionError) as exc:
+            raise TrainingPlanDraftError("The selected Dataset draft could not be read.") from exc
 
     @classmethod
     def from_dict(cls,value: Any) -> "TrainingPlanDraft":

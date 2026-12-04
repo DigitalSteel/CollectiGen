@@ -493,3 +493,63 @@ def test_malformed_or_downgraded_policy_section_holds_the_whole_pack(tmp_path):
     downgraded_plan=plan_knowledge_pack_import(destination,downgraded)
     assert not downgraded_plan.can_apply
     assert any("schema 9" in issue for issue in downgraded_plan.issues)
+
+
+def _foundation_fixture(tmp_path):
+    from hashlib import sha256
+    import core.knowledge_pack as native
+    from core.default_catalog_release import ApprovedDefaultPackRelease
+    from suite_core.catalog_identity_candidate import CatalogIdentity, encode_identity
+    root = _root(tmp_path / "recipient")
+    user = root / "data/user/tags.json"
+    payload = _read(user)
+    payload["future_history"] = {"opaque": [1, {"original_assignment": "blue"}], "inactive": True}
+    payload["removed_tag_ids"] = ["historical_tombstone"]
+    payload["tags"].append({"id": "local_only_synthetic", "display": "local test", "category": "colors",
+                            "notes": "retain user correction", "future_field": {"raw": [7, 8]}})
+    _write(user, payload)
+    _write(root / "data/user/categories.json", {"schema_version": 6, "categories": [],
+        "disabled_default_ids": ["historical_category"], "future_history": {"retain": [1, 2]}})
+    _write(root / "data/user/relationships.json", {"schema_version": 1,
+        "relationships": [{"id": "retained_override", "kind": "identity_alias", "endpoints": [
+            {"kind": "alias_text", "id": "user spelling"}, {"kind": "tag", "id": "local_only_synthetic"}],
+            "source": "user", "layer": "user", "future": {"opaque": [9]}}], "future_history": {"keep": True}})
+    (root / "data/user/catalog_identity.json").write_bytes(encode_identity(CatalogIdentity(
+        "00000000-0000-0000-0000-000000000011", "00000000-0000-0000-0000-000000000012")))
+    defaults = {p.relative_to(root).as_posix(): p.read_bytes() for p in (root / "data/defaults").glob("*.json")}
+    def alter(name, update):
+        key = "data/defaults/" + name
+        value = json.loads(defaults[key]); update(value)
+        defaults[key] = (json.dumps(value, indent=2) + "\n").encode()
+    alter("foundation_tags.json", lambda v: v["tags"].append({"id": "fresh_default", "display": "fresh default", "category": "colors", "future": {"kept": True}}))
+    alter("categories.json", lambda v: v.update(future_definition={"inactive": ["retained"]}))
+    alter("patterns.json", lambda v: v.update(future_pattern="retained"))
+    alter("relationships.json", lambda v: v["relationships"].append({"id": "fresh_alias", "kind": "identity_alias", "endpoints": [{"kind": "alias_text", "id": "fresh spelling"}, {"kind": "tag", "id": "fresh_default"}], "layer": "default", "source": "synthetic", "reviewed": True, "future": {"raw": True}}))
+    alter("relationships.json", lambda v: v["relationships"].append({"id": "retained_override", "kind": "identity_alias", "endpoints": [{"kind": "alias_text", "id": "default spelling"}, {"kind": "tag", "id": "blue"}], "layer": "default", "source": "synthetic"}))
+    defaults["data/defaults/concepts.json"] = b'{"schema_version":1,"concepts":[{"id":"inactive_definition","enabled":false,"future":{"raw":[1,2]}}],"inactive":{"opaque":[1,2]}}'
+    defaults["data/defaults/modifiers.json"] = b'{"schema_version":1,"modifiers":[],"future":{"keep":true}}'
+    rows = tuple(sorted(defaults.items()))
+    inventory = tuple((name, sha256(raw).hexdigest()) for name, raw in rows)
+    proposal = native.FoundationProposal(1, "approved generated inventory", inventory, rows)
+    snapshot = sha256(json.dumps(inventory).encode()).hexdigest()
+    metadata = ("defaultTagDatabase", "synthetic-1", snapshot, "2026-10-10", ("Generated Foundation",), "synthetic approved source")
+    digest = sha256(json.dumps(metadata, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    approved = ApprovedDefaultPackRelease(metadata[0], metadata[1], metadata[3], metadata[4], metadata[5], snapshot, digest)
+    pack = tmp_path / "carrier.zip"
+    with zipfile.ZipFile(pack, "w") as archive:
+        archive.writestr("manifest.json", json.dumps({"format": "tagmanager_knowledge_pack", "schema_version": 8, "content_rating_boundary": "explicit"}))
+        archive.writestr("data/user/tags.json", json.dumps({"schema_version": 10, "tags": [], "merge_rules": []}))
+    plan = native.plan_knowledge_pack_import(root, pack, approved_default_release=approved, foundation_proposal=proposal)
+    assert plan.can_apply, plan.issues
+    before = {p: p.read_bytes() if p.exists() else None for p in native._foundation_plan_paths(root, proposal)}
+    return native, root, pack, plan, approved, proposal, before
+
+
+def _foundation_proposal_edit(proposal, filename, mutate):
+    from dataclasses import replace
+    from hashlib import sha256
+    payloads = dict(proposal.payloads)
+    value = json.loads(payloads["data/defaults/" + filename]); mutate(value)
+    payloads["data/defaults/" + filename] = (json.dumps(value, indent=2) + "\n").encode()
+    rows = tuple(sorted(payloads.items()))
+    return replace(proposal, payloads=rows, source_inventory=tuple((n, sha256(b).hexdigest()) for n, b in rows))

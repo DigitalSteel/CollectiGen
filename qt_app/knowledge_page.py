@@ -25,7 +25,7 @@ from .status_notifications import FooterMessageBox as QMessageBox
 from .accessibility import announce_accessibly
 
 from core import (
-    AppState,AutomationRuleRepository,CategoryRegistry,CharacterDatabase,CharacterRecordEditService,CharacterTagBridge,ConfirmedTagIdentityService,DefaultOverrideService,DownstreamChangeClassification,DownstreamUpdateStore,EvidenceQueryService,FoundationKnowledge,
+    AutomationRuleRepository,CategoryRegistry,CharacterDatabase,CharacterRecordEditService,CharacterTagBridge,ConfirmedTagIdentityService,DefaultOverrideService,DownstreamChangeClassification,DownstreamUpdateStore,EvidenceQueryService,FoundationKnowledge,
     ImageWorkflowStateService,MAX_TAG_PRIORITY,MIN_TAG_PRIORITY,ORDER_GROUP_DEFAULT_PRIORITY,ORDER_GROUP_LABELS,ORDER_GROUPS,OrderImpact,OrganizationProfile,
     ConflictRuleEngine,PatternRegistry,TagCollection,default_order_group,effective_tag_sensitivity,
     TAG_BROADER_PROPOSAL_TASK_TYPE,TAG_MEANING_TASK_TYPE,
@@ -33,7 +33,7 @@ from core import (
     exact_category_anchor_ids,reviewed_sensitivity_proposals,sensitivity_health,
 )
 from core.knowledge_relationships import ENTAILMENT,SCOPED_CONSTRAINT,SPECIFICITY
-from core.knowledge_editor_context import KnowledgeEditorContext
+from core.knowledge_editor_context import KnowledgeEditorContext, PreparedCharacterDatabase
 from core.tag_record_save import (TagRecordSaveRequest,TagDetailsSaveRequest,TagSaveAuthorities,TagSaveImpactRequest,TagSaveImpact,save_tag_details,load_tag_save_authority)
 from shiboken6 import isValid
 from core.tag_database import TagRecord
@@ -1870,21 +1870,26 @@ class KnowledgePagePreparation:
     category_structure_search_index: tuple
     source_fingerprint: str
     relationship_workspace: Any = None
+    editor_context: Any = None
 
-    def is_current(self,state: AppState) -> bool:
+    def is_current(self,state: Any) -> bool:
         return (
             self.tags is state.knowledge
             and self.source_fingerprint==_knowledge_preparation_fingerprint(
-                state.knowledge,
+                state.knowledge, self.editor_context,
             )
         )
 
 
-def _knowledge_preparation_fingerprint(tags) -> str:
+def _knowledge_preparation_fingerprint(tags, context=None) -> str:
     """Bind a prepared page to exact local System Knowledge authority bytes."""
 
+    context=context or _original_editor_context()
     digest=hashlib.sha256()
-    for path in (tags.path,CATEGORIES_PATH,PATTERNS_PATH,RELATIONSHIPS_PATH):
+    for path in (tags.path,context.categories,context.patterns,context.relationships,
+                 context.defaults/"categories.json",context.defaults/"patterns.json",
+                 context.defaults/"modifiers.json",context.defaults/"concepts.json",
+                 context.defaults/"relationships.json",context.consumer_policies):
         path=Path(path)
         if not path.exists():
             digest.update(b"missing\0")
@@ -1950,12 +1955,13 @@ def _knowledge_review_view_sets(
     }
 
 
-def _knowledge_relationship_services(tags,categories,foundation):
+def _knowledge_relationship_services(tags,categories,foundation,context=None):
+    context=context or _original_editor_context()
     workspace=getattr(tags,"_app_relationship_workspace",None)
     try:
         if workspace is None:
             workspace=RelationshipWorkspaceService(
-                DEFAULTS_DIR/"relationships.json",RELATIONSHIPS_PATH,
+                context.defaults/"relationships.json",context.relationships,
                 tags=tags,
             )
         modifier_roles=modifier_role_resolutions(
@@ -1973,8 +1979,8 @@ def _knowledge_relationship_services(tags,categories,foundation):
     try:
         modifier_policy_service=AllowedDimensionPolicyService(
             tags,categories,foundation,
-            default_path=DEFAULTS_DIR/"relationships.json",
-            user_path=RELATIONSHIPS_PATH,
+            default_path=context.defaults/"relationships.json",
+            user_path=context.relationships,
             workspace=workspace,
             publish_shared_authority=False,
         )
@@ -1994,8 +2000,8 @@ def _knowledge_relationship_services(tags,categories,foundation):
             modifier_composition_service=ModifierCompositionService(
                 tags,categories,foundation,
                 modifier_roles=modifier_roles,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=context.defaults/"relationships.json",
+                user_path=context.relationships,
                 workspace=workspace,
                 publish_alias_authority=False,
             )
@@ -2011,8 +2017,8 @@ def _knowledge_relationship_services(tags,categories,foundation):
         if tag_semantic_service is None:
             tag_semantic_service=TagSemanticRelationshipService(
                 tags,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=context.defaults/"relationships.json",
+                user_path=context.relationships,
                 workspace=workspace,
             )
         tag_semantic_error=""
@@ -2024,8 +2030,8 @@ def _knowledge_relationship_services(tags,categories,foundation):
         if tag_alias_service is None:
             tag_alias_service=TagAliasRelationshipService(
                 tags,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=context.defaults/"relationships.json",
+                user_path=context.relationships,
                 workspace=workspace,
             )
         tag_alias_error=""
@@ -2048,29 +2054,38 @@ def _knowledge_relationship_services(tags,categories,foundation):
     }
 
 
-def prepare_knowledge_page(state: AppState,job=None) -> KnowledgePagePreparation:
+def prepare_knowledge_page(state: Any,job=None,*,editor_context=None,category_session=None) -> KnowledgePagePreparation:
     """Prepare bounded System Knowledge services without constructing Qt widgets."""
 
+    context=editor_context or _original_editor_context()
+
+    def check_interrupt():
+        if job is not None and not job.checkpoint():
+            raise InterruptedError("Tag Encyclopedia preparation cancelled")
+
     def progress(current,message):
+        check_interrupt()
         if job is not None:
-            if not job.checkpoint():
-                raise InterruptedError("Tag Encyclopedia preparation cancelled")
             job.update(current,6,message)
 
     progress(0,"Loading System Knowledge indexes")
     tags=state.knowledge
-    source_fingerprint=_knowledge_preparation_fingerprint(tags)
-    categories=CategoryRegistry(DEFAULTS_DIR/"categories.json",CATEGORIES_PATH)
+    source_fingerprint=_knowledge_preparation_fingerprint(tags,context)
+    categories=(category_session.live_categories if category_session is not None else
+                CategoryRegistry(context.defaults/"categories.json",context.categories))
     tags.apply_category_ordering(categories)
-    characters=CharacterDatabase(USER_DATA_DIR)
-    patterns=PatternRegistry(DEFAULTS_DIR/"patterns.json",PATTERNS_PATH)
-    foundation=FoundationKnowledge(
-        DEFAULTS_DIR/"modifiers.json",DEFAULTS_DIR/"concepts.json",
+    characters=(category_session.characters if category_session is not None else
+                PreparedCharacterDatabase(context.user) if context.standalone
+                else CharacterDatabase(context.user))
+    patterns=(category_session.live_patterns if category_session is not None else
+              PatternRegistry(context.defaults/"patterns.json",context.patterns))
+    foundation=category_session._modifier_foundation if category_session is not None else FoundationKnowledge(
+        context.defaults/"modifiers.json",context.defaults/"concepts.json",
     )
     progress(1,"Resolving reviewed relationship authority")
-    services=_knowledge_relationship_services(tags,categories,foundation)
+    services=_knowledge_relationship_services(tags,categories,foundation,context)
     progress(3,"Preparing the editable Category Workspace")
-    category_session=CategoryWorkspaceSession(
+    category_session=category_session or CategoryWorkspaceSession(
         tags,categories,patterns,characters,
         publish_live_authority=False,
     )
@@ -2079,9 +2094,9 @@ def prepare_knowledge_page(state: AppState,job=None) -> KnowledgePagePreparation
     )
     progress(4,"Preparing sensitivity review queues")
     sensitivity_proposals=reviewed_sensitivity_proposals((
-        DEFAULTS_DIR/"foundation_tags.json",
-        DEFAULTS_DIR/"community_tags.json",
-        DEFAULTS_DIR/"promoted_tags.json",
+        context.defaults/"foundation_tags.json",
+        context.defaults/"community_tags.json",
+        context.defaults/"promoted_tags.json",
     ))
     identity_group_cache={}
     batch_size=128
@@ -2101,13 +2116,13 @@ def prepare_knowledge_page(state: AppState,job=None) -> KnowledgePagePreparation
     review_view_sets=_knowledge_review_view_sets(
         category_session,tags,sensitivity_proposals,job=job,
     )
-    if source_fingerprint!=_knowledge_preparation_fingerprint(tags):
+    if source_fingerprint!=_knowledge_preparation_fingerprint(tags,context):
         raise RuntimeError(
             "System Knowledge changed while Tag Encyclopedia was preparing. Retry to use the current saved state."
         )
     progress(5,"System Knowledge prepared; building the workspace")
     return KnowledgePagePreparation(
-        tags=tags,categories=categories,characters=characters,
+        tags=tags,categories=categories,characters=characters,editor_context=context,
         patterns=patterns,foundation=foundation,
         category_session=category_session,
         sensitivity_proposals=sensitivity_proposals,
@@ -2274,15 +2289,37 @@ class KnowledgePage(QWidget):
     suggest_generation_setup_requested=Signal(str,str)
 
     def __init__(
-        self,state: AppState,parent=None,*,ui_settings=None,
+        self,state: Any,parent=None,*,ui_settings=None,
         preparation: KnowledgePagePreparation | None=None,
+        editor_context=None, pool=None, tag_save_runner=None, tag_save_adopted=None,
+        external_category_search=True,
+        native_operation_runner=None, native_operation_adopted=None,
+        character_initialization_review=None,
+        character_editor_factory=None,
     ):
-        self.editor_context=_original_editor_context()
-        self._character_editor_factory=CharacterRecordEditorDialog
+        self.editor_context=editor_context or _original_editor_context()
+        if self.editor_context.standalone and preparation is None:
+            raise ValueError("Standalone Tag Details requires explicitly prepared native authority.")
+        if self.editor_context.standalone and (
+            preparation.editor_context!=self.editor_context or pool is None
+            or tag_save_runner is None or tag_save_adopted is None
+            or native_operation_runner is None or native_operation_adopted is None
+            or character_initialization_review is None or character_editor_factory is None
+        ):
+            raise ValueError("Standalone Tag Details requires its exact prepared context, owned pool and selected save/adoption owner.")
+        if preparation is not None and preparation.editor_context not in (None,self.editor_context):
+            raise ValueError("Prepared editor paths do not match this host.")
+        self._tag_save_runner=tag_save_runner or save_tag_details
+        self._tag_save_adopted=tag_save_adopted
+        self._external_category_search=external_category_search
+        self._native_operation_runner=native_operation_runner
+        self._native_operation_adopted=native_operation_adopted
+        self._character_initialization_review=character_initialization_review
+        self._character_editor_factory=character_editor_factory or CharacterRecordEditorDialog
         super().__init__(parent); self.state=state; self.tags=state.knowledge
         self.settings=getattr(state,"settings",None)
         self.downstream_updates=DownstreamUpdateStore(
-            USER_DATA_DIR/"downstream_updates.json"
+            self.editor_context.user/"downstream_updates.json"
         )
         self._ui_settings=ui_settings; self._saved_views=self._load_saved_views()
         self._navigation_history=self._load_navigation_history(); self._navigation_index=len(self._navigation_history)-1
@@ -2299,23 +2336,23 @@ class KnowledgePage(QWidget):
         self._tag_alias_service=None; self._tag_alias_error=""
         if preparation is None:
             self.categories=CategoryRegistry(
-                DEFAULTS_DIR/"categories.json",CATEGORIES_PATH,
+                self.editor_context.defaults/"categories.json",self.editor_context.categories,
             )
             self.tags.apply_category_ordering(self.categories)
-            CharacterTagBridge.recover_interrupted(USER_DATA_DIR)
-            CharacterRecordEditService.recover_interrupted(USER_DATA_DIR)
-            self.characters=CharacterDatabase(USER_DATA_DIR)
+            CharacterTagBridge.recover_interrupted(self.editor_context.user)
+            CharacterRecordEditService.recover_interrupted(self.editor_context.user)
+            self.characters=CharacterDatabase(self.editor_context.user)
             self.patterns=PatternRegistry(
-                DEFAULTS_DIR/"patterns.json",PATTERNS_PATH,
+                self.editor_context.defaults/"patterns.json",self.editor_context.patterns,
             )
             self.foundation=FoundationKnowledge(
-                DEFAULTS_DIR/"modifiers.json",DEFAULTS_DIR/"concepts.json",
+                self.editor_context.defaults/"modifiers.json",self.editor_context.defaults/"concepts.json",
             )
             self._reload_modifier_roles()
             self.sensitivity_proposals=reviewed_sensitivity_proposals((
-                DEFAULTS_DIR/"foundation_tags.json",
-                DEFAULTS_DIR/"community_tags.json",
-                DEFAULTS_DIR/"promoted_tags.json",
+                self.editor_context.defaults/"foundation_tags.json",
+                self.editor_context.defaults/"community_tags.json",
+                self.editor_context.defaults/"promoted_tags.json",
             ))
             self._prepared_category_session=None
             self._prepared_identity_group_cache=None
@@ -2358,7 +2395,7 @@ class KnowledgePage(QWidget):
         self._loading_tag_editor=False; self._tag_save_pending=False; self._tag_save_task=None; self._tag_close_after_save=None; self._modifier_policy_save_task=None; self._last_modifier_policy_batch=None
         self._pending_tag_conflict_handoff=None
         self._tag_gallery_generation=0; self._tag_gallery_task=None
-        self._tag_view_cache=None; self.pool=QThreadPool.globalInstance()
+        self._tag_view_cache=None; self.pool=pool if pool is not None else QThreadPool.globalInstance()
         self._background_jobs=getattr(self.state,"jobs",None)
         self._evidence_queries=getattr(self.state,"evidence_queries",None) or EvidenceQueryService()
         settings=getattr(self.state,"settings",None)
@@ -2391,6 +2428,10 @@ class KnowledgePage(QWidget):
         self.workspace_stack=QStackedWidget()
         self.workbench=self._build_tag_category_workbench()
         self.workspace_stack.addWidget(self.workbench)
+        if self.editor_context.standalone:
+            self.workspace_stack.setCurrentWidget(self.workbench)
+            root.addWidget(self.workspace_stack)
+            return
         self.system_knowledge_maintenance=SystemKnowledgeMaintenanceWidget(
             self.state,self,
             write_block_reason=self._system_knowledge_maintenance_block_reason,
@@ -2454,7 +2495,7 @@ class KnowledgePage(QWidget):
         self.knowledge_related_results=QTreeWidget(); self.knowledge_related_results.setHeaderLabels(("Related SDXL Tag","Exact relationship path / scope","Effective search use")); self.knowledge_related_results.setRootIsDecorated(False); self.knowledge_related_results.setUniformRowHeights(True); self.knowledge_related_results.setMaximumHeight(190); self.knowledge_related_results.setAccessibleName("Policy-aware related Tag Encyclopedia search results"); self.knowledge_related_results.header().setSectionResizeMode(0,QHeaderView.ResizeToContents); self.knowledge_related_results.header().setSectionResizeMode(1,QHeaderView.Stretch); self.knowledge_related_results.header().setSectionResizeMode(2,QHeaderView.ResizeToContents); self.knowledge_related_results.hide(); layout.addWidget(self.knowledge_related_results)
         self._workbench_host=page; self.tag_scope_page=None
         self.category_scope_page=self._build_categories(); layout.addWidget(self.category_scope_page,1)
-        self.category_workspace.use_external_search()
+        if self._external_category_search:self.category_workspace.use_external_search()
         self.knowledge_search.textChanged.connect(self._workbench_search_changed); self.knowledge_search.textEdited.connect(self._detach_saved_view)
         self.knowledge_related_search.toggled.connect(self._related_search_changed); self.knowledge_related_results.itemDoubleClicked.connect(self._open_policy_search_result)
         self.knowledge_review_view.currentIndexChanged.connect(self._review_view_changed); new_category.triggered.connect(self.category_workspace.new_category); new_tag.triggered.connect(self._new_tag_from_canvas)
@@ -2633,7 +2674,7 @@ class KnowledgePage(QWidget):
     def _effective_conflict_summary(self,tag_id):
         try:
             engine=ConflictRuleEngine.load(
-                DEFAULTS_DIR/"conflicts.json",tags=self.tags,
+                self.editor_context.defaults/"conflicts.json",tags=self.tags,
             )
         except (OSError,RuntimeError,ValueError) as error:
             return f"Canonical conflict summary unavailable ({error})."
@@ -3040,10 +3081,10 @@ class KnowledgePage(QWidget):
         if self._policy_search_service is None and not self._policy_search_error:
             try:self._policy_search_service=ConsumerPolicySearchService.from_paths(
                 self.tags,
-                default_relationships=DEFAULTS_DIR/"relationships.json",
-                user_relationships=RELATIONSHIPS_PATH,
-                default_policies=DEFAULTS_DIR/"consumer_policies.json",
-                user_policies=CONSUMER_POLICIES_PATH,
+                default_relationships=self.editor_context.defaults/"relationships.json",
+                user_relationships=self.editor_context.relationships,
+                default_policies=self.editor_context.defaults/"consumer_policies.json",
+                user_policies=self.editor_context.consumer_policies,
             )
             except (OSError,RuntimeError,ValueError) as error:self._policy_search_error=str(error)
         self.knowledge_related_results.clear()
@@ -3255,7 +3296,7 @@ class KnowledgePage(QWidget):
                 "comparing local and shipped values.",
             )
             return
-        service=DefaultOverrideService(APP_ROOT)
+        service=DefaultOverrideService(self.editor_context.app_root)
         try:snapshot=service.scan()
         except Exception as error:
             QMessageBox.critical(
@@ -3629,7 +3670,7 @@ class KnowledgePage(QWidget):
         from .history_workflow import history_dialogs_busy
         workspace=getattr(self,"category_workspace",None)
         return bool(self._tag_save_task is not None or getattr(self,"_tag_identity_setup_task",None) is not None
-            or self.system_knowledge_maintenance.has_active_background_work()
+            or (hasattr(self,"system_knowledge_maintenance") and self.system_knowledge_maintenance.has_active_background_work())
             or (workspace is not None and workspace.has_active_tag_removal()) or history_dialogs_busy(self))
 
     def request_background_shutdown(self):
@@ -3646,7 +3687,8 @@ class KnowledgePage(QWidget):
         history_busy=close_history_dialogs(self)
         workspace=getattr(self,"category_workspace",None)
         removal_busy=workspace.request_tag_removal_shutdown() if workspace is not None else False
-        maintenance_busy=self.system_knowledge_maintenance.request_background_shutdown()
+        maintenance_busy=(self.system_knowledge_maintenance.request_background_shutdown()
+                          if hasattr(self,"system_knowledge_maintenance") else False)
         return bool(history_busy or removal_busy or maintenance_busy)
 
     def allow_external_knowledge_action(self,action):
@@ -3680,7 +3722,7 @@ class KnowledgePage(QWidget):
             QMessageBox.information(self,"Wait for System Knowledge","The current Category Workspace change is still saving. Add or create the SDXL Tag after it finishes."); return
         if workspace.session.get(category_id) is None:
             QMessageBox.warning(self,"Category changed","The destination category is no longer available. Select a category and try again."); return
-        rules=AutomationRuleRepository(DEFAULTS_DIR/"automation_rules.json",USER_DATA_DIR/"automation_rules.json").combined()
+        rules=AutomationRuleRepository(self.editor_context.defaults/"automation_rules.json",self.editor_context.user/"automation_rules.json").combined()
         ignored_names=tuple(str(record.get("tag") or "") for record in rules.get("ignore_rules",()) if str(record.get("tag") or "").strip())
         from copy import deepcopy
         restoration_target=deepcopy(workspace.session.get(category_id).to_dict())
@@ -4511,8 +4553,8 @@ class KnowledgePage(QWidget):
         )
         if QMessageBox.question(self,"Create Always-Ignore Rules",message)!=QMessageBox.Yes:return
         repository=AutomationRuleRepository(
-            DEFAULTS_DIR/"automation_rules.json",USER_DATA_DIR/"automation_rules.json",
-            rule_pair_admission=RulePairAdmission(USER_DATA_DIR),
+            self.editor_context.defaults/"automation_rules.json",self.editor_context.user/"automation_rules.json",
+            rule_pair_admission=RulePairAdmission(self.editor_context.user),
         )
         try:added=repository.add_ignore_tags_verified(names)
         except Exception as error:
@@ -4681,8 +4723,8 @@ class KnowledgePage(QWidget):
         try:
             effective_conflicts=effective_constraint_tag_ids(
                 self.tags,record.id,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=self.editor_context.defaults/"relationships.json",
+                user_path=self.editor_context.relationships,
             )
             conflict_status="Contrary Values use the shared symmetric relationship view. Review their scope and exceptions in Rules & Automation."
         except (OSError,RuntimeError,ValueError) as error:
@@ -4872,7 +4914,7 @@ class KnowledgePage(QWidget):
             return True
         kind,record_id=str(normalized[0]),str(normalized[1])
         try:
-            editor=CharacterRecordEditorDialog(
+            editor=self._character_editor_factory(
                 CharacterRecordEditService(self.characters,self.tags,self.categories),
                 self.tags,self.categories,kind=kind,record_id=record_id,
                 embedded=True,parent=self.tag_identity_inline_host,
@@ -5051,11 +5093,18 @@ class KnowledgePage(QWidget):
             if on_finished is not None:on_finished(CharacterTagSetupResult("review",message=message))
             return
         if getattr(self,"_category_refresh_shutdown",False):return
+        initialization_approved=(self._character_initialization_review()
+            if self._character_initialization_review is not None else True)
+        if not initialization_approved:
+            self._set_tag_save_status("Character Knowledge setup was cancelled. The Tag remains saved.")
+            if on_finished is not None:on_finished(CharacterTagSetupResult("review",message="Character initialization was not approved."))
+            return
         request=CharacterTagSetupRequest(tag_id,self.tags.path,self.tags._loaded_bytes,self.characters.data_dir,
             self.categories.default_path,self.categories.user_path,
             tuple((path,self.categories._loaded_source_fingerprints[path]) for path in (self.categories.default_path,self.categories.user_path)),
             rule_pair_admission=getattr(self.tags,"rule_pair_admission",None))
-        task=AsyncCallTask(lambda:setup_character_tag_record(request))
+        task=AsyncCallTask(lambda:self._run_native_operation("character_setup",
+            lambda:setup_character_tag_record(request), initialization_approved=initialization_approved))
         self._tag_identity_setup_task=task
         self.tag_editor_panel.setEnabled(False)
         self.tag_identity_status.setText("Setting up the linked record…")
@@ -5068,6 +5117,7 @@ class KnowledgePage(QWidget):
             try:
                 if not getattr(self,"_category_refresh_shutdown",False):
                     if result is not None:
+                        self._adopt_native_operation(result)
                         self.characters.load(); self._reload_modifier_roles()
                         if self.current_tag_id==tag_id:
                             self._refresh_tag_identity(tag_id)
@@ -5225,7 +5275,7 @@ class KnowledgePage(QWidget):
         if record is None:
             self.tag_consumer_restriction.clear(); self.tag_consumer_restriction.setToolTip(""); self._set_tag_basics_row_visible(self.tag_consumer_restriction,False); return
         if self._consumer_policy_resolver is None and not self._consumer_policy_error:
-            try:self._consumer_policy_resolver=ConsumerPolicyResolver.from_paths(DEFAULTS_DIR/"consumer_policies.json",CONSUMER_POLICIES_PATH)
+            try:self._consumer_policy_resolver=ConsumerPolicyResolver.from_paths(self.editor_context.defaults/"consumer_policies.json",self.editor_context.consumer_policies)
             except (OSError,RuntimeError,ValueError) as error:self._consumer_policy_error=str(error)
         resolver=self._consumer_policy_resolver
         if resolver is None:
@@ -5336,7 +5386,7 @@ class KnowledgePage(QWidget):
         workspace=None
         try:
             workspace=RelationshipWorkspaceService(
-                DEFAULTS_DIR/"relationships.json",RELATIONSHIPS_PATH,
+                self.editor_context.defaults/"relationships.json",self.editor_context.relationships,
                 tags=self.tags,
             )
             self._modifier_roles=modifier_role_resolutions(
@@ -5362,8 +5412,8 @@ class KnowledgePage(QWidget):
         try:
             self._modifier_policy_service=AllowedDimensionPolicyService(
                 self.tags,self.categories,self.foundation,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=self.editor_context.defaults/"relationships.json",
+                user_path=self.editor_context.relationships,
                 workspace=workspace,
             )
             self._modifier_policy_error=""
@@ -5384,8 +5434,8 @@ class KnowledgePage(QWidget):
             service=ModifierCompositionService(
                 self.tags,self.categories,self.foundation,
                 modifier_roles=self._modifier_roles,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=self.editor_context.defaults/"relationships.json",
+                user_path=self.editor_context.relationships,
                 workspace=workspace,
             )
             self._modifier_composition_service=service
@@ -5400,8 +5450,8 @@ class KnowledgePage(QWidget):
         try:
             self._tag_semantic_service=TagSemanticRelationshipService(
                 self.tags,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=self.editor_context.defaults/"relationships.json",
+                user_path=self.editor_context.relationships,
                 workspace=workspace,
             )
             self._tag_semantic_error=""
@@ -5413,8 +5463,8 @@ class KnowledgePage(QWidget):
         try:
             self._tag_alias_service=TagAliasRelationshipService(
                 self.tags,
-                default_path=DEFAULTS_DIR/"relationships.json",
-                user_path=RELATIONSHIPS_PATH,
+                default_path=self.editor_context.defaults/"relationships.json",
+                user_path=self.editor_context.relationships,
                 workspace=workspace,
             )
             self._tag_alias_error=""
@@ -5707,8 +5757,8 @@ class KnowledgePage(QWidget):
                     for group in desired
                 ),
             )
-        try:
-            service.apply(
+        def save_policy():
+            return service.apply(
                 {record.id:update},
                 expected_fingerprints={
                     record.id:self._loaded_modifier_policy_fingerprint,
@@ -5716,9 +5766,20 @@ class KnowledgePage(QWidget):
                 operation=operation,
                 review_source="qt_knowledge_editor",
             )
+        selected=getattr(self,"_native_operation_runner",None) is not None
+        try:
+            if selected:
+                result=self._run_native_operation("modifier_policy",save_policy)
+                self._adopt_native_operation(result)
+            else:
+                save_policy()
         except (OSError,RuntimeError,ValueError) as error:
-            self.tags.load(); self._reload_modifier_roles()
-            current=self.tags.tags.get(self.current_tag_id)
+            if selected:
+                self._modifier_compatibility_save_failed(str(error))
+                current=None
+            else:
+                self.tags.load(); self._reload_modifier_roles()
+                current=self.tags.tags.get(self.current_tag_id)
             if current is not None:
                 # This policy saves independently of the Tag Details draft.
                 # Rebind only its authority after failure: loading the whole
@@ -5905,14 +5966,18 @@ class KnowledgePage(QWidget):
             )
             operations[stable_id]=operation
         self.tag_editor_panel.setEnabled(False); group_label=self._modifier_group_label(group); self._set_tag_save_status(f"Saving one {group_label} compatibility batch for {len(changed):,} Base Tag{'s' if len(changed)!=1 else ''}…")
-        task=AsyncCallTask(lambda:service.apply(
-            updates,expected_fingerprints=fingerprints,
-            operation="reverse_compatibility_batch",
-            tag_operations=operations,
-            review_source="qt_modifier_compatibility_workspace",
-            modifier_tag_id=modifier_record.id,
-            reviewed_family_id=group,
-        )); self._modifier_policy_save_task=task
+        def save_batch():
+            return service.apply(
+                updates,expected_fingerprints=fingerprints,
+                operation="reverse_compatibility_batch",
+                tag_operations=operations,
+                review_source="qt_modifier_compatibility_workspace",
+                modifier_tag_id=modifier_record.id,
+                reviewed_family_id=group,
+            )
+        selected=getattr(self,"_native_operation_runner",None) is not None
+        task=AsyncCallTask(lambda:self._run_native_operation("modifier_policy",save_batch) if selected else save_batch())
+        self._modifier_policy_save_task=task
         task.signals.complete.connect(
             lambda result,ids=tuple(sorted(changed)),label=group_label,
             family=group,modifier_id=modifier_record.id:
@@ -5924,6 +5989,10 @@ class KnowledgePage(QWidget):
         self.pool.start(task); return True
 
     def _modifier_compatibility_saved(self,changed_ids,group_label,group,modifier_tag_id,result):
+        if getattr(self,"_native_operation_adopted",None) is not None:
+            try:self._adopt_native_operation(result)
+            except Exception as error:
+                self._modifier_compatibility_save_failed(str(error)); return
         self._modifier_policy_save_task=None; self._last_modifier_policy_batch={
             "modifier_tag_id":modifier_tag_id,"group":group,"result":result,
         }; self.tag_editor_panel.setEnabled(True); self._reload_modifier_roles()
@@ -5949,8 +6018,18 @@ class KnowledgePage(QWidget):
         if result is None or service is None:return False
         changed_ids=tuple(result.tag_ids); group_label=self._modifier_group_label(batch.get("group") or "modifier")
         self.tag_editor_panel.setEnabled(False); self._set_tag_save_status(f"Undoing the last {group_label} compatibility batch…")
-        task=AsyncCallTask(lambda:service.restore(result)); self._modifier_policy_save_task=task
-        task.signals.complete.connect(lambda _result,ids=changed_ids,label=group_label:self._modifier_compatibility_undo_saved(ids,label))
+        def restore_batch():
+            return service.restore(result)
+        selected=getattr(self,"_native_operation_runner",None) is not None
+        task=AsyncCallTask(lambda:self._run_native_operation("modifier_policy",restore_batch) if selected else restore_batch())
+        self._modifier_policy_save_task=task
+        def finish_undo(restored):
+            if selected:
+                try:self._adopt_native_operation(restored)
+                except Exception as error:
+                    self._modifier_compatibility_save_failed(str(error)); return
+            self._modifier_compatibility_undo_saved(changed_ids,group_label)
+        task.signals.complete.connect(finish_undo)
         task.signals.failed.connect(self._modifier_compatibility_save_failed)
         self.pool.start(task); return True
 
@@ -5958,6 +6037,14 @@ class KnowledgePage(QWidget):
         self._modifier_policy_save_task=None; self._last_modifier_policy_batch=None; self.tag_editor_panel.setEnabled(True); self._reload_modifier_roles()
         self._routine_change_saved({"kind":"modifier_policy","tag_ids":tuple(changed_ids)})
         self._refresh_tag_composition(); self._set_tag_save_status(f"Undid the last {group_label} compatibility batch for {len(changed_ids):,} Base Tag{'s' if len(changed_ids)!=1 else ''}.")
+
+    def _run_native_operation(self, kind, operation, **kwargs):
+        if self._native_operation_runner is None:return operation()
+        return self._native_operation_runner(operation,kind=kind,**kwargs)
+
+    def _adopt_native_operation(self, result):
+        if self._native_operation_adopted is not None:
+            self._native_operation_adopted(self,result)
 
     def _load_tag_examples(self,record):
         if self._tag_gallery_task is not None and hasattr(self._tag_gallery_task,"cancel"):
@@ -7051,7 +7138,7 @@ class KnowledgePage(QWidget):
                 return self._tag_save_problem("Tag save is waiting",f"Wait for {blocking or 'the current operation'} to finish, then retry this edit.",auto=auto)
         window=None; was_enabled=True
         try:
-            task=AsyncCallTask(lambda:save_tag_details(request))
+            task=AsyncCallTask(lambda:self._tag_save_runner(request))
             self._tag_save_task=task
             self._tag_save_outcome=None
             self._tag_save_pending=True
@@ -7100,6 +7187,10 @@ class KnowledgePage(QWidget):
                 self.background_work_finished.emit()
         def failed(message):
             if task is not self._tag_save_task:return
+            if self.editor_context.standalone:
+                self.category_workspace.setEnabled(False)
+                report_failure(message)
+                return
             # Rebase authority off-thread so a stale rejection has a usable
             # retry. The user's widget draft is deliberately left untouched.
             try:
@@ -7174,6 +7265,7 @@ class KnowledgePage(QWidget):
                     failed("The Tag was saved, then System Knowledge changed again before the editor could refresh. Review the latest record before continuing.")
                     return
                 self._adopt_tag_save_authority(result.database,result.services)
+                if self._tag_save_adopted is not None:self._tag_save_adopted(self,result)
                 release(True)
                 if not isValid(self) or not isValid(window):return
                 complete(result)

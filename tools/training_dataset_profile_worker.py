@@ -17,6 +17,21 @@ sys.modules[package.__name__] = package
 selected = importlib.import_module(package.__name__ + '.training_dataset_preparation')
 
 
+def _worker_site(executable):
+    """Select the single software site implied by the admitted Windows layout."""
+    executable = Path(executable)
+    if not executable.is_absolute() or ".." in executable.parts or executable.name.casefold() != "python.exe":
+        raise ValueError("An exact Windows worker Python executable is required.")
+    folder = executable.parent
+    prefix = folder.parent if folder.name.casefold() == "scripts" else folder
+    site = prefix / "Lib" / "site-packages"
+    source_io = importlib.import_module(package.__name__ + ".training_source_io")
+    source_io._assert_unredirected(site)
+    if not site.is_dir():
+        raise ValueError("The reviewed worker Python package site is missing.")
+    return site
+
+
 def main():
     name, length, digest = sys.argv[1:]
     if not re.fullmatch(r'Local\\CollectiGen\.Preflight\.[0-9a-f]{32}', name) or not length.isdecimal() or not 0 < int(length) <= 256 * 1024 or not re.fullmatch(r'[0-9a-f]{64}', digest):
@@ -38,7 +53,7 @@ def main():
         sys.path.insert(0, str(expected_path))
         # The full shared verifier requires Pillow, not the selected trainer.
         # Avoid the application initializer and forbid live profile/cache reads.
-        site = Path(sys.executable).parents[1] / 'Lib/site-packages'
+        site = _worker_site(sys.executable)
         sys.path.insert(0, str(site))
         sys.path.insert(0, str(ROOT / 'tools'))
         from training_runtime_probe import install_guard

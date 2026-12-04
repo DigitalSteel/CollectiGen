@@ -33,7 +33,9 @@ class VideoFinishingDialog(QDialog):
 
     def __init__(self, jobs, path: str | Path, asset: VideoSourceAsset,
                  request: VideoGenerationRequest, *, allowed_root: str | Path,
-                 storage_root: str | Path, verified_source, settings=None, parent=None):
+                 storage_root: str | Path, verified_source, settings=None,
+                 runtime_binding=None, decoder_lifetime=None, encoder_binding=None,
+                 copy_frame_for_organizer=False, parent=None):
         super().__init__(parent)
         self._instruction_initializing=True
         self._instruction_returned=False
@@ -44,6 +46,9 @@ class VideoFinishingDialog(QDialog):
         self.jobs, self.path, self.asset, self.request = jobs, Path(path), asset, request
         self.allowed_root, self.storage_root = Path(allowed_root), Path(storage_root)
         self.verified_source, self.settings = verified_source, settings
+        self.runtime_binding, self.decoder_lifetime = runtime_binding, decoder_lifetime
+        self.encoder_binding = encoder_binding
+        self._copy_frame_for_organizer = copy_frame_for_organizer
         self._task = None
         self._preview = None
         self._closing = False
@@ -110,10 +115,12 @@ class VideoFinishingDialog(QDialog):
             actions.addWidget(button)
         layout.addLayout(actions)
         next_actions = QHBoxLayout()
-        self.frame_ingest_button = QPushButton("Keep Extracted Frame in Ingest…")
+        self.frame_ingest_button = QPushButton("Copy Frame Path for Organizer" if copy_frame_for_organizer
+                                               else "Keep Extracted Frame in Ingest…")
         self.remix_button = QPushButton("Remix Extracted Frame…")
         self.animate_button = QPushButton("Animate Extracted Frame…")
-        self.ingest_button = QPushButton("Review Trimmed Clip in Ingest…")
+        self.ingest_button = QPushButton("Copy Trim Receipt Path" if copy_frame_for_organizer
+                                         else "Review Trimmed Clip in Ingest…")
         self.frame_ingest_button.clicked.connect(self.send_frame_to_ingest)
         self.remix_button.clicked.connect(lambda: self._emit_frame(self.remix_requested))
         self.animate_button.clicked.connect(lambda: self._emit_frame(self.animate_requested))
@@ -121,6 +128,10 @@ class VideoFinishingDialog(QDialog):
         for button in (self.frame_ingest_button, self.remix_button, self.animate_button, self.ingest_button):
             next_actions.addWidget(button)
         layout.addLayout(next_actions)
+        self.original_receipt_button = QPushButton("Copy Original Video Receipt Path")
+        self.original_receipt_button.setVisible(copy_frame_for_organizer)
+        self.original_receipt_button.clicked.connect(lambda: self.send_trim_to_ingest(copy_original=True))
+        layout.addWidget(self.original_receipt_button, 0, Qt.AlignLeft)
         saved = QHBoxLayout()
         self.saved_frame = QComboBox(); self.saved_frame.setAccessibleName("Saved extracted frame")
         self.saved_trim = QComboBox(); self.saved_trim.setAccessibleName("Saved trimmed clip")
@@ -240,7 +251,8 @@ class VideoFinishingDialog(QDialog):
         if not self._instruction_allowed():return
         def work(job):
             return discover_finished_video(self.storage_root / "finishing", self.asset,
-                self.request, self._source_descriptor(), should_cancel=lambda: job.cancel_requested)
+                self.request, self._source_descriptor(), should_cancel=lambda: job.cancel_requested,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)
         def complete(result):
             self._saved_frames = list(result["frames"])
             self._saved_trims = list(result["trims"])
@@ -340,6 +352,7 @@ class VideoFinishingDialog(QDialog):
         self.animate_button.setEnabled(ready and self._frame_result is not None)
         self.frame_ingest_button.setEnabled(ready and self._frame_result is not None)
         self.ingest_button.setEnabled(ready and self._trim_result is not None)
+        self.original_receipt_button.setEnabled(ready and self._trim_result is not None)
         self.saved_frame.setEnabled(ready and bool(self._saved_frames))
         self.saved_trim.setEnabled(ready and bool(self._saved_trims))
         self.find_saved_button.setEnabled(ready)
@@ -349,7 +362,8 @@ class VideoFinishingDialog(QDialog):
         if not self._instruction_allowed():return
         from .video_preview_dialog import VideoPreviewDialog
         player = VideoPreviewDialog(self.path, self.asset, allowed_root=self.allowed_root,
-                                    settings=self.settings, parent=self)
+                                    settings=self.settings, runtime_binding=self.runtime_binding,
+                                    decoder_lifetime=self.decoder_lifetime, parent=self)
         self._preview = player
         player.selected_frame_changed.connect(lambda index: self.frame_index.setValue(index + 1))
         player.background_work_finished.connect(self._advance_close)
@@ -368,7 +382,8 @@ class VideoFinishingDialog(QDialog):
             root = self._finishing_root()
             destination = root / f"frame-{self.asset.sha256[:12]}-{index + 1}-{uuid4().hex[:12]}.png"
             return extract_verified_frame(self.path, self.asset, self.request, index,
-                destination, allowed_root=root, should_cancel=lambda: job.cancel_requested)
+                destination, allowed_root=root, should_cancel=lambda: job.cancel_requested,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)
         def complete(result):
             self._frame_result = result
             self._saved_frames.append(result)
@@ -384,7 +399,9 @@ class VideoFinishingDialog(QDialog):
             root = self._finishing_root()
             destination = root / f"trim-{self.asset.sha256[:12]}-{first + 1}-{stop}-{uuid4().hex[:12]}.mp4"
             return trim_verified_video(self.path, self.asset, self.request, first, stop,
-                destination, allowed_root=root, should_cancel=lambda: job.cancel_requested)
+                destination, allowed_root=root, should_cancel=lambda: job.cancel_requested,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime,
+                encoder_binding=self.encoder_binding)
         def complete(result):
             self._trim_result = result
             self._saved_trims.append(result)
@@ -399,13 +416,15 @@ class VideoFinishingDialog(QDialog):
             return
         source_path, asset, request = self.path, self.asset, self.request
         verified_source = self.verified_source
+        runtime_binding, decoder_lifetime = self.runtime_binding, self.decoder_lifetime
         def provenance_provider():
             matches = [value for value in verified_source()
                        if Path(value.get("path", "")) == source_path
                        and value.get("sha256") == asset.sha256]
             if len(matches) != 1:
                 raise ValueError("The generated source is no longer one exact verified output.")
-            return verify_extracted_frame(result, matches[0], request)
+            return verify_extracted_frame(result, matches[0], request,
+                runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
         def work(_job):
             provenance_provider()
             return {"path": result.output_path,
@@ -420,10 +439,17 @@ class VideoFinishingDialog(QDialog):
         def descriptor():
             return self._source_descriptor()
         def verify_handoff(prepared):
-            return verify_prepared_frame_ingest(prepared, result, descriptor(), self.request)
+            return verify_prepared_frame_ingest(prepared, result, descriptor(), self.request,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)
         def work(_job):
-            return prepare_frame_ingest(result, descriptor(), self.request)
+            return prepare_frame_ingest(result, descriptor(), self.request,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)
         def complete(prepared):
+            if self._copy_frame_for_organizer:
+                from PySide6.QtGui import QGuiApplication
+                QGuiApplication.clipboard().setText(str(prepared.output_path))
+                self.status.setText("Frame path copied. In Media Organizer, choose Add Images and Copy to Ingest. The frame and its video lineage are saved together.")
+                return
             self.frame_ingest_requested.emit({
                 "path": prepared.output_path,
                 "expected_image_sha256": prepared.image_sha256,
@@ -434,18 +460,33 @@ class VideoFinishingDialog(QDialog):
             self.status.setText("Extracted frame prepared with unreviewed lineage. Review it in Ingest before keeping it.")
         self._run("Prepare extracted frame for Ingest", work, complete, resource="io")
 
-    def send_trim_to_ingest(self):
-        if not self._instruction_allowed():return
+    def send_trim_to_ingest(self, *, copy_original=False):
         result = self._trim_result
         if result is None:
             return
         def verified_outputs(check_path):
             if Path(check_path).absolute() != result.receipt_path.absolute():
                 raise ValueError("The selected finishing receipt differs from exact reviewed work.")
-            return [verified_trimmed_output(result, self._source_descriptor(), self.request)]
+            return [verified_trimmed_output(result, self._source_descriptor(), self.request,
+                runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime)]
         def work(_job):
             return verified_outputs(result.receipt_path)
-        def complete(_outputs):
+        def complete(outputs):
+            if self._copy_frame_for_organizer:
+                from PySide6.QtGui import QGuiApplication
+                output, = outputs
+                if copy_original:
+                    original = output["generation"]["finishing"]["original_output_receipt"]
+                    path = Path(original["path"])
+                    if not path.is_absolute() or path.name != "receipt.json":
+                        raise ValueError("The original Manager video job receipt is unavailable.")
+                    message = "Original receipt path copied. Paste it when Organizer asks for the original Manager video."
+                else:
+                    path = Path(output["output_receipt"]["path"])
+                    message = "Trim receipt path copied. In Organizer, choose Review Manager Result and paste it. Then copy the original receipt path here."
+                QGuiApplication.clipboard().setText(str(path))
+                self.status.setText(message)
+                return
             self.ingest_requested.emit({"receipt_path": str(result.receipt_path),
                 "source_path": str(result.output_path), "verified_outputs": verified_outputs})
             self.status.setText("Trimmed video opened in Ingest for explicit review and copy.")

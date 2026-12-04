@@ -46,6 +46,9 @@ class JobProgress:
         return bool(getattr(self,"_thread_start_error","")) and not (
             entered is not None and entered.is_set())
 
+    # Notification diagnostics do not change operation identity or outcome.
+
+
     @property
     def percent(self) -> float:
         return (self.current/self.total*100) if self.total else 0.0

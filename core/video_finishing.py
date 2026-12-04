@@ -91,10 +91,11 @@ def _destination(destination, allowed_root, suffix: str) -> tuple[Path, Path]:
 
 
 def _source_check(path: Path, asset: VideoSourceAsset, request: VideoGenerationRequest,
-                  cancel, deadline: float) -> None:
+                  cancel, deadline: float, *, runtime_binding=None, decoder_lifetime=None) -> None:
     _hash_source(path, asset, cancel, deadline)
     observed = verify_video_output(path, _request_for_asset(request, asset),
-        allowed_root=path.parent, should_cancel=cancel, max_seconds=_remaining(deadline))
+        allowed_root=path.parent, should_cancel=cancel, max_seconds=_remaining(deadline),
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     if (observed.asset.sha256, observed.asset.byte_length, observed.asset.stream_id,
             observed.asset.timing) != (asset.sha256, asset.byte_length, asset.stream_id, asset.timing):
         raise VideoOutputProcessingError("The reviewed video source or timeline changed.")
@@ -129,6 +130,7 @@ def extract_verified_frame(
     source_request: VideoGenerationRequest, frame_index: int,
     destination: str | Path, *, allowed_root: str | Path,
     should_cancel: Callable[[], bool] | None = None, timeout_seconds: float = 120,
+    runtime_binding=None, decoder_lifetime=None,
 ) -> ExtractedFrame:
     """Full-check and extract one observed frame to a new PNG with exact lineage."""
     if (type(frame_index) is not int or not 0 <= frame_index < source_asset.timing.frame_count
@@ -137,10 +139,12 @@ def extract_verified_frame(
     target, receipt = _destination(destination, allowed_root, ".png")
     source = Path(source_path).absolute()
     deadline = monotonic() + timeout_seconds
-    _source_check(source, source_asset, source_request, should_cancel, deadline)
+    _source_check(source, source_asset, source_request, should_cancel, deadline,
+                  runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     pts = source_asset.timing.frame_pts[frame_index]
     frames = iter_video_preview_frames(source, source_asset, allowed_root=source.parent,
-        start_pts=pts, should_cancel=should_cancel, max_seconds=_remaining(deadline))
+        start_pts=pts, should_cancel=should_cancel, max_seconds=_remaining(deadline),
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     try:
         frame = next(frames)
     finally:
@@ -185,6 +189,7 @@ def trim_verified_video(
     source_request: VideoGenerationRequest, first_frame: int, stop_frame: int,
     destination: str | Path, *, allowed_root: str | Path,
     should_cancel: Callable[[], bool] | None = None, timeout_seconds: float = 180,
+    runtime_binding=None, decoder_lifetime=None, encoder_binding=None,
 ) -> TrimmedVideo:
     """Transcode a reviewed half-open frame interval to a new silent MP4.
 
@@ -208,7 +213,8 @@ def trim_verified_video(
     target, receipt = _destination(destination, allowed_root, ".mp4")
     source = Path(source_path).absolute()
     deadline = monotonic() + timeout_seconds
-    _source_check(source, source_asset, source_request, should_cancel, deadline)
+    _source_check(source, source_asset, source_request, should_cancel, deadline,
+                  runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     output_count = stop_frame - first_frame
     output_request = replace(_request_for_asset(source_request, source_asset), frame_count=output_count)
     limit = min(MAX_VIDEO_BYTES, source_request.expected_output_bytes or MAX_VIDEO_BYTES,
@@ -225,13 +231,15 @@ def trim_verified_video(
             "height": output_request.height, "first_frame": first_frame,
             "stop_frame": stop_frame, "stage_id": stage_id,
             "source_max_bytes": MAX_VIDEO_BYTES, "output_max_bytes": limit,
-            "timeout_seconds": _remaining(deadline)}, should_cancel=should_cancel, deadline=deadline)
+            "timeout_seconds": _remaining(deadline)}, should_cancel=should_cancel, deadline=deadline,
+            encoder_binding=encoder_binding)
         if (result.get("source_sha256") != source_asset.sha256
                 or result.get("selected_frames") != output_count
                 or stage.stat(follow_symlinks=False).st_ino != stage_id):
             raise VideoOutputProcessingError("The isolated trim changed exact source or stage evidence.")
         verified = verify_video_output(stage, output_request, allowed_root=target.parent,
-            should_cancel=should_cancel, max_seconds=_remaining(deadline), max_bytes=limit)
+            should_cancel=should_cancel, max_seconds=_remaining(deadline), max_bytes=limit,
+            runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
         output = verified.asset
         selected = points[first_frame:stop_frame]
         if tuple(timing.seconds_at(p) - timing.seconds_at(selected[0]) for p in selected) != tuple(
@@ -262,7 +270,7 @@ def trim_verified_video(
 def verified_trimmed_output(
     trimmed: TrimmedVideo, original_descriptor: dict,
     source_request: VideoGenerationRequest,
-    *, should_cancel: Callable[[], bool] | None = None,
+    *, should_cancel: Callable[[], bool] | None = None, runtime_binding=None, decoder_lifetime=None,
 ) -> dict:
     """Recheck a finished result and project its exact lineage for Ingest.
 
@@ -279,7 +287,8 @@ def verified_trimmed_output(
     if not source_path.is_file():
         raise VideoOutputProcessingError("The original verified video is unavailable.")
     deadline = monotonic() + 120
-    _source_check(source_path, source, source_request, should_cancel, deadline)
+    _source_check(source_path, source, source_request, should_cancel, deadline,
+                  runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     target, receipt = trimmed.output_path.absolute(), trimmed.receipt_path.absolute()
     if receipt != target.with_name(f".{target.name}.collectigen-finishing.json"):
         raise VideoOutputProcessingError("The exact trim receipt path changed.")
@@ -315,7 +324,8 @@ def verified_trimmed_output(
     output_request = replace(_request_for_asset(source_request, source),
                              frame_count=output.timing.frame_count)
     observed = verify_video_output(target, output_request, allowed_root=target.parent,
-        max_seconds=_remaining(deadline), should_cancel=should_cancel)
+        max_seconds=_remaining(deadline), should_cancel=should_cancel,
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     if observed.asset.to_dict() != output.to_dict():
         raise VideoOutputProcessingError("The finished clip differs from its exact receipt.")
     _hash_source(source_path, source, should_cancel, deadline)
@@ -342,7 +352,7 @@ def verified_trimmed_output(
 def verify_extracted_frame(
     extracted: ExtractedFrame, original_descriptor: dict,
     source_request: VideoGenerationRequest,
-    *, should_cancel: Callable[[], bool] | None = None,
+    *, should_cancel: Callable[[], bool] | None = None, runtime_binding=None, decoder_lifetime=None,
 ) -> DerivedFrameReference:
     """Recheck the exact PNG, receipt, and original clip before reuse."""
     source = extracted.source
@@ -352,7 +362,8 @@ def verify_extracted_frame(
         raise VideoOutputProcessingError("The original verified video differs from the extracted frame.")
     source_path = Path(original_descriptor.get("path", "")).absolute()
     deadline = monotonic() + 120
-    _source_check(source_path, source, source_request, should_cancel, deadline)
+    _source_check(source_path, source, source_request, should_cancel, deadline,
+                  runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     target, receipt = extracted.output_path.absolute(), extracted.receipt_path.absolute()
     if receipt != target.with_name(f".{target.name}.collectigen-finishing.json"):
         raise VideoOutputProcessingError("The exact frame receipt path changed.")
@@ -398,10 +409,11 @@ def verify_extracted_frame(
 
 def prepare_frame_ingest(
     extracted: ExtractedFrame, original_descriptor: dict,
-    source_request: VideoGenerationRequest,
+    source_request: VideoGenerationRequest, *, runtime_binding=None, decoder_lifetime=None,
 ) -> PreparedFrameIngest:
     """No-clobber Image Knowledge sidecar for a selected observed frame."""
-    reference = verify_extracted_frame(extracted, original_descriptor, source_request)
+    reference = verify_extracted_frame(extracted, original_descriptor, source_request,
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     from .annotation import ImageAnnotation
     from .image_record import _atomic_create_text
     target = extracted.output_path.absolute()
@@ -439,13 +451,15 @@ def prepare_frame_ingest(
             raise VideoOutputProcessingError("The extracted frame gained Image Knowledge during preparation.") from exc
     prepared = PreparedFrameIngest(target, sidecar, reference.output_sha256,
                                   hashlib.sha256(raw).hexdigest(), reference)
-    verify_prepared_frame_ingest(prepared, extracted, original_descriptor, source_request)
+    verify_prepared_frame_ingest(prepared, extracted, original_descriptor, source_request,
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     return prepared
 
 
 def verify_prepared_frame_ingest(
     prepared: PreparedFrameIngest, extracted: ExtractedFrame,
-    original_descriptor: dict, source_request: VideoGenerationRequest,
+    original_descriptor: dict, source_request: VideoGenerationRequest, *,
+    runtime_binding=None, decoder_lifetime=None,
 ) -> PreparedFrameIngest:
     """Recheck source clip, frame receipt, PNG and sidecar before normal Ingest."""
     if (not isinstance(prepared, PreparedFrameIngest)
@@ -453,7 +467,8 @@ def verify_prepared_frame_ingest(
             or prepared.sidecar_path != prepared.output_path.with_suffix(".tags.json")
             or prepared.reference != extracted.reference):
         raise VideoOutputProcessingError("The frame Ingest family differs from exact reviewed work.")
-    reference = verify_extracted_frame(extracted, original_descriptor, source_request)
+    reference = verify_extracted_frame(extracted, original_descriptor, source_request,
+        runtime_binding=runtime_binding, decoder_lifetime=decoder_lifetime)
     if prepared.image_sha256 != reference.output_sha256:
         raise VideoOutputProcessingError("The frame Ingest PNG identity changed.")
     _assert_unredirected(prepared.sidecar_path)
@@ -482,6 +497,7 @@ def discover_finished_video(
     source_request: VideoGenerationRequest, original_descriptor: dict, *,
     should_cancel: Callable[[], bool] | None = None,
     max_entries: int = 128, max_results: int = 12,
+    runtime_binding=None, decoder_lifetime=None,
 ) -> dict:
     """Find only this clip's published, fully reverified finishing receipts.
 
@@ -535,13 +551,15 @@ def discover_finished_video(
                 reference = DerivedFrameReference.from_dict(value["frame"])
                 result = ExtractedFrame(path, receipt, source_asset, reference)
                 verify_extracted_frame(result, original_descriptor, source_request,
-                                       should_cancel=should_cancel)
+                    should_cancel=should_cancel, runtime_binding=runtime_binding,
+                    decoder_lifetime=decoder_lifetime)
                 frames.append(result)
             elif path.suffix == ".mp4" and value.get("operation") == "trim":
                 lineage = DerivedClipMapping.from_dict(value["lineage"])
                 result = TrimmedVideo(path, receipt, VideoVerification(lineage.output_asset, {}), lineage)
                 verified_trimmed_output(result, original_descriptor, source_request,
-                                        should_cancel=should_cancel)
+                    should_cancel=should_cancel, runtime_binding=runtime_binding,
+                    decoder_lifetime=decoder_lifetime)
                 trims.append(result)
             else:
                 raise VideoOutputProcessingError("Saved finishing operation differs.")

@@ -5,11 +5,17 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 
 
 CATALOG = Path(__file__).with_name("assistant_actions.json")
 GUIDE_PATH = "help/assistant/actions.json"
 MARKDOWN_PATH = "help/assistant/README.md"
+ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+){1,7}\Z")
+
+
+def load_catalog() -> dict:
+    return json.loads(CATALOG.read_text(encoding="utf-8"))
 
 
 def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
@@ -23,11 +29,25 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
     entry = modules.get(component)
     if entry is None:
         raise ValueError(f"No assistant guide for component {component!r}.")
+    actions = []
+    seen = set()
+    for action in entry["actions"]:
+        identity = action["id"]
+        if type(identity) is not str or len(identity) > 80 or not ACTION_ID.fullmatch(identity) or identity in seen:
+            raise ValueError("Invalid or duplicate assistant action ID.")
+        seen.add(identity)
+        example = action["example"]
+        if (type(example) is not dict or set(example) != {"request", "result"}
+                or any(type(value) is not str or not value.strip() or len(value) > 1024
+                       for value in (action["confirmation"], *example.values()))):
+            raise ValueError(f"Invalid confirmation or example for {identity}.")
+        actions.append({**action, "local_help": f"README.md#{identity}"})
     guide = {
         "schema_version": catalog["schema_version"],
         "component_id": component,
         "software_version": version,
         **entry,
+        "actions": actions,
     }
     if component == "collectigen.suite-manager":
         guide["suite_index"] = {
@@ -48,17 +68,28 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
             f"- {module['name']} (`{identity}`). Read `{GUIDE_PATH}` in its installed package."
             for identity, module in modules.items()
         )
-    for action in entry["actions"]:
+    for action in actions:
         lines.extend([
-            "", f"## {action['title']}", "", f"Action ID `{action['id']}`.",
+            "", f'<a id="{action["id"]}"></a>', "", f"## {action['title']}", "", f"Action ID `{action['id']}`.",
             "", action["summary"], "", f"Requirements. {action['prerequisites']}",
-            "", f"Effects and approval. {action['effects']}",
+            "", f"Effects. {action['effects']}", "", f"Approval. {action['confirmation']}",
+            "", f"Example request. {action['example']['request']}",
+            "", f"Example result. {action['example']['result']}",
             "", f"Recovery. {action['recovery']}",
         ])
     return {
         GUIDE_PATH: json.dumps(guide, indent=2, ensure_ascii=False) + "\n",
         MARKDOWN_PATH: "\n".join(lines) + "\n",
     }
+
+
+def guide_readme(readme: bytes) -> bytes:
+    links = (
+        f"\n\n## Assistant guides\n\n"
+        f"- [Action guide]({MARKDOWN_PATH})\n"
+        f"- [Machine-readable actions]({GUIDE_PATH})\n"
+    )
+    return readme.rstrip() + links.encode("utf-8")
 
 
 def main() -> None:
@@ -70,7 +101,7 @@ def main() -> None:
         parser.error("--package-root must name an existing staging directory.")
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
-        catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+        catalog = load_catalog()
         guides = render_guides(manifest, catalog)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))

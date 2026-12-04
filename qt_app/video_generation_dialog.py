@@ -16,7 +16,7 @@ from .help_content import section_help
 from .dialog_lifetime import settle_learning_action,learning_dialog_choices,add_confirmation_reading,question_with_learning
 
 from PySide6.QtCore import Qt, QTimer, Signal
-from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtGui import QGuiApplication, QImage, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout, QGroupBox,
     QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea,
@@ -35,7 +35,7 @@ from core.model_resource_registry import ModelResourceError
 from core.model_organization import normalize_model_family
 from core.model_selection import protected_model_roots
 from core.training_source_io import read_stable_training_source
-from core.video_generation_draft import VideoAuthoringDraft, load_video_draft, save_video_draft
+from core.video_generation_draft import VideoAuthoringDraft, load_video_draft, save_video_draft, scoped_video_draft_path
 from core.video_runtime_preferences import load_video_runtime_preferences, save_video_runtime_preferences
 from core.video_decoder import verify_video_output
 from core.video_generation import ImageSourceReference, Rational, VideoGenerationRequest, VideoSourceAsset
@@ -109,26 +109,37 @@ class VideoGenerationDialog(QDialog):
     workspace_closed = Signal()
     draft_save_finished = Signal()
     background_work_finished = Signal()
+    offline_draft_work_settled = Signal()
     ingest_requested = Signal(object)
     frame_ingest_requested = Signal(object)
     job_finished = Signal(object)
 
     def __init__(self, jobs, registry, settings, storage_root, parent=None, *,
-                 adapter_factory=None, verify_output=None, pinned_wan_resource_id=""):
+                 adapter_factory=None, verify_output=None, pinned_wan_resource_id="",
+                 runtime_binding=None, decoder_lifetime=None, scoped_drafts=False, runtime_allowed=True,
+                 encoder_binding=None, draft_load_allowed=None, copy_receipt_for_organizer=False):
         super().__init__(parent)
         self._instruction_initializing=True
         self._instruction_returned=False
         self.finished.connect(lambda _result:setattr(self,"_instruction_returned",True))
         self.jobs, self.registry, self.settings = jobs, registry, settings
         self.storage_root = Path(storage_root).absolute()
+        self.scoped_drafts = scoped_drafts
+        self._draft_load_allowed = draft_load_allowed
+        self._copy_receipt_for_organizer = copy_receipt_for_organizer
+        self.runtime_allowed = runtime_allowed
         self.adapter_factory = adapter_factory
         self.pinned_wan_resource_id = pinned_wan_resource_id
+        self.runtime_binding, self.decoder_lifetime = runtime_binding, decoder_lifetime
+        self.encoder_binding = encoder_binding if runtime_allowed else None
         self._video_output_preview = None
         self._verify_output = verify_output or (lambda path, request: verify_video_output(
             path, request, allowed_root=self.storage_root / "jobs"))
         self.service = VideoExecutionService(self.storage_root / "jobs", jobs,
             verify_output=self._verify_output, registry=self.registry,
-            protected_roots=protected_model_roots(self.settings))
+            protected_roots=protected_model_roots(self.settings),
+            runtime_binding=self.runtime_binding, decoder_lifetime=self.decoder_lifetime,
+            encoder_binding=self.encoder_binding)
         self._task = None
         self._task_label = ""
         self._task_cancelable = False
@@ -168,6 +179,7 @@ class VideoGenerationDialog(QDialog):
         self._clean_setup_snapshot = None
         self._setup_digest = None
         self._draft_close_pending = False
+        self._draft_picker_open = False
         self._discarded_close_snapshot = None
         self._closed = False
         self._preview_player = None
@@ -188,7 +200,7 @@ class VideoGenerationDialog(QDialog):
         self._job_timer.setInterval(300)
         self._job_timer.timeout.connect(self._poll_job)
         self.job_finished.connect(self._job_terminal)
-        self.setWindowTitle("Generate Video")
+        self.setWindowTitle("Generate Video" if runtime_allowed else "Plan a Video")
         self.setMinimumSize(900, 700)
         outer = QVBoxLayout(self)
         heading=QHBoxLayout()
@@ -200,7 +212,9 @@ class VideoGenerationDialog(QDialog):
         heading = QLabel("Generate a short, silent video")
         heading.setObjectName("sectionTitle")
         outer.addWidget(heading)
-        intro = QLabel("Describe the clip, choose its models, then check local setup and any source image before generating. Review verified clips in Ingest.")
+        intro = QLabel("Use one exact Wan2.2 TI2V-5B transformer, UMT5 text encoder and VAE in an isolated local Comfy process. Review the graph and any source crop before submitting. Verified clips return to Ingest unreviewed.")
+        if not runtime_allowed:
+            intro.setText("Describe the video, review its output settings, and save a draft. Generator access is unavailable here.")
         intro.setWordWrap(True)
         outer.addWidget(intro)
         self.section_bar = QTabBar()
@@ -510,6 +524,12 @@ class VideoGenerationDialog(QDialog):
                                  (models_box,), (runtime_box,))
         form_stack.addStretch(1)
         self.section_bar.currentChanged.connect(self._show_section)
+        if not runtime_allowed:
+            self.section_bar.removeTab(2)
+            self.section_bar.removeTab(1)
+            self.section_bar.hide()
+            self.setup_jump_button.hide()
+            save_scope.setText("Save Draft keeps this request in Manager's Video draft folder.")
         self._show_section(0)
 
         self.review = QPlainTextEdit()
@@ -532,7 +552,10 @@ class VideoGenerationDialog(QDialog):
         )
         self.preview_video_button = QPushButton("Preview Video…")
         self.finish_video_button = QPushButton("Finish Video…")
-        self.ingest_button = QPushButton("Send Verified Video to Ingest")
+        self.ingest_button = QPushButton("Copy Video Receipt Path" if copy_receipt_for_organizer
+                                         else "Send Verified Video to Ingest")
+        if copy_receipt_for_organizer:
+            self.ingest_button.setToolTip("Use the path in Organizer under Import > Review Manager Result.")
         self.stop_button = QPushButton("Stop Runtime")
         self.close_button = QPushButton("Close Workspace")
         self.cancel_step_button = QPushButton("Cancel Current Step")
@@ -579,7 +602,10 @@ class VideoGenerationDialog(QDialog):
         self.append_intent.toggled.connect(self._invalidate)
         self._task_changed()
         try:
-            self._apply_local_setup()
+            if runtime_allowed:
+                self._apply_local_setup()
+            else:
+                self._set_status("Enter a prompt, then save the draft when ready.")
         except Exception as exc:
             self._set_status(f"Saved local video setup was not loaded: {exc}")
         self._clean_draft_snapshot = self._draft_display_snapshot()
@@ -640,6 +666,8 @@ class VideoGenerationDialog(QDialog):
                     self._shutdown_stop_failed = True
         self._update_actions()
         self._advance_shutdown()
+        if not self.runtime_allowed and not self._busy():
+            self.offline_draft_work_settled.emit()
 
     def _failed_task(self, task, error):
         if self._task is task:
@@ -682,6 +710,8 @@ class VideoGenerationDialog(QDialog):
                     self._shutdown_stop_failed = True
             self._update_actions()
             self._advance_shutdown()
+            if not self.runtime_allowed and not self._busy():
+                self.offline_draft_work_settled.emit()
 
     def cancel_current_step(self):
         if self._task is None or not self._task_cancelable:
@@ -691,6 +721,8 @@ class VideoGenerationDialog(QDialog):
         self._task_cancelable = False
         self._set_status("Read-only step cancelled. No runtime or video job was stopped.")
         self._update_actions()
+        if not self.runtime_allowed:
+            self.offline_draft_work_settled.emit()
 
     def _invalidate(self, *_args):
         self._clear_memory_status()
@@ -945,6 +977,8 @@ class VideoGenerationDialog(QDialog):
         self.scroll.verticalScrollBar().setValue(0)
 
     def show_local_setup(self):
+        if not self.runtime_allowed:
+            return
         self.section_bar.setCurrentIndex(2)
         if self._runtime_storage_locator is not None:
             self.storage_options_button.setChecked(True)
@@ -977,7 +1011,8 @@ class VideoGenerationDialog(QDialog):
         self._clean_setup_snapshot = self._setup_snapshot()
 
     def save_local_setup(self, *, on_saved=None):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         fields = self._setup_fields()
         snapshot = self._setup_snapshot()
         expected = self._setup_digest
@@ -994,7 +1029,8 @@ class VideoGenerationDialog(QDialog):
         return True
 
     def reload_local_setup(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._runtime_storage_locator is not None or self._runtime_receipt is not None:
             self._set_status("Close the retained preparation through recovery before changing runtime setup.")
             return
@@ -1013,9 +1049,10 @@ class VideoGenerationDialog(QDialog):
         self._set_status("Saved local video setup loaded. Preview Setup to validate its current files and models.")
 
     def choose_source(self):
-        if not self._instruction_allowed():return
-        seal=self._instruction_context()
-        chosen, _ = QFileDialog.getOpenFileName(self, "Choose one source image", "",
+        if not self._instruction_allowed():
+            return
+        seal = self._instruction_context()
+        chosen = self._choose_draft_file(QFileDialog.getOpenFileName, "Choose one source image", "",
             "Still images (*.png *.jpg *.jpeg *.webp)")
         if not self._instruction_allowed(expected_context=seal):return
         if chosen:
@@ -1038,6 +1075,18 @@ class VideoGenerationDialog(QDialog):
             return converted, identity, lineage
         def complete(value):
             converted, identity, lineage = value
+            source_ref = ImageSourceReference(converted.png_sha256,
+                len(converted.png_bytes), digest(identity))
+            if not self.runtime_allowed and self._source_ref is None and self.task_choice.currentData() == "i2v":
+                if self._loaded_authoring is not None:
+                    saved_source = self._loaded_authoring.controls["source_image"]
+                    expected = ImageSourceReference.from_dict(saved_source) if saved_source is not None else None
+                else:
+                    expected = self._loaded_request.source_image if self._loaded_request is not None else None
+                if expected is not None and (source_ref.sha256, source_ref.byte_length, source_ref.source_state_sha256) != (
+                        expected.sha256, expected.byte_length, expected.source_state_sha256):
+                    self._set_status("This image or its source records differ from the saved draft. Choose the exact original image, or start a new video draft.")
+                    return
             image = QImage.fromData(converted.png_bytes)
             if image.isNull():
                 raise ValueError("The derived source PNG cannot be decoded.")
@@ -1045,8 +1094,7 @@ class VideoGenerationDialog(QDialog):
             self._source_conversion = converted
             self._frame_reference_provider = frame_reference_provider
             self._source_snapshot = lineage
-            self._source_ref = ImageSourceReference(converted.png_sha256,
-                len(converted.png_bytes), digest(identity))
+            self._source_ref = source_ref
             self._source_image = image
             self.source_preview.set_image(QPixmap.fromImage(image), path)
             self._source_preview_key = None
@@ -1061,7 +1109,8 @@ class VideoGenerationDialog(QDialog):
             self._invalidate()
             self._set_status("Source attached. Multiple recorded prompts were retained; enter the video prompt you want."
                 if len(records) > 1 else
-                "Source attached. Review its editable prompt and exact source lineage before submission.")
+                "Source attached. Review its editable prompt and exact source lineage before submission."
+                if self.runtime_allowed else "Source attached. Review its editable prompt and source lineage before saving the draft.")
             if callable(on_attached):
                 on_attached(self)
         self._run("Read selected video source", read, complete)
@@ -1101,7 +1150,8 @@ class VideoGenerationDialog(QDialog):
         return identity
 
     def choose_model(self, component):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._runtime_storage_locator is not None or self._runtime_receipt is not None or self._busy():
             return
         from .model_selector_dialog import ModelSelectorDialog
@@ -1241,7 +1291,8 @@ class VideoGenerationDialog(QDialog):
             "port": self.port.value(), "free_gib": self.free_gib.value()}
 
     def preview_setup(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._runtime_storage_locator is not None or self._runtime_receipt is not None:
             self._set_status("Close the retained preparation through recovery before changing runtime setup.")
             return
@@ -1262,7 +1313,8 @@ class VideoGenerationDialog(QDialog):
         self._run("Preview isolated Comfy setup", prepare, complete)
 
     def prepare_model_storage(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._busy() or self._runtime_receipt is not None or self._runtime_start_uncertain:
             return
         if self._runtime_storage_locator is not None:
@@ -1273,7 +1325,8 @@ class VideoGenerationDialog(QDialog):
             lambda config: self._open_runtime_storage(config=config))
 
     def recover_model_storage(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._busy() or self._runtime_receipt is not None:
             return
         locator = self._runtime_storage_locator
@@ -1373,7 +1426,8 @@ class VideoGenerationDialog(QDialog):
         self._clean_setup_snapshot = self._setup_snapshot()
 
     def start_runtime(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._busy() or self._runtime_receipt is not None or self._shutdown_requested:
             return
         if self._runtime_storage_locator is not None:
@@ -1522,7 +1576,8 @@ class VideoGenerationDialog(QDialog):
             source_state_provider=self._source_state_provider)
 
     def prepare_video(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         try:
             draft = self._typed_request()
         except Exception as exc:
@@ -1590,7 +1645,8 @@ class VideoGenerationDialog(QDialog):
         return f"{prefix}: {state}."
 
     def submit_video(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._prepared is None or self._adapter is None:
             self._set_status("Prepare and review a video first."); return
         graph = self._prepared["graph_plan"]
@@ -1668,7 +1724,8 @@ class VideoGenerationDialog(QDialog):
                   complete, cancelable=False)
 
     def preview_video(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._verified_receipt is None:
             return
         output = self._verified_receipt["outputs"][0]
@@ -1689,7 +1746,8 @@ class VideoGenerationDialog(QDialog):
         self._advance_shutdown()
 
     def finish_video(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._verified_receipt is None:
             return
         output = self._verified_receipt["outputs"][0]
@@ -1699,7 +1757,9 @@ class VideoGenerationDialog(QDialog):
             VideoSourceAsset.from_dict(output["source_asset"]), request,
             allowed_root=self.storage_root / "jobs", storage_root=self.storage_root,
             verified_source=lambda: self.service.verified_video_outputs(self._verified_receipt),
-            settings=self.settings, parent=self)
+            settings=self.settings, runtime_binding=self.runtime_binding,
+            decoder_lifetime=self.decoder_lifetime, encoder_binding=self.encoder_binding,
+            copy_frame_for_organizer=self._copy_receipt_for_organizer, parent=self)
         self._finishing_dialog = dialog
         dialog.background_work_finished.connect(self._advance_shutdown)
         dialog.ingest_requested.connect(self.ingest_requested.emit)
@@ -1729,17 +1789,33 @@ class VideoGenerationDialog(QDialog):
             frame_reference_provider=handoff["frame_reference_provider"])
 
     def send_to_ingest(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._verified_receipt is None:
             return
+        receipt = deepcopy(self._verified_receipt)
+        if self._copy_receipt_for_organizer:
+            def copy_receipt(outputs):
+                if (self._shutdown_requested or self._verified_receipt != receipt
+                        or (self._draft_load_allowed is not None and not self._draft_load_allowed())):
+                    self._set_status("The video receipt path was not copied. Reopen the verified result and try again.")
+                    return
+                QGuiApplication.clipboard().setText(outputs[0]["output_receipt"]["path"])
+                self._set_status("Video receipt path copied. In Organizer, choose Import > Review Manager Result and select this receipt.")
+
+            self._run("Recheck verified video for Organizer",
+                      lambda: self.service.verified_video_outputs(receipt, allow_resize_recovery=False),
+                      copy_receipt, cancelable=False)
+            return
+
         def complete(outputs):
             output = outputs[0]
             self.ingest_requested.emit({"receipt_path": output["output_receipt"]["path"],
                 "source_path": output["path"], "service": self.service,
-                "receipt": deepcopy(self._verified_receipt)})
+                "receipt": receipt})
             self._set_status("Verified video opened in Ingest for explicit review and copy.")
         self._run("Recheck verified video for Ingest",
-                  lambda: self.service.verified_video_outputs(self._verified_receipt),
+                  lambda: self.service.verified_video_outputs(receipt),
                   complete, cancelable=False)
 
     def stop_runtime(self):
@@ -1980,7 +2056,9 @@ class VideoGenerationDialog(QDialog):
             box.setText("Save your video draft before leaving?")
         else:
             box.setText("Save your local video setup before leaving?")
-        box.setInformativeText("Save writes changed draft settings to a new file and saves changed local runtime settings. "
+        save_scope = ("Save writes changed draft settings to a new file and saves changed local runtime settings. "
+                      if self.runtime_allowed else "Save writes the edited draft to a new file. ")
+        box.setInformativeText(save_scope +
             "Discard leaves existing saved files untouched. Cancel keeps this workspace open.")
         box.setIcon(QMessageBox.Warning)
         box.setStandardButtons(QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel)
@@ -2036,29 +2114,35 @@ class VideoGenerationDialog(QDialog):
             completed(); return
         choice = self._confirm_draft_loss_choice()
         if choice == "discard":
-            self._discarded_close_snapshot = self._loss_snapshot()
             completed()
         elif choice == "save":
             self._draft_close_pending = True
             self._save_changes_then(completed)
 
     def save_draft(self, *, on_saved=None):
-        if not self._instruction_allowed():return
+        if self._draft_picker_open:
+            return False
         try:
             request = self._draft_request()
         except Exception as exc:
             self._set_status(f"Video draft could not be saved: {exc}"); return False
         try:
+            if self.scoped_drafts:
+                scoped_video_draft_path(self.storage_root, self.storage_root / "draft.json")
             self.storage_root.mkdir(parents=True, exist_ok=True)
-        except OSError as exc:
+        except (OSError, RuntimeError, ValueError) as exc:
             self._set_status(f"Video draft location is unavailable: {exc}"); return False
         seal=self._instruction_context()
-        path, _ = QFileDialog.getSaveFileName(self, "Save new video draft",
+        path = self._choose_draft_file(QFileDialog.getSaveFileName, "Save new video draft",
             str(self.storage_root / f"video-draft-{uuid4().hex}.json"), "Video draft (*.json)")
         if not self._instruction_allowed(expected_context=seal):return
         if not path:
             return False
-        target = Path(path).absolute()
+        try:
+            target = scoped_video_draft_path(self.storage_root, path) if self.scoped_drafts else Path(path).absolute()
+        except (OSError, RuntimeError, ValueError) as exc:
+            self._set_status(str(exc))
+            return False
         if target.exists() or target.suffix.casefold() != ".json":
             self._set_status("Choose a new .json filename. Existing drafts are never overwritten."); return False
         snapshot = self._draft_display_snapshot()
@@ -2075,22 +2159,51 @@ class VideoGenerationDialog(QDialog):
         return True
 
     def load_draft(self):
-        if not self._instruction_allowed():return
+        if self._draft_picker_open:
+            return
         if self._runtime_storage_locator is not None or self._busy():
             self._set_status("Close the retained preparation through recovery before loading another draft.")
             return
         self._guard_draft_loss(self._choose_draft_to_load)
 
+    @property
+    def draft_picker_open(self):
+        return self._draft_picker_open
+
+    def _choose_draft_file(self, picker, *args):
+        if self._draft_picker_open:
+            return ""
+        self._draft_picker_open = True
+        try:
+            path, _ = picker(self, *args)
+            return path
+        finally:
+            self._draft_picker_open = False
+            self.offline_draft_work_settled.emit()
+
     def _choose_draft_to_load(self):
-        if not self._instruction_allowed():return
-        seal=self._instruction_context()
-        path, _ = QFileDialog.getOpenFileName(self, "Load video draft",
-            str(self.storage_root), "Video draft (*.json)")
-        if not self._instruction_allowed(expected_context=seal):return
-        if not path:
+        if not self._can_load_draft():
             return
-        target = Path(path).absolute()
-        self._run("Load video draft", lambda: load_video_draft(target), self._restore_draft)
+        path = self._choose_draft_file(QFileDialog.getOpenFileName, "Load video draft",
+            str(self.storage_root), "Video draft (*.json)")
+        if not path or not self._can_load_draft():
+            return
+        try:
+            target = scoped_video_draft_path(self.storage_root, path) if self.scoped_drafts else Path(path).absolute()
+        except (OSError, RuntimeError, ValueError) as exc:
+            self._set_status(str(exc))
+            return
+        self._run("Load video draft", lambda: load_video_draft(target), self._apply_loaded_draft)
+
+    def _can_load_draft(self):
+        if self._draft_load_allowed is None or self._draft_load_allowed():
+            return True
+        self._set_status("Video draft was not loaded because the Manager session ended.")
+        return False
+
+    def _apply_loaded_draft(self, request):
+        if self._can_load_draft():
+            self._restore_draft(request)
 
     def _restore_draft(self, request):
         if self._runtime_receipt is not None or self._job_id or self._runtime_storage_locator is not None:
@@ -2182,6 +2295,8 @@ class VideoGenerationDialog(QDialog):
         self._set_status(
             "Exact draft retained for inspect and save; its fields cannot all execute in these controls."
             if self._loaded_future is not None else
+            "Draft loaded. Edit and save a new copy when ready."
+            if not self.runtime_allowed else
             "Draft loaded. Reattach the exact source, then review models and local runtime with Preview Setup."
             if request.source_image is not None else
             "Draft loaded. Review models and local runtime with Preview Setup before execution."
@@ -2224,8 +2339,11 @@ class VideoGenerationDialog(QDialog):
         self._clean_draft_snapshot = self._loaded_display_snapshot
         self._refresh_request_summary()
         self._refresh_video_output_summary()
-        self._set_status("Unfinished draft loaded. Complete the missing source or model choices, "
-            "then review local runtime with Preview Setup before execution.")
+        self._set_status(
+            "Unfinished draft loaded. Continue planning or save a new copy." if not self.runtime_allowed else
+            "Unfinished draft loaded. Complete the missing source or model choices, "
+            "then review local runtime with Preview Setup before execution."
+        )
         self._update_actions()
 
     def new_draft(self):
@@ -2279,7 +2397,9 @@ class VideoGenerationDialog(QDialog):
         self.hide()
 
     def close_workspace(self):
-        if not self._instruction_allowed():return
+        if self._draft_picker_open:
+            self._set_status("Finish or close the video draft chooser before closing this workspace.")
+            return
         if self._shutdown_requested:
             self._set_status("Video shutdown is finishing exact owned work before the app closes."); return
         if self._busy():
@@ -2302,7 +2422,8 @@ class VideoGenerationDialog(QDialog):
         self.close_workspace()
 
     def open_dependency_pack(self):
-        if not self._instruction_allowed():return
+        if not self.runtime_allowed:
+            return
         if self._shutdown_requested:
             return
         if self._pack_dialog is None:
@@ -2330,6 +2451,18 @@ class VideoGenerationDialog(QDialog):
         self.native_source_preview.prepare_for_privacy_capture()
 
     def _update_actions(self, *_args):
+        if not self.runtime_allowed:
+            idle = not self._busy() and not self._shutdown_requested
+            self.scroll.setEnabled(idle and self._loaded_future is None)
+            self.review.setVisible(self._loaded_future is not None)
+            self.review_loss.hide()
+            self.save_button.setEnabled(idle)
+            self.load_button.setEnabled(idle)
+            self.new_button.setEnabled(idle)
+            self.cancel_step_button.setEnabled(self._busy() and self._task_cancelable)
+            self.close_button.setEnabled(idle)
+            self._update_action_presentation()
+            return
         self._refresh_runtime_summary()
         busy = self._busy()
         retained = self._runtime_storage_locator is not None
@@ -2396,7 +2529,9 @@ class VideoGenerationDialog(QDialog):
 
     def _update_action_presentation(self, *_args):
         """Disclose the existing action buttons without changing their safety gates."""
-        if self.more_actions_button.isChecked():
+        if not self.runtime_allowed:
+            chosen = [button for button in (self.cancel_step_button, self.save_button) if button.isEnabled()]
+        elif self.more_actions_button.isChecked():
             chosen = list(self._action_buttons)
         else:
             chosen = []
@@ -2440,7 +2575,8 @@ class VideoGenerationDialog(QDialog):
             "Fewer Video Actions" if self.more_actions_button.isChecked()
             else "More Video Actions…"
         )
-        order = tuple((*chosen, self.more_actions_button, self.close_button))
+        disclosure = (self.more_actions_button,) if self.runtime_allowed else ()
+        order = (*chosen, *disclosure, self.close_button)
         if order == self._shown_action_buttons:
             return
         for button in (*self._action_buttons, self.more_actions_button, self.close_button):

@@ -538,6 +538,12 @@ class CharacterDatabase:
     def effective_knowledge_tag(self, kind: str, record_id: str) -> dict[str, Any]:
         return self.entity_tag_link(kind, record_id).effective_link
 
+    def reviewed_knowledge_tag_id(self, kind: str, record_id: str) -> str:
+        """Resolve reviewed link authority without treating a candidate as reviewed."""
+        link=self.effective_knowledge_tag(kind,record_id)
+        if not isinstance(link,dict) or link.get("status")!="reviewed":return ""
+        return str(link.get("tag_id") or "")
+
     def entity_tag_id(self, kind: str, record_id: str) -> str:
         return self.entity_tag_link(kind, record_id).tag_id
 

@@ -32,6 +32,27 @@ CORE_LOAD_MODULES = (
 )
 
 
+ORGANIZER_IMAGE_IMPORTS = (
+    ("PySide6", "PySide6", "__version__"),
+    ("Pillow", "PIL", "__version__"),
+)
+ORGANIZER_IMAGE_LOAD_MODULES = (
+    ("PySide6 Qt Core", "PySide6.QtCore"),
+    ("PySide6 Qt GUI", "PySide6.QtGui"),
+    ("PySide6 Qt Widgets", "PySide6.QtWidgets"),
+    ("Pillow imaging", "PIL.Image"),
+)
+
+
+def runtime_profile_modules(capability_profile: str = "collectigen-core"):
+    """Select a finite caller-admitted contract; never infer it from payload data."""
+    if capability_profile == "collectigen-core":
+        return CORE_IMPORTS, CORE_LOAD_MODULES
+    if capability_profile == "organizer-image":
+        return ORGANIZER_IMAGE_IMPORTS, ORGANIZER_IMAGE_LOAD_MODULES
+    raise ValueError("Unsupported runtime capability profile.")
+
+
 @dataclass(frozen=True)
 class RuntimeCheck:
     ready: bool
@@ -141,8 +162,10 @@ def install_pip_wheel(
 def load_expected_runtime_contract(
     pins_path: str | Path,
     lock_path: str | Path,
+    *, capability_profile: str = "collectigen-core",
 ) -> dict[str, Any]:
     """Load the checked-in dependency contract that determines runtime reuse."""
+    runtime_profile_modules(capability_profile)
     pins_file = Path(pins_path)
     lock_file = Path(lock_path)
     pins = load_manifest(pins_file)
@@ -164,8 +187,11 @@ def load_expected_runtime_contract(
         core_packages = {
             "PySide6": locked_versions["pyside6-essentials"],
             "Pillow": locked_versions["pillow"],
-            "PyAV": locked_versions["av"],
         }
+        if capability_profile == "collectigen-core":
+            core_packages["PyAV"] = locked_versions["av"]
+        elif set(locked_versions) != {"pillow", "pyside6-essentials", "shiboken6"}:
+            raise ValueError("The Organizer image lock has an unsupported package closure.")
         return {
             "python_version": str(pins["python"]["version"]),
             "architecture": str(pins["python"]["architecture"]),
@@ -178,11 +204,12 @@ def load_expected_runtime_contract(
         raise ValueError(f"The runtime dependency contract is incomplete: {exc}") from exc
 
 
-def core_import_issues() -> list[str]:
+def core_import_issues(*, capability_profile: str = "collectigen-core") -> list[str]:
+    imports,load_modules=runtime_profile_modules(capability_profile)
     issues: list[str] = []
     if sys.version_info < (3, 11):
         issues.append(f"Python {platform.python_version()} is older than the supported 3.11 minimum required by video playback.")
-    for display, module_name, version_attribute in CORE_IMPORTS:
+    for display, module_name, version_attribute in imports:
         try:
             module = importlib.import_module(module_name)
             version = str(getattr(module, version_attribute, "")).strip()
@@ -190,7 +217,7 @@ def core_import_issues() -> list[str]:
                 issues.append(f"{display} did not report a version.")
         except (ImportError, OSError, RuntimeError) as exc:
             issues.append(f"{display} could not load: {type(exc).__name__}: {exc}")
-    for display,module_name in CORE_LOAD_MODULES:
+    for display,module_name in load_modules:
         try:
             importlib.import_module(module_name)
         except (ImportError,OSError,RuntimeError) as exc:
@@ -205,10 +232,12 @@ def validate_runtime(
     runtime_root: str | Path | None = None,
     verify_hashes: bool = True,
     expected_contract: dict[str, Any] | None = None,
+    capability_profile: str = "collectigen-core",
 ) -> RuntimeCheck:
     """Validate a built portable runtime without coupling it to an app patch."""
     del application_version  # Retained for callers; app and runtime versions advance independently.
-    issues = core_import_issues()
+    imports,_=runtime_profile_modules(capability_profile)
+    issues = core_import_issues(capability_profile=capability_profile)
     manifest_file = Path(manifest_path)
     try:
         manifest = load_manifest(manifest_file)
@@ -219,8 +248,10 @@ def validate_runtime(
     schema = manifest.get("schema_version")
     if schema not in SUPPORTED_RUNTIME_MANIFEST_SCHEMAS:
         issues.append("Runtime manifest schema is missing or unsupported.")
-    if manifest.get("profile") != "collectigen-core":
-        issues.append("Runtime manifest does not identify a clean core runtime.")
+    if manifest.get("profile") != capability_profile:
+        issues.append("Runtime manifest does not identify the caller-admitted runtime profile.")
+    if capability_profile == "organizer-image" and schema != RUNTIME_MANIFEST_SCHEMA:
+        issues.append("Organizer image runtime requires the current reviewed manifest schema.")
     if manifest.get("architecture") != "amd64":
         issues.append("Runtime architecture is not the supported amd64 build.")
     if manifest.get("python_version") != platform.python_version():
@@ -230,7 +261,7 @@ def validate_runtime(
         )
 
     actual_versions: dict[str, str] = {}
-    for display, module_name, version_attribute in CORE_IMPORTS:
+    for display, module_name, version_attribute in imports:
         try:
             actual_versions[display] = str(
                 getattr(importlib.import_module(module_name), version_attribute, "")
@@ -241,6 +272,12 @@ def validate_runtime(
     if not isinstance(expected_versions, dict):
         issues.append("Runtime manifest has no resolved core-package inventory.")
     else:
+        if capability_profile == "organizer-image":
+            if set(expected_versions) != {"PySide6","Pillow"}:
+                issues.append("Organizer image core-package inventory has an unsupported closure.")
+            if any(str(row.get("name","")).casefold()=="av"
+                   for row in manifest.get("resolved_packages",[]) if isinstance(row,dict)):
+                issues.append("Organizer image base must not contain PyAV.")
         for display, actual in actual_versions.items():
             expected = str(expected_versions.get(display, ""))
             if not expected or expected != actual:

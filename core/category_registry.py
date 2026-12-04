@@ -551,6 +551,13 @@ class CategoryRegistry:
         self.save_user()
         return replacements
 
+    def reserved_category_ids(self) -> frozenset[str]:
+        """Loaded current/default/disabled/lifecycle IDs, never lost legacy history."""
+        reserved=set(self.categories) | set(self.default_categories) | set(self.disabled_default_ids)
+        if self.lifecycle_envelope is not None:
+            reserved.update(entry.reference.record_id for entry in self.lifecycle_envelope.entries)
+        return frozenset(reserved)
+
     def add(self, name: str, *, parent_id: str | None = None, description: str = "",
             ordering_group: str = "", ordering_priority: int | None = None,
             ordering_reviewed: bool = False, color: str = "", color_policy: str | None = None,

@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushB
     QTableWidget, QTableWidgetItem, QPlainTextEdit, QCheckBox, QSplitter)
 
 from .components import bind_status_footer
-from .history_task_lifetime import HistoryTaskLifetime
+from .history_workflow import HistoryTaskLifetime
 
 
 def history_decision(method):
