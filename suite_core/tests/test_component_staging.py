@@ -1,6 +1,7 @@
 import base64
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import stat
 import zipfile
@@ -105,6 +106,30 @@ def test_real_extract_activate_health_rollback_readback_and_data_preserved(tmp_p
     assert finish_or_recover(root, component=COMPONENT, trust_bytes=TRUST, rollback_approved=True) == before
     assert read_active(root) == before and data_hash(root) == saved
     assert (root / target["directory"]).is_dir()  # retained, not overwritten/deleted
+
+
+@pytest.mark.skipif(os.name != "nt", reason="exercises the Windows legacy path limit")
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_long_windows_payload_activates_or_recovers(tmp_path, interrupt):
+    root, before, _ = setup_root(tmp_path)
+    prefix = root / "State" / COMPONENT.value / ("staging-" + "0" * 32)
+    name = "bin/" + "/".join(["a" * 49, "b" * 49, "c" * 49, "d" * 38 + ".txt"])
+    assert len(str(prefix / name)) >= 260
+    pkg = package(tmp_path, contents={name: b"inert long-path fixture"})
+
+    def failpoint(phase):
+        if phase == "before_version_publish":
+            raise RuntimeError("interrupted before publish")
+
+    if interrupt:
+        with pytest.raises(RuntimeError, match="interrupted before publish"):
+            activate(root, before, pkg, failpoint=failpoint)
+        assert finish_or_recover(root, component=COMPONENT, trust_bytes=TRUST) == before
+        assert not list(prefix.parent.glob("staging-*"))
+    else:
+        target = activate(root, before, pkg)
+        assert finish_or_recover(root, component=COMPONENT, trust_bytes=TRUST, health_verified=True) == target
+        assert read_active(root) == target
 
 
 @pytest.mark.parametrize("phase", ["staging_created", "member_extracted", "before_version_publish", "version_published", "active_reference_replaced"])
