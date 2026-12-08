@@ -14,10 +14,38 @@ import pytest
 # locking, and retention beneath this repository-local root. An explicit
 # --basetemp or PYTEST_DEBUG_TEMPROOT remains authoritative.
 _REPOSITORY_TEMP_ROOT=Path(__file__).resolve().parent/"logs"/"pytest-temp"
+
+# Acquisition tests descend several numbered directories below that root and
+# write signed ``.part`` artifacts at the bottom. In a deep checkout the leaf
+# path passed the legacy Windows MAX_PATH limit (measured at 265 characters),
+# so file writes failed with ENOENT and 26 tests failed while the product code
+# was correct. Keep the documented root wherever it fits; use a short dedicated
+# root when it does not. This changes only where temp files land, never the
+# behavior under test.
+_WINDOWS_MAX_PATH=260
+_WINDOWS_PATH_RESERVE=170
+def _temp_root_fits_windows_limit(root: Path) -> bool:
+    return os.name!="nt" or len(str(root))+_WINDOWS_PATH_RESERVE<=_WINDOWS_MAX_PATH
+
 if "PYTEST_DEBUG_TEMPROOT" not in os.environ:
-    _REPOSITORY_TEMP_ROOT.mkdir(parents=True,exist_ok=True)
-    os.environ["PYTEST_DEBUG_TEMPROOT"]=str(_REPOSITORY_TEMP_ROOT)
-    os.environ["TAG_MANAGER_PYTEST_TEMP_USING_DEFAULT"]="1"
+    _temp_root=_REPOSITORY_TEMP_ROOT
+    _using_repository_default=True
+    if not _temp_root_fits_windows_limit(_temp_root):
+        for _candidate in (
+            Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"cgpytest",
+            Path(_REPOSITORY_TEMP_ROOT.anchor)/"_cgpytest",
+        ):
+            try:
+                _candidate.mkdir(parents=True,exist_ok=True)
+            except OSError:
+                continue
+            if _temp_root_fits_windows_limit(_candidate):
+                _temp_root=_candidate
+                _using_repository_default=False
+                break
+    _temp_root.mkdir(parents=True,exist_ok=True)
+    os.environ["PYTEST_DEBUG_TEMPROOT"]=str(_temp_root)
+    os.environ["TAG_MANAGER_PYTEST_TEMP_USING_DEFAULT"]="1" if _using_repository_default else "0"
 
 # Import-time application constants otherwise resolve pytest's default
 # AppSettings/AppState instances to the live development profile. Keep the

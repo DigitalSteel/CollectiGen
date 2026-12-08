@@ -1590,6 +1590,12 @@ process-specific application profiles avoid cross-environment permission and
 profile collisions; the cache is shared and must not be treated as run evidence.
 An explicit `--basetemp` remains available for specialized runs.
 
+On Windows, a checkout deep enough to push pytest's numbered directories past
+the legacy MAX_PATH limit uses a short dedicated root under
+`%LOCALAPPDATA%\cgpytest` instead. Without it the acquisition suite's signed
+`.part` paths reached 265 characters and failed with ENOENT even though the
+product code was correct. `PYTEST_DEBUG_TEMPROOT` overrides either choice.
+
 Routine visual regression uses a fast smoke pass across the seven main pages at
 the supported 1080p target:
 
