@@ -36,6 +36,14 @@ def _path(value):
     return Path(value).expanduser()
 
 
+def _failure(command: str, exc: BaseException) -> dict:
+    """One typed JSON refusal, even for failures outside command dispatch."""
+    text = str(exc).strip() or type(exc).__name__
+    return {"schema_version": 1, "command": command, "state": "hold",
+            "reason": text[:256], "error_type": type(exc).__name__,
+            "unexpected": True}
+
+
 def build_context(config: dict, *, live: bool = True, job_manager=None):
     code_root = _path(config["code_root"])
     data_root = _path(config["data_root"])
@@ -189,37 +197,43 @@ def main(argv=None):
     parser.add_argument("command", nargs="?")
     parser.add_argument("arguments", nargs="*")
     args = parser.parse_args(argv)
-    config_path = args.config.resolve()
-    config = json.loads(config_path.read_text(encoding="utf-8"))
+    command_name = args.command or "help"
+    try:
+        config_path = args.config.resolve()
+        config = json.loads(config_path.read_text(encoding="utf-8"))
 
-    if args.command == "job-host":
-        if args.job_host is None:
-            parser.error("job-host requires --job-host")
-        marker = Path(args.job_host)
-        marker.touch(exist_ok=True)
-        job_host(config_path, marker)
-        return 0
+        if args.command == "job-host":
+            if args.job_host is None:
+                parser.error("job-host requires --job-host")
+            marker = Path(args.job_host)
+            marker.touch(exist_ok=True)
+            job_host(config_path, marker)
+            return 0
 
-    if args.command is None:
-        parsed = {"command": "help", "args": {}}
-    else:
-        parsed = {"command": args.command, "args": parse_assignments(args.arguments)}
+        if args.command is None:
+            parsed = {"command": "help", "args": {}}
+        else:
+            parsed = {"command": args.command, "args": parse_assignments(args.arguments)}
+        command_name = parsed["command"]
 
-    if parsed["command"].startswith("job-"):
-        if args.job_host is None:
-            print(json.dumps({"schema_version": 1, "command": parsed["command"],
-                              "state": "hold", "reason": "job_host_required"}))
-            return 1
-        host = args.job_host.resolve()
-        ensure_job_host(config_path, host)
-        output = ask_job_host(host, parsed["command"], parsed["args"])
-    else:
-        context = build_context(config, live=not args.offline,
-                                job_manager=BackgroundJobManager())
-        output = commands.dispatch(context, parsed["command"], parsed["args"])
-    print(json.dumps(output, ensure_ascii=True))
-    return 0 if output.get("state") in ("ok", "installed", "started",
-                                        "stop_requested", "not_found") else 1
+        if parsed["command"].startswith("job-"):
+            if args.job_host is None:
+                print(json.dumps({"schema_version": 1, "command": parsed["command"],
+                                  "state": "hold", "reason": "job_host_required"}))
+                return 1
+            host = args.job_host.resolve()
+            ensure_job_host(config_path, host)
+            output = ask_job_host(host, parsed["command"], parsed["args"])
+        else:
+            context = build_context(config, live=not args.offline,
+                                    job_manager=BackgroundJobManager())
+            output = commands.dispatch(context, parsed["command"], parsed["args"])
+        print(json.dumps(output, ensure_ascii=True))
+        return 0 if output.get("state") in ("ok", "installed", "started",
+                                            "stop_requested", "not_found") else 1
+    except Exception as exc:
+        print(json.dumps(_failure(command_name, exc), ensure_ascii=True))
+        return 1
 
 
 if __name__ == "__main__":

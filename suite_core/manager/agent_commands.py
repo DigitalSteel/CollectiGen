@@ -211,7 +211,37 @@ def _locator_json(candidate, current):
     }
 
 
+def _feed_component_versions(listing: bytes, component: ComponentId, channel: str):
+    """Split a complete listing into this component's channel versions.
+
+    Discovery collapses 'no such release' and 'release already installed' into
+    the same missing candidate. Callers need the distinction to avoid an empty
+    ok that an agent cannot interpret.
+    """
+    rows = json.loads(listing.decode("utf-8"))
+    prefix = component.value + "/v"
+    in_feed, in_channel = [], []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("draft") is True:
+            continue
+        tag = row.get("tag_name")
+        if not isinstance(tag, str) or not tag.startswith(prefix):
+            continue
+        version = tag[len(prefix):]
+        in_feed.append(version)
+        if row.get("prerelease") == (channel == "beta"):
+            in_channel.append(version)
+    return in_feed, in_channel
+
+
 def _locator_offers(context: AgentContext, component_id=None, channel=None):
+    """Return (offers, holds) from one complete feed read.
+
+    A hold is reported for every requested component with no selectable offer:
+    a release absent from the feed, a release outside the channel, or a release
+    already covered by the verified installed version. It is never collapsed
+    into a silent empty answer.
+    """
     acquisition = _acquisition(context, require_trust=False)
     channel = channel or context.channel
     if channel not in ("beta", "stable"):
@@ -226,15 +256,26 @@ def _locator_offers(context: AgentContext, component_id=None, channel=None):
     installed = _installed_versions(context)
     components = (identity,) if identity is not None else discover_component_ids(
         listing, complete=True)
-    rows = []
+    offers, holds = [], []
     for component in components:
         current = installed.get(component.value)
         discovered = discover_releases(listing, component_id=component,
                                        channel=channel, current_version=current,
                                        complete=True)
         if discovered.candidate is not None:
-            rows.append(_locator_json(discovered.candidate, current))
-    return rows
+            offers.append(_locator_json(discovered.candidate, current))
+            continue
+        in_feed, in_channel = _feed_component_versions(listing, component, channel)
+        if not in_feed:
+            reason = "component_not_in_release_feed"
+        elif not in_channel:
+            reason = "no_release_for_channel"
+        else:
+            reason = discovered.state or "no_matching_release"
+        holds.append({"component_id": component.value, "reason": reason,
+                      "channel": channel, "current_version": current,
+                      "feed_versions": in_channel[:5]})
+    return offers, holds
 
 
 def _discover(context: AgentContext, component_id=None, channel=None):
@@ -273,8 +314,14 @@ def dispatch(context: AgentContext, command: str, args: dict | None = None) -> d
         return result(command, "unknown_command", reason="command_not_available")
     try:
         if command == "list-offers":
-            offers = _locator_offers(context, args.get("component_id"), args.get("channel"))
-            return result(command, "ok", offers=offers, count=len(offers))
+            offers, holds = _locator_offers(
+                context, args.get("component_id"), args.get("channel"))
+            if offers:
+                return result(command, "ok", offers=offers, count=len(offers),
+                              holds=holds)
+            reason = holds[0]["reason"] if holds else "no_offers_available"
+            return result(command, "hold", offers=[], count=0, reason=reason,
+                          holds=holds)
         if command == "install":
             return _install(context, args)
         if command == "job-start":
@@ -291,6 +338,9 @@ def dispatch(context: AgentContext, command: str, args: dict | None = None) -> d
         return result(command, "hold", reason=_reason(exc))
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, TimeoutError) as exc:
         return result(command, "hold", reason=_reason(exc), error_type=type(exc).__name__)
+    except Exception as exc:  # never let an unexpected error become a traceback
+        return result(command, "hold", reason=_reason(exc),
+                      error_type=type(exc).__name__, unexpected=True)
     return result(command, "unknown_command", reason="command_not_available")
 
 
@@ -441,13 +491,15 @@ def _installed(context: AgentContext) -> dict:
 
 def _updates(context: AgentContext, args: dict) -> dict:
     installed = _installed(context)
-    offers = _locator_offers(context, args.get("component_id"), args.get("channel"))
+    offers, holds = _locator_offers(context, args.get("component_id"), args.get("channel"))
     known = {row["component_id"]: row for row in installed["components"]
              if row.get("state") == "verified"}
     rows = []
     by_component: dict[str, list[dict]] = {}
     for offer in offers:
-        value = _offer_json(offer)
+        # _locator_offers returns already-projected dicts (no .release); typed
+        # offers are still accepted for callers that supply them directly.
+        value = offer if isinstance(offer, dict) else _offer_json(offer)
         by_component.setdefault(value["component_id"], []).append(value)
     for component_id, row in known.items():
         available_offers = by_component.pop(component_id, [])
@@ -461,4 +513,4 @@ def _updates(context: AgentContext, args: dict) -> dict:
         for value in values:
             rows.append({**value, "state": "not_installed",
                          "current_version": None, "available": True})
-    return result("updates", "ok", components=rows, count=len(rows))
+    return result("updates", "ok", components=rows, count=len(rows), holds=holds)

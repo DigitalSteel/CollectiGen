@@ -50,23 +50,24 @@ class Feed:
         self.rows = []
         self.calls = []
 
-    def add(self, *, tamper_signature=False, metadata_names=None):
+    def add(self, *, tamper_signature=False, metadata_names=None, version=None):
+        version = version or VERSION
         manifest_name, signature_name = metadata_names or (
             "collectigen-release.json", "collectigen-release.json.sig")
         contents = {"bin/organizer.txt": b"INERT SYNTHETIC ORGANIZER; NOT EXECUTABLE"}
-        inventory = inventory_for(VERSION, contents)
+        inventory = inventory_for(version, contents)
         archive = BytesIO()
         with zipfile.ZipFile(archive, "w") as z:
             z.writestr(INVENTORY, inventory)
             for name, data in contents.items():
                 z.writestr(name, data)
         payload = archive.getvalue()
-        tag = ID + "/v" + VERSION
+        tag = ID + "/v" + version
         base = "https://github.com/DigitalSteel/CollectiGen/releases/download/" + quote(tag, safe="") + "/"
-        name = "media-organizer-" + VERSION + ".zip"
+        name = "media-organizer-" + version + ".zip"
         message = {
             "schema_version": 1, "product": "collectigen", "component_id": ID,
-            "version": VERSION, "channel": "beta", "published_at": "2026-12-07T00:00:00Z",
+            "version": version, "channel": "beta", "published_at": "2026-12-07T00:00:00Z",
             "supported_from": "0.7.0-alpha.1", "release_notes": "SIGNED: agent command fixture.",
             "platform": {"os": "windows", "architecture": "x86_64"},
             "artifacts": [{"name": name, "kind": "component-package", "size_bytes": len(payload),
@@ -245,3 +246,93 @@ def test_list_offers_without_trust_or_transport_is_a_hold(suite):
     bare = commands.AgentContext(code_root=root, data_root=data)
     response = commands.dispatch(bare, "list-offers")
     assert response["state"] == "hold" and response["reason"] == "explicit_network_transport_required"
+
+
+def test_updates_consumes_projected_locator_offers_for_verified_component(suite):
+    """A projected locator offer must not be handed to _offer_json (.release)."""
+    feed = Feed().add()
+    ctx = context(suite, feed)
+    installed = commands.dispatch(ctx, "install", {
+        "component_id": ID, "version": VERSION, "approve": True, "idle": True})
+    assert installed["state"] == "installed", installed
+
+    newer = "0.7.0-alpha.19"
+    feed.add(version=newer)
+    response = commands.dispatch(ctx, "updates", {"component_id": ID})
+    assert response["state"] == "ok", response
+    assert response["count"] == 1
+    row = response["components"][0]
+    assert row["component_id"] == ID and row["state"] == "verified"
+    assert row["current_version"] == VERSION and row["available"] is True
+    assert row["offers"][0]["version"] == newer
+    assert row["offers"][0]["operation"] == "update"
+    assert row["offers"][0]["verification"] == "required"
+
+
+def test_list_offers_holds_when_the_feed_release_is_already_installed(suite):
+    """The empty case found against the live feed: alpha.18 is the head, already installed."""
+    feed = Feed().add()
+    ctx = context(suite, feed)
+    installed = commands.dispatch(ctx, "install", {
+        "component_id": ID, "version": VERSION, "approve": True, "idle": True})
+    assert installed["state"] == "installed", installed
+
+    response = commands.dispatch(ctx, "list-offers", {"component_id": ID})
+    assert response["state"] == "hold", response
+    assert response["offers"] == [] and response["count"] == 0
+    assert response["reason"] == "no_newer_release"
+    hold = response["holds"][0]
+    assert hold["component_id"] == ID and hold["current_version"] == VERSION
+    assert hold["feed_versions"] == [VERSION]
+
+
+def test_list_offers_holds_when_no_release_matches_the_component(suite):
+    feed = Feed().add()
+    other = "collectigen.no-such-component"
+    response = commands.dispatch(context(suite, feed), "list-offers",
+                                 {"component_id": other})
+    assert response["state"] == "hold", response
+    assert response["reason"] == "component_not_in_release_feed"
+    assert response["offers"] == [] and response["count"] == 0
+    assert response["holds"][0]["component_id"] == other
+
+
+def test_list_offers_ok_has_an_explicit_empty_hold_list(suite):
+    feed = Feed().add()
+    response = commands.dispatch(context(suite, feed), "list-offers",
+                                 {"component_id": ID})
+    assert response["state"] == "ok" and response["count"] == 1
+    assert response["holds"] == []
+
+
+def test_no_unexpected_exception_escapes_dispatch(monkeypatch, suite):
+    def boom(*args, **kwargs):
+        raise AttributeError("'dict' object has no attribute 'release'")
+
+    monkeypatch.setattr(commands, "_locator_offers", boom)
+    ctx = context(suite)
+    for command in ("updates", "list-offers"):
+        response = commands.dispatch(ctx, command)
+        assert response["schema_version"] == 1
+        assert response["state"] == "hold", response
+        assert response["error_type"] == "AttributeError"
+        assert response["unexpected"] is True
+
+
+def test_cli_prints_typed_json_when_dispatch_fails(monkeypatch, suite, tmp_path, capsys):
+    from tools import agent_cli
+
+    config = tmp_path / "agent-config.json"
+    config.write_text(json.dumps({"code_root": str(suite[0]),
+                                  "data_root": str(suite[1])}), encoding="utf-8")
+
+    def boom(*args, **kwargs):
+        raise AttributeError("simulated projection failure")
+
+    monkeypatch.setattr(agent_cli.commands, "dispatch", boom)
+    exit_code = agent_cli.main(["--config", str(config), "updates"])
+    printed = capsys.readouterr().out
+    assert exit_code == 1 and "Traceback" not in printed
+    response = json.loads(printed)
+    assert response["schema_version"] == 1 and response["command"] == "updates"
+    assert response["state"] == "hold" and response["unexpected"] is True
