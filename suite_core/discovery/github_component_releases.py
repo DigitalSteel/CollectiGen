@@ -15,6 +15,12 @@ ADAPTER_VERSION = "0.1.0-alpha.3"
 REPOSITORY = "DigitalSteel/CollectiGen"
 MAX_BYTES = 1024 * 1024
 MAX_RELEASES = 100
+# Completed-listing bound. The assembled listing is the compact re-serialization of up to
+# MAX_RELEASES rows merged from bounded pages, so it is necessarily larger than any single
+# page: 100 real release rows already exceed 1 MiB while every page stays under MAX_BYTES.
+# Kept separate from the per-page bound so the transport limit is not weakened while the
+# assembled listing still has a ceiling.
+MAX_LISTING_BYTES = 4 * 1024 * 1024
 MAX_ASSETS = 32
 
 
@@ -113,7 +119,7 @@ def _constant(_):
 
 def _listing(raw, complete):
     _require(complete is True, "complete_release_listing_required")
-    _require(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES, "metadata_size")
+    _require(type(raw) is bytes and 0 < len(raw) <= MAX_LISTING_BYTES, "metadata_size")
     try:
         releases = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
     except DiscoveryHold:

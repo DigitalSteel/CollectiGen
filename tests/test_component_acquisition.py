@@ -20,7 +20,7 @@ from suite_core.tests.test_component_release_signature import raw, signature, tr
 
 ID = 'collectigen.tag-encyclopedia'
 VERSION = '0.1.0-alpha.8'
-API = 'https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=50&page='
+API = 'https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=20&page='
 PAYLOAD = b'INERT SYNTHETIC PACKAGE; NOT EXECUTABLE'
 
 
@@ -76,7 +76,7 @@ class FakeFeed:
             raise OSError('injected interrupted transfer')
         if url.startswith(API):
             page = int(url[len(API):])
-            data = raw(self.rows[(page-1)*50:page*50])
+            data = raw(self.rows[(page-1)*20:page*20])
         else:
             data = self.resources[url]
         response = Response(data)
@@ -369,18 +369,18 @@ def test_explicit_cache_and_trust(tmp_path,what):
         with pytest.raises(ValueError):s.acquire(o)
 
 
-def test_two_full_pages_require_empty_completion(tmp_path):
+def test_full_pages_require_short_completion(tmp_path):
     f=FakeFeed()
     for i in range(100): f.rows.append(dict(tag_name='v0.1.'+str(i),draft=False,prerelease=False))
     s=service(tmp_path,f)
     assert offers(s)==()
-    assert [url for url,_,_ in f.calls]==[API+'1',API+'2',API+'3']
+    assert [url for url,_,_ in f.calls]==[API+str(n) for n in range(1,7)]
 
 
 @pytest.mark.parametrize('bad',['overbound','incomplete','duplicate','json','nonfinite','flags','origin'])
 def test_bounded_feed_hold(tmp_path,bad):
     f=FakeFeed();f.add()
-    if bad=='overbound': f.rows=f.rows*101
+    if bad=='overbound': f.rows=f.rows*1001
     elif bad=='duplicate': f.rows=f.rows*2
     elif bad=='flags': f.rows[0]['draft']='false'
     elif bad=='origin': f.rows[0]['assets'][0]['browser_download_url']='http://localhost/untrusted'
@@ -389,7 +389,7 @@ def test_bounded_feed_hold(tmp_path,bad):
         original=f.__call__
         def opener(request,timeout):
             if request.full_url==API+'1':
-                if bad=='incomplete': return Response(raw([dict(tag_name='v1.0.0')]*50))
+                if bad=='incomplete': return Response(raw([dict(tag_name='v1.0.0')]*20))
                 return Response(b'not json' if bad=='json' else b'[NaN]')
             if bad=='incomplete': raise OSError('pagination failed')
             return original(request,timeout)

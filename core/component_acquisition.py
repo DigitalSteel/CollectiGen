@@ -19,6 +19,14 @@ from suite_core.discovery.component_release_signature import (
 from suite_core.discovery.component_staging import StagingHold, guard, require
 from suite_core.installation import ComponentId
 
+# Listing bounds. The transport seam refuses any metadata body over 1 MiB, so pages are
+# sized to stay inside it rather than raising the ceiling. Completion is proven by a short
+# final page; the row and compact-byte caps keep a hostile or runaway feed bounded.
+LISTING_PER_PAGE = 20
+LISTING_MAX_PAGES = 50
+LISTING_MAX_ROWS = 1000
+LISTING_COMPACT_BYTES = 4 * 1024 * 1024
+
 
 EXACT_OFFER_HOLD = "This release changed or differs from the exact package approved for this test. Installation is held; review the approved release again."
 
@@ -245,15 +253,19 @@ class ComponentAcquisition:
             if type(repository_id) is not int or repository_id != self._expected_offer.repository_id or value.get('full_name') != REPOSITORY:
                 raise ExactOfferHold(EXACT_OFFER_HOLD)
         rows = []
-        # 50 + 50 + empty: explicit completion, never silently truncate at 100.
-        for page in range(1, 4):
-            data = self._fetch(f"https://api.github.com/repos/{REPOSITORY}/releases?per_page=50&page={page}",
-                               should_cancel, MAX_BYTES)
+        # Smaller pages keep each raw body under the transport's 1 MiB metadata ceiling.
+        # A published page of 50 releases measured 1,136,278 bytes at 73 releases, which
+        # the seam refuses; 20 releases stays well inside it. Completion is still proven by
+        # a short final page, never by silently truncating.
+        for page in range(1, LISTING_MAX_PAGES + 1):
+            data = self._fetch(
+                f"https://api.github.com/repos/{REPOSITORY}/releases?per_page={LISTING_PER_PAGE}&page={page}",
+                should_cancel, MAX_BYTES)
             try:
                 values = json.loads(data.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
             except (ValueError, UnicodeError, RecursionError) as exc:
                 raise ValueError("release_listing_syntax") from exc
-            require(type(values) is list and len(values) <= 50, "release_page_bound")
+            require(type(values) is list and len(values) <= LISTING_PER_PAGE, "release_page_bound")
             for row in values:
                 if type(row) is dict:
                     row = {key: row[key] for key in ("id", "tag_name", "draft", "prerelease", "assets") if key in row}
@@ -263,12 +275,14 @@ class ComponentAcquisition:
                             if type(asset) is dict else asset for asset in row["assets"]
                         ]
                 rows.append(row)
-            require(len(rows) <= MAX_RELEASES, "release_listing_bound")
-            if len(values) < 50:
+            require(len(rows) <= LISTING_MAX_ROWS, "release_listing_bound")
+            if len(values) < LISTING_PER_PAGE:
                 break
         else:
             raise ValueError("complete_release_listing_required")
-        return json.dumps(rows, separators=(",", ":")).encode(), repository_id
+        compact = json.dumps(rows, separators=(",", ":")).encode()
+        require(len(compact) <= LISTING_COMPACT_BYTES, "release_listing_bytes")
+        return compact, repository_id
 
     def discover(self, *, channel, installed_versions, should_cancel=None, component_id=None):
         """Discover all components by default, or one explicit typed component.
