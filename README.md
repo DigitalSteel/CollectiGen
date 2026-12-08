@@ -11,13 +11,13 @@ source, checksums, and release notes.
 
 | Component | Current release | Download and purpose |
 | --- | --- | --- |
-| **Suite Manager** | [a.0.10.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.10.1-alpha.1) | [Complete Windows Suite ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.10.1-alpha.1/CollectiGen-Suite-a.0.10.1-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.10.1-alpha.1/CollectiGen-Suite-a.0.10.1-windows-x64.zip.sha256). Install, update and launch independently versioned workflow apps. Includes launcher 0.1.2. Verified Organizer installs now work on Windows paths deeper than the legacy 260-character limit. |
+| **Suite Manager** | [a.0.10.2](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.10.2-alpha.1) | [Complete Windows Suite ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.10.2-alpha.1/CollectiGen-Suite-a.0.10.2-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.suite-manager/v0.10.2-alpha.1/CollectiGen-Suite-a.0.10.2-windows-x64.zip.sha256). Install, update and launch independently versioned workflow apps. Includes launcher 0.1.2. Agents can act through a structured command surface; release discovery handles a large public feed, and installed apps stay verified after AI runtime setup. |
 | **Generate** | [a.0.1.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.0-alpha.1) | [Module ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.generate/v0.1.0-alpha.1/CollectiGen-Generate-a.0.1.0-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.generate/v0.1.0-alpha.1/CollectiGen-Generate-a.0.1.0-windows-x64.zip.sha256). Image/video request drafts and configured generation workflows. Install and open through Manager 0.8.0 / launcher 0.1.1. |
 | **Train** | [a.0.2.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.train/v0.2.0-alpha.1) | [Module ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.train/v0.2.0-alpha.1/CollectiGen-Train-a.0.2.0-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.train/v0.2.0-alpha.1/CollectiGen-Train-a.0.2.0-windows-x64.zip.sha256). Training-package review, SDXL dataset preparation and saved preparation history. Install and open through Manager 0.8.0 / launcher 0.1.1. |
 | **Media Organizer** | [a.0.7.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.7.0-alpha.1) | [Portable Windows ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.7.0-alpha.1/MediaOrganizer-a.0.7.0-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.media-organizer/v0.7.0-alpha.1/MediaOrganizer-a.0.7.0-windows-x64.zip.sha256). Local image organization, Tags/Descriptions and JSON/TXT sidecars, plus Training dataset planning and offline image/video drafts. |
 | **Tag Encyclopedia** | [a.0.3.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.tag-encyclopedia/v0.3.1-alpha.1) | [Reader component ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.tag-encyclopedia/v0.3.1-alpha.1/TagEncyclopediaReader-0.3.1-alpha.1-windows-x64.zip.sha256). View and edit tags. |
 | **Tag Database** | [a.0.2.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/TagDatabase/v0.2.1-alpha.1) | [Data-package ZIP](https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/TagDatabase/v0.2.1-alpha.1/TagDatabase-0.2.1-alpha.1.zip.sha256). Catalog tag data for use with the Tag Encyclopedia. |
-| **AI Models** | [a.0.1.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.ai-models/v0.1.0-alpha.1) | [Signed locator](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json.sha256). Pins exact WD and JoyCaption upstream revisions and file digests. No model weights are bundled; acquire through Suite Manager 0.10.1-alpha.1 or newer. |
+| **AI Models** | [a.0.1.0](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.ai-models/v0.1.0-alpha.1) | [Signed locator](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json) · [SHA-256](https://github.com/DigitalSteel/CollectiGen/releases/download/collectigen.ai-models/v0.1.0-alpha.1/AIModels-locator-v0.1.0-alpha.1.json.sha256). Pins exact WD and JoyCaption upstream revisions and file digests. No model weights are bundled; acquire through Suite Manager 0.10.2-alpha.1 or newer. |
 
 Use the application ZIPs above to run the apps. Source and notices ZIPs are
 listed on each release page. [Browse all releases](https://github.com/DigitalSteel/CollectiGen/releases).
@@ -31,7 +31,7 @@ Retain your previous package and separate profile/image/catalog backups.
 
 ### Install apps with Suite Manager
 
-Use the **complete Suite a.0.10.1 ZIP** for Manager 0.10.1-alpha.1 and launcher
+Use the **complete Suite a.0.10.2 ZIP** for Manager 0.10.2-alpha.1 and launcher
 0.1.2. A Manager-only update cannot replace an older launcher. Keep your earlier
 installation and separate Data/image/catalog backups. Extract the new ZIP into
 its own short writable folder; do not overwrite a running installation or an
@@ -72,7 +72,7 @@ model quality and hardware suitability remain unqualified.
 
 Release metadata is RSA-signed; Windows executables are **not
 Authenticode-signed** and may show publisher warnings. Do not disable Windows
-security policy. See the [Manager release notes](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.10.1-alpha.1)
+security policy. See the [Manager release notes](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.suite-manager/v0.10.2-alpha.1)
 and each module's validation asset for exact scope.
 
 ### Media Organizer
