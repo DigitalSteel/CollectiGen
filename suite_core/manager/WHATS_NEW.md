@@ -1,3 +1,10 @@
+# Suite Manager a.0.10.2 — 2026-12-08
+
+- Agents can act on the suite without the Manager window. A command surface lists available component releases, installs or updates a component through the same signature and staging checks the Manager uses, starts and stops module jobs, and reports installed versions and available updates. Every result is structured, and a refusal states its reason.
+- Fixed release discovery when the public feed has grown large. Previously the release list could exceed the size the app accepts, so no offers appeared at all.
+- An installed app stays verified after its AI runtime is set up. Previously the runtime was written inside the app's own files, which made the app fail its integrity check and disappear from Applications.
+- Candidate: distribution build, signing and installed qualification are tracked separately.
+
 # Suite Manager a.0.10.0 — 2026-11-22
 
 - Accept a saved Train draft from the Manager window. Manager verifies the saved draft identity and opens Train's saved-draft review through the existing authenticated workflow route. Train's own catalog resolves the draft; only its identity crosses the boundary.
