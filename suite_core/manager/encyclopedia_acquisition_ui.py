@@ -3,6 +3,7 @@
 This panel never constructs installation authority. Production integration must
 inject the qualified root-bound service; unavailable admission stays visible.
 """
+from collections.abc import Callable
 from queue import SimpleQueue, Empty
 from threading import Event
 from pathlib import Path
@@ -27,12 +28,25 @@ def _primary_action(button, enabled):
 
 
 class EncyclopediaAcquisitionPanel(QWidget):
+    release_channel = 'beta'
+
     def __init__(self, service, executor, *, parent=None, connection_changed=None, recovery_only=False, return_to_applications=None):
         super().__init__(parent)
         self.service, self.executor = service, executor
         self.connection_changed = connection_changed
         self.return_to_applications = return_to_applications
         self.recovery_only = recovery_only
+        self.update_hold: Callable[[], str] = lambda: ''
+        # Optional opt-in follow-latest hook. It returns a ForwardDecision from
+        # core.manager_forward_update or None. The default is no consent: every
+        # update waits for the existing confirmation dialog.
+        self.follow_opportunity: Callable[[], object] = lambda: None
+        self.follow_armed = False
+        # Idle-check settlement: the Manager lifecycle sets this while an idle
+        # release check is in flight, so a duplicate idle notification coalesces
+        # instead of starting a second stock check.
+        self.idle_check_pending = False
+        self.idle_check_settled: Callable[[], None] | None = None
         self.future = self.operation = self.reviewed = self.offer = self.installed = None
         self.observation_stale = False
         self.publication_pending = False
@@ -174,7 +188,7 @@ class EncyclopediaAcquisitionPanel(QWidget):
 
     def _start(self, operation, work):
         if self.close_held or self.closing:
-            return
+            return False
         self.cancel = Event()
         self.operation = operation
         if operation not in ('Checking recovery options', 'Checking cancellation outcome'):
@@ -187,6 +201,7 @@ class EncyclopediaAcquisitionPanel(QWidget):
             self.future = self.executor.submit(work)
         except Exception as error:
             self.operation = None
+            self.follow_armed = False
             self.status.setText(
                 "Saving could not start. Choose Retry Save; the installed app files are retained."
                 if operation == "Saving installed connection" else
@@ -194,21 +209,49 @@ class EncyclopediaAcquisitionPanel(QWidget):
                 if operation == "Recovering installation" else
                 "Could not start. Choose Check Again to retry; your installation is unchanged.")
             self.details.setPlainText(str(error))
+            self.render()
+            self._settle_idle_check()
+            return False
         self.render()
+        return True
 
-    def refresh_releases(self):
+    def refresh_releases(self, from_idle_check=False):
         if self.recovery_only:
-            return
+            return False
         if self.close_held or self.closing:
-            return
+            return False
         self.check_attempted = True
+        self.follow_armed = False
+        if not from_idle_check and self.idle_check_pending:
+            # A user-requested check supersedes the idle one; settle the ledger
+            # so a later idle moment can still run.
+            self._settle_idle_check()
+        self.idle_check_pending = bool(from_idle_check)
         self.offer = self.reviewed = None
         self.observation_stale = self.installed is not None
-        self._start("Refreshing releases", lambda: (self.service.discover(channel="beta",
+        return self._start("Refreshing releases", lambda: (self.service.discover(channel=self.release_channel,
             should_cancel=self.cancel.is_set), self.service.observe()))
+
+    def _settle_idle_check(self):
+        """Report one idle check as settled; a duplicate pass may run later."""
+        if not self.idle_check_pending:
+            return
+        self.idle_check_pending = False
+        callback, self.idle_check_settled = self.idle_check_settled, None
+        if callback is not None:
+            try:
+                callback()
+            except Exception:
+                pass
 
     def review_installation(self):
         if self.recovery_only:
+            return
+        hold = self.update_hold()
+        if hold:
+            self.follow_armed = False
+            self.status.setText(hold)
+            self.render()
             return
         if self.offer is not None:
             offer = self.offer
@@ -222,6 +265,41 @@ class EncyclopediaAcquisitionPanel(QWidget):
             return
         self.reviewed = None
         self.review_installation()
+
+    def _follow_decision(self):
+        hook = self.follow_opportunity
+        if hook is None:
+            return None
+        try:
+            return hook()
+        except Exception:
+            return None
+
+    def _arm_follow(self):
+        """Start the stock review only when the opt-in decision allows it."""
+        decision = self._follow_decision()
+        if decision is None or self.offer is None:
+            return False
+        explanation = getattr(decision, 'explanation', '')
+        if not getattr(decision, 'allowed', False):
+            if getattr(decision, 'opted_in', False):
+                self.status.setText(explanation)
+            return False
+        self.follow_armed = True
+        self.status.setText(explanation + ' Cancel stops before files are replaced.')
+        return True
+
+    def _follow_still_allowed(self):
+        decision = self._follow_decision()
+        return decision is not None and getattr(decision, 'allowed', False)
+
+    def _start_install(self, confirmation):
+        self.reviewed = None
+        phase_options = ({'phase_progress': lambda value: self.progress.put(('phase', value))}
+            if getattr(self.service, 'phase_progress_supported', False) else {})
+        self._start("Installing reviewed package", lambda: self.service.install(confirmation,
+            confirmed=True, should_cancel=lambda: self.cancel.is_set() or bool(self.update_hold()),
+            progress=lambda *values: self.progress.put(values), **phase_options))
 
     def confirm_installation(self, reviewed):
         offer = reviewed.offer
@@ -305,6 +383,8 @@ class EncyclopediaAcquisitionPanel(QWidget):
         future, operation = self.future, self.operation
         confirmation = None
         recovery_check = None
+        follow_next = False
+        refreshed = False
         try:
             result = future.result()
             if self.recovery_only:
@@ -333,6 +413,7 @@ class EncyclopediaAcquisitionPanel(QWidget):
                     (" Compatibility will be checked before installation." if getattr(self.service, "standalone_compatibility", False) else ""))
                 if self.offer is None: self.release_notes.setPlainText(f"No available {self.application_name()} notes.")
                 else: self.release_notes.setMarkdown(self.offer.release_notes)
+                refreshed = True
             elif operation == "Reviewing installation":
                 self.reviewed = result
                 offer = result.offer
@@ -409,6 +490,12 @@ class EncyclopediaAcquisitionPanel(QWidget):
         finally:
             self.future = self.operation = None
             self.render()
+            self._settle_idle_check()
+        if refreshed and self.offer is not None and not self.closing:
+            follow_next = self._arm_follow()
+        if follow_next and not self.closing and not self.cancel.is_set():
+            self.install_reviewed()
+            return
         if recovery_check is not None and not self.closing:
             self._start(recovery_check, self.service.observe)
             return
@@ -417,6 +504,13 @@ class EncyclopediaAcquisitionPanel(QWidget):
             self.status.setText("Review cancelled. Your installation is unchanged.")
             self.render()
         elif confirmation is not None and not self.closing:
+            if self.follow_armed and self._follow_still_allowed():
+                self.follow_armed = False
+                self.status.setText('Following latest: installing the reviewed update now. '
+                    'Cancel stops before files are replaced.')
+                self._start_install(confirmation)
+                return
+            self.follow_armed = False
             self.confirming = True; self.render()
             confirmation_failed = False
             try:
@@ -429,17 +523,13 @@ class EncyclopediaAcquisitionPanel(QWidget):
                 accepted = False
             finally:
                 self.confirming = False
-            if accepted and not self.closing and not self.cancel.is_set() and self.reviewed is confirmation:
-                self.reviewed = None
-                phase_options = ({'phase_progress': lambda value: self.progress.put(('phase', value))}
-                    if getattr(self.service, 'phase_progress_supported', False) else {})
-                self._start("Installing reviewed package", lambda: self.service.install(confirmation,
-                    confirmed=True, should_cancel=self.cancel.is_set,
-                    progress=lambda *values: self.progress.put(values), **phase_options))
+            hold = self.update_hold() if accepted else ''
+            if accepted and not hold and not self.closing and not self.cancel.is_set() and self.reviewed is confirmation:
+                self._start_install(confirmation)
             else:
                 self.reviewed = None
                 if not confirmation_failed:
-                    self.status.setText("Installation cancelled. Your installation is unchanged.")
+                    self.status.setText(hold or "Installation cancelled. Your installation is unchanged.")
                 self.render()
 
     def installation_details_status(self, result):
@@ -500,7 +590,9 @@ class EncyclopediaAcquisitionPanel(QWidget):
         self.refresh.setEnabled(admitted and not busy)
         self.refresh.setText('Check Again' if self.check_attempted or self.installed is not None else self.first_check_label())
         self.refresh.setVisible(not busy and not self.publication_pending and not pending)
-        self.install.setEnabled(admitted and not busy and self.offer is not None and not launch_pending)
+        hold = self.update_hold()
+        self.install.setEnabled(admitted and not busy and self.offer is not None and not launch_pending and not hold)
+        self.install.setToolTip(hold)
         _primary_action(self.install, self.install.isVisible())
         _primary_action(self.refresh, selected is None and not self.refresh.isHidden() and self.install.isHidden() and self.return_action.isHidden())
         self.stop.setEnabled(busy and not self.cancel.is_set())
