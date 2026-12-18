@@ -1,0 +1,516 @@
+"""Actionable, typed command surface for AI agents over stock Manager admission.
+
+This module deliberately reuses the product's own acquisition, signature,
+staging and job-coordination code. It adds no parallel trust store, no
+installer of its own and no GUI dependency. Every mutating command carries
+its authority in explicit caller inputs (an admitted root, trust bytes,
+operator approval, an idle scope); none is inferred from a CLI or a receipt.
+
+Commands: help, list-offers, install, job-start, job-stop, job-status,
+installed, updates. All results are JSON-compatible dicts with schema_version.
+"""
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import json
+import zipfile
+from typing import Any, Callable
+from uuid import uuid4
+
+from core.background_jobs import BackgroundJobManager
+from core.component_acquisition import ComponentAcquisition
+from suite_core.discovery.github_component_releases import (
+    DiscoveryHold, discover_component_ids, discover_releases,
+)
+from suite_core.discovery.component_payload_policy import select_payload_policy
+from suite_core.discovery.component_staging import (
+    ComponentStageAdmission, ComponentStageBinding, active, active_token,
+    component_stage_owner, guard, stage_and_activate, stage_and_activate_admitted,
+    verify_directory,
+)
+from suite_core.installation import ComponentId
+
+SCHEMA_VERSION = 1
+DEFAULT_CHANNEL = "beta"
+KNOWN_JOBS = ("organizer.tagging",)
+COMMAND_SPECS = (
+    {"name": "help", "mutates": False, "args": (),
+     "summary": "List the available commands and their arguments."},
+    {"name": "list-offers", "mutates": False,
+     "args": ("component_id?", "channel?"),
+     "summary": "List signed component offers from the public release feed."},
+    {"name": "install", "mutates": True,
+     "args": ("component_id", "version", "approve", "idle"),
+     "summary": "Acquire and stage an exact offer through stock signature and staging checks."},
+    {"name": "job-start", "mutates": True,
+     "args": ("kind", "key?", "resource?"),
+     "summary": "Start a registered module job under the real background job manager."},
+    {"name": "job-stop", "mutates": True, "args": ("job_id",),
+     "summary": "Request cancellation of one job."},
+    {"name": "job-status", "mutates": False, "args": ("job_id?",),
+     "summary": "Report one job or all active jobs."},
+    {"name": "installed", "mutates": False, "args": (),
+     "summary": "Report verified installed component versions."},
+    {"name": "updates", "mutates": False, "args": ("channel?",),
+     "summary": "Compare verified installed versions with signed offers."},
+)
+
+
+class AgentCommandHold(ValueError):
+    """A typed, action-blocking refusal from a stock admission check."""
+
+
+@dataclass
+class AgentContext:
+    """Explicit dependencies; no ambient installation, feed, root or worker."""
+    code_root: Path
+    data_root: Path
+    cache_root: Path | None = None
+    opener: Callable | None = None
+    trust_bytes: bytes | None = None
+    trust_sha256: str | None = None
+    host_version: str = "0.10.2-alpha.5"
+    channel: str = DEFAULT_CHANNEL
+    os_name: str = "windows"
+    architecture: str = "x86_64"
+    stage_admission: Any = None
+    root_check: Callable | None = None
+    job_manager: BackgroundJobManager | None = None
+    job_workers: dict[str, Callable] = field(default_factory=dict)
+    cache_owner: str = "collectigen-agent-command"
+    metadata_names: dict[str, tuple[str, str]] = field(default_factory=dict)
+    trust_by_component: dict[str, bytes] = field(default_factory=dict)
+    trust_sha256_by_component: dict[str, str] = field(default_factory=dict)
+
+    def __post_init__(self):
+        self.code_root = Path(self.code_root)
+        self.data_root = Path(self.data_root)
+        if self.cache_root is not None:
+            self.cache_root = Path(self.cache_root)
+
+
+def result(command: str, state: str, **fields: Any) -> dict[str, Any]:
+    return {"schema_version": SCHEMA_VERSION, "command": command, "state": state, **fields}
+
+
+def _reason(exc: BaseException) -> str:
+    text = str(exc).strip()
+    return text[:256] if text else type(exc).__name__
+
+
+@contextmanager
+def ordinary_stage_admission(root: Path, data_root: Path, *, check=None):
+    """Build the Manager's normal-root transaction admission for one component.
+
+    The caller's check must revalidate its own native root exclusion and reader
+    drain ownership at every handoff. Without one, only the stable location
+    boundary is checked, which is insufficient for a native install.
+    """
+    root, data_root = Path(root), Path(data_root)
+    component_origin(root, data_root, ComponentId(KNOWN_JOBS[0]))  # boundary validation only
+
+    def hold(component):
+        owner = component_stage_owner(root, data_root, component)
+        def recheck():
+            if check is not None:
+                check()
+            current = component_stage_owner(root, data_root, component)
+            if current != owner:
+                raise AgentCommandHold("component_origin_changed")
+        yield ComponentStageBinding(root=root, owner=owner, check=recheck, data_root=data_root)
+
+    yield ComponentStageAdmission(hold)
+
+
+def component_origin(root: Path, data_root: Path, component: ComponentId) -> dict:
+    # Local import keeps the stable-boundary rule identical to staging.
+    from suite_core.discovery.component_staging import component_origin as stock
+    return stock(root, data_root, component)
+
+
+def _acquisition(context: AgentContext, *, component_id=None, require_trust=True):
+    if not callable(context.opener):
+        raise AgentCommandHold("explicit_network_transport_required")
+    key = component_id.value if isinstance(component_id, ComponentId) else component_id
+    trust = context.trust_by_component.get(key, context.trust_bytes) if key else context.trust_bytes
+    trust_pin = context.trust_sha256_by_component.get(key, context.trust_sha256) if key else context.trust_sha256
+    if require_trust and (not trust or not trust_pin):
+        raise AgentCommandHold("explicit_publisher_trust_required")
+    names = context.metadata_names.get(key) if key else None
+    manifest_name, signature_name = names if names else (
+        "collectigen-release.json", "collectigen-release.json.sig")
+    root = context.cache_root or (context.data_root / ("acquire-" + uuid4().hex))
+    root.mkdir(parents=True, exist_ok=True)
+    return ComponentAcquisition(
+        cache_root=root, cache_owner=context.cache_owner, opener=context.opener,
+        host_version=context.host_version, trust_bytes=trust,
+        trust_sha256=trust_pin, os_name=context.os_name,
+        architecture=context.architecture, manifest_name=manifest_name,
+        signature_name=signature_name,
+    )
+
+
+def _installed_versions(context: AgentContext) -> dict[str, str]:
+    base = context.code_root / "State"
+    versions: dict[str, str] = {}
+    if not base.is_dir():
+        return versions
+    for directory in sorted(base.iterdir()):
+        reference = directory / "active.json"
+        if not reference.is_file():
+            continue
+        try:
+            value = json.loads(reference.read_text(encoding="utf-8"))
+            component = ComponentId(value["component_id"])
+            version = value["version"]
+            if isinstance(version, str) and len(version) <= 96:
+                versions[component.value] = version
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return versions
+
+
+def _offer_json(offer):
+    release = offer.release
+    artifact = release.artifact
+    return {
+        "component_id": release.component_id.value,
+        "version": release.software_version,
+        "channel": release.channel,
+        "operation": offer.operation,
+        "os": release.os,
+        "architecture": release.architecture,
+        "tag": release.tag if hasattr(release, "tag") else None,
+        "artifact": {"name": artifact.name, "size_bytes": artifact.size_bytes,
+                     "sha256": artifact.sha256},
+        "release_notes": offer.release_notes,
+        "trust_sha256": offer.trust_sha256,
+        "current_version": offer.current_version,
+        "production_install_authorized": False,
+    }
+
+
+def _locator_json(candidate, current):
+    """Project the proven headless discovery path: locators, not publisher trust."""
+    release = candidate
+    return {
+        "component_id": release.component_id.value,
+        "version": release.software_version,
+        "channel": release.channel,
+        "tag": release.tag,
+        "operation": "install" if current is None else "update",
+        "verification": "required",
+        "asset_names": [asset.name for asset in release.assets],
+        "assets": [{"name": asset.name, "size_bytes": asset.declared_size}
+                   for asset in release.assets],
+        "release_id": release.release_id,
+        "current_version": current,
+        "production_install_authorized": False,
+    }
+
+
+def _feed_component_versions(listing: bytes, component: ComponentId, channel: str):
+    """Split a complete listing into this component's channel versions.
+
+    Discovery collapses 'no such release' and 'release already installed' into
+    the same missing candidate. Callers need the distinction to avoid an empty
+    ok that an agent cannot interpret.
+    """
+    rows = json.loads(listing.decode("utf-8"))
+    prefix = component.value + "/v"
+    in_feed, in_channel = [], []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("draft") is True:
+            continue
+        tag = row.get("tag_name")
+        if not isinstance(tag, str) or not tag.startswith(prefix):
+            continue
+        version = tag[len(prefix):]
+        in_feed.append(version)
+        if row.get("prerelease") == (channel == "beta"):
+            in_channel.append(version)
+    return in_feed, in_channel
+
+
+def _locator_offers(context: AgentContext, component_id=None, channel=None):
+    """Return (offers, holds) from one complete feed read.
+
+    A hold is reported for every requested component with no selectable offer:
+    a release absent from the feed, a release outside the channel, or a release
+    already covered by the verified installed version. It is never collapsed
+    into a silent empty answer.
+    """
+    acquisition = _acquisition(context, require_trust=False)
+    channel = channel or context.channel
+    if channel not in ("beta", "stable"):
+        raise AgentCommandHold("channel_expectations")
+    if component_id is None:
+        identity = None
+    elif isinstance(component_id, ComponentId):
+        identity = component_id
+    else:
+        identity = ComponentId(component_id)
+    listing, _ = acquisition._listing(None)
+    installed = _installed_versions(context)
+    components = (identity,) if identity is not None else discover_component_ids(
+        listing, complete=True)
+    offers, holds = [], []
+    for component in components:
+        current = installed.get(component.value)
+        discovered = discover_releases(listing, component_id=component,
+                                       channel=channel, current_version=current,
+                                       complete=True)
+        if discovered.candidate is not None:
+            offers.append(_locator_json(discovered.candidate, current))
+            continue
+        in_feed, in_channel = _feed_component_versions(listing, component, channel)
+        if not in_feed:
+            reason = "component_not_in_release_feed"
+        elif not in_channel:
+            reason = "no_release_for_channel"
+        else:
+            reason = discovered.state or "no_matching_release"
+        holds.append({"component_id": component.value, "reason": reason,
+                      "channel": channel, "current_version": current,
+                      "feed_versions": in_channel[:5]})
+    return offers, holds
+
+
+def _discover(context: AgentContext, component_id=None, channel=None):
+    acquisition = _acquisition(context, component_id=component_id)
+    if component_id is None:
+        identity = None
+    elif isinstance(component_id, ComponentId):
+        identity = component_id
+    else:
+        identity = ComponentId(component_id)
+    channel = channel or context.channel
+    if channel not in ("beta", "stable"):
+        raise AgentCommandHold("channel_expectations")
+    offers = acquisition.discover(
+        channel=channel, installed_versions=_installed_versions(context),
+        component_id=identity,
+    )
+    return acquisition, offers
+
+
+def _job_json(job):
+    return {
+        "job_id": job.id, "name": job.name, "state": job.state,
+        "current": job.current, "total": job.total, "message": job.message,
+        "error": job.error, "resource": job.resource, "key": job.key,
+        "cancel_requested": job.cancel_requested, "percent": round(job.percent, 2),
+    }
+
+
+def dispatch(context: AgentContext, command: str, args: dict | None = None) -> dict:
+    """Run one command. No command starts another command implicitly."""
+    args = dict(args or {})
+    if command == "help":
+        return result(command, "ok", commands=list(COMMAND_SPECS))
+    if command not in {spec["name"] for spec in COMMAND_SPECS}:
+        return result(command, "unknown_command", reason="command_not_available")
+    try:
+        if command == "list-offers":
+            offers, holds = _locator_offers(
+                context, args.get("component_id"), args.get("channel"))
+            if offers:
+                return result(command, "ok", offers=offers, count=len(offers),
+                              holds=holds)
+            reason = holds[0]["reason"] if holds else "no_offers_available"
+            return result(command, "hold", offers=[], count=0, reason=reason,
+                          holds=holds)
+        if command == "install":
+            return _install(context, args)
+        if command == "job-start":
+            return _job_start(context, args)
+        if command == "job-stop":
+            return _job_stop(context, args)
+        if command == "job-status":
+            return _job_status(context, args)
+        if command == "installed":
+            return _installed(context)
+        if command == "updates":
+            return _updates(context, args)
+    except AgentCommandHold as exc:
+        return result(command, "hold", reason=_reason(exc))
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, TimeoutError) as exc:
+        return result(command, "hold", reason=_reason(exc), error_type=type(exc).__name__)
+    except Exception as exc:  # never let an unexpected error become a traceback
+        return result(command, "hold", reason=_reason(exc),
+                      error_type=type(exc).__name__, unexpected=True)
+    return result(command, "unknown_command", reason="command_not_available")
+
+
+def _directory_policy(directory: Path, identity: ComponentId, context: AgentContext):
+    """Use the installed inventory's declared runtime, never an assumed one."""
+    from suite_core.discovery.component_staging import INVENTORY
+    kind = None
+    try:
+        raw = (directory / INVENTORY).read_bytes()
+        if len(raw) <= 1024 * 1024:
+            kind = json.loads(raw.decode("utf-8-sig")).get("runtime_kind")
+    except (OSError, ValueError):
+        pass
+    return select_payload_policy(identity, context.os_name, context.architecture,
+                                 kind or "frozen-portable")
+
+
+def _archive_policy(archive, identity: ComponentId, context: AgentContext):
+    """Choose the stock payload ceiling declared by the exact signed archive."""
+    from suite_core.discovery.component_staging import INVENTORY
+    kind = None
+    try:
+        with zipfile.ZipFile(archive) as bundle:
+            info = bundle.getinfo(INVENTORY)
+            if info.file_size <= 1024 * 1024:
+                document = json.loads(bundle.read(info).decode("utf-8-sig"))
+                kind = document.get("runtime_kind")
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+        pass
+    return select_payload_policy(identity, context.os_name, context.architecture,
+                                 kind or "frozen-portable")
+
+
+def _install(context: AgentContext, args: dict) -> dict:
+    component_id, version = args.get("component_id"), args.get("version")
+    if not component_id or not version:
+        raise AgentCommandHold("component_id_and_version_required")
+    identity = ComponentId(component_id)
+    if args.get("approve") is not True or args.get("idle") is not True:
+        raise AgentCommandHold("explicit_approval_and_idle_required")
+    acquisition, offers = _discover(context, identity, args.get("channel"))
+    selected = [offer for offer in offers
+                if offer.release.component_id == identity
+                and offer.release.software_version == version]
+    if len(selected) != 1:
+        raise AgentCommandHold("exact_signed_offer_not_found")
+    offer = selected[0]
+    acquired = acquisition.acquire(offer)
+    policy = _archive_policy(acquired.artifact, identity, context)
+    trust = context.trust_by_component.get(identity.value, context.trust_bytes)
+    platform = {"os": context.os_name, "architecture": context.architecture}
+    root = context.code_root
+    base = root / "State" / identity.value
+    before = active(root, base, identity, platform, payload_policy=policy)
+    token = active_token(before)
+    kwargs = dict(
+        component=identity, version=version, os_name=context.os_name,
+        architecture=context.architecture, manifest_bytes=offer.manifest_bytes,
+        signature_bytes=offer.signature_bytes, trust_bytes=trust,
+        expected_active_token=token,
+    )
+    admission = context.stage_admission
+    if isinstance(admission, ComponentStageAdmission):
+        target = stage_and_activate_admitted(admission, acquired.artifact, **kwargs)
+    else:
+        if not (root / ".synthetic-component-root.json").exists():
+            raise AgentCommandHold("original_root_admission_required")
+        target = stage_and_activate(root, acquired.artifact, operator_approved=True,
+                                   idle=True, payload_policy=policy, **kwargs)
+    return result("install", "installed", component_id=identity.value, version=version,
+                  target=target, archive_sha256=sha256(acquired.artifact.read_bytes()).hexdigest())
+
+
+def _job_start(context: AgentContext, args: dict) -> dict:
+    kind = args.get("kind") or KNOWN_JOBS[0]
+    worker = context.job_workers.get(kind)
+    if worker is None:
+        return result("job-start", "worker_unavailable", kind=kind,
+                      reason="no_registered_worker_for_kind")
+    manager = context.job_manager
+    if manager is None:
+        return result("job-start", "unavailable", kind=kind,
+                      reason="job_manager_required")
+    resource = args.get("resource") or "cpu"
+    if resource not in ("cpu", "io", "gpu"):
+        raise AgentCommandHold("resource_expectations")
+    job = manager.submit(kind, worker, resource=resource, key=str(args.get("key") or ""),
+                         recover_on_shutdown=False)
+    return result("job-start", "started", job=_job_json(job))
+
+
+def _job_stop(context: AgentContext, args: dict) -> dict:
+    job_id = args.get("job_id")
+    manager = context.job_manager
+    if manager is None or not job_id:
+        return result("job-stop", "unavailable", reason="job_manager_and_id_required")
+    job = manager.get(job_id)
+    if job is None:
+        return result("job-stop", "not_found", job_id=job_id)
+    manager.cancel(job_id)
+    return result("job-stop", "stop_requested", job=_job_json(manager.get(job_id)))
+
+
+def _job_status(context: AgentContext, args: dict) -> dict:
+    manager = context.job_manager
+    if manager is None:
+        return result("job-status", "unavailable", reason="job_manager_required")
+    job_id = args.get("job_id")
+    if job_id:
+        job = manager.get(job_id)
+        if job is None:
+            return result("job-status", "not_found", job_id=job_id)
+        return result("job-status", "ok", jobs=[_job_json(job)])
+    jobs = [_job_json(job) for job in manager.active()]
+    return result("job-status", "ok", jobs=jobs, count=len(jobs))
+
+
+def _installed(context: AgentContext) -> dict:
+    rows = []
+    base = context.code_root / "State"
+    if not base.is_dir():
+        return result("installed", "ok", components=[], count=0)
+    for directory in sorted(base.iterdir()):
+        reference = directory / "active.json"
+        if not reference.is_file():
+            continue
+        try:
+            value = json.loads(reference.read_text(encoding="utf-8"))
+            identity = ComponentId(value["component_id"])
+            version = value["version"]
+            directory_path = context.code_root / value["directory"]
+            guard(directory_path)
+            if not directory_path.is_dir():
+                rows.append({"component_id": identity.value, "version": version,
+                             "state": "missing", "directory": value["directory"]})
+                continue
+            policy = _directory_policy(directory_path, identity, context)
+            verify_directory(directory_path, value["inventory_sha256"],
+                             identity, version, payload_policy=policy)
+            rows.append({"component_id": identity.value, "version": version,
+                         "state": "verified", "directory": value["directory"],
+                         "inventory_sha256": value["inventory_sha256"]})
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            rows.append({"component_id": directory.name, "state": "unverified",
+                         "reason": _reason(exc)})
+    return result("installed", "ok", components=rows, count=len(rows))
+
+
+def _updates(context: AgentContext, args: dict) -> dict:
+    installed = _installed(context)
+    offers, holds = _locator_offers(context, args.get("component_id"), args.get("channel"))
+    known = {row["component_id"]: row for row in installed["components"]
+             if row.get("state") == "verified"}
+    rows = []
+    by_component: dict[str, list[dict]] = {}
+    for offer in offers:
+        # _locator_offers returns already-projected dicts (no .release); typed
+        # offers are still accepted for callers that supply them directly.
+        value = offer if isinstance(offer, dict) else _offer_json(offer)
+        by_component.setdefault(value["component_id"], []).append(value)
+    for component_id, row in known.items():
+        available_offers = by_component.pop(component_id, [])
+        rows.append({
+            "component_id": component_id, "version": row["version"],
+            "current_version": row["version"], "state": "verified",
+            "available": any(offer["version"] != row["version"] for offer in available_offers),
+            "offers": available_offers,
+        })
+    for component_id, values in by_component.items():
+        for value in values:
+            rows.append({**value, "state": "not_installed",
+                         "current_version": None, "available": True})
+    return result("updates", "ok", components=rows, count=len(rows), holds=holds)
