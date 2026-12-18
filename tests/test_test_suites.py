@@ -40,6 +40,34 @@ def test_pure_domain_selection_preserves_exact_modules_and_deduplicates():
         suite_modules_from_inventory('unknown',modules)
 
 
+@pytest.mark.parametrize(("source", "suite", "module"), [
+    ("suite_core/manager/selected_package_launch.py", "suite-component-lifecycle",
+     "tests/test_manager_selected_package_launch.py"),
+    ("suite_core/manager/host_contracts.py", "suite-component-lifecycle",
+     "tests/test_manager_selected_package_launch.py"),
+    ("suite_core/inventory_view.py", "suite-inventory", "tests/test_suite_inventory_view.py"),
+    ("suite_core/inventory_version.py", "suite-inventory", "tests/test_suite_inventory_view.py"),
+    ("suite_core/registry/status_view.py", "suite-inventory", "tests/test_suite_inventory_view.py"),
+    ("suite_core/backend_contracts.py", "suite-inventory", "tests/test_suite_inventory_view.py"),
+    ("suite_core/backend_contracts.py", "suite-component-lifecycle",
+     "tests/test_manager_selected_package_launch.py"),
+    ("core/image_record.py", "history-versions", "tests/test_image_record_integrity.py"),
+    ("core/annotation.py", "history-versions", "tests/test_image_record_integrity.py"),
+])
+def test_source_impact_selects_retained_regressions(tmp_path, source, suite, module):
+    # Exercise the routing even in the public export, which omits these tests.
+    test_path = tmp_path / module
+    test_path.parent.mkdir()
+    test_path.touch()
+
+    plan = plan_for_paths([source], root=tmp_path)
+
+    assert plan["unknown_paths"] == []
+    assert suite in plan["suites"]
+    assert plan["direct_tests"] == []
+    assert plan["test_modules"] == [module]
+
+
 def test_every_canonical_test_module_belongs_to_a_named_domain_suite():
     assert validate_suite_manifest() == ()
     if is_public_source_tree():

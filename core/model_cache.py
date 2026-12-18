@@ -44,6 +44,33 @@ def _policy_digest(value):
     return digest({key: workspace.get(key) for key in ("storage_policy", "default_destination", "family_destinations", "destination_overrides")})
 
 
+# A staged copy keeps its owning operation and entry in the folder name, so the
+# staging path is far longer than the destination it publishes to. Win32 file
+# APIs still apply MAX_PATH (260) to an ordinary path, which fails a realistic
+# deep Fast root while a shallow one passes. The extended-length prefix lifts
+# that limit for one call at a time; it needs no machine-wide setting and no
+# change to a receipt. Short paths pass through untouched, and every guard runs
+# on the plain path before an extended form reaches the OS.
+_LONG_PATH_THRESHOLD = 240
+
+
+def _os_path(path):
+    """Return the path one filesystem call should use; extend long Windows names."""
+    if os.name != "nt":
+        return Path(path)
+    text = str(path)
+    if text.startswith("\\\\?\\"):
+        return Path(text)
+    absolute = os.path.abspath(text)
+    if len(absolute) < _LONG_PATH_THRESHOLD:
+        return Path(text)
+    # ``\\?\`` disables normalization, so the name must already be fully
+    # qualified. A UNC root also needs its own device form.
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
 @dataclass(frozen=True)
 class CacheResource:
     resource_id: str
@@ -405,8 +432,8 @@ class ModelCacheService:
                     while not current_parent.exists():
                         missing.append(current_parent); current_parent = current_parent.parent
                     for directory in reversed(missing):
-                        self._guard(directory); directory.mkdir(exist_ok=False)
-                pins.enter_context(_pinned_parent(row.destination.parent, self.protected_roots))
+                        self._guard(directory); _os_path(directory).mkdir(exist_ok=False)
+                pins.enter_context(_pinned_parent(_os_path(row.destination.parent), self.protected_roots))
             operation_id = uuid4().hex
             cleanup_id = uuid4().hex if preview.capacity is not None and preview.capacity.victims else ""
             baseline_rows = []
@@ -414,7 +441,7 @@ class ModelCacheService:
                 entry_id = row.entry_id or uuid4().hex
                 record = value["resources"][row.resource.resource_id]
                 source_row = next(deepcopy(loc) for loc in record["locations"] if _key(loc["path"]) == _key(row.resource.archive_path))
-                parent = row.destination.parent.stat(follow_symlinks=False)
+                parent = _os_path(row.destination.parent).stat(follow_symlinks=False)
                 baseline_rows.append({"resource": _plain(row.resource), "entry_id": entry_id, "destination": str(row.destination),
                     "source_row": source_row, "source_state": list(row.inspection.file_state), "identity": row.inspection.stored_identity(),
                     "parent_identity": [parent.st_dev, parent.st_ino], "existing": row.status == "cached",
@@ -499,41 +526,42 @@ class ModelCacheService:
                 continue
             archive, destination, stage = Path(resource["archive_path"]), Path(row["destination"]), Path(row["stage"])
             self._guard(archive); self._guard(destination); self._guard(stage)
-            with _pinned_model_file(archive, self.protected_roots), _pinned_parent(destination.parent, self.protected_roots):
-                original = inspect_model_resource(archive, should_cancel=should_cancel, progress=progress)
+            archive_fs, destination_fs, stage_fs = _os_path(archive), _os_path(destination), _os_path(stage)
+            with _pinned_model_file(archive_fs, self.protected_roots), _pinned_parent(_os_path(destination.parent), self.protected_roots):
+                original = inspect_model_resource(archive_fs, should_cancel=should_cancel, progress=progress)
                 if original.stored_identity() != row["identity"] or list(original.file_state) != row["source_state"]:
                     raise ModelResourceError("Archive source changed. Preserve the cache attempt for review.")
                 if row["existing"]:
                     self._verify_entry(value, row["entry_id"], should_cancel=should_cancel, progress=progress)
                 elif member["phase"] == "published":
                     self._verify_entry(value, row["entry_id"], should_cancel=should_cancel, progress=progress)
-                    if stage.exists():
-                        with pinned_model_retirement(stage, member["file_state"], protected_roots=self.protected_roots, expected_links=2) as owned:
-                            if _identity(destination.stat(follow_symlinks=False)) != tuple(member["file_state"]):
+                    if stage_fs.exists():
+                        with pinned_model_retirement(stage_fs, member["file_state"], protected_roots=self.protected_roots, expected_links=2) as owned:
+                            if _identity(destination_fs.stat(follow_symlinks=False)) != tuple(member["file_state"]):
                                 raise ModelResourceError("Fast destination changed; preserve the staging link.")
                             owned.retire()
                 else:
-                    parent = destination.parent.stat(follow_symlinks=False)
+                    parent = _os_path(destination.parent).stat(follow_symlinks=False)
                     if [parent.st_dev, parent.st_ino] != row["parent_identity"]:
                         raise ModelResourceError("Fast destination folder changed.")
                     if member["phase"] == "pending":
-                        if destination.exists() or stage.exists():
+                        if destination_fs.exists() or stage_fs.exists():
                             raise ModelResourceError("An unowned destination or staging file appeared. Nothing is replaced.")
-                        if stage.parent.exists():
-                            parent = stage.parent.stat(follow_symlinks=False)
+                        if stage_fs.parent.exists():
+                            parent = stage_fs.parent.stat(follow_symlinks=False)
                             if member.get("stage_parent") != [parent.st_dev, parent.st_ino]:
                                 raise ModelResourceError("The retained staging folder is not owned by this attempt.")
                         else:
-                            stage.parent.mkdir(exist_ok=False)
-                            parent = stage.parent.stat(follow_symlinks=False)
+                            stage_fs.parent.mkdir(exist_ok=False)
+                            parent = stage_fs.parent.stat(follow_symlinks=False)
                             member["stage_parent"] = [parent.st_dev, parent.st_ino]
                             token = self._save(value, token)
-                        with _pinned_parent(stage.parent, self.protected_roots), stage.open("xb") as writer:
+                        with _pinned_parent(stage_fs.parent, self.protected_roots), stage_fs.open("xb") as writer:
                             created = os.fstat(writer.fileno())
                             member.update(phase="copying", stage_object=[created.st_dev, created.st_ino])
                             token = self._save(value, token)
                             hashed, copied = hashlib.sha256(), 0
-                            with archive.open("rb") as reader:
+                            with archive_fs.open("rb") as reader:
                                 while chunk := reader.read(1024 * 1024):
                                     _cancel(should_cancel)
                                     writer.write(chunk); hashed.update(chunk); copied += len(chunk)
@@ -543,7 +571,7 @@ class ModelCacheService:
                             if copied != original.size or hashed.hexdigest() != original.resource_id[7:]:
                                 raise ModelResourceError("Staged bytes differ from the archive original.")
                     if member["phase"] == "copying":
-                        if not stage.exists():
+                        if not stage_fs.exists():
                             # The archive is pinned and unchanged. Recreating a
                             # missing partial stage cannot discard user bytes;
                             # exclusive creation still guards any racing file.
@@ -553,33 +581,33 @@ class ModelCacheService:
                         # A clean interruption can retain an incomplete file.
                         # Recovery only accepts the exact receipt-owned object
                         # and a byte-for-byte prefix of the unchanged archive.
-                        info = stage.stat(follow_symlinks=False)
+                        info = stage_fs.stat(follow_symlinks=False)
                         if [info.st_dev, info.st_ino] != member["stage_object"]:
                             raise ModelResourceError("The staging object was replaced. Preserve it for review.")
                         if info.st_size != original.size:
-                            self._retire_partial(stage, archive, member, original, should_cancel)
+                            self._retire_partial(stage_fs, archive_fs, member, original, should_cancel)
                             member.update(phase="pending")
                             token = self._save(value, token)
                             # Retained empty directory is ours. Restart the
                             # exact member from byte zero, never append to an
                             # unverified partial stream.
                             return self._finish_prepare(value, token, operation_id, baseline, should_cancel, progress)
-                        with _pinned_model_file(stage, self.protected_roots):
-                            staged = inspect_model_resource(stage, should_cancel=should_cancel, progress=progress)
+                        with _pinned_model_file(stage_fs, self.protected_roots):
+                            staged = inspect_model_resource(stage_fs, should_cancel=should_cancel, progress=progress)
                             if staged.stored_identity() != row["identity"]:
                                 raise ModelResourceError("Staged model bytes changed; preserve them for review.")
                             member.update(phase="verified", file_state=list(staged.file_state))
                             token = self._save(value, token)
-                    published_source = stage if stage.exists() else destination
+                    published_source = stage_fs if stage_fs.exists() else destination_fs
                     with _pinned_model_file(published_source, self.protected_roots):
                         staged = inspect_model_resource(published_source, should_cancel=should_cancel, progress=progress)
                         if list(staged.file_state) != member["file_state"] or staged.stored_identity() != row["identity"]:
                             raise ModelResourceError("Verified staging changed. Preserve recovery evidence.")
-                        if not destination.exists():
+                        if not destination_fs.exists():
                             _cancel(should_cancel)
-                            os.link(stage, destination)
-                        with _pinned_model_file(destination, self.protected_roots):
-                            published = inspect_model_resource(destination)
+                            os.link(stage_fs, destination_fs)
+                        with _pinned_model_file(destination_fs, self.protected_roots):
+                            published = inspect_model_resource(destination_fs)
                             if published.file_state != staged.file_state:
                                 raise ModelResourceError("An unrelated Fast destination exists. It will not be replaced.")
                             entry = {"resource_id": resource["resource_id"], "path": str(destination), "file_state": list(published.file_state),
@@ -599,9 +627,9 @@ class ModelCacheService:
                             token = self._save(value, token)
                     # Delete only this operation's exact staging link while
                     # another exact same-object destination is still present.
-                    if stage.exists():
-                        with pinned_model_retirement(stage, member["file_state"], protected_roots=self.protected_roots, expected_links=2) as owned:
-                            if _identity(destination.stat(follow_symlinks=False)) != tuple(member["file_state"]):
+                    if stage_fs.exists():
+                        with pinned_model_retirement(stage_fs, member["file_state"], protected_roots=self.protected_roots, expected_links=2) as owned:
+                            if _identity(destination_fs.stat(follow_symlinks=False)) != tuple(member["file_state"]):
                                 raise ModelResourceError("Fast destination changed; retain the staging link.")
                             owned.retire()
                 context = operation["binding_contexts"][row["entry_id"]]
@@ -611,9 +639,9 @@ class ModelCacheService:
                 if context not in contexts:
                     contexts.append(deepcopy(context))
                 self._pin_member(state, operation, row["entry_id"])
-                with _pinned_model_file(destination, self.protected_roots):
+                with _pinned_model_file(destination_fs, self.protected_roots):
                     self._verify_entry(value, row["entry_id"])
-                    if destination.stat().st_nlink != 1:
+                    if destination_fs.stat().st_nlink != 1:
                         raise ModelResourceError("The prepared destination has linked aliases. Inspect recovery.")
                 member["phase"] = "available"
                 token = self._save(value, token)
@@ -622,7 +650,7 @@ class ModelCacheService:
         with ExitStack() as pins:
             for entry_id in operation["entry_ids"]:
                 entry = state["entries"][entry_id]
-                pins.enter_context(_pinned_model_file(Path(entry["path"]), self.protected_roots))
+                pins.enter_context(_pinned_model_file(_os_path(Path(entry["path"])), self.protected_roots))
                 self._verify_entry(value, entry_id)
             operation["phase"] = "complete"
             token = self._save(value, token)
@@ -651,23 +679,25 @@ class ModelCacheService:
             for row in baseline["rows"]:
                 _cancel(should_cancel)
                 source = self._guard(row["resource"]["archive_path"])
-                pins.enter_context(_pinned_model_file(source, self.protected_roots))
-                inspected = inspect_model_resource(source, should_cancel=should_cancel, progress=progress)
+                pins.enter_context(_pinned_model_file(_os_path(source), self.protected_roots))
+                inspected = inspect_model_resource(_os_path(source), should_cancel=should_cancel, progress=progress)
                 record = value["resources"].get(row["resource"]["resource_id"])
                 if (inspected.stored_identity() != row["identity"] or list(inspected.file_state) != row["source_state"]
                         or not record or record["identity"] != row["identity"]
                         or [loc for loc in record["locations"] if _key(loc["path"]) == _key(source)] != [row["source_row"]]):
                     raise ModelResourceError("An incoming original changed. No further cache copies will be removed.")
                 destination = self._guard(row["destination"])
-                pins.enter_context(_pinned_parent(destination.parent, self.protected_roots))
-                info = destination.parent.stat(follow_symlinks=False)
+                pins.enter_context(_pinned_parent(_os_path(destination.parent), self.protected_roots))
+                info = _os_path(destination.parent).stat(follow_symlinks=False)
                 if [info.st_dev, info.st_ino] != row["parent_identity"] or info.st_dev != capacity.volume_id:
                     raise ModelResourceError("The incoming Fast volume changed. Preserve recovery.")
                 if row["existing"]:
-                    pins.enter_context(_pinned_model_file(destination, self.protected_roots))
+                    pins.enter_context(_pinned_model_file(_os_path(destination), self.protected_roots))
                     self._verify_entry(value, row["entry_id"], should_cancel=should_cancel, progress=progress)
-                elif cleanup["phase"] != "complete" and (destination.exists() or self._guard(row["stage"]).exists()):
-                    raise ModelResourceError("An incoming destination became occupied before cleanup. Nothing will be overwritten.")
+                elif cleanup["phase"] != "complete":
+                    stage = self._guard(row["stage"])
+                    if _os_path(destination).exists() or _os_path(stage).exists():
+                        raise ModelResourceError("An incoming destination became occupied before cleanup. Nothing will be overwritten.")
             if cleanup["phase"] != "complete":
                 if victim_usage_token(value, [row.resource_id for row in capacity.victims]) != capacity.usage_token:
                     raise ModelResourceError("Victim use history changed or was reset. Review the retained exact cleanup; no reselection is allowed.")
@@ -691,11 +721,11 @@ class ModelCacheService:
                 retiring_entry = state["entries"].get(cleanup.get("retiring"))
                 already_retired_bytes = (retiring_entry["size"] if retiring_entry is not None
                     and cleanup.get("retiring") in cleanup_baseline["entry_ids"]
-                    and not Path(retiring_entry["path"]).exists() else 0)
+                    and not _os_path(retiring_entry["path"]).exists() else 0)
                 shortfall = max(0, self._charged(state) - already_retired_bytes - policy.cache_limit_bytes
                     if policy.cache_limit_mode == "fixed" else 0,
                     pending_bytes + policy.minimum_free_bytes - free)
-                reclaimable = sum(entry["size"] for entry in remaining if Path(entry["path"]).exists())
+                reclaimable = sum(entry["size"] for entry in remaining if _os_path(entry["path"]).exists())
                 if reclaimable < shortfall:
                     raise ModelResourceError("The complete incoming set no longer fits this exact cleanup. No additional victims will be selected.")
                 if progress:
@@ -724,9 +754,9 @@ class ModelCacheService:
             size = member["size"]
             if member["phase"] in ("copying", "verified"):
                 stage = self._guard(row["stage"])
-                if stage.exists():
-                    pins.enter_context(_pinned_model_file(stage, self.protected_roots))
-                    info = stage.stat(follow_symlinks=False)
+                if _os_path(stage).exists():
+                    pins.enter_context(_pinned_model_file(_os_path(stage), self.protected_roots))
+                    info = _os_path(stage).stat(follow_symlinks=False)
                     expected = member.get("stage_object") if member["phase"] == "copying" else member.get("file_state", [])[:2]
                     if [info.st_dev, info.st_ino] != expected or not 0 <= info.st_size <= size:
                         raise ModelResourceError("The owned staging object changed; preserve recovery.")
@@ -745,6 +775,7 @@ class ModelCacheService:
             pin["entry_ids"].append(entry_id)
 
     def _retire_partial(self, stage, archive, member, original, should_cancel):
+        stage, archive = _os_path(stage), _os_path(archive)
         with pinned_model_retirement(stage, _identity(stage.stat(follow_symlinks=False)), protected_roots=self.protected_roots) as owned:
             if list(owned.expected[:2]) != member["stage_object"]:
                 raise ModelResourceError("Partial staging was replaced. Preserve it for review.")
@@ -782,9 +813,9 @@ class ModelCacheService:
         expected = {"path": str(path), "file_state": entry["file_state"], "cache_entry_id": entry_id}
         if [row for row in record["locations"] if _key(row["path"]) == _key(path)] != [expected]:
             raise ModelResourceError("The cache-owned registry location changed.")
-        if not path.exists() and allow_missing:
+        if not _os_path(path).exists() and allow_missing:
             return entry, None
-        inspected = inspect_model_resource(path, should_cancel=should_cancel, progress=progress)
+        inspected = inspect_model_resource(_os_path(path), should_cancel=should_cancel, progress=progress)
         if inspected.stored_identity() != entry["identity"] or list(inspected.file_state) != entry["file_state"]:
             raise ModelResourceError("The cache file changed or was replaced. It is not eligible for reuse or cleanup.")
         return entry, inspected
@@ -808,11 +839,11 @@ class ModelCacheService:
         record = value["resources"][entry["resource_id"]]
         if [row for row in record["locations"] if _key(row["path"]) == _key(archive)] != [entry["archive_row"]]:
             raise ModelResourceError("The archive's registered location changed. Preserve the cache copy.")
-        original = inspect_model_resource(archive, should_cancel=should_cancel, progress=progress)
+        original = inspect_model_resource(_os_path(archive), should_cancel=should_cancel, progress=progress)
         if original.stored_identity() != entry["identity"] or list(original.file_state) != entry["archive_state"]:
             raise ModelResourceError("The verified archive original is unavailable or changed. Protect the cache copy.")
         path = Path(entry["path"])
-        if path.exists() and path.stat().st_nlink != 1:
+        if _os_path(path).exists() and _os_path(path).stat().st_nlink != 1:
             raise ModelResourceError("This cache copy has linked aliases. Preserve it for review.")
         return entry
 
@@ -903,14 +934,15 @@ class ModelCacheService:
             if entry != original_entry:
                 raise ModelResourceError("Cleanup-owned entry changed. Preserve it for review.")
             archive, path = Path(entry["archive_path"]), Path(entry["path"])
-            with _pinned_model_file(archive, self.protected_roots):
-                inspected = inspect_model_resource(archive, should_cancel=should_cancel)
+            archive_fs, path_fs = _os_path(archive), _os_path(path)
+            with _pinned_model_file(archive_fs, self.protected_roots):
+                inspected = inspect_model_resource(archive_fs, should_cancel=should_cancel)
                 if list(inspected.file_state) != entry["archive_state"] or inspected.stored_identity() != entry["identity"]:
                     raise ModelResourceError("Archive changed before cleanup. Protect the cache copy.")
                 operation["retiring"] = entry_id
                 token = self._save(value, token)
-                if path.exists():
-                    with pinned_model_retirement(path, entry["file_state"], protected_roots=self.protected_roots) as owned:
+                if path_fs.exists():
+                    with pinned_model_retirement(path_fs, entry["file_state"], protected_roots=self.protected_roots) as owned:
                         owned.verify(entry["resource_id"][7:], entry["size"], should_cancel=should_cancel)
                         owned.retire()
                 locations = value["resources"][entry["resource_id"]]["locations"]

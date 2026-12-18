@@ -104,9 +104,14 @@ SUITES: dict[str, Suite] = {
         "Manager/Organizer admitted stages, explicit connection, transport, recovery and original ownership; inert peers do not qualify native deployment.",
         ("tests/test_manager_component_stage_scope.py", "tests/test_manager_organizer_native_admission.py",
          "tests/test_manager_production_transport.py", "tests/test_manager_recovery_host_admission.py",
+         "tests/test_manager_selected_package_launch.py",
          "tests/test_organizer_acquisition_binding.py", "tests/test_organizer_connection.py",
          "tests/test_organizer_connection_settings.py", "tests/test_organizer_installation.py",
          "tests/test_organizer_native_owner.py", "tests/test_organizer_public_source_export.py"),
+    ),
+    "suite-inventory": Suite(
+        "Detached inventory projection, observation freshness, and shared resource identity.",
+        ("tests/test_suite_inventory_view.py",),
     ),
     "suite-catalog-admission": Suite(
         "Catalog capability/read admission, retained default review and original Reader preowner/integrity boundaries.",
@@ -391,6 +396,12 @@ class ImpactRule:
 
 
 IMPACT_RULES = (
+    ImpactRule(("suite_core/manager/selected_package_launch.py", "suite_core/manager/host_contracts.py"),
+               ("suite-component-lifecycle",)),
+    ImpactRule(("suite_core/inventory_view.py", "suite_core/inventory_version.py",
+                "suite_core/registry/status_view.py"), ("suite-inventory",)),
+    ImpactRule(("suite_core/backend_contracts.py",), ("suite-inventory", "suite-component-lifecycle")),
+    ImpactRule(("core/image_record.py", "core/annotation.py"), ("history-versions",)),
     ImpactRule(("suite_core/encyclopedia/*.py", "suite_core/encyclopedia/MODULE_MANIFEST.json",
                 "suite_core/encyclopedia/RELEASE_HISTORY.json", "qt_app/browse_components.py",
                 "suite_core/tests/test_encyclopedia.py", "suite_core/tests/test_encyclopedia_distribution.py"),

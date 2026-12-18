@@ -3,10 +3,51 @@ from __future__ import annotations
 import json
 
 import pytest
+from PIL import Image, PngImagePlugin
 
-from core import ImageRecord, ImageRecordStaleWriteError
-from core.annotation import ImageAnnotation
 import core.image_record as image_record_module
+from core import ImageRecordStaleWriteError
+from core.annotation import GenerationRecord, ImageAnnotation
+from core.image_record import ImageRecord
+
+
+def test_reading_image_record_does_not_create_sidecar(tmp_path):
+    image = tmp_path / "synthetic.jpg"
+    Image.new("RGB", (8, 8)).save(image)
+    original = image.read_bytes()
+
+    record = ImageRecord(image)
+
+    assert record.annotation.generation_records == []
+    assert not record.sidecar_path.exists()
+    assert image.read_bytes() == original
+
+
+def test_normal_sidecar_save_preserves_generation_metadata(tmp_path):
+    image = tmp_path / "synthetic.png"
+    parameters = "synthetic landscape\nSteps: 8, Seed: 42"
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("parameters", parameters)
+    Image.new("RGB", (8, 8)).save(image, pnginfo=metadata)
+    original = image.read_bytes()
+
+    record = ImageRecord(image)
+    generation = GenerationRecord(generator_name="synthetic", seed=42, extras={"fixture": "preserved"})
+    record.annotation.generation_records = [generation]
+    record.modified = True
+    assert record.save_sidecar()
+
+    reopened = ImageRecord(image)
+    reopened.annotation.plain_language = ["new caption"]
+    reopened.modified = True
+    assert reopened.save_sidecar()
+
+    saved = ImageRecord(image)
+    assert saved.annotation.plain_language == ["new caption"]
+    assert [item.to_dict() for item in saved.annotation.generation_records] == [generation.to_dict()]
+    assert image.read_bytes() == original
+    with Image.open(image) as embedded:
+        assert embedded.info["parameters"] == parameters
 
 
 def _history_context(tmp_path, image):

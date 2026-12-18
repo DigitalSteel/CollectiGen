@@ -86,6 +86,7 @@ application transactions, pixel layout or original Job/EOF retirement.
 | --- | --- | --- |
 | Priority, scope and defect owner | `docs/ROADMAP.md`; `tools/roadmap_slice.py`; `docs/BUG_BACKLOG.md`; `tools/bug_backlog_status.py` | `tests/test_roadmap_slice.py`; `tests/test_bug_backlog_status.py` |
 | Verification scope and retained evidence | `tools/test_suites.py`; `tools/test_checkpoint.py`; `docs/TEST_MAINTENANCE.md`; `docs/CODEX_EXECUTION_POLICY.md` | `tests/test_test_suites.py`; `tests/test_test_checkpoint.py` |
+| Selected-package receipt and detached Suite inventory verification | `tools/test_suites.py::plan_for_paths` | `tests/test_manager_selected_package_launch.py` (`suite-component-lifecycle`); `tests/test_suite_inventory_view.py` (`suite-inventory`) |
 | Goal-led UI journey contracts | `docs/UI_AND_DATA_DESIGN.md`; `tools/ui_journey_contract.py` | `tests/test_ui_journey_contract.py`; the exact journey's declared visible-control tests and visual runner |
 | Documentation and archives | `tools/documentation_audit.py`; `tools/documentation_archival.py`; `docs/DOCUMENTATION_ARCHIVAL.md` | `tests/test_documentation_archival.py` |
 | Navigation map upkeep | `tools/codebase_map.py`; `AGENTS.md` | `tests/test_codebase_map.py` |

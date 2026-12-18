@@ -18,6 +18,27 @@ from core.model_use_leases import ModelUseLeaseService, cache_state
 pytestmark = pytest.mark.skipif(os.name != "nt", reason="Windows cache publication qualification")
 
 
+def fs_path(path):
+    """Address a synthetic cache name the way its filesystem call must on Windows.
+
+    The staging name carries both the operation and the entry id, so a test
+    base directory of ordinary depth already pushes it past MAX_PATH (260).
+    These tests manipulate those exact names directly; prefixing the same way
+    the cache does keeps the assertion about behaviour rather than about the
+    probe's own path handling.
+    """
+    text = str(path)
+    if os.name != "nt" or text.startswith("\\\\?\\"):
+        return Path(text)
+    absolute = os.path.abspath(text)
+    if len(absolute) < 240:
+        return Path(text)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
+
 def model_bytes(payload=b"1234"):
     header = json.dumps({"w": {"dtype": "F32", "shape": [1], "data_offsets": [0, 4]}}).encode()
     return len(header).to_bytes(8, "little") + header + payload
@@ -100,7 +121,7 @@ def test_cache_binding_precedes_copy_and_cached_only_still_binds(tmp_path):
         assert reference["fingerprint"] == hashlib.sha256(raw).hexdigest()
         assert reference["owner"] == "model_cache" and reference["reference_kind"] == "immutable_receipt"
         assert cache_state(service.registry.snapshot()[0])["operations"][reference["operation_id"]]["phase"] == "prepared"
-        assert all(not Path(row["stage"]).exists() for row in json.loads(raw)["rows"])
+        assert all(not fs_path(row["stage"]).exists() for row in json.loads(raw)["rows"])
         reference["evidence"]["related_receipts"].append({"operation_id": "forged"})
     first = prepare(service, requirements, operation_started=started)
     second = prepare(service, requirements, operation_started=started)
@@ -123,7 +144,7 @@ def test_cache_binding_failure_or_cancellation_preserves_identity_for_recovery(t
     held = prepare(service, requirements, operation_started=started, should_cancel=lambda: bool(cancelled))
     assert held.status == "recovery_required" and held.operation_id == refs[0]["operation_id"]
     baseline = json.loads(Path(refs[0]["locator"]).read_bytes())
-    assert all(not Path(row["destination"]).exists() and not Path(row["stage"]).exists() for row in baseline["rows"])
+    assert all(not fs_path(row["destination"]).exists() and not fs_path(row["stage"]).exists() for row in baseline["rows"])
     def fail(reference):
         assert reference == refs[0]
         raise RuntimeError("still cannot bind")
@@ -311,6 +332,37 @@ def test_cleanup_protects_last_copy_and_foreign_or_changed_bytes(tmp_path, chang
     with pytest.raises((ModelResourceError, OSError)):
         service.preview_cleanup([result.bindings[0].entry_id], expected_registry=service.registry.snapshot()[1])
     assert hot.exists()
+
+
+def test_deep_fast_root_prepares_publishes_and_cleans_up(tmp_path):
+    """A realistic deep Fast root keeps the staging name past MAX_PATH.
+
+    The staging folder carries the operation and entry ids, so it is the first
+    name to exceed 260 characters. Preparation must still copy, publish and
+    retire only its own stage, and cleanup must still remove only the exact
+    reviewed copy while the archive original stays.
+    """
+    service, requirements = make_cache(tmp_path)
+    deep = tmp_path
+    while len(str(deep / "fast" / "Images" / "SDXL" / "Main Models")) < 250:
+        deep = deep / "nested-collection-folder"
+    save_policy(service.registry, {"fast_root": str(deep / "fast")},
+        expected_registry=service.registry.snapshot()[1])
+    result = prepare(service, requirements)
+    assert result.status == "complete", result.message
+    hot = result.bindings[0].path
+    assert len(str(hot)) > 260 and fs_path(hot).exists()
+    # Publishing retires the exact staging link; the owned empty folder stays
+    # as recorded scaffolding, and no leftover file survives beside the copy.
+    staging = [name for name in os.listdir(fs_path(hot.parent))
+               if name.startswith(".collectigen-cache-")]
+    assert len(staging) == 1 and not os.listdir(fs_path(hot.parent / staging[0]))
+    assert [name for name in os.listdir(fs_path(hot.parent))
+            if not name.startswith(".collectigen-cache-")] == [hot.name]
+    release(service, result)
+    assert cleanup(service, [result.bindings[0].entry_id]).status == "complete"
+    assert not fs_path(hot).exists()
+    assert requirements.resources[0].archive_path.exists()
 
 
 def test_cleanup_holds_changed_file_after_preview(tmp_path):
@@ -546,14 +598,14 @@ def test_modified_or_replaced_partial_stage_is_not_discarded(tmp_path, monkeypat
     baseline = json.loads((service._directory(stopped.operation_id) / "baseline.json").read_text())
     stage = Path(baseline["rows"][0]["stage"])
     if replacement:
-        stage.rename(stage.with_suffix(".retained"))
-        stage.write_bytes(b"")
+        fs_path(stage).rename(fs_path(stage.with_suffix(".retained")))
+        fs_path(stage).write_bytes(b"")
     else:
-        stage.write_bytes(b"foreign partial bytes")
-    before = stage.read_bytes()
+        fs_path(stage).write_bytes(b"foreign partial bytes")
+    before = fs_path(stage).read_bytes()
     recovered = service.recover(service.preview_recovery(stopped.operation_id), confirmed=True)
     assert recovered.status == "recovery_required"
-    assert stage.exists() and stage.read_bytes() == before
+    assert fs_path(stage).exists() and fs_path(stage).read_bytes() == before
 
 
 def test_cleanup_preserves_another_location_even_if_foreign_metadata_reuses_entry_id(tmp_path):
