@@ -25,11 +25,18 @@ from suite_core.tests.test_component_staging import TRUST, sign
 ID = "collectigen.media-organizer"
 VERSION = "0.7.0-alpha.18"
 API = "https://api.github.com/repos/DigitalSteel/CollectiGen/releases?per_page=20&page="
+MANAGER = "collectigen.suite-manager"
+MANAGER_VERSION = "0.10.3-alpha.1"
+# Exact signed 0.10.3 Manager NUPKG from the acceptance finding (t_5622a449).
+# The Manager's detached updater admits 96 MiB; generic agent_cli staging
+# caps every frozen-portable archive at 64 MiB and needs a root inventory.
+MANAGER_ARCHIVE_BYTES = 80_416_090
+MANAGER_ARCHIVE_SHA256 = "fcd831292a56797c9e5dfbb2b239927f3e3b242bc27af66bcc517c21985f040f"
 
 
-def inventory_for(version, contents):
+def inventory_for(version, contents, component=ID):
     return json.dumps({
-        "schema_version": 1, "component_id": ID, "software_version": version,
+        "schema_version": 1, "component_id": component, "software_version": version,
         "platform": {"os": "windows", "architecture": "x86_64"},
         "runtime_kind": "frozen-portable",
         "files": [{"path": name, "size_bytes": len(data), "sha256": sha256(data).hexdigest()}
@@ -50,28 +57,31 @@ class Feed:
         self.rows = []
         self.calls = []
 
-    def add(self, *, tamper_signature=False, metadata_names=None, version=None):
+    def add(self, *, tamper_signature=False, metadata_names=None, version=None,
+            component=ID, declared_size=None, artifact_sha256=None, asset_name=None):
         version = version or VERSION
         manifest_name, signature_name = metadata_names or (
             "collectigen-release.json", "collectigen-release.json.sig")
         contents = {"bin/organizer.txt": b"INERT SYNTHETIC ORGANIZER; NOT EXECUTABLE"}
-        inventory = inventory_for(version, contents)
+        inventory = inventory_for(version, contents, component)
         archive = BytesIO()
         with zipfile.ZipFile(archive, "w") as z:
             z.writestr(INVENTORY, inventory)
             for name, data in contents.items():
                 z.writestr(name, data)
         payload = archive.getvalue()
-        tag = ID + "/v" + version
+        size = len(payload) if declared_size is None else declared_size
+        digest = sha256(payload).hexdigest() if artifact_sha256 is None else artifact_sha256
+        tag = component + "/v" + version
         base = "https://github.com/DigitalSteel/CollectiGen/releases/download/" + quote(tag, safe="") + "/"
-        name = "media-organizer-" + version + ".zip"
+        name = asset_name or ("component-" + version + ".zip")
         message = {
-            "schema_version": 1, "product": "collectigen", "component_id": ID,
+            "schema_version": 1, "product": "collectigen", "component_id": component,
             "version": version, "channel": "beta", "published_at": "2026-12-07T00:00:00Z",
             "supported_from": "0.7.0-alpha.1", "release_notes": "SIGNED: agent command fixture.",
             "platform": {"os": "windows", "architecture": "x86_64"},
-            "artifacts": [{"name": name, "kind": "component-package", "size_bytes": len(payload),
-                           "sha256": sha256(payload).hexdigest(),
+            "artifacts": [{"name": name, "kind": "component-package", "size_bytes": size,
+                           "sha256": digest,
                            "portable_manifest_sha256": sha256(inventory).hexdigest()}],
         }
         m = json.dumps(message, sort_keys=True, separators=(",", ":")).encode()
@@ -336,3 +346,44 @@ def test_cli_prints_typed_json_when_dispatch_fails(monkeypatch, suite, tmp_path,
     response = json.loads(printed)
     assert response["schema_version"] == 1 and response["command"] == "updates"
     assert response["state"] == "hold" and response["unexpected"] is True
+
+
+def test_cli_never_offers_manager_that_generic_staging_refuses(suite):
+    """The signed Manager NUPKG must not be offered through agent_cli install.
+
+    The exact 0.10.3 NUPKG (80,416,090 B, SHA-256 fcd831...) is admitted by the
+    Manager's detached updater at 96 MiB, but the generic staging path holds it
+    on ``archive_size`` at 64 MiB and has no root inventory layout. Offering an
+    install/update that stock staging always refuses is the bug reproduced here.
+    """
+    from suite_core.discovery.component_payload_policy import select_payload_policy
+
+    policy = select_payload_policy(ComponentId(MANAGER), "windows", "x86_64")
+    assert policy.max_archive_bytes < MANAGER_ARCHIVE_BYTES
+
+    feed = Feed().add(component=MANAGER, version=MANAGER_VERSION,
+                      declared_size=MANAGER_ARCHIVE_BYTES,
+                      artifact_sha256=MANAGER_ARCHIVE_SHA256,
+                      asset_name=MANAGER + "-" + MANAGER_VERSION + "-beta-win-x64-full.nupkg")
+    ctx = context(suite, feed)
+
+    listed = commands.dispatch(ctx, "list-offers", {"channel": "beta"})
+    assert listed["state"] == "hold", listed
+    assert listed["reason"] == "manager_requires_suite_launcher", listed
+    assert listed["offers"] == [] and listed["count"] == 0, listed
+    assert any(row["component_id"] == MANAGER
+               and row["reason"] == "manager_requires_suite_launcher"
+               for row in listed["holds"]), listed
+
+    updates = commands.dispatch(ctx, "updates", {"channel": "beta"})
+    assert updates["state"] == "ok", updates
+    assert all(row["component_id"] != MANAGER for row in updates["components"]), updates
+    assert any(row["component_id"] == MANAGER
+               and row["reason"] == "manager_requires_suite_launcher"
+               for row in updates["holds"]), updates
+
+    install = commands.dispatch(ctx, "install", {
+        "component_id": MANAGER, "version": MANAGER_VERSION,
+        "approve": True, "idle": True})
+    assert install["state"] == "hold", install
+    assert install["reason"] == "manager_requires_suite_launcher", install

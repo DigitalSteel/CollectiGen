@@ -46,6 +46,22 @@ No ambient authority is inferred from being a CLI or an MCP server:
   `--action-config` file is supplied. Read-only tools keep their original
   annotations.
 
+## Suite Manager is not an `agent_cli` install route
+
+`list-offers`, `updates` and `install` never offer `collectigen.suite-manager`.
+The published Manager NUPKG is a Velopack package admitted by the Manager's own
+detached updater, not by generic component staging: its archive is about 80 MB
+(above the 64 MiB frozen staging ceiling) and it has no root
+`BOOTSTRAP_INVENTORY.json` for the generic installer. `install` therefore holds
+with `manager_requires_suite_launcher` before any download; it never reaches the
+`archive_size` refusal. A Manager release still appears in the public feed, so
+its absence from these results is deliberate, not a discovery failure.
+
+Install or update the Manager from the Suite ZIP using `CollectiGen.exe`, the
+Suite launcher. The launcher runs the Manager's detached updater, which admits
+the signed full NUPKG under its own contract. Do not pass a Manager NUPKG to
+`agent_cli install`.
+
 ## Headless recipe
 
 Config file (`agent-config.json`):

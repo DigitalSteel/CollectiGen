@@ -35,6 +35,15 @@ from suite_core.installation import ComponentId
 SCHEMA_VERSION = 1
 DEFAULT_CHANNEL = "beta"
 KNOWN_JOBS = ("organizer.tagging",)
+
+# The Manager is installed by the Suite ZIP and its CollectiGen.exe launcher,
+# through the Manager's own detached NUPKG updater. Generic component staging
+# holds a Velopack NUPKG on archive_size (64 MiB frozen ceiling) and has no root
+# inventory layout for it, so this command surface must never offer what it
+# cannot complete. The Manager's separate 96 MiB detached admission is not a
+# generic agent_cli install route.
+MANAGER_COMPONENT_ID = "collectigen.suite-manager"
+MANAGER_ROUTE_HOLD = "manager_requires_suite_launcher"
 COMMAND_SPECS = (
     {"name": "help", "mutates": False, "args": (),
      "summary": "List the available commands and their arguments."},
@@ -252,12 +261,22 @@ def _locator_offers(context: AgentContext, component_id=None, channel=None):
         identity = component_id
     else:
         identity = ComponentId(component_id)
+    if identity is not None and identity.value == MANAGER_COMPONENT_ID:
+        # Never present a Manager install/update as a headless offer: the
+        # generic installer cannot stage a signed Manager NUPKG.
+        return [], [{"component_id": MANAGER_COMPONENT_ID, "reason": MANAGER_ROUTE_HOLD,
+                     "channel": channel, "current_version": None, "feed_versions": []}]
     listing, _ = acquisition._listing(None)
     installed = _installed_versions(context)
     components = (identity,) if identity is not None else discover_component_ids(
         listing, complete=True)
     offers, holds = [], []
     for component in components:
+        if component.value == MANAGER_COMPONENT_ID:
+            holds.append({"component_id": MANAGER_COMPONENT_ID,
+                          "reason": MANAGER_ROUTE_HOLD, "channel": channel,
+                          "current_version": None, "feed_versions": []})
+            continue
         current = installed.get(component.value)
         discovered = discover_releases(listing, component_id=component,
                                        channel=channel, current_version=current,
@@ -379,6 +398,8 @@ def _install(context: AgentContext, args: dict) -> dict:
     if not component_id or not version:
         raise AgentCommandHold("component_id_and_version_required")
     identity = ComponentId(component_id)
+    if identity.value == MANAGER_COMPONENT_ID:
+        raise AgentCommandHold(MANAGER_ROUTE_HOLD)
     if args.get("approve") is not True or args.get("idle") is not True:
         raise AgentCommandHold("explicit_approval_and_idle_required")
     acquisition, offers = _discover(context, identity, args.get("channel"))
