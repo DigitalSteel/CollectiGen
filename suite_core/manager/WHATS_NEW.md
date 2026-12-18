@@ -1,3 +1,8 @@
+# Suite Manager a.0.10.3 — 2026-12-18
+
+- Fixed a failure to prepare an installed component when Windows staging paths grew too long. Paths built from the operation and entry ids could exceed the 260-character limit, stopping preparation with a file-not-found error and leaving the originals in place. Staging, publication and cleanup now use extended-length paths on Windows; every check still runs on the normal path and short paths behave as before.
+- Candidate: distribution build, signing and installed qualification are tracked separately.
+
 # Suite Manager a.0.10.2 — 2026-12-08
 
 - Agents can act on the suite without the Manager window. A command surface lists available component releases, installs or updates a component through the same signature and staging checks the Manager uses, starts and stops module jobs, and reports installed versions and available updates. Every result is structured, and a refusal states its reason.

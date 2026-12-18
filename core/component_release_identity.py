@@ -136,6 +136,7 @@ _LOCAL_LABEL_ROWS = (
     ('SuiteManager', '0.7.5-alpha.1', '0.7.5', 'alpha'),
     ('SuiteManager', '0.10.0-alpha.1', '0.10.0', 'alpha'),
     ('SuiteManager', '0.10.2-alpha.1', '0.10.2', 'alpha'),
+    ('SuiteManager', '0.10.3-alpha.1', '0.10.3', 'alpha'),
     ('TagEncyclopedia', '0.2.2-alpha.1', '0.2.2', 'alpha'),
     ('MediaOrganizer', '0.4.6-alpha.1', '0.4.6', 'alpha'),
     ('TagEncyclopedia', '0.1.0-alpha.1', '0.1.1', 'alpha'),
