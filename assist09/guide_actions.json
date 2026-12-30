@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "component_id": "collectigen.media-organizer",
+  "software_version": "0.4.6-alpha.1",
+  "name": "Media Organizer",
+  "actions": [
+    {
+      "id": "organizer.train.compare_checkpoints",
+      "title": "List registered checkpoints and the comparison dependency",
+      "summary": "List exact registered checkpoint identities and the shared held-out prompt/seed/settings grid, and name the qualified local TRN-08 comparison dependency. Read-only.",
+      "prerequisites": "A selected source-synthetic checkpoint fixture and a live user-selected scope. No checkpoint weights, adapter, model, pixels or installed Train are read.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["registered checkpoint ids and identity fingerprints", "held-out grid identity", "exact TRN-08 dependency and missing contract"],
+      "effects": "Read-only. No draft, registry or source record is changed; no samples are fabricated.",
+      "confirmation": "None. This is a listing; the dependency is reported, not satisfied by this tool.",
+      "example": {
+        "request": "Which registered checkpoints can I compare, and where is the qualified comparison?",
+        "result": "Three identities and one shared held-out grid are listed; the local unsigned TRN-08 candidate and its blocked landing are named; zero writes."
+      },
+      "recovery": "Supply an explicit qualified comparison record from the local candidate. Until then the comparison abstains rather than inventing samples.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.compare_checkpoints"
+    },
+    {
+      "id": "organizer.train.compare_review",
+      "title": "Compare checkpoints against the original goal with abstention",
+      "summary": "Compare explicitly selected registered checkpoints on the same held-out prompts, samples and settings against the original goal; explain identity, flexibility, regressions and conflicting evidence, abstaining on ties, absent samples or missing provenance. Write nothing.",
+      "prerequisites": "One or more exact registered checkpoint ids and an explicit qualified comparison record bound to the local unsigned TRN-08 candidate and this held-out grid. Without that record the tool abstains and names the exact missing contract.",
+      "inputs": ["fixture root", "explicit checkpoint ids", "optional qualified comparison record", "user-selected scope file"],
+      "outputs": ["identity, flexibility and lineage explanations", "conflicting evidence", "tie/absence/provenance abstention reasons", "review fingerprint"],
+      "effects": "Read-only. Zero writes, no ranking on abstention, no new samples and no model-quality score.",
+      "confirmation": "None. This is a comparison report; a checkpoint is carried forward only after separate exact approval.",
+      "example": {
+        "request": "Compare the fresh and resumed checkpoints against the goal on the shared held-out grid.",
+        "result": "The two lineages read back with identical settings and recorded differences; a tie or absent sample abstains and no winner is offered."
+      },
+      "recovery": "Absent comparison, provenance mismatch, different settings, ties and absent samples all abstain without a write; supply the exact qualified record and re-review.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.compare_review"
+    },
+    {
+      "id": "organizer.train.compare_preview",
+      "title": "Preview the approved checkpoint-to-Generate handoff",
+      "summary": "From a non-abstaining comparison, preview the exact selected checkpoint, destination and effects of carrying it into one reviewable Generate draft. Write nothing.",
+      "prerequisites": "A non-abstaining comparison with one selected checkpoint, a live scope and unchanged checkpoint and result identity.",
+      "inputs": ["comparison review file", "explicit selected checkpoint id", "user-selected scope file"],
+      "outputs": ["scope binding", "exact checkpoint identity", "Generate draft destination", "effects boundary", "approval token"],
+      "effects": "Read-only. Zero writes and no draft before approval; no job, submission or install is included in the effects.",
+      "confirmation": "Review the exact checkpoint and effects before approving the handoff.",
+      "example": {
+        "request": "Preview carrying the selected checkpoint into a Generate draft.",
+        "result": "The preview shows one draft, the exact checkpoint fingerprint, no job or install, and an approval token; zero writes."
+      },
+      "recovery": "An abstaining review or a non-selected checkpoint is refused without a write; re-review the exact comparison first.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.compare_preview"
+    },
+    {
+      "id": "organizer.train.compare_apply_approved",
+      "title": "Carry one approved checkpoint into one Generate draft",
+      "summary": "After exact approval, revalidate approval, scope, session, result and checkpoint identity, then open one reviewable Generate draft at most once. A repeated approval reuses the same draft; ties, absent samples and changed checkpoints never overwrite a prior result.",
+      "prerequisites": "A reviewed preview, its exact approval token, an unexpired uncancelled scope, an unchanged comparison result and an unchanged registered checkpoint identity.",
+      "inputs": ["reviewed preview proposal file", "exact approval token", "user-selected scope file"],
+      "outputs": ["exact saved draft identity", "once-only handoff result", "identity recheck", "backup path", "new store digest"],
+      "effects": "Creates one Generate draft and one application record only. No job, generation submission, install or pixel inspection occurs.",
+      "confirmation": "Explicit approval of the exact reviewed checkpoint handoff is mandatory; previewing is never approval.",
+      "example": {
+        "request": "Apply the approved handoff for the selected checkpoint.",
+        "result": "Checks revalidate, one draft opens with the exact checkpoint fingerprint, and repeating the approval reports idempotent reuse."
+      },
+      "recovery": "Wrong approval, changed scope, expired session, changed result or changed checkpoint leaves the store unchanged; a tie or absent sample cannot open or overwrite a draft.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.compare_apply_approved"
+    },
+    {
+      "id": "organizer.train.compare_reopen",
+      "title": "Reopen the Generate draft owner fresh",
+      "summary": "Read the Generate draft owner fresh from disk with its applications and source digests. Read-only.",
+      "prerequisites": "A selected checkpoint fixture and a live user-selected scope.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["fresh store digest", "saved drafts and applications", "source digests"],
+      "effects": "Read-only.",
+      "confirmation": "None.",
+      "example": {
+        "request": "Reopen Generate's draft owner after an approved checkpoint handoff.",
+        "result": "The one draft reads back exactly with its checkpoint fingerprint; zero writes."
+      },
+      "recovery": "Reopen before any re-approval so the decision binds to current bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.compare_reopen"
+    }
+  ]
+}

@@ -90,7 +90,16 @@ def test_action_ids_are_grammatical_and_guide_anchored():
     readme = guides["help/assistant/README.md"]
     ids = [action["id"] for action in guide["actions"]]
     assert ids[25:31] == IDS
-    assert len(ids) == 31
+    assert ids[31:35] == [
+        "organizer.train.readiness_versions", "organizer.train.readiness_review",
+        "organizer.train.readiness_revise_route", "organizer.train.readiness_reopen",
+    ]
+    assert ids[35:40] == [
+        "organizer.train.compare_checkpoints", "organizer.train.compare_review",
+        "organizer.train.compare_preview", "organizer.train.compare_apply_approved",
+        "organizer.train.compare_reopen",
+    ]
+    assert len(ids) == 40
     for action_id in IDS:
         assert ACTION_ID.fullmatch(action_id)
         assert f'<a id="{action_id}"></a>' in readme
