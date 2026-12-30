@@ -28,11 +28,13 @@ from time import monotonic, sleep
 from urllib.request import urlopen
 from uuid import uuid4
 
-# Source checkouts need the repository root on sys.path; packaged interpreters
-# already resolve core/suite_core from their own frozen search path.
-_SOURCE_ROOT = str(Path(__file__).resolve().parents[1])
-if _SOURCE_ROOT not in sys.path:
-    sys.path.insert(0, _SOURCE_ROOT)
+# Source checkouts need the repository root on sys.path; an installed Suite
+# ships core/suite_core under _bootstrap (and the Manager payload under Apps).
+_SOURCE_ROOT = Path(__file__).resolve().parents[1]
+for _candidate in (_SOURCE_ROOT, _SOURCE_ROOT / "_bootstrap",
+                   _SOURCE_ROOT / "Apps/Manager/current/_internal"):
+    if _candidate.is_dir() and str(_candidate) not in sys.path:
+        sys.path.insert(0, str(_candidate))
 
 from core.background_jobs import BackgroundJobManager
 from suite_core.discovery.component_staging import create_disposable_root
