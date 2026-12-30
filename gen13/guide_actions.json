@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "component_id": "collectigen.media-organizer",
+  "software_version": "0.4.6-alpha.1",
+  "name": "Media Organizer",
+  "actions": [
+    {
+      "id": "organizer.setup.list_owners",
+      "title": "List Character and Outfit setup owners",
+      "summary": "From a selected reviewed-evidence scope, list canonical Character and Outfit records in scope with their eligible reviewed-image denominators. Read-only.",
+      "prerequisites": "A selected source-synthetic reviewed-evidence scope with a user-selected library, cohort, destination and unexpired approval session. No server, model or signed artefact is needed.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["in-scope owner list with eligible image counts", "excluded evidence counts", "scope binding"],
+      "effects": "Read-only. No record, image or setting is changed.",
+      "confirmation": "None. This is a listing, not a change.",
+      "example": {
+        "request": "List setup owners in the reviewed-evidence fixture.",
+        "result": "Two Characters and one Outfit are listed; image-wide context and excluded rows are counted separately."
+      },
+      "recovery": "Re-select an eligible named library; Local Only and unclassified evidence stays outside ordinary scope.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.setup.list_owners"
+    },
+    {
+      "id": "organizer.setup.propose",
+      "title": "Propose a Character or Outfit setup from reviewed evidence",
+      "summary": "Inspect candidate appearance words, Outfit items and description excerpts for one owner. Show distinct supporting-image counts and owner-scoped eligible denominators, gaps, conflicting variants and editable selections. Zero writes.",
+      "prerequisites": "A live user-selected scope, one canonical owner, and reviewed image evidence attributed to that exact owner. Generated pixels, generated prompts, popularity, stale or unreviewed rows and image-wide co-occurrence are excluded.",
+      "inputs": ["fixture root", "owner id", "optional selections", "user-selected scope file"],
+      "outputs": ["identity trait candidates", "outfit item candidates", "description excerpts", "optional scene/pose/style candidates", "gaps and conflicts", "approval token bound to the exact diff and scope"],
+      "effects": "Read-only. Proposals are advice, not applied knowledge; absent evidence is reported as a gap, never as negative evidence.",
+      "confirmation": "Review each candidate, its support count and the eligible denominator before approving any diff.",
+      "example": {
+        "request": "Propose a setup for the synthetic Character Selene.",
+        "result": "Silver-hair variants are shown with separate support counts and a conflict; pose is a gap; zero writes."
+      },
+      "recovery": "If an owner has no reviewed evidence, the proposal reports gaps only. Re-review with clearer evidence rather than inventing a detail.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.setup.propose"
+    },
+    {
+      "id": "organizer.setup.apply_approved",
+      "title": "Apply an approved Character/Outfit setup diff",
+      "summary": "Write only the exact approved field diff through the ASSIST-05 approval-gated Organizer store, with stale guard, backup, atomic commit and read-back. Skipped fields stay unchanged.",
+      "prerequisites": "A reviewed proposal, an exact approval token bound to both the diff and the selected scope, the same user-selected library/cohort/destination, an unexpired session, and unchanged record fingerprints.",
+      "inputs": ["reviewed proposal file", "exact approval token", "user-selected scope file"],
+      "outputs": ["exact applied diff", "backup path", "new store digest", "scope binding verified"],
+      "effects": "Writes the approved Character/Outfit fields only. A stale record, changed scope, expired session, wrong approval token or mid-batch failure leaves the store unchanged.",
+      "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+      "example": {
+        "request": "Apply the approved setup diff for Selene.",
+        "result": "The selected fields are written, other fields are unchanged, a backup is kept and the digest changes once."
+      },
+      "recovery": "Reload, re-select and re-review after any stale, scope or expired-session refusal. Undo restores the exact prior bytes from backup.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.setup.apply_approved"
+    },
+    {
+      "id": "organizer.setup.reopen",
+      "title": "Reopen the canonical Character/Outfit store",
+      "summary": "Read the canonical store fresh from disk rather than from a session cache, returning the current digest and records.",
+      "prerequisites": "A selected fixture.",
+      "inputs": ["fixture root"],
+      "outputs": ["fresh store digest", "current records"],
+      "effects": "Read-only.",
+      "confirmation": "None.",
+      "example": {
+        "request": "Reopen after an approved setup apply.",
+        "result": "The selected fields show the approved values and skipped fields are unchanged."
+      },
+      "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.setup.reopen"
+    },
+    {
+      "id": "organizer.setup.undo",
+      "title": "Undo the last approved setup batch",
+      "summary": "Restore the exact bytes held before the last approved apply from its backup and verify the restored digest.",
+      "prerequisites": "An applied batch with a valid journal entry and backup.",
+      "inputs": ["fixture root"],
+      "outputs": ["restored digest", "reverted digest"],
+      "effects": "Rewrites only the canonical store from its backup and marks the batch undone.",
+      "confirmation": "Undo is a corrective write; use it deliberately.",
+      "example": {
+        "request": "Undo the last approved setup change on the synthetic fixture.",
+        "result": "The store digest returns to its pre-apply value and the prior fields are visible again."
+      },
+      "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.setup.undo"
+    }
+  ]
+}

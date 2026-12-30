@@ -49,7 +49,7 @@ def test_catalog_publishes_five_typed_organizer_actions():
     # Reuse the existing Organizer entries and their IDs unchanged.
     assert {"organizer.collection.create", "organizer.collection.export",
             "organizer.image.remix"} <= set(actions)
-    assert len(actions) == 8
+    assert len(actions) == 13  # 3 stock + 5 ASSIST-05 + 5 GEN-13
 
 
 def test_organizer_guide_renders_new_action_ids_and_anchors():
@@ -59,7 +59,9 @@ def test_organizer_guide_renders_new_action_ids_and_anchors():
     readme = guides["help/assistant/README.md"]
     assert guide["component_id"] == "collectigen.media-organizer"
     assert guide["software_version"] == manifest["software_version"]
-    assert [a["id"] for a in guide["actions"]][-5:] == IDS
+    ids = [a["id"] for a in guide["actions"]]
+    assert ids[3:8] == IDS  # ASSIST-05 IDs keep their original positions
+    assert len(ids) == 13
     for action_id in IDS:
         assert f'<a id="{action_id}"></a>' in readme
         assert f"Action ID `{action_id}`." in readme
