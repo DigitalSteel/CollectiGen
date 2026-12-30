@@ -10,7 +10,8 @@ Example config (agent-config.json):
     "trust_file": "C:/Program Files/CollectiGen-Suite/_bootstrap/suite_core/manager/public_release_trust.json",
     "host_version": "0.10.2-alpha.5",
     "channel": "beta",
-    "workers": {"organizer.tagging": "my_module:run_tagging"}
+    "workers": {"organizer.tagging": "my_module:run_tagging"},
+    "caption_root": "C:/cga-install/synthetic-caption"
   }
 """
 from __future__ import annotations
@@ -26,6 +27,12 @@ import sys
 from time import monotonic, sleep
 from urllib.request import urlopen
 from uuid import uuid4
+
+# Source checkouts need the repository root on sys.path; packaged interpreters
+# already resolve core/suite_core from their own frozen search path.
+_SOURCE_ROOT = str(Path(__file__).resolve().parents[1])
+if _SOURCE_ROOT not in sys.path:
+    sys.path.insert(0, _SOURCE_ROOT)
 
 from core.background_jobs import BackgroundJobManager
 from suite_core.discovery.component_staging import create_disposable_root
@@ -86,6 +93,7 @@ def build_context(config: dict, *, live: bool = True, job_manager=None):
         metadata_names=metadata_names,
         trust_by_component=trust_by_component,
         trust_sha256_by_component=trust_sha256_by_component,
+        caption_root=_path(config["caption_root"]) if config.get("caption_root") else None,
     )
 
 

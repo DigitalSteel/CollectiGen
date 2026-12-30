@@ -29,6 +29,7 @@ from suite_core.installation import ComponentId
 
 
 ORGANIZER = "collectigen.media-organizer"
+MANAGER = "collectigen.suite-manager"
 TRAIN = "collectigen.train"
 GUIDE = "help/assistant/actions.json"
 MAX_GUIDE_BYTES = 64 * 1024
@@ -166,6 +167,33 @@ def _settings_snapshot(settings_path, code_root):
     return snapshot if snapshot.digest is not None else None
 
 
+def read_manager_guide(code_root):
+    """Project the installed Manager's own guide actions when its manifest matches."""
+    code_root = Path(code_root)
+    guide_path = code_root / GUIDE
+    manifest_path = code_root / "suite_core/manager/MODULE_MANIFEST.json"
+    if not guide_path.is_file() or not manifest_path.is_file():
+        return None
+    try:
+        guard(guide_path)
+        raw = guide_path.read_bytes()
+        if len(raw) > MAX_GUIDE_BYTES:
+            return None
+        with manifest_path.open("rb") as stream:
+            manifest_raw = stream.read(MAX_GUIDE_BYTES + 1)
+        if len(manifest_raw) > MAX_GUIDE_BYTES:
+            return None
+        guide = strict_json(raw)
+        manifest = strict_json(manifest_raw)
+        if (type(guide) is not dict or guide.get("schema_version") != 1
+                or guide.get("component_id") != MANAGER
+                or guide.get("software_version") != manifest.get("software_version")):
+            return None
+        return manifest["software_version"], public_actions(guide.get("actions"))
+    except (OSError, ValueError, RecursionError, KeyError, TypeError):
+        return None
+
+
 def discover(settings_path, code_root, *, trainer_software_root=None):
     report = {"schema_version": 1, "manager": "unavailable", "components": {}}
     settings_path, code_root = Path(settings_path), Path(code_root)
@@ -173,6 +201,14 @@ def discover(settings_path, code_root, *, trainer_software_root=None):
     if snapshot is None:
         return report
     report["manager"] = "settings_available"
+    manager_guide = read_manager_guide(code_root)
+    if manager_guide is not None:
+        version, actions = manager_guide
+        report["components"][MANAGER] = {
+            "state": "package_verified", "version": version,
+            "guide_state": "available", "actions": actions,
+            "resource_readiness": "unknown",
+        }
     stores = {
         ORGANIZER: OrganizerConnectionStore(settings_path),
         "collectigen.tag-encyclopedia": ReaderConnectionStore(settings_path),

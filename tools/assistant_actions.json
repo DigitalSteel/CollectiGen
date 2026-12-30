@@ -24,6 +24,56 @@
           "recovery": "Keep the original workflow available. Use Manager retry, repair or rollback as offered.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
+        },
+        {
+          "id": "manager.tag-caption.status",
+          "title": "Check local caption model readiness",
+          "summary": "Read the explicitly configured synthetic caption install and report typed model readiness, license terms and the exact confirmation digest.",
+          "prerequisites": "An explicitly configured synthetic caption root; no network, download or GUI session.",
+          "inputs": [
+            "caption_root?",
+            "model_id?"
+          ],
+          "outputs": [
+            "typed model readiness",
+            "components",
+            "license terms",
+            "confirmation_digest"
+          ],
+          "effects": "Read-only. No model weights, settings or install state are written.",
+          "confirmation": "No write occurs. Review the exact license terms before any prepare acquisition.",
+          "example": {
+            "request": "Check whether the synthetic JoyCaption install is ready for Manager.",
+            "result": "Typed readiness with NVIDIA GPU, caption runtime and model weights status, exact license terms and confirmation_digest."
+          },
+          "recovery": "Configure a synthetic caption root and check readiness again; no partial state is created.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "manager.tag-caption.prepare",
+          "title": "Preview or acquire a reviewed caption model setup",
+          "summary": "Preview the reviewed WD/JoyCaption setup or acquire it into the synthetic caption root only after the exact license confirmation digest is supplied.",
+          "prerequisites": "A current status review_token, a configured synthetic caption root, a supported NVIDIA GPU in the reviewed profile, and the exact license_confirmation digest from status or preview.",
+          "inputs": [
+            "caption_root?",
+            "model_id?",
+            "preview?",
+            "license_confirmation?"
+          ],
+          "outputs": [
+            "typed preview or acquisition receipt",
+            "write_count"
+          ],
+          "effects": "Preview and refusals write nothing. Acquisition writes only the scoped synthetic caption-install.json under the configured caption root; no download, no Program Files write and no image analysis.",
+          "confirmation": "Supply license_confirmation equal to the exact digest of the model's license terms and review_token, matching the confirmation shown in Set Up Local Image Descriptions.",
+          "example": {
+            "request": "Preview the JoyCaption setup, then acquire it after confirming the Llama 3.1 Community License terms.",
+            "result": "Preview reports the exact terms and digest; acquisition with the matching digest writes one synthetic install receipt and status then reports ready."
+          },
+          "recovery": "Re-check status to obtain the current review_token and confirmation_digest, then retry only the failed step.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
         }
       ]
     },

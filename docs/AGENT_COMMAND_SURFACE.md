@@ -21,6 +21,8 @@ Source: `suite_core/manager/agent_commands.py`. Headless CLI:
 | `job-status` | no | report one job or all active jobs |
 | `installed` | no | verified installed versions from `State/<component>/active.json` |
 | `updates` | no | verified installed versions compared with available offers |
+| `manager.tag-caption.status` | no | typed model readiness, exact license terms and confirmation digest for a synthetic install |
+| `manager.tag-caption.prepare` | yes | preview or acquire a scoped synthetic caption setup only with the exact license confirmation |
 
 Every result has `schema_version: 1`, `command` and `state`. Refusals use
 `state: "hold"` with a short `reason`; they never partially stage or publish.
@@ -45,6 +47,14 @@ No ambient authority is inferred from being a CLI or an MCP server:
 - The MCP adapter exposes the mutating tools only when an absolute
   `--action-config` file is supplied. Read-only tools keep their original
   annotations.
+- `manager.tag-caption.status` and `manager.tag-caption.prepare` mirror the
+  Manager's `caption_components_ui.py` license gate over an explicitly
+  configured synthetic caption root. `status` and `preview=true` write nothing.
+  Acquisition requires `license_confirmation` equal to the exact digest of the
+  canonical `MODEL_ACQUISITIONS` terms (including the NVIDIA runtime notice)
+  and the current `review_token`; a missing or wrong confirmation holds with
+  `license_confirmation_required` or `license_confirmation_mismatch` and zero
+  writes. A synthetic state with no NVIDIA GPU holds `nvidia_gpu_required`.
 
 ## Suite Manager is not an `agent_cli` install route
 
@@ -74,6 +84,7 @@ Config file (`agent-config.json`):
   "host_version": "0.10.2-alpha.5",
   "channel": "beta",
   "workers": {"organizer.tagging": "my_module:run_tagging"},
+  "caption_root": "C:/cga-install/synthetic-caption",
   "components": {
     "collectigen.media-organizer": {
       "trust_file": "<Organizer publisher trust JSON>",
@@ -96,6 +107,9 @@ python -B tools/agent_cli.py --config agent-config.json --job-host C:/cga-instal
 python -B tools/agent_cli.py --config agent-config.json --job-host C:/cga-install/job-host.json job-status
 python -B tools/agent_cli.py --config agent-config.json installed
 python -B tools/agent_cli.py --config agent-config.json updates
+python -B tools/agent_cli.py --config agent-config.json manager.tag-caption.status
+python -B tools/agent_cli.py --config agent-config.json manager.tag-caption.prepare preview=true
+python -B tools/agent_cli.py --config agent-config.json manager.tag-caption.prepare license_confirmation="<confirmation_digest>"
 ```
 
 `--offline` refuses network commands instead of silently using a cached feed.

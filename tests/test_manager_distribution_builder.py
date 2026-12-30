@@ -174,7 +174,8 @@ def test_two_pass_pin_propagation_layout_and_no_application_launch(inputs, monke
     catalog = build.decode((suite / 'tools/assistant_actions.json').read_bytes())
     catalog_ids = {action['id'] for comp in catalog['components'].values()
                    for action in comp['actions']}
-    assert len(catalog_ids) == 44
+    assert len(catalog_ids) == 46
+    assert {'manager.tag-caption.status', 'manager.tag-caption.prepare'} <= catalog_ids
     assert all(action['support_status'] == 'qualification_pending'
                for comp in catalog['components'].values() for action in comp['actions'])
     guide_ids = set()
