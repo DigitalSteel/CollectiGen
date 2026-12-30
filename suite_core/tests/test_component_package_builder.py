@@ -154,6 +154,9 @@ def test_organizer_guide_follows_installed_update_and_rollback(tmp_path):
             "organizer.collection.curate_restate", "organizer.collection.curate_page",
             "organizer.collection.curate_explain", "organizer.collection.curate_preview",
             "organizer.collection.curate_apply_approved", "organizer.collection.curate_reopen",
+            "organizer.train.prepare_versions", "organizer.train.prepare_preview",
+            "organizer.train.prepare_apply_approved", "organizer.train.prepare_verify",
+            "organizer.train.prepare_cancel", "organizer.train.prepare_reopen",
         ]
         assert actions[0]["local_help"] == "README.md#organizer.collection.create"
         assert b'id="organizer.collection.create"' in before["App/help/assistant/README.md"]
