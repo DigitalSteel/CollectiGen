@@ -74,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
                                                   reasons, args.review_note, scope))
         if args.command == "apply":
             proposal = json.loads(args.proposal.read_bytes().decode("utf-8"))
+            # Re-check the reviewed diff itself; a hand-edited proposal must not
+            # be able to redirect a learning at confirmed knowledge.
+            proposals._guard_diff(proposal["approved_diff"])
             store = RecordStore(root)
             result = store.apply(proposal["approved_diff"], args.approval,
                                  proposal["approval_token"], proposal["expected_fingerprints"],

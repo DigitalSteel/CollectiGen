@@ -40,6 +40,10 @@ class InvalidReason(Gen07Error):
     pass
 
 
+class ForbiddenKnowledgeTarget(Gen07Error):
+    pass
+
+
 # Never target a confirmed-knowledge field with a GEN-07 outcome diff.
 FORBIDDEN_FIELDS = frozenset({
     "sdxl_tags", "tags", "plain_language_description", "description",
@@ -75,7 +79,7 @@ def _find(records: list[dict], result_id: str) -> dict:
 def _guard_diff(changes: list[dict]) -> None:
     for change in changes:
         if change["field"] in FORBIDDEN_FIELDS:
-            raise Gen07Error(
+            raise ForbiddenKnowledgeTarget(
                 "A generation outcome learning cannot target confirmed knowledge: "
                 + change["field"] + ". Nothing was written."
             )

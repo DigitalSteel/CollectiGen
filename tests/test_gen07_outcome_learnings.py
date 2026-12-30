@@ -294,9 +294,19 @@ def test_forbidden_confirmed_knowledge_field_is_refused(root, tmp_path):
     poisoned = dict(proposal)
     poisoned["approved_diff"] = [{"record_id": "genres-moonlit", "field": "good_tag_score",
                                   "old": None, "new": 1}]
-    path = tmp_path / "poison.json"
-    path.write_bytes(assist_fixture.canonical(poisoned))
-    with pytest.raises(proposals.Gen07Error):
+    with pytest.raises(proposals.ForbiddenKnowledgeTarget):
         proposals._guard_diff(poisoned["approved_diff"])
     assert "good_tag_score" in proposal["forbidden_fields"]
     assert proposal["system_knowledge_writes"] == []
+
+    # A hand-edited proposal with a recomputed token is refused at apply too.
+    import hashlib
+    poisoned["approval_token"] = hashlib.sha256(assist_fixture.canonical({
+        "changes": poisoned["approved_diff"], "scope": proposal["scope"]})).hexdigest()
+    path = tmp_path / "poison.json"
+    path.write_bytes(assist_fixture.canonical(poisoned))
+    before = RecordStore(root).store_digest()
+    denied = cli(root, "apply", "--proposal", str(path), "--approval",
+                 poisoned["approval_token"])
+    assert denied["_exit"] != 0 and denied["error"] == "ForbiddenKnowledgeTarget"
+    assert RecordStore(root).store_digest() == before

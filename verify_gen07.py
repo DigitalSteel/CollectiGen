@@ -10,6 +10,7 @@ Usage: python -B verify_gen07.py [output-dir]
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import sys
@@ -239,6 +240,23 @@ def main() -> int:
     check("injected partial failure is all-or-nothing",
           fault["_exit"] != 0 and fault["error"] == "PartialFailure"
           and RecordStore(fault_root).store_digest() == before_fault)
+
+    poison_root = fresh(out_dir)
+    poison_prop = cli(poison_root, "record-outcome", "--result", "res-moonlit-0001",
+                      "--outcome", "useful")
+    poison = dict(poison_prop)
+    poison["approved_diff"] = [{"record_id": "genres-moonlit", "field": "good_tag_score",
+                                 "old": None, "new": 1}]
+    poison["approval_token"] = hashlib.sha256(assist_fixture.canonical({
+        "changes": poison["approved_diff"], "scope": poison_prop["scope"]})).hexdigest()
+    poison_file = out_dir / "poison.json"
+    poison_file.write_bytes(assist_fixture.canonical(poison))
+    before_poison = RecordStore(poison_root).store_digest()
+    denied_poison = cli(poison_root, "apply", "--proposal", str(poison_file),
+                        "--approval", poison["approval_token"])
+    check("hand-edited System Knowledge target is refused with no write",
+          denied_poison["error"] == "ForbiddenKnowledgeTarget"
+          and RecordStore(poison_root).store_digest() == before_poison)
 
     passed = sum(1 for _, ok, _ in CHECKS if ok)
     summary = {
