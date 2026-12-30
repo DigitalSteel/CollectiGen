@@ -326,6 +326,114 @@
           "invocation": "typed_tool",
           "support_status": "qualification_pending",
           "local_help": "README.md#organizer.setup.undo"
+        },
+        {
+          "id": "organizer.generation.list_results",
+          "title": "List recorded generation results with saved requests",
+          "summary": "List synthetic recorded results whose exact saved request is available, with model, adapter, sample size and freshness. Local Only and unclassified libraries are excluded. Read-only.",
+          "prerequisites": "A selected source-synthetic generation fixture with a user-selected library, cohort, destination and unexpired approval session. No model server, adapter call or signed artefact is needed.",
+          "inputs": ["fixture root", "user-selected scope file"],
+          "outputs": ["in-scope result list with exact request/result digests", "Local Only exclusions", "scope binding"],
+          "effects": "Read-only. No record, output, setting or confirmed knowledge is changed.",
+          "confirmation": "None. This is a listing, not a change.",
+          "example": {
+            "request": "List recorded generation results in the synthetic fixture.",
+            "result": "Three in-scope results are listed; the Local Only probe is excluded without being read."
+          },
+          "recovery": "Re-select an eligible named library. Local Only and unclassified results stay outside ordinary agent scope.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.list_results"
+        },
+        {
+          "id": "organizer.generation.show_evidence",
+          "title": "Show exact saved request and generated result evidence",
+          "summary": "Print the exact frozen saved request and generated result identity with canonical digests so an agent can show the lineage it reviews. No bytes are re-read and no generator is run.",
+          "prerequisites": "A recorded result id in an eligible named library and a live user-selected scope.",
+          "inputs": ["fixture root", "recorded result id", "user-selected scope file"],
+          "outputs": ["exact saved request", "exact generated result identity", "request and result digests", "read-only guarantees"],
+          "effects": "Read-only. No exact-replay claim follows from an identity match.",
+          "confirmation": "None. This is an evidence read.",
+          "example": {
+            "request": "Show the evidence for res-moonlit-0001.",
+            "result": "The saved request and result identities are printed verbatim with matching digests; zero writes."
+          },
+          "recovery": "A Local Only or unknown result id is refused and the store is untouched. Use list-results for exact ids.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.show_evidence"
+        },
+        {
+          "id": "organizer.generation.record_outcome",
+          "title": "Record a reviewed generation outcome learning",
+          "summary": "Record useful, failed or mixed for one exact request/result pair with optional structured reasons. Show sample size, uncertainty, version/freshness and bounded lineage. Propose the diff; write nothing yet.",
+          "prerequisites": "Shown request/result evidence, a chosen outcome in useful/failed/mixed, and reason codes defined for that outcome.",
+          "inputs": ["fixture root", "result id", "outcome", "optional structured reasons", "optional review note", "user-selected scope file"],
+          "outputs": ["outcome learning with exact lineage", "sample size and uncertainty", "version and freshness", "approval token bound to diff and scope"],
+          "effects": "Read-only proposal. The learning records observed generation utility only; it is not a tag definition, Image Knowledge, training utility or community usage, and writes no universal good-tag score to System Knowledge.",
+          "confirmation": "Review the exact evidence, outcome, reasons and boundaries before approving any diff.",
+          "example": {
+            "request": "Record res-moonlit-0001 as useful with reason matched_intent.",
+            "result": "A learning linked to the exact model, resource, adapter version, prompt, settings and output identity is shown with three samples and low uncertainty; zero writes."
+          },
+          "recovery": "Invalid outcome or undefined reason is refused before a diff is built. Re-review from the shown evidence.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.record_outcome"
+        },
+        {
+          "id": "organizer.generation.apply_approved",
+          "title": "Apply an approved generation outcome learning",
+          "summary": "Write only the exact approved outcome-learning field through the ASSIST-05 approval-gated Organizer store, with stale guard, backup, atomic commit and read-back.",
+          "prerequisites": "A reviewed proposal, an exact approval token bound to diff and selected scope, the same library/cohort/destination, an unexpired session and unchanged record fingerprints.",
+          "inputs": ["reviewed proposal file", "exact approval token", "user-selected scope file"],
+          "outputs": ["exact applied diff", "backup path", "new store digest", "scope binding verified"],
+          "effects": "Writes the outcome-learning field only. No confirmed-knowledge field is a valid target. Wrong approval, stale record, changed scope, expired session or mid-batch fault leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+          "example": {
+            "request": "Apply the approved useful outcome for res-moonlit-0001.",
+            "result": "The learning is stored with its lineage; a backup is kept and the digest changes once."
+          },
+          "recovery": "Reload, re-select and re-review after any refusal. Undo restores the exact prior bytes from backup.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.apply_approved"
+        },
+        {
+          "id": "organizer.generation.reopen",
+          "title": "Reopen the canonical outcome-learning store",
+          "summary": "Read the canonical store fresh from disk rather than a session cache, returning the current digest and records with any stored outcome learning and lineage.",
+          "prerequisites": "A selected fixture.",
+          "inputs": ["fixture root"],
+          "outputs": ["fresh store digest", "current records with stored learnings"],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved outcome apply.",
+            "result": "The stored learning reads back with its request/result lineage and boundaries."
+          },
+          "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reopen"
+        },
+        {
+          "id": "organizer.generation.undo",
+          "title": "Undo the last approved outcome-learning batch",
+          "summary": "Restore the exact bytes held before the last approved apply from its backup and verify the restored digest.",
+          "prerequisites": "An applied batch with a valid journal entry and backup.",
+          "inputs": ["fixture root"],
+          "outputs": ["restored digest", "reverted digest"],
+          "effects": "Rewrites only the canonical store from its backup and marks the batch undone.",
+          "confirmation": "Undo is a corrective write; use it deliberately.",
+          "example": {
+            "request": "Undo the last approved outcome learning on the synthetic fixture.",
+            "result": "The store digest returns to its pre-apply value and the prior empty learning is visible again."
+          },
+          "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.undo"
         }
       ]
     },

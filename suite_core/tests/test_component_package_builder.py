@@ -148,6 +148,9 @@ def test_organizer_guide_follows_installed_update_and_rollback(tmp_path):
             "organizer.ingest.apply_approved", "organizer.ingest.reopen", "organizer.ingest.undo",
             "organizer.setup.list_owners", "organizer.setup.propose",
             "organizer.setup.apply_approved", "organizer.setup.reopen", "organizer.setup.undo",
+            "organizer.generation.list_results", "organizer.generation.show_evidence",
+            "organizer.generation.record_outcome", "organizer.generation.apply_approved",
+            "organizer.generation.reopen", "organizer.generation.undo",
         ]
         assert actions[0]["local_help"] == "README.md#organizer.collection.create"
         assert b'id="organizer.collection.create"' in before["App/help/assistant/README.md"]
