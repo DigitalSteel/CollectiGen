@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Organizer exposes five scoped typed Ingest-review actions through the versioned schema-1 assistant catalog, guide and Manager discovery: list incomplete IDs, read evidence-backed proposals, propose corrections, apply approved changes, reopen and undo. Tag and description are judged separately; proposals write nothing. Writes require an exact token bound to the diff and the user-selected library, cohort, destination and approval session, with stale, expired-session, scope-mismatch and partial-failure refusals. Source-synthetic prototype evidence; no vLLM prerequisite, Local Only excluded, installed/package qualification remains open. The schema-1 action ID grammar now admits underscores in non-leading segments so the prototype's typed tool IDs publish unchanged; all prior IDs remain valid.
+
 - Generate uses a scrollable layout for Video drafts in compact windows. Opening or reopening a draft focuses Prompt, with Save Draft and Close Workspace in the footer.
 
 - Add a source-only Krea 2 package compatibility report with fresh verification, exact caption/role evidence and explicit unresolved setting/resource/recovery requirements. No connected UI, trainer, executable export, version or delivered application update. Fifteen generated core cases pass; actual host/package qualification remains open.

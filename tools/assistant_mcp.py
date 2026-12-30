@@ -16,7 +16,7 @@ from pydantic import Field
 from suite_core.discovery.component_staging import guard
 
 
-ActionID = Annotated[str, Field(max_length=80, pattern=r"^[a-z][a-z0-9]*(?:[.-][a-z0-9]+){1,7}$")]
+ActionID = Annotated[str, Field(max_length=80, pattern=r"^[a-z][a-z0-9]*(?:[.-][a-z0-9_]+){1,7}$")]
 MAX_RESULT_BYTES = 1024 * 1024
 
 

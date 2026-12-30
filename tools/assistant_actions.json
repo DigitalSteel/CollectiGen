@@ -77,7 +77,127 @@
           "recovery": "If Generate is missing, review setup in Manager. Reconnect the exact image after restart or select a changed source explicitly.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
-        }
+        },
+          {
+            "id": "organizer.ingest.list_incomplete",
+            "title": "List incomplete Ingest records",
+            "summary": "From a selected synthetic Ingest fixture, list in-scope records with a missing tag, blank description, or a field still awaiting pixel review. Local Only and unclassified libraries are excluded from ordinary agent scope.",
+            "prerequisites": "A selected source-synthetic fixture with decoded image pixels and a user-selected scope binding (library, cohort, destination, approval session). No server, model or signed artefact is needed.",
+            "inputs": [
+              "fixture root",
+              "user-selected scope file"
+            ],
+            "outputs": [
+              "in-scope record list with static reasons",
+              "scope-excluded list with reasons",
+              "scope binding and stable image IDs"
+            ],
+            "effects": "Read-only. No record, image, setting or library is changed.",
+            "confirmation": "None. This is a listing, not a change.",
+            "example": {
+              "request": "List incomplete Ingest records on the synthetic fixture.",
+              "result": "Six in-scope records are listed with reasons; the Local Only probe is reported as scope-excluded."
+            },
+            "recovery": "If a library is Local Only or unclassified, keep it out of scope; do not change its role merely to include it.",
+            "invocation": "typed_tool",
+            "support_status": "qualification_pending"
+          },
+          {
+            "id": "organizer.ingest.propose_correction",
+            "title": "Propose evidence-backed tag and description corrections",
+            "summary": "For each in-scope record, judge tag and description separately against decoded visible pixels and return proposals with pixel evidence. Abstain on ambiguous identity instead of guessing. No writes occur.",
+            "prerequisites": "Decoded pixels from the selected synthetic images, a live user-selected scope with an unexpired approval session, and a provider implementing the provider-independent vision interface. vLLM, LM Studio and other servers are interchangeable; none is required here.",
+            "inputs": [
+              "fixture root",
+              "user-selected scope file",
+              "provider name (default source-synthetic)"
+            ],
+            "outputs": [
+              "per-field decisions: change, skip or abstain",
+              "pixel evidence and stable image IDs",
+              "approval token bound to the exact diff and selected scope",
+              "reviewed/changed/skipped/unresolved counts"
+            ],
+            "effects": "Read-only. Proposals are advice, not applied knowledge.",
+            "confirmation": "Review each proposal and its pixel evidence before any approval is granted.",
+            "example": {
+              "request": "Propose tag and description corrections for the six-image synthetic fixture.",
+              "result": "Four field changes are proposed, six fields are skipped as already correct, and the ambiguous image abstains on both fields. Zero writes."
+            },
+            "recovery": "An abstaining or low-confidence record stays unresolved; re-review with clearer evidence rather than inventing an identity. A changed guide or provider is not silently promoted to support.",
+            "invocation": "typed_tool",
+            "support_status": "qualification_pending"
+          },
+          {
+            "id": "organizer.ingest.apply_approved",
+            "title": "Apply an approved Ingest correction diff",
+            "summary": "Write only the exact approved field diff after an explicit approval token matching that diff. Use a stale guard, backup, atomic write and read-back; skipped fields stay unchanged.",
+            "prerequisites": "A reviewed proposal, an exact approval token bound to both the diff and the selected scope, the same user-selected library/cohort/destination, and an unexpired approval session. Record fingerprints captured at review must still match.",
+            "inputs": [
+              "reviewed proposal file",
+              "exact approval token",
+              "user-selected scope file"
+            ],
+            "outputs": [
+              "exact applied diff",
+              "backup path",
+              "new store digest",
+              "scope binding verified"
+            ],
+            "effects": "Writes the approved record fields only. A stale record, a changed scope, an expired session, a missing or wrong approval token, or a mid-batch failure leaves the store unchanged.",
+            "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+            "example": {
+              "request": "Apply four approved field changes to the synthetic fixture.",
+              "result": "The four fields are written, the other fields are unchanged, a backup is kept, and the store digest changes once."
+            },
+            "recovery": "Reload after any stale, scope or expired-session refusal, re-select and re-review. Undo restores the exact prior bytes from backup. No partial batch is ever committed.",
+            "invocation": "typed_tool",
+            "support_status": "qualification_pending"
+          },
+          {
+            "id": "organizer.ingest.reopen",
+            "title": "Reopen the Ingest store",
+            "summary": "Read the store fresh from disk rather than from a session cache, returning the current digest and records.",
+            "prerequisites": "A selected fixture.",
+            "inputs": [
+              "fixture root"
+            ],
+            "outputs": [
+              "fresh store digest",
+              "current records"
+            ],
+            "effects": "Read-only.",
+            "confirmation": "None.",
+            "example": {
+              "request": "Reopen after an approved apply.",
+              "result": "The changed fields show the approved values and skipped fields are unchanged."
+            },
+            "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+            "invocation": "typed_tool",
+            "support_status": "qualification_pending"
+          },
+          {
+            "id": "organizer.ingest.undo",
+            "title": "Undo the last applied Ingest batch",
+            "summary": "Restore the exact bytes held before the last approved apply, using the recorded backup, and verify the restored digest.",
+            "prerequisites": "An applied batch with a valid journal entry and backup.",
+            "inputs": [
+              "fixture root"
+            ],
+            "outputs": [
+              "restored digest",
+              "reverted digest"
+            ],
+            "effects": "Rewrites only the store from its backup and marks the batch undone.",
+            "confirmation": "Undo is a corrective write; use it deliberately.",
+            "example": {
+              "request": "Undo the last approval on the synthetic fixture.",
+              "result": "The store digest returns to its pre-apply value and the prior tags and descriptions are visible again."
+            },
+            "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+            "invocation": "typed_tool",
+            "support_status": "qualification_pending"
+          }
       ]
     },
     "collectigen.tag-encyclopedia": {

@@ -144,6 +144,8 @@ def test_organizer_guide_follows_installed_update_and_rollback(tmp_path):
         assert guide_status == "available"
         assert [action["id"] for action in actions] == [
             "organizer.collection.create", "organizer.collection.export", "organizer.image.remix",
+            "organizer.ingest.list_incomplete", "organizer.ingest.propose_correction",
+            "organizer.ingest.apply_approved", "organizer.ingest.reopen", "organizer.ingest.undo",
         ]
         assert actions[0]["local_help"] == "README.md#organizer.collection.create"
         assert b'id="organizer.collection.create"' in before["App/help/assistant/README.md"]

@@ -32,7 +32,7 @@ ORGANIZER = "collectigen.media-organizer"
 TRAIN = "collectigen.train"
 GUIDE = "help/assistant/actions.json"
 MAX_GUIDE_BYTES = 64 * 1024
-ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+){1,7}\Z")
+ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9_]+){1,7}\Z")
 ACTION_TEXT_FIELDS = ("title", "summary", "prerequisites", "effects", "recovery")
 ACTION_LIST_FIELDS = ("inputs", "outputs")
 EXAMPLE_FIELDS = ("request", "result")
@@ -120,7 +120,9 @@ def public_actions(actions):
         action["support_status"] = progress if progress in (
             "qualification_pending", "supported", "unavailable", "planned"
         ) else "unknown"
-        action["invocation"] = "application_ui" if row.get("invocation") == "application_ui" else "unknown"
+        invocation = row.get("invocation")
+        action["invocation"] = (invocation if invocation in ("application_ui", "typed_tool")
+                                else "unknown")
         if is_optional_action_text(row.get("confirmation")):
             action["confirmation"] = row["confirmation"]
         example = row.get("example")

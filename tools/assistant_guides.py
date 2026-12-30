@@ -11,7 +11,7 @@ import re
 CATALOG = Path(__file__).with_name("assistant_actions.json")
 GUIDE_PATH = "help/assistant/actions.json"
 MARKDOWN_PATH = "help/assistant/README.md"
-ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+){1,7}\Z")
+ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9_]+){1,7}\Z")
 
 
 def load_catalog() -> dict:
