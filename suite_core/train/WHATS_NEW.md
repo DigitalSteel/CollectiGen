@@ -1,7 +1,10 @@
-# CollectiGen Train 0.2.0-alpha.1
+# CollectiGen Train 0.2.0-alpha.6
 
 November 17, 2026 · Alpha
 
+- Comparing two saved runs now shows each run's recorded checkpoint lineage
+  (fresh start or resumed step), so a resumed run is distinguishable from a
+  fresh one before the remaining differences are read.
 - Package review starts with the goal, model, training method, image scope and
   next action. Full settings, captions and optional checks stay accessible in
   Package details and checks.

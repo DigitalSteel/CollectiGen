@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
 )
 
-from core.training_experiments import TrainingExperiments
+from core.training_experiments import TrainingExperiments, checkpoint_lineage_summary
 from core.training_run_index import TrainingRunPage
 from .components import EmptyStatePanel
 from .modal_feedback import FeedbackEnabledDialog
@@ -346,7 +346,7 @@ class TrainingExperimentsDialog(FeedbackEnabledDialog):
             labels = value.differences
             self.detail.setText("Exact retained reviews compared. Differences: "
                 + (", ".join(labels) if labels else "none in the compared fields")
-                + ". Recorded process outcomes and observed training measurements are shown below. Model output and image quality are not reverified here.")
+                + ". Recorded checkpoint lineage comes from each retained review; missing or ambiguous lineage is not filled from active settings or file names. Recorded process outcomes and observed training measurements are shown below. Model output and image quality are not reverified here.")
             def outcome_line(label, outcome):
                 measured = (f" · observed step {outcome.observed_step:,}"
                     if outcome.observed_step is not None else "")
@@ -372,6 +372,7 @@ class TrainingExperimentsDialog(FeedbackEnabledDialog):
                         "trial_status": outcome.trial_status,
                         "evidence": outcome.evidence},
                     "package_fingerprint": review.package_fingerprint,
+                    "checkpoint_lineage": getattr(review, "checkpoint_lineage", None),
                     "goal": manifest.get("goal"),
                     "selection_scope": manifest.get("selection_scope"),
                     "profile": manifest.get("profile"),
@@ -446,6 +447,8 @@ class TrainingExperimentsDialog(FeedbackEnabledDialog):
                 section(right, "counts").get("validation")),
             ("Package fingerprint", first.package_fingerprint, second.package_fingerprint),
             ("Base model ID", target_a.get("base_model_id"), target_b.get("base_model_id")),
+            ("Checkpoint lineage", checkpoint_lineage_summary(getattr(first, "checkpoint_lineage", None)),
+                checkpoint_lineage_summary(getattr(second, "checkpoint_lineage", None))),
             ("Resolution", preparation_a.get("target_resolution"), preparation_b.get("target_resolution")),
             ("Repeats", weight_a.get("repeats"), weight_b.get("repeats")),
             ("Gradient accumulation", optimize_a.get("gradient_accumulation"),
