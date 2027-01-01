@@ -1089,6 +1089,165 @@
           "invocation": "typed_tool",
           "support_status": "qualification_pending",
           "local_help": "README.md#organizer.train.compare_reopen"
+        },
+        {
+          "id": "organizer.generation.reproducibility_list",
+          "title": "List saved generation requests with verdicts",
+          "summary": "List exact saved request IDs and reproducibility verdicts from recorded recipes compared with admitted resources. Read-only.",
+          "prerequisites": "A source-synthetic fixture with admitted resources, requests, receipts and a live scope. No model server or signed artefact.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "request IDs",
+            "receipt IDs",
+            "verdicts",
+            "non-exact field lists"
+          ],
+          "effects": "Read-only; no request, receipt, resource or draft changes.",
+          "confirmation": "None. Bounded listing.",
+          "example": {
+            "request": "List saved generation requests and verdicts.",
+            "result": "Complete, missing, ambiguous and substitution cases listed; zero writes."
+          },
+          "recovery": "Use explain on one exact request ID; a changed scope is refused.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_list"
+        },
+        {
+          "id": "organizer.generation.reproducibility_explain",
+          "title": "Explain reproducibility for an exact generation request",
+          "summary": "Compare recorded model, companion, LoRA, engine, seed, settings and input reference with admitted resources (GEN-05, GEN-08, MOD-01); distinguish exact matches, missing evidence, ambiguity and substitutions. Read-only.",
+          "prerequisites": "One saved request ID, its receipt, admitted resources and a live scope.",
+          "inputs": [
+            "fixture root",
+            "exact request ID",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "verdict",
+            "field comparisons",
+            "plain-language explanation",
+            "request/receipt digests",
+            "manual next step"
+          ],
+          "effects": "Read-only. Missing evidence is never a negative match; no name or filename heuristic replaces exact resource identity.",
+          "confirmation": "None. Evidence explanation.",
+          "example": {
+            "request": "Explain req-substitution against admitted resources.",
+            "result": "Unadmitted legacy hash, one admitted same-family substitute, verdict substitution_required, zero writes."
+          },
+          "recovery": "Unknown ID, expired session or changed scope is refused before any read.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_explain"
+        },
+        {
+          "id": "organizer.generation.reproducibility_preview",
+          "title": "Preview an accepted substitution as a variation draft",
+          "summary": "Preview one separate variation draft for an explicitly accepted admitted substitution, preserving the original request and receipt. Read-only proposal.",
+          "prerequisites": "A substitution_required explanation, one offered admitted candidate and a live scope. Exact, missing and ambiguous recipes refuse substitution.",
+          "inputs": [
+            "fixture root",
+            "exact request ID",
+            "accepted substitution",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "variation draft with lineage",
+            "approved diff",
+            "exact approval token",
+            "expected fingerprints",
+            "effects"
+          ],
+          "effects": "Read-only proposal. No job, submission, install or original overwrite.",
+          "confirmation": "Review substitution, lineage and effects before approval.",
+          "example": {
+            "request": "Preview the admitted model substitute for req-substitution.",
+            "result": "Separate variation draft with parent lineage and approval token; zero writes."
+          },
+          "recovery": "Re-explain and re-preview if source, scope or admitted resources change.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_preview"
+        },
+        {
+          "id": "organizer.generation.reproducibility_apply_approved",
+          "title": "Apply an approved variation draft",
+          "summary": "Create only the exact approved variation draft, rechecking scope, session, source, original request and receipt identity before commit.",
+          "prerequisites": "A reviewed proposal, exact approval token, unchanged source and original, and a live scope.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "created variation draft",
+            "identity recheck",
+            "backup",
+            "new store digest"
+          ],
+          "effects": "Writes only the new variation draft. Wrong approval, stale source, changed original, expired session or fault leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact variation draft is mandatory.",
+          "example": {
+            "request": "Apply the approved variation draft for req-substitution.",
+            "result": "Draft stored with backup; original request digest unchanged."
+          },
+          "recovery": "Reopen, re-explain and re-preview after any refusal; undo restores prior bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_apply_approved"
+        },
+        {
+          "id": "organizer.generation.reproducibility_reopen",
+          "title": "Reopen the variation store and verify lineage",
+          "summary": "Read the canonical variation store fresh from disk, verify draft parent request/receipt lineage and substitutions, and confirm the original is preserved. Read-only.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "store digest",
+            "variation drafts",
+            "lineage_verified",
+            "original_preserved"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved variation draft.",
+            "result": "Parent digests read back exactly; lineage_verified true; original preserved."
+          },
+          "recovery": "If lineage_verified is false, preserve the store and inspect the original evidence.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_reopen"
+        },
+        {
+          "id": "organizer.generation.reproducibility_undo",
+          "title": "Undo the last approved variation draft",
+          "summary": "Restore the exact prior variation store bytes from backup without touching the original request or receipt.",
+          "prerequisites": "An applied variation draft with a backup and journal entry.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "restored digest",
+            "reverted digest",
+            "original-preserved guarantee"
+          ],
+          "effects": "Writes only the variation store back to its prior bytes.",
+          "confirmation": "Recovery action on the variation store only.",
+          "example": {
+            "request": "Undo the last approved variation draft.",
+            "result": "Prior bytes restored; original request digest unchanged."
+          },
+          "recovery": "Reopen and re-explain before proposing a new variation draft.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_undo"
         }
       ]
     },

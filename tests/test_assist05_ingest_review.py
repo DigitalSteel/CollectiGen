@@ -49,7 +49,7 @@ def test_catalog_publishes_five_typed_organizer_actions():
     # Reuse the existing Organizer entries and their IDs unchanged.
     assert {"organizer.collection.create", "organizer.collection.export",
             "organizer.image.remix"} <= set(actions)
-    assert len(actions) == 40  # 3 stock + 5 ASSIST-05 + 5 GEN-13 + 6 GEN-07 + 6 ASSIST-06 + 6 ASSIST-04 + 4 ASSIST-07 + 5 ASSIST-09
+    assert len(actions) == 46  # 3 stock + 5 ASSIST-05 + 5 GEN-13 + 6 GEN-07 + 6 ASSIST-06 + 6 ASSIST-04 + 4 ASSIST-07 + 5 ASSIST-09 + 6 ASSIST-08
 
 
 def test_organizer_guide_renders_new_action_ids_and_anchors():
@@ -85,7 +85,7 @@ def test_organizer_guide_renders_new_action_ids_and_anchors():
         "organizer.train.compare_preview", "organizer.train.compare_apply_approved",
         "organizer.train.compare_reopen",
     ]
-    assert len(ids) == 40
+    assert len(ids) == 46
     for action_id in IDS:
         assert f'<a id="{action_id}"></a>' in readme
         assert f"Action ID `{action_id}`." in readme

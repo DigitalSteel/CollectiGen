@@ -74,7 +74,7 @@ def test_action_ids_are_grammatical_and_guide_anchored():
     readme = guides["help/assistant/README.md"]
     ids = [action["id"] for action in guide["actions"]]
     assert ids[31:35] == IDS
-    assert len(ids) == 40
+    assert len(ids) == 46
     for action_id in IDS:
         assert ACTION_ID.fullmatch(action_id)
         assert f'<a id="{action_id}"></a>' in readme

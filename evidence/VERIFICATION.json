@@ -1,0 +1,173 @@
+{
+  "checks": 29,
+  "failed": 0,
+  "fixture": "assist08-synthetic-reproducibility-v1",
+  "passed": 29,
+  "results": [
+    {
+      "check": "list_zero_write",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "complete_verdict",
+      "detail": {
+        "req-ambiguous": "ambiguous",
+        "req-complete": "exact_reproducible",
+        "req-missing": "missing_evidence",
+        "req-substitution": "substitution_required"
+      },
+      "pass": true
+    },
+    {
+      "check": "missing_verdict",
+      "detail": {
+        "req-ambiguous": "ambiguous",
+        "req-complete": "exact_reproducible",
+        "req-missing": "missing_evidence",
+        "req-substitution": "substitution_required"
+      },
+      "pass": true
+    },
+    {
+      "check": "ambiguous_verdict",
+      "detail": {
+        "req-ambiguous": "ambiguous",
+        "req-complete": "exact_reproducible",
+        "req-missing": "missing_evidence",
+        "req-substitution": "substitution_required"
+      },
+      "pass": true
+    },
+    {
+      "check": "substitution_verdict",
+      "detail": {
+        "req-ambiguous": "ambiguous",
+        "req-complete": "exact_reproducible",
+        "req-missing": "missing_evidence",
+        "req-substitution": "substitution_required"
+      },
+      "pass": true
+    },
+    {
+      "check": "complete_exact_fields",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "missing_evidence_distinguished",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "ambiguous_abstains",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "substitution_offered",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "explain_zero_write",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_refused_req-complete",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_refused_req-missing",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_refused_req-ambiguous",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_refuses_unoffered_candidate",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_zero_write",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "preview_original_preserved",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "wrong_approval_holds",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "forbidden_effect_holds",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "apply_creates_variation_draft",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "original_preserved_after_apply",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "repeated_approval_idempotent",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "reopen_lineage_verified",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "reopen_draft_lineage",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "stale_source_holds",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "stale_original_holds",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "expired_session_refused",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "cancelled_scope_refused",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "undo_restores_store",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "undo_preserves_original",
+      "detail": null,
+      "pass": true
+    }
+  ]
+}

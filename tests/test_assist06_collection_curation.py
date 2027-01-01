@@ -109,7 +109,7 @@ def test_action_ids_are_grammatical_and_guide_anchored():
         "organizer.train.compare_preview", "organizer.train.compare_apply_approved",
         "organizer.train.compare_reopen",
     ]
-    assert len(ids) == 40
+    assert len(ids) == 46
     for action_id in IDS:
         assert ACTION_ID.fullmatch(action_id)
         assert f'<a id="{action_id}"></a>' in readme
