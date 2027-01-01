@@ -1,10 +1,11 @@
 """Selected-run experiment review over the canonical index and package store."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from copy import deepcopy
 import hashlib
 from pathlib import Path
+import re
 from types import SimpleNamespace
 
 from .training_package import TrainingPackageService
@@ -23,10 +24,82 @@ class TrainingExperimentReview:
     candidate_manifest: dict
     configuration: dict
     package_fingerprint: str
+    checkpoint_lineage: dict = field(default_factory=dict)
 
     @property
     def record(self):
         return self.indexed.record
+
+
+_BASE_IDENTITY = re.compile(r"sha256:[0-9a-f]{64}\Z")
+_RECEIPT = re.compile(r"[0-9a-f]{64}\Z")
+
+
+def _base_identity(value):
+    return value if type(value) is str and _BASE_IDENTITY.fullmatch(value) else None
+
+
+def checkpoint_lineage(value, configuration):
+    """Return one run's recorded checkpoint identity without inferring one.
+
+    Only the retained execution contract is read. Active application settings and
+    checkpoint or run file names are not identity sources. A review that records
+    no lineage is reported as missing; conflicting records are reported as
+    ambiguous instead of choosing one source over the other.
+    """
+    contract = value if isinstance(value, dict) else {}
+    resources = contract.get("resources")
+    base = resources.get("base") if isinstance(resources, dict) else None
+    base_id = _base_identity(base.get("id")) if isinstance(base, dict) else None
+    target = configuration.get("target") if isinstance(configuration, dict) else None
+    declared = target.get("base_model_id") if isinstance(target, dict) else None
+
+    def result(state, reason, **details):
+        return {"state": state, "reason": reason, "base_id": base_id, **details}
+
+    continuation = contract.get("continuation")
+    if not isinstance(continuation, dict):
+        return result("missing", "the retained review records no checkpoint lineage")
+    if base_id is None:
+        return result("ambiguous", "the recorded base checkpoint identity is missing or invalid")
+    if declared and declared != base_id:
+        return result("ambiguous", "the base checkpoint identity conflicts with the reviewed configuration")
+    mode, previous = continuation.get("mode"), continuation.get("previous")
+    if mode == "fresh":
+        if previous is not None:
+            return result("ambiguous", "a fresh run records a previous checkpoint")
+        return result("fresh", "", step=0, epoch=0, checkpoint_receipt_sha256=None)
+    if mode == "resume":
+        if not isinstance(previous, dict):
+            return result("ambiguous", "a resumed run records no previous checkpoint")
+        receipt = previous.get("checkpoint_receipt_sha256")
+        step, epoch = previous.get("step"), previous.get("epoch")
+        if (type(receipt) is not str or _RECEIPT.fullmatch(receipt) is None
+                or type(step) is not int or type(epoch) is not int):
+            return result("ambiguous", "the previous checkpoint identity is incomplete")
+        return result("resume", "", step=step, epoch=epoch, checkpoint_receipt_sha256=receipt)
+    return result("ambiguous", "the recorded checkpoint mode is not recognized")
+
+
+def _short_identity(value, size=12):
+    text = str(value or "")
+    prefix, separator, digest = text.partition(":")
+    if separator and prefix == "sha256":
+        return "sha256:" + digest[:size] + ("…" if len(digest) > size else "")
+    return text[:size] + ("…" if len(text) > size else "")
+
+
+def checkpoint_lineage_summary(lineage):
+    """Render the recorded identity only; never derive one from a name or path."""
+    state = lineage.get("state") if isinstance(lineage, dict) else None
+    if state == "fresh":
+        return "Fresh · base " + _short_identity(lineage.get("base_id"))
+    if state == "resume":
+        return (f"Resumed · step {lineage.get('step'):,} · epoch {lineage.get('epoch'):,} · "
+            "checkpoint " + _short_identity("sha256:" + str(lineage.get("checkpoint_receipt_sha256"))))
+    if state == "ambiguous":
+        return "Ambiguous recorded lineage: " + str(lineage.get("reason") or "conflicting records")
+    return "Not recorded"
 
 
 @dataclass(frozen=True)
@@ -186,7 +259,7 @@ class TrainingExperiments:
             raise TrainingRunIndexError("The selected run's package configuration changed.")
         checkpoint()
         return TrainingExperimentReview(indexed, candidate, configuration,
-            verified.package_fingerprint)
+            verified.package_fingerprint, checkpoint_lineage(indexed.value, configuration))
 
     def compare(self, run_ids, expected_revision, *, should_cancel=None):
         if type(run_ids) not in (tuple, list) or len(run_ids) != 2 or run_ids[0] == run_ids[1]:
@@ -205,6 +278,8 @@ class TrainingExperiments:
             ("Package identity", first.package_fingerprint, second.package_fingerprint),
             ("Training configuration", first.configuration, second.configuration),
             ("Base model", first.configuration.get("target"), second.configuration.get("target")),
+            ("Checkpoint lineage", checkpoint_lineage_summary(first.checkpoint_lineage),
+                checkpoint_lineage_summary(second.checkpoint_lineage)),
             ("Seed", first.configuration.get("optimization_request", {}).get("seed"),
                      second.configuration.get("optimization_request", {}).get("seed")),
         )
