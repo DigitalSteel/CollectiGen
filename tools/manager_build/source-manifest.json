@@ -952,6 +952,16 @@
       "sha256": "dca7f0f7604182c6bf08d7df5567ad9ec75f9c5a8d02a319cfda2a4f47bfdba4"
     },
     {
+      "path": "core/manager_forward_update.py",
+      "bytes": 5470,
+      "sha256": "98d1b6b3fee903cfde4c7feba72876421de05c87b727de7e1329e57dfeccbe78"
+    },
+    {
+      "path": "core/manager_idle_update.py",
+      "bytes": 5248,
+      "sha256": "8cde52971a2b242f0b071941d7879fb73e85b14a7655adc0d7d4e49316386b56"
+    },
+    {
       "path": "core/manager_launch_owner.py",
       "bytes": 279554,
       "sha256": "71bee44415dedbcf59ef785ca9dd9c3eefda26d14abd599305d40d14d4d47c96"
@@ -985,6 +995,11 @@
       "path": "core/manager_ollama_service.py",
       "bytes": 31133,
       "sha256": "bb0466a13923392633c81da17f7eb6217fa076f8a4a496d99de6a10da254eb6b"
+    },
+    {
+      "path": "core/manager_saved_work_compatibility.py",
+      "bytes": 11557,
+      "sha256": "6b7ccf72bbfa5c9594edb086668b326b65e46c8b7e9c3eb233127d6b989a4433"
     },
     {
       "path": "core/manager_self_update_recovery.py",
@@ -1035,6 +1050,16 @@
       "path": "core/manager_update_service.py",
       "bytes": 22834,
       "sha256": "23c06e464af1a962d6bbe6efbeb16730f6f8e4277b906424a72602db510d7277"
+    },
+    {
+      "path": "core/manager_version_history.py",
+      "bytes": 7505,
+      "sha256": "37d67fb139a986ff8f5823996b211e2a243ad82ab04dbcdf2d2ed3a7178a1a53"
+    },
+    {
+      "path": "core/manager_version_policy.py",
+      "bytes": 4756,
+      "sha256": "e3fe6cbf3a00588738fdfd06fe08afade182d6db7439552b12fc5ea48e31d615"
     },
     {
       "path": "core/manager_worker_evidence.py",
@@ -3408,8 +3433,8 @@
     },
     {
       "path": "suite_core/manager/MODULE_MANIFEST.json",
-      "bytes": 43910,
-      "sha256": "27bcbd52aa45cf03b623bd2d0a72dd5f620275b6e8fad77e336a79746a6ea0da"
+      "bytes": 44162,
+      "sha256": "9bb1f2ac8de8bf6b2608d53d48a2ccb0b3e04c7a57c92c68328380c813d23dab"
     },
     {
       "path": "suite_core/manager/RELEASE_PRESENTATION.json",
@@ -3428,8 +3453,9 @@
     },
     {
       "path": "suite_core/manager/agent_commands.py",
-      "bytes": 35503,
-      "sha256": "6885f03fb93fdf9b5d83c59e631f6e7310621f6a55d2033c7a5436c56347198b"    },
+      "bytes": 24529,
+      "sha256": "bbd026617d8573eeb7bdd5ee0bab080179d0fac0cf6016cf137c9cd92d8aa602"
+    },
     {
       "path": "suite_core/manager/appearance_ui.py",
       "bytes": 6738,
@@ -3447,8 +3473,9 @@
     },
     {
       "path": "suite_core/manager/assistant_discovery.py",
-      "bytes": 20084,
-      "sha256": "4fb13251dc3458458ebc3d8584cc32fb4cbd3ad42994749debece6199233f303"    },
+      "bytes": 18470,
+      "sha256": "5af12ac300109946cf631b415e49542c98cba560010ce6a6dcd5876602b4cbd9"
+    },
     {
       "path": "suite_core/manager/async_lifecycle_bridge.py",
       "bytes": 52460,
@@ -3561,8 +3588,8 @@
     },
     {
       "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
-      "bytes": 32025,
-      "sha256": "4f23f9ff771c7e92d513b0b34dad8cbe66232ee75cb39cfe6d2f93d8cf37d654"
+      "bytes": 35871,
+      "sha256": "fa59833964de495ed8588a18ad27a22fdb1bcbe6185926365a1566754eabdaaf"
     },
     {
       "path": "suite_core/manager/encyclopedia_connection_ui.py",
@@ -3593,6 +3620,11 @@
       "path": "suite_core/manager/lifecycle_controller.py",
       "bytes": 15957,
       "sha256": "94d85571116b3f8a6bf8c529945a1b4311880e80028c6b0869cb46e3c5075924"
+    },
+    {
+      "path": "suite_core/manager/manage_versions_ui.py",
+      "bytes": 9020,
+      "sha256": "61728b1a4bb3c58e0d0ba40efffbd84153da118600e35926d44a1d1548b4ed9c"
     },
     {
       "path": "suite_core/manager/metadata_binding.py",
@@ -3766,13 +3798,13 @@
     },
     {
       "path": "suite_core/manager/update_review_ui.py",
-      "bytes": 18110,
-      "sha256": "9fc1f1af21aae512d1a0a03d366d4bdbfe34e3ced14506b94887de78d8e487cf"
+      "bytes": 18607,
+      "sha256": "28c4d4ef4eadf1c64dc1aab5b7d0dec1ffe06a4b0d58f4097d5ab159ffabd166"
     },
     {
       "path": "suite_core/manager/version.py",
       "bytes": 277,
-      "sha256": "40a88de2a968307a7382f797f84ae2bfe08328929fd349bf54258e6bc3ae937f"
+      "sha256": "8766f4cd750631eb7f37b9ca5d2fbdda73767a344c7fbab215582654db327140"
     },
     {
       "path": "suite_core/manager/vllm_chat.py",
@@ -3781,8 +3813,8 @@
     },
     {
       "path": "suite_core/manager/window.py",
-      "bytes": 242982,
-      "sha256": "c7db7f87bb8205d4c6542e3363cb0dfe37c708924b8f8c800370d14bb8352291"
+      "bytes": 253949,
+      "sha256": "ab116497a01ed70a583c2a69754c810afd3ebdc7a6323e268a016545df2dfbcc"
     },
     {
       "path": "suite_core/manager/workflow_acquisition_binding.py",
