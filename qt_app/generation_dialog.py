@@ -1951,6 +1951,39 @@ class GenerationDialog(FeedbackEnabledDialog):
         outcome_actions.addWidget(self.opened_result_status)
         outcome_actions.addLayout(handoff_row)
         outcome_actions.addWidget(self.result_preview)
+        self.saved_request_summary = QLabel()
+        self.saved_request_summary.setWordWrap(True)
+        self.saved_request_summary.setTextFormat(Qt.PlainText)
+        self.saved_request_detail = QLabel()
+        self.saved_request_detail.setWordWrap(True)
+        self.saved_request_detail.setTextFormat(Qt.PlainText)
+        self.saved_request_detail.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.saved_request_readiness = QLabel()
+        self.saved_request_readiness.setWordWrap(True)
+        self.saved_request_readiness.setTextFormat(Qt.PlainText)
+        self.saved_request_readiness.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.saved_request_compare_button = QPushButton("Compare a Local PNG…")
+        self.saved_request_compare_button.clicked.connect(self.choose_saved_reference_file)
+        self.saved_request_reference_result = QLabel()
+        self.saved_request_reference_result.setWordWrap(True)
+        self.saved_request_reference_result.setTextFormat(Qt.PlainText)
+        self.saved_request_reference_result.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.saved_request_panel = QWidget()
+        saved_request_layout = QVBoxLayout(self.saved_request_panel)
+        saved_request_layout.setContentsMargins(0, 0, 0, 0)
+        saved_request_layout.addWidget(self.saved_request_detail)
+        self.saved_request_toggle = DisclosureButton(
+            "Show Exact Saved Request", "Hide Exact Saved Request", self.saved_request_panel)
+        self._saved_request_state = ""
+        self._saved_request_model_state = ""
+        self._saved_request_reference_state = ""
+        self._saved_request_references = ()
+        outcome_actions.addWidget(self.saved_request_summary)
+        outcome_actions.addWidget(self.saved_request_readiness)
+        outcome_actions.addWidget(self.saved_request_compare_button, 0, Qt.AlignLeft)
+        outcome_actions.addWidget(self.saved_request_reference_result)
+        outcome_actions.addWidget(self.saved_request_toggle)
+        outcome_actions.addWidget(self.saved_request_panel)
         outcome_actions.addWidget(self.ingest_folder_recovery)
         self.more_result_actions = QWidget()
         extras = QVBoxLayout(self.more_result_actions)
@@ -2758,6 +2791,18 @@ class GenerationDialog(FeedbackEnabledDialog):
         selection_needs_open = self._selected_job_needs_open()
         verified_job = bool(self.receipt and self.receipt.get("state") == "verified"
                             and not selection_needs_open)
+        saved_request_available = verified_job
+        self.saved_request_summary.setVisible(saved_request_available)
+        self.saved_request_readiness.setVisible(
+            saved_request_available and bool(self.saved_request_readiness.text()))
+        compare_available = saved_request_available and self._saved_request_state == "available"
+        self.saved_request_compare_button.setVisible(compare_available)
+        self.saved_request_compare_button.setEnabled(compare_available and idle)
+        self.saved_request_reference_result.setVisible(
+            compare_available and bool(self.saved_request_reference_result.text()))
+        self.saved_request_toggle.setVisible(saved_request_available)
+        if not saved_request_available:
+            self.saved_request_panel.hide()
         self.history_button.setVisible(not active)
         self.history_choice.setVisible(not active and bool(self.history_choice.count()))
         can_check_job = ((self.runtime_allowed or self._review_verified_results)
@@ -3521,6 +3566,8 @@ class GenerationDialog(FeedbackEnabledDialog):
     def _select_history(self, *_args) -> None:
         self._history_context = True
         self.more_result_actions_toggle.setChecked(False)
+        if self._selected_job_needs_open():
+            self._clear_saved_request()
         self.result_preview.clear("Preview this opened job after its result is checked")
         self.result_preview.hide()
         self.set_result_notice(
@@ -3533,7 +3580,8 @@ class GenerationDialog(FeedbackEnabledDialog):
 
     def _update_workflow_context(self, *, prepared_valid: bool, active: bool,
                                  input_issue: str = "") -> None:
-        reviewing_jobs = self.runtime_allowed and self.tabs.currentIndex() == 3
+        reviewing_jobs = ((self.runtime_allowed or self._review_verified_results)
+                          and self.tabs.currentIndex() == self._results_tab_index)
         showing_progress = reviewing_jobs and active and bool("submit" in self._pending or self._submitted_job_id)
         self.workflow_context.set_decisions_visible(not showing_progress)
         self._update_status_visibility()
@@ -3578,6 +3626,38 @@ class GenerationDialog(FeedbackEnabledDialog):
                     result='The retained image job outcome.', readiness=summary, next_step=next_step)
                 self._next_step_tab = 3
                 return
+            if reviewing_jobs:
+                if self.receipt and not self._selected_job_needs_open():
+                    saved_plan = _mapping(_mapping(self.receipt.get("prepared")).get("plan"))
+                    using = self._opened_result_name()
+                    model = (_mapping(saved_plan.get("request")).get("model")
+                             or "No model name in the saved request.")
+                    if self.receipt.get("state") == "verified":
+                        result = ("Verified output is ready to review; its exact saved request is shown with the result."
+                                  if self._review_verified_results else
+                                  "Verified output can be sent to Ingest for review.")
+                        state = "Verified result open."
+                        next_step = "Preview the verified result and inspect its exact saved request."
+                    else:
+                        result = "The saved job outcome."
+                        state = "The saved job outcome is open."
+                        next_step = "Review the retained outcome before starting another request."
+                elif self._selected_saved_job():
+                    using = self._saved_job_title(self._selected_saved_job())
+                    model = "Available after opening the job."
+                    result = "The saved job outcome."
+                    state = "The selected recent job is not open."
+                    next_step = f"Choose {self.recover_button.text()} to continue."
+                else:
+                    using = "No generation job is selected yet."
+                    model = "Available after opening a retained job."
+                    result = "The saved job outcome."
+                    state = "No verified result is open."
+                    next_step = "Choose Refresh Recent Jobs to look for saved results."
+                self.workflow_context.update_context(using=using, model=model, result=result,
+                    readiness=state, next_step=next_step)
+                self._next_step_tab = 3
+                return
             if self._checked_connection is not None:
                 self.workflow_context.update_context(using=using, model=self._chosen_model_summary(),
                     result="A prepared request for review, or a saved draft.",
@@ -3613,8 +3693,14 @@ class GenerationDialog(FeedbackEnabledDialog):
             using = self._opened_result_name()
             saved_plan = _mapping(_mapping(self.receipt.get("prepared")).get("plan"))
             model = _mapping(saved_plan.get("request")).get("model") or "No model name in the saved request."
-            result = ("Verified output can be sent to Ingest for review."
+            result = (("Verified output is ready to review; its exact saved request is shown with the result."
+                       if self._review_verified_results else
+                       "Verified output can be sent to Ingest for review.")
                       if self.receipt.get("state") == "verified" else "The saved job outcome.")
+        elif reviewing_jobs:
+            using = "A retained generation job selected from Recent Jobs."
+            model = "Available after opening the job."
+            result = "The saved job outcome."
         job_state = str(getattr(self._submitted_progress, "state", ""))
         result_check = _RESULT_CHECK_STATUS.get(next(iter(self._pending), "")) if reviewing_jobs else None
         if "submit" in self._pending:
@@ -3640,6 +3726,10 @@ class GenerationDialog(FeedbackEnabledDialog):
             state, next_step, tab = f"Generation ended: {job_state}; no verified result is selected.", "Review retained jobs, or prepare a revised request.", 3
         elif self._reviewing_retained_work():
             state, next_step, tab = "Retained generation jobs are available.", "Select a retained job and recover its receipt, or open Request to plan a new image.", 3
+        elif (self._review_verified_results and reviewing_jobs
+              and not self.history_choice.count()):
+            state, next_step, tab = ("No verified result is open.",
+                                     "Choose Refresh Recent Jobs to look for saved results.", 3)
         elif self.remix_source and not callable(self.source_image_provider):
             state, next_step, tab = "This draft needs its original source images.", "Choose Reconnect Source Images in the source panel.", 0
         elif not self.plan.request.positive_prompt:
@@ -4399,6 +4489,180 @@ class GenerationDialog(FeedbackEnabledDialog):
         plan, token = load_plan_with_digest(target)
         return self._apply_loaded_plan(plan, target, token)
     def export_bytes(self) -> bytes: return export_plan(self.plan)
+
+    @staticmethod
+    def _saved_request_value(value, fallback: str) -> str:
+        text = str(value if value is not None else "").strip()
+        return text or fallback
+
+    @staticmethod
+    def _saved_request_prompt(value) -> str:
+        text = str(value or "")
+        if not text:
+            return "(empty)"
+        limit = 4000
+        if len(text) > limit:
+            return (text[:limit]
+                    + f"\n… (truncated here; {len(text):,} characters are saved in this receipt)")
+        return text
+
+    def _clear_saved_request(self) -> None:
+        self._saved_request_state = ""
+        self._saved_request_model_state = ""
+        self._saved_request_reference_state = ""
+        self._saved_request_references = ()
+        self.saved_request_summary.clear()
+        self.saved_request_readiness.clear()
+        self.saved_request_reference_result.clear()
+        self.saved_request_detail.clear()
+        self.saved_request_toggle.setChecked(False)
+        self.saved_request_summary.hide()
+        self.saved_request_readiness.hide()
+        self.saved_request_compare_button.hide()
+        self.saved_request_reference_result.hide()
+        self.saved_request_toggle.hide()
+
+    def choose_saved_reference_file(self) -> None:
+        """Let the user explicitly choose one local PNG; no path is opened here."""
+        if not self.receipt or self.receipt.get("state") != "verified":
+            return
+        if self._saved_request_state != "available":
+            return
+        path, _selected_filter = QFileDialog.getOpenFileName(
+            self, "Choose a PNG to Compare with This Saved Request", "", "PNG images (*.png)")
+        if not path:
+            return  # A cancelled picker leaves any earlier comparison untouched.
+        self.compare_saved_reference_file(path)
+
+    def compare_saved_reference_file(self, path: str | Path) -> dict:
+        """Compare one chosen PNG with the recorded input identities, read-only."""
+        from core.generation_saved_reference_comparison import compare_reference
+
+        comparison = compare_reference(path, self._saved_request_references)
+        self._saved_request_reference_state = str(comparison.get("status", "cannot_compare"))
+        self.saved_request_reference_result.setText(
+            "Reference comparison: "
+            + str(comparison.get("headline", "No comparison was made."))
+            + "\n" + "\n".join(str(line) for line in comparison.get("detail", ())))
+        self._update_actions()
+        return comparison
+
+    def _saved_request_model_readiness(self, request) -> dict:
+        """Explain the saved model reference from bounded local evidence only."""
+        from core.generation_saved_request_readiness import review_model_reference
+
+        registry = self.registry if hasattr(self.registry, "snapshot") else None
+        try:
+            return review_model_reference(request, registry=registry)
+        except (OSError, ValueError, TypeError, RuntimeError) as exc:
+            return {"status": "unverified",
+                    "headline": "The saved model identity could not be explained.",
+                    "detail": (f"Reading the saved request's model evidence failed: {exc}. "
+                               "Nothing was downloaded, executed or changed.",)}
+
+    def _refresh_saved_request(self, receipt) -> None:
+        """Read the request that produced an opened result, never the live draft.
+
+        The exact request lives in the opened receipt's frozen plan. The Request
+        tab is a separate editable draft, so a missing or unreadable saved plan
+        is reported as unavailable instead of falling back to that draft.
+        """
+        self._saved_request_state = ""
+        self._saved_request_model_state = ""
+        self._saved_request_reference_state = ""
+        self._saved_request_references = ()
+        self.saved_request_summary.clear()
+        self.saved_request_readiness.clear()
+        self.saved_request_reference_result.clear()
+        self.saved_request_detail.clear()
+        self.saved_request_toggle.setChecked(False)
+        if not isinstance(receipt, dict):
+            return
+        job = self._saved_request_value(receipt.get("job_id"), "(not recorded)")
+        fingerprint = self._saved_request_value(receipt.get("fingerprint"), "(not recorded)")
+        prepared = _mapping(receipt.get("prepared"))
+        saved_plan = prepared.get("plan") if prepared else None
+        if not isinstance(saved_plan, dict) or not saved_plan:
+            self._saved_request_state = "missing"
+            self.saved_request_summary.setText(
+                "Saved request is not present in this job's receipt. "
+                "The Request tab is a separate current draft, not this result's request.")
+            self.saved_request_detail.setText(
+                "This retained job does not include the neutral request that produced its result. "
+                "No request from the current draft is shown here.\n\n"
+                f"Job: {job}\nReceipt fingerprint: {fingerprint}")
+            return
+        try:
+            from core.generation_planning import GenerationPlan
+            plan = GenerationPlan.from_dict(deepcopy(saved_plan))
+        except (ValueError, TypeError, RuntimeError) as exc:
+            self._saved_request_state = "unreadable"
+            self.saved_request_summary.setText(
+                "The saved request in this receipt could not be read. "
+                "It was not replaced with the Request tab's current draft.")
+            self.saved_request_detail.setText(
+                "The receipt's saved plan is unsupported, incomplete, or no longer matches its digest.\n"
+                f"Job: {job}\nReceipt fingerprint: {fingerprint}\nRead error: {exc}")
+            return
+        request = plan.request
+        size = (f"{request.width} x {request.height}"
+                if request.width and request.height else "(not recorded)")
+        goal = " ".join(plan.goal.split())
+        summary_title = goal or " ".join(str(request.positive_prompt or "").split())
+        model = self._saved_request_value(request.model, "(model not named)")
+        seed = self._saved_request_value(request.seed, "(not recorded)")
+        self._saved_request_state = "available"
+        self.saved_request_summary.setText(
+            "Saved request: "
+            + (summary_title[:80] if summary_title else "(no goal or prompt saved)")
+            + f" · {model} · {size} · seed {seed}. Read-only from this job's receipt.")
+        readiness = self._saved_request_model_readiness(request)
+        self._saved_request_model_state = str(readiness.get("status", "unverified"))
+        self.saved_request_readiness.setText(
+            "Model readiness: " + str(readiness.get("headline", "Model identity was not assessed.")))
+        from core.generation_saved_reference_comparison import recorded_image_references
+        self._saved_request_references = recorded_image_references(request)
+        self.saved_request_compare_button.setToolTip(
+            "Choose one local PNG to compare its bytes with this request's recorded input "
+            "image identity. No receipt path is opened and nothing is changed."
+            if self._saved_request_references else
+            "This saved request records no input image identity, so a chosen PNG cannot "
+            "be compared. Nothing is changed.")
+        self.saved_request_detail.setText("\n".join((
+            "Read-only. Taken from this job's retained receipt; it is not the Request tab's current draft.",
+            "",
+            f"Job: {job}",
+            f"Plan digest: {plan.digest}",
+            f"Receipt fingerprint: {fingerprint}",
+            "",
+            f"Goal: {goal or '(no goal note was saved with this request)'}",
+            "",
+            "Positive prompt:",
+            self._saved_request_prompt(request.positive_prompt),
+            "",
+            "Negative prompt:",
+            self._saved_request_prompt(request.negative_prompt),
+            "",
+            f"Model: {model}",
+            f"Model hash: {self._saved_request_value(request.model_hash, '(not recorded)')}",
+            f"Size: {size}",
+            f"Seed: {seed}",
+            f"Steps: {self._saved_request_value(request.steps, '(not recorded)')}",
+            f"CFG scale: {self._saved_request_value(request.cfg_scale, '(not recorded)')}",
+            f"Sampler: {self._saved_request_value(request.sampler, '(not recorded)')}",
+            f"Scheduler: {self._saved_request_value(request.scheduler, '(not recorded)')}",
+            "",
+            "Input image references: " + (
+                ", ".join(f"{item['label']} sha256:{item['sha256']}"
+                          for item in self._saved_request_references)
+                if self._saved_request_references else "(none recorded)"),
+            "",
+            f"Model readiness: {readiness.get('headline', 'Model identity was not assessed.')}",
+            *[str(line) for line in readiness.get("detail", ())],
+            "",
+            "Read-only review: this job's saved request and receipt are unchanged.",
+        )))
+
     def receive_receipt(self, receipt: dict[str, Any]) -> None:
         previous_id = str((self.receipt or {}).get("job_id") or "")
         next_id = str(_mapping(receipt).get("job_id") or "")
@@ -4421,11 +4685,15 @@ class GenerationDialog(FeedbackEnabledDialog):
         self.result_preview.clear("Preview this opened job after its result is checked")
         self.result_preview.hide()
         self.receipt = _mapping(receipt)
+        self._refresh_saved_request(self.receipt)
         self._ingest_issue = ""
         self._ingest_folder_recovery = False
         outputs = self.receipt.get("outputs") or []
         if self.receipt.get("state") == "verified" and outputs:
-            self.set_result_notice("Verified results are ready to send through Ingest.")
+            self.set_result_notice(
+                "Verified results are ready to review. Copy the receipt path for Organizer."
+                if self._review_verified_results else
+                "Verified results are ready to send through Ingest.")
         else: self.set_result_notice("The generator outcome needs review before results can enter Ingest.")
         self._update_actions()
 
