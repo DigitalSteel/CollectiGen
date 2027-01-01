@@ -1,7 +1,7 @@
 MODULE_ID = "collectigen.suite-manager"
-VERSION = MODULE_VERSION = "0.10.3-alpha.1"
-NUMERIC_VERSION = "0.10.3"
+VERSION = MODULE_VERSION = "0.11.0-alpha.1"
+NUMERIC_VERSION = "0.11.0"
 MATURITY = "alpha"
-DISPLAY_VERSION = "a.0.10.3"  # Inert metadata; canonical identity parity is checked separately.
-DATE = "2026-12-18"
+DISPLAY_VERSION = "a.0.11.0"  # Inert metadata; canonical identity parity is checked separately.
+DATE = "2027-01-01"
 MANAGER_INTERFACE_VERSION = 1
