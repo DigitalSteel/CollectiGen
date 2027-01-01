@@ -9,6 +9,7 @@ import re
 
 
 CATALOG = Path(__file__).with_name("assistant_actions.json")
+REPORTING = Path(__file__).with_name("assistant_reporting.json")
 GUIDE_PATH = "help/assistant/actions.json"
 MARKDOWN_PATH = "help/assistant/README.md"
 ACTION_ID = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9_]+){1,7}\Z")
@@ -18,7 +19,44 @@ def load_catalog() -> dict:
     return json.loads(CATALOG.read_text(encoding="utf-8"))
 
 
-def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
+def load_reporting() -> dict:
+    return json.loads(REPORTING.read_text(encoding="utf-8"))
+
+
+def _reporting_markdown(reporting: dict) -> list[str]:
+    lines = [
+        "",
+        "## Reporting a problem",
+        "",
+        f"Default route: `{reporting['default_route']}`; {reporting['network_activity']}.",
+        "",
+        f"Directions source: `{reporting['source_document']}`.",
+        "",
+    ]
+    lines.extend(f"{index}. {direction}" for index, direction in enumerate(reporting["directions"], 1))
+    lines.extend(["", "### Supported local Feedback entry points", ""])
+    lines.extend(
+        f"- {item['label']} (`{item['id']}`): {item['scope']}"
+        for item in reporting["local_entry_points"]
+    )
+    lines.extend([
+        "",
+        "### Structured report draft for external clients",
+        "",
+        f"Draft schema `{reporting['structured_draft']['schema_version']}` with fields: "
+        + ", ".join(f"`{item['name']}`" for item in reporting["structured_draft"]["fields"])
+        + ".",
+        "",
+        "Review the exact privacy manifest; local save is the default, browser filing "
+        "uses Copy report → Open GitHub Feedback… with an optional reviewed ZIP, and "
+        "agent-assisted filing previews destination repository, visibility, title, "
+        "body and attachments for explicit approval while GitHub credentials stay "
+        "with the authenticated external client.",
+    ])
+    return lines
+
+
+def render_guides(manifest: dict, catalog: dict, reporting: dict | None = None) -> dict[str, str]:
     component = manifest.get("module_id") or manifest.get("app_id")
     version = manifest.get("software_version")
     if not isinstance(version, str) or not version.strip():
@@ -29,6 +67,7 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
     entry = modules.get(component)
     if entry is None:
         raise ValueError(f"No assistant guide for component {component!r}.")
+    report = load_reporting() if reporting is None else reporting
     actions = []
     seen = set()
     for action in entry["actions"]:
@@ -48,10 +87,16 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
         "software_version": version,
         **entry,
         "actions": actions,
+        "reporting": report,
     }
     if component == "collectigen.suite-manager":
         guide["suite_index"] = {
-            identity: {"name": module["name"], "guide_path": GUIDE_PATH}
+            identity: {
+                "name": module["name"],
+                "guide_path": GUIDE_PATH,
+                "reporting_directions": report["directions"],
+                "reporting": "reporting",
+            }
             for identity, module in modules.items()
         }
 
@@ -65,7 +110,8 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
     if "suite_index" in guide:
         lines.extend(["", "## Suite components", ""])
         lines.extend(
-            f"- {module['name']} (`{identity}`). Read `{GUIDE_PATH}` in its installed package."
+            f"- {module['name']} (`{identity}`). Read `{GUIDE_PATH}` in its installed package "
+            f"for its bundled assistant reporting directions."
             for identity, module in modules.items()
         )
     for action in actions:
@@ -77,6 +123,7 @@ def render_guides(manifest: dict, catalog: dict) -> dict[str, str]:
             "", f"Example result. {action['example']['result']}",
             "", f"Recovery. {action['recovery']}",
         ])
+    lines.extend(_reporting_markdown(report))
     return {
         GUIDE_PATH: json.dumps(guide, indent=2, ensure_ascii=False) + "\n",
         MARKDOWN_PATH: "\n".join(lines) + "\n",
@@ -101,8 +148,7 @@ def main() -> None:
         parser.error("--package-root must name an existing staging directory.")
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8-sig"))
-        catalog = load_catalog()
-        guides = render_guides(manifest, catalog)
+        guides = render_guides(manifest, load_catalog(), load_reporting())
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))
     for relative, content in guides.items():
