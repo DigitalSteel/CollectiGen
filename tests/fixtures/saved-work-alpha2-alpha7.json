@@ -1,0 +1,68 @@
+{
+ "pair": {
+  "channel": "beta",
+  "component": "collectigen.media-organizer",
+  "from": {
+   "package_sha256": "1f69a5cfa277a27b7123c6eeb0ebd810c0667c70344f12fa6afc5470e4902196",
+   "version": "0.7.0-alpha.2"
+  },
+  "platform": "windows-x64",
+  "to": {
+   "package_sha256": "a647e6ac394ac09979afa18f30cc222dea4ce6e140bff9622052f3c1eddccff2",
+   "version": "0.7.0-alpha.7"
+  }
+ },
+ "records": [
+  {
+   "edits_preserved": "pass",
+   "forward": "pass",
+   "id": "image_annotation_sidecar",
+   "reader_sha256": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e",
+   "reverse": "pass",
+   "schema_version": 6,
+   "unknown_fields_preserved": "pass",
+   "writer_sha256": "9ea4f2e5255ce58a33a74dd7fd41fb814a31dd111a6de38e4724c0c2d1e1b85e"
+  },
+  {
+   "edits_preserved": "pass",
+   "forward": "pass",
+   "id": "library_profile_registry",
+   "reader_sha256": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b",
+   "reverse": "pass",
+   "schema_version": 1,
+   "unknown_fields_preserved": "pass",
+   "writer_sha256": "494945434d31c231a05a0cab7a423fa5edbc02edc20f28895440b3b2cd90501b"
+  },
+  {
+   "edits_preserved": "pass",
+   "forward": "pass",
+   "id": "tag_store",
+   "reader_sha256": "7dd588310f0d967808821a3ea645feee0bd0195ee87f664c318d8a430af40e6f",
+   "reverse": "pass",
+   "schema_version": 11,
+   "unknown_fields_preserved": "pass",
+   "writer_sha256": "1d9423c609c84c8a6071d4cace7e4e2106765b668223700a750144b0f6f52a63"
+  },
+  {
+   "edits_preserved": "pass",
+   "forward": "pass",
+   "id": "generation_prompt_preset",
+   "reader_sha256": "af20bd20725d95fe513a58da8f59144353dd12178e63ac066dbc493e0ad666df",
+   "reverse": "pass",
+   "schema_version": 1,
+   "unknown_fields_preserved": "pass",
+   "writer_sha256": "af20bd20725d95fe513a58da8f59144353dd12178e63ac066dbc493e0ad666df"
+  }
+ ],
+ "schema": 1,
+ "unsupported": [
+  {
+   "id": "knowledge_lifecycle_enrollment",
+   "reason": "lifecycle enrollment needs a native owner; no synthetic evidence covers it for this pair"
+  },
+  {
+   "id": "image_backup_receipts",
+   "reason": "alpha.7 writes image backup receipts that alpha.2 does not read; no synthetic closure exists"
+  }
+ ]
+}
