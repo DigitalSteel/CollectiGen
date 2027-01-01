@@ -16,7 +16,7 @@ from pydantic import Field
 from suite_core.discovery.component_staging import guard
 
 
-ActionID = Annotated[str, Field(max_length=80, pattern=r"^[a-z][a-z0-9]*(?:[.-][a-z0-9]+){1,7}$")]
+ActionID = Annotated[str, Field(max_length=80, pattern=r"^[a-z][a-z0-9]*(?:[.-][a-z0-9_]+){1,7}$")]
 MAX_RESULT_BYTES = 1024 * 1024
 
 
@@ -151,6 +151,33 @@ def create_server(console, settings, code_root, *, trainer_software_root=None, a
         async def collectigen_updates() -> dict[str, Any]:
             """Compare verified installed versions with available offers."""
             return await action("updates")
+
+        @server.tool(annotations=observing)
+        async def collectigen_tag_caption_status(caption_root: str | None = None,
+                                                 model_id: str | None = None) -> dict[str, Any]:
+            """Report typed caption model readiness and license terms for a synthetic install."""
+            values = {}
+            if caption_root is not None:
+                values["caption_root"] = caption_root
+            if model_id is not None:
+                values["model_id"] = model_id
+            return await action("manager.tag-caption.status", **values)
+
+        @server.tool(annotations=mutating)
+        async def collectigen_tag_caption_prepare(caption_root: str | None = None,
+                                                  model_id: str | None = None,
+                                                  preview: bool = True,
+                                                  license_confirmation: str | None = None
+                                                  ) -> dict[str, Any]:
+            """Preview or acquire a reviewed caption setup only with exact license confirmation."""
+            values: dict[str, Any] = {"preview": preview}
+            if caption_root is not None:
+                values["caption_root"] = caption_root
+            if model_id is not None:
+                values["model_id"] = model_id
+            if license_confirmation is not None:
+                values["license_confirmation"] = license_confirmation
+            return await action("manager.tag-caption.prepare", **values)
 
     return server
 

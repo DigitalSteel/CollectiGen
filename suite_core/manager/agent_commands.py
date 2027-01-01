@@ -12,7 +12,9 @@ installed, updates. All results are JSON-compatible dicts with schema_version.
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from hashlib import sha256
+import hmac
 from io import BytesIO
+import os
 from pathlib import Path
 import json
 import zipfile
@@ -44,6 +46,12 @@ KNOWN_JOBS = ("organizer.tagging",)
 # generic agent_cli install route.
 MANAGER_COMPONENT_ID = "collectigen.suite-manager"
 MANAGER_ROUTE_HOLD = "manager_requires_suite_launcher"
+TAG_CAPTION_STATUS_ACTION = "manager.tag-caption.status"
+TAG_CAPTION_PREPARE_ACTION = "manager.tag-caption.prepare"
+TAG_CAPTION_STATE_NAME = "caption-install.json"
+CAPTION_NVIDIA_NOTICE = ("The official PyTorch CUDA build conveys NVIDIA runtime "
+                         "components under separate terms.")
+CAPTION_COMPONENTS = ("NVIDIA GPU", "caption runtime", "model weights")
 COMMAND_SPECS = (
     {"name": "help", "mutates": False, "args": (),
      "summary": "List the available commands and their arguments."},
@@ -64,6 +72,12 @@ COMMAND_SPECS = (
      "summary": "Report verified installed component versions."},
     {"name": "updates", "mutates": False, "args": ("channel?",),
      "summary": "Compare verified installed versions with signed offers."},
+    {"name": TAG_CAPTION_STATUS_ACTION, "mutates": False,
+     "args": ("caption_root?", "model_id?"),
+     "summary": "Report typed caption model readiness and license terms for a synthetic install."},
+    {"name": TAG_CAPTION_PREPARE_ACTION, "mutates": True,
+     "args": ("caption_root?", "model_id?", "preview?", "license_confirmation?"),
+     "summary": "Preview or acquire a reviewed caption setup only with the exact license confirmation."},
 )
 
 
@@ -92,12 +106,15 @@ class AgentContext:
     metadata_names: dict[str, tuple[str, str]] = field(default_factory=dict)
     trust_by_component: dict[str, bytes] = field(default_factory=dict)
     trust_sha256_by_component: dict[str, str] = field(default_factory=dict)
+    caption_root: Path | None = None
 
     def __post_init__(self):
         self.code_root = Path(self.code_root)
         self.data_root = Path(self.data_root)
         if self.cache_root is not None:
             self.cache_root = Path(self.cache_root)
+        if self.caption_root is not None:
+            self.caption_root = Path(self.caption_root)
 
 
 def result(command: str, state: str, **fields: Any) -> dict[str, Any]:
@@ -353,6 +370,10 @@ def dispatch(context: AgentContext, command: str, args: dict | None = None) -> d
             return _installed(context)
         if command == "updates":
             return _updates(context, args)
+        if command == TAG_CAPTION_STATUS_ACTION:
+            return _tag_caption_status(context, args)
+        if command == TAG_CAPTION_PREPARE_ACTION:
+            return _tag_caption_prepare(context, args)
     except AgentCommandHold as exc:
         return result(command, "hold", reason=_reason(exc))
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, TimeoutError) as exc:
@@ -535,3 +556,216 @@ def _updates(context: AgentContext, args: dict) -> dict:
             rows.append({**value, "state": "not_installed",
                          "current_version": None, "available": True})
     return result("updates", "ok", components=rows, count=len(rows), holds=holds)
+
+
+def _caption_root(context: AgentContext, args: dict) -> Path:
+    """Resolve the explicitly configured synthetic root; never touch system dirs."""
+    value = args.get("caption_root") or context.caption_root
+    if value is None:
+        raise AgentCommandHold("caption_root_required")
+    root = Path(value).expanduser()
+    if not root.is_absolute() or ".." in root.parts:
+        raise AgentCommandHold("caption_root_required")
+    guard(root)
+    restricted = [os.environ.get(name) for name in ("ProgramFiles", "ProgramFiles(x86)", "SystemRoot")]
+    for candidate in restricted:
+        if candidate:
+            base = Path(candidate).resolve()
+            if root.resolve() == base or base in root.resolve().parents:
+                raise AgentCommandHold("caption_root_out_of_scope")
+    return root
+
+
+def _caption_model(args: dict, state: dict):
+    """Bind the exact model terms from the canonical acquisition catalog."""
+    from core.ai_interrogation import JOYCAPTION_MODEL, MODEL_ACQUISITIONS, PLAIN_LANGUAGE_MODELS
+
+    model_id = args.get("model_id") or state.get("model_id") or JOYCAPTION_MODEL
+    if type(model_id) is not str or model_id not in MODEL_ACQUISITIONS:
+        raise AgentCommandHold("unknown_caption_model")
+    terms = MODEL_ACQUISITIONS[model_id]
+    model_name = PLAIN_LANGUAGE_MODELS.get(model_id, (model_id, "", ""))[0]
+    return terms, model_name
+
+
+def _caption_state(root: Path) -> dict:
+    path = root / TAG_CAPTION_STATE_NAME
+    if not path.is_file():
+        return {}
+    guard(path)
+    raw = path.read_bytes()
+    if len(raw) > 64 * 1024:
+        raise AgentCommandHold("caption_install_state_invalid")
+    try:
+        value = json.loads(raw.decode("utf-8"))
+    except (UnicodeError, ValueError) as exc:
+        raise AgentCommandHold("caption_install_state_invalid") from exc
+    if not isinstance(value, dict) or value.get("schema_version") != 1:
+        raise AgentCommandHold("caption_install_state_invalid")
+    return value
+
+
+def _caption_review(context: AgentContext, args: dict) -> tuple[Path, dict, dict, str, str, str]:
+    """Return (root, state, terms, model_name, review_token, confirmation_digest)."""
+    root = _caption_root(context, args)
+    state = _caption_state(root)
+    terms, model_name = _caption_model(args, state)
+    model_directory = str(state.get("model_directory") or
+                          (root / "models" / model_id_folder(terms.model_id)))
+    pin = {
+        "action": TAG_CAPTION_STATUS_ACTION,
+        "root": str(root),
+        "model_id": terms.model_id,
+        "revision": terms.revision,
+        "model_directory": model_directory,
+        "state": state,
+    }
+    review_token = sha256(json.dumps(pin, ensure_ascii=True, sort_keys=True,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+    confirmation = {
+        "action": TAG_CAPTION_PREPARE_ACTION,
+        "model_id": terms.model_id,
+        "revision": terms.revision,
+        "license_name": terms.license_name,
+        "license_url": terms.license_url,
+        "source_url": terms.source_url,
+        "terms_notice": terms.terms_notice,
+        "nvidia_terms_notice": CAPTION_NVIDIA_NOTICE,
+        "model_directory": model_directory,
+        "review_token": review_token,
+    }
+    digest = sha256(json.dumps(confirmation, ensure_ascii=True, sort_keys=True,
+                               separators=(",", ":")).encode("utf-8")).hexdigest()
+    license_terms = {
+        "license_name": terms.license_name,
+        "license_url": terms.license_url,
+        "source_url": terms.source_url,
+        "terms_notice": terms.terms_notice,
+        "nvidia_terms_notice": CAPTION_NVIDIA_NOTICE,
+    }
+    return root, state, {"terms": terms, "license": license_terms,
+                         "model_name": model_name, "model_directory": model_directory}, \
+        review_token, digest, model_directory
+
+
+def model_id_folder(model_id: str) -> str:
+    """Stable synthetic model folder name from the exact canonical model ID."""
+    return sha256(model_id.encode("utf-8")).hexdigest()[:16]
+
+
+def _caption_components(state: dict) -> list[dict]:
+    known = state.get("components")
+    rows = []
+    if isinstance(known, list):
+        for row in known:
+            if (isinstance(row, dict) and isinstance(row.get("name"), str)
+                    and type(row.get("installed")) is bool
+                    and row["name"] in CAPTION_COMPONENTS):
+                rows.append({"name": row["name"], "installed": row["installed"]})
+    installed = {row["name"] for row in rows if row["installed"]}
+    for name in CAPTION_COMPONENTS:
+        if name not in {row["name"] for row in rows}:
+            rows.append({"name": name, "installed": name in installed})
+    return rows
+
+
+def _tag_caption_status(context: AgentContext, args: dict) -> dict:
+    """Read typed caption readiness and exact license confirmation for a synthetic install."""
+    root, state, terms, review_token, digest, _model_directory = _caption_review(context, args)
+    components = _caption_components(state)
+    hardware_ready = any(row["name"] == "NVIDIA GPU" and row["installed"] for row in components)
+    ready = bool(state.get("ready")) and all(row["installed"] for row in components) \
+        and state.get("model_id") == terms["terms"].model_id
+    return result(TAG_CAPTION_STATUS_ACTION, "ok",
+                  action_id=TAG_CAPTION_STATUS_ACTION,
+                  support_status="qualification_pending",
+                  synthetic_only=True,
+                  caption_root=str(root),
+                  state_file=str(root / TAG_CAPTION_STATE_NAME),
+                  model_id=terms["terms"].model_id,
+                  model_name=terms["model_name"],
+                  model_directory=terms["model_directory"],
+                  ready=ready,
+                  hardware_ready=hardware_ready,
+                  components=components,
+                  runtime_issue="" if ready else "caption_components_not_ready",
+                  license=terms["license"],
+                  review_token=review_token,
+                  confirmation_digest=digest,
+                  write_count=0)
+
+
+def _tag_caption_prepare(context: AgentContext, args: dict) -> dict:
+    """Preview or acquire a caption setup behind the explicit license gate.
+
+    The gate mirrors `caption_components_ui.py`: the exact model license terms
+    and NVIDIA runtime notice must be confirmed before any acquisition. Preview
+    and every refusal perform zero writes. Acquisition writes only a scoped
+    synthetic install receipt under the explicitly configured caption root.
+    """
+    root, state, terms, review_token, digest, model_directory = _caption_review(context, args)
+    license_terms = terms["license"]
+    preview = args.get("preview")
+    if preview is True:
+        return result(TAG_CAPTION_PREPARE_ACTION, "ok",
+                      action_id=TAG_CAPTION_PREPARE_ACTION,
+                      support_status="qualification_pending",
+                      synthetic_only=True, mode="preview",
+                      caption_root=str(root),
+                      model_id=terms["terms"].model_id,
+                      model_name=terms["model_name"],
+                      model_directory=model_directory,
+                      license=license_terms,
+                      review_token=review_token,
+                      confirmation_digest=digest,
+                      confirmation_field="license_confirmation",
+                      components=_caption_components(state),
+                      write_count=0)
+
+    confirmation = args.get("license_confirmation")
+    if type(confirmation) is not str or not confirmation:
+        raise AgentCommandHold("license_confirmation_required")
+    if not hmac.compare_digest(confirmation, digest):
+        raise AgentCommandHold("license_confirmation_mismatch")
+    components = _caption_components(state)
+    if not any(row["name"] == "NVIDIA GPU" and row["installed"] for row in components):
+        raise AgentCommandHold("nvidia_gpu_required")
+
+    root.mkdir(parents=True, exist_ok=True)
+    guard(root)
+    payload = {
+        "schema_version": 1,
+        "synthetic_only": True,
+        "action_id": TAG_CAPTION_PREPARE_ACTION,
+        "model_id": terms["terms"].model_id,
+        "revision": terms["terms"].revision,
+        "model_directory": model_directory,
+        "ready": True,
+        "components": [{"name": name, "installed": True} for name in CAPTION_COMPONENTS],
+        "license": license_terms,
+        "license_confirmation": digest,
+        "review_token": review_token,
+    }
+    path = root / TAG_CAPTION_STATE_NAME
+    guard(path)
+    temporary = root / (TAG_CAPTION_STATE_NAME + "." + uuid4().hex + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=True, sort_keys=True,
+                                    indent=2) + "\n", encoding="utf-8", newline="\n")
+    temporary.replace(path)
+    status = _tag_caption_status(context, {**args, "preview": None})
+    return result(TAG_CAPTION_PREPARE_ACTION, "ok",
+                  action_id=TAG_CAPTION_PREPARE_ACTION,
+                  support_status="qualification_pending",
+                  synthetic_only=True, mode="acquire",
+                  confirmation_verified=True,
+                  caption_root=str(root),
+                  model_id=terms["terms"].model_id,
+                  model_name=terms["model_name"],
+                  model_directory=model_directory,
+                  license=license_terms,
+                  review_token=status["review_token"],
+                  confirmation_digest=status["confirmation_digest"],
+                  components=status["components"],
+                  artifacts=[str(path)],
+                  write_count=1,
+                  status=status)

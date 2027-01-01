@@ -23,6 +23,19 @@ TEMPLATES = {'CollectiGenManager.spec', 'CollectiGen.spec',
              'sdk_binary_origin.py', 'windows_build_isolation.py', 'hooks/hook-core.py'}
 HERE = Path(__file__).resolve().parent / 'manager_build'
 MAX_FILE = 256 * 1024 * 1024
+AGENT_SURFACE_FILES = (
+    'tools/agent_cli.py',
+    'tools/assistant_actions.json',
+    'assist04/guide_actions.json',
+    'assist05/guide_actions.json',
+    'assist06/guide_actions.json',
+    'assist07/guide_actions.json',
+    'assist08/guide_actions.json',
+    'assist09/guide_actions.json',
+    'gen07/guide_actions.json',
+    'gen13/guide_actions.json',
+)
+AGENT_GUIDE_PREFIX = 'help/assistant/guides/'
 
 
 class BuildHold(ValueError):
@@ -123,6 +136,22 @@ def write_assistant_guides(root, manifest):
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         write_new(path, content.encode('utf-8'))
+
+
+def write_agent_surface(root, inventory_raw):
+    """Ship the exact pinned actionable CLI, catalog and module guides."""
+    files = decode(inventory_raw)['files']
+    written = []
+    for relative in AGENT_SURFACE_FILES:
+        row = files.get(relative)
+        require(type(row) is dict and type(row.get('sha256')) is str,
+                'agent_surface_not_in_public_inventory')
+        raw = pinned(HERE.parent.parent / relative, row['sha256'])
+        target = root / (AGENT_GUIDE_PREFIX + relative
+                         if relative.endswith('guide_actions.json') else relative)
+        write_new(target, raw)
+        written.append(target.relative_to(root).as_posix())
+    return written
 
 
 def validate_sources(stage, stage_sha256, manifest_raw, inventory_raw, *, component='manager'):
@@ -779,6 +808,19 @@ def build_distribution(source_stage, output, *, stage_sha256, public_inventory, 
         require(manager_manifest['module_id'] == 'collectigen.suite-manager', 'manager_guide_identity')
         write_assistant_guides(child.parent, json_bytes(manager_manifest))
         readme = guide_readme(b'# CollectiGen Suite Manager')
+        readme += (
+            b'\n## Actionable agent surface\n\n'
+            b'Use `tools/agent_cli.py` with an explicit agent config file for typed JSON-only '
+            b'commands (`help`, `list-offers`, `install`, `job-start`, `job-stop`, `job-status`, '
+            b'`installed`, `updates`, `manager.tag-caption.status`, `manager.tag-caption.prepare`). '
+            b'Every action requires explicit configuration and approval; '
+            b'no ambient authority is granted to a CLI or MCP client.\n\n'
+            b'The 52-action catalog is shipped at `tools/assistant_actions.json`; every entry is '
+            b'`qualification_pending` until the signed artifact is qualified. Module guides with '
+            b'43 matching action IDs ship under `help/assistant/guides/`. Pass `--action-config` '
+            b'to `help/assistant/assistant_mcp.py` with `--code-root` set to this Suite root to '
+            b'enable the actionable MCP tools.\n'
+        )
         if (child.parent / 'CollectiGenAssist.exe').is_file():
             readme += (
                 b'\n## Read-only discovery\n\n'
@@ -1141,6 +1183,7 @@ def _finish_manager_distribution(*, output, stage, config, metadata, interpreter
     require(tree_inventory(suite / 'Apps/Manager/current') == child_inventory,
             'child_distribution_copy_changed')
     write_new(suite / 'MANAGER_PACKAGE.json', package_raw)
+    agent_surface = write_agent_surface(suite, inventory_raw)
     for relative, raw in sorted((retained_files or {}).items()):
         write_new(suite / safe_path(relative), raw)
     if baseline_evidence is not None:
@@ -1166,6 +1209,7 @@ def _finish_manager_distribution(*, output, stage, config, metadata, interpreter
             if path.is_relative_to(suite / 'Apps/Manager/current'):
                 source = child.parent / path.relative_to(suite / 'Apps/Manager/current')
             if (path.name != 'MANAGER_PACKAGE.json' and path != suite / '_bootstrap/workflow-candidate.json'
+                    and path.relative_to(suite).as_posix() not in agent_surface
                     and path.relative_to(suite).as_posix() not in (retained_files or {})):
                 require(raw == read(source), 'distribution_copy_changed')
             if path.relative_to(suite).as_posix() in (retained_files or {}):
@@ -1173,7 +1217,7 @@ def _finish_manager_distribution(*, output, stage, config, metadata, interpreter
             files.append({'path': path.relative_to(suite).as_posix(), 'bytes': len(raw), 'sha256': digest(raw)})
     result = {'status': 'BUILD_ONLY_NOT_EXECUTED', 'software_version': receipt['software_version'],
               'manager_package_sha256': package_pin, 'files': files, 'apps_launched': False,
-              'signed': False, 'native_qualified': False,
+              'signed': False, 'native_qualified': False, 'agent_surface': agent_surface,
               'training_worker_inventory_sha256': training_worker_inventory_sha256}
     write_new(output / 'BUILD_RESULT.json', json_bytes(result))
     return suite

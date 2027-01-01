@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "component_id": "collectigen.media-organizer",
+  "software_version": "0.4.6-alpha.1",
+  "name": "Media Organizer",
+  "actions": [
+    {
+      "id": "organizer.train.readiness_versions",
+      "title": "List saved collection versions for readiness review",
+      "summary": "List the explicitly saved source-synthetic collection versions and their stated goals for readiness review. Read-only.",
+      "prerequisites": "A selected source-synthetic readiness fixture and a live user-selected scope. No installed Train, model, adapter, vLLM or signed artefact is needed to list versions.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["saved version ids", "exact collection identity, source version, goal and plan fingerprint per version"],
+      "effects": "Read-only. No collection, review, draft or source record is changed.",
+      "confirmation": "None. This is a listing.",
+      "example": {
+        "request": "Show the saved collection versions I can review for training readiness.",
+        "result": "Three saved synthetic versions are listed with their goals and exact fingerprints; zero writes."
+      },
+      "recovery": "Select one exact version id for review. An expired or cancelled session is refused without a write.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.readiness_versions"
+    },
+    {
+      "id": "organizer.train.readiness_review",
+      "title": "Report training readiness for one saved collection version",
+      "summary": "For one explicitly saved synthetic collection version and its stated goal, report subject, caption, coverage, variation and split-leakage readiness with representative identity-bound evidence, uncertainty and suggested membership edits. Write nothing.",
+      "prerequisites": "An explicitly selected reviewed-current saved version whose plan fingerprint still matches, and a live unexpired user-selected scope. The assessment delegates to the real core training-dataset analysis service on source-synthetic member records; no pixels or model outputs are inspected.",
+      "inputs": ["fixture root", "explicit saved version id", "user-selected scope file"],
+      "outputs": ["five readiness dimensions", "findings with representative evidence and uncertainty", "suggested membership edits", "explicit revise-membership route"],
+      "effects": "Read-only. Zero writes, no membership change, no Train draft and no Generate draft. No quality score or exact-replay claim is made.",
+      "confirmation": "None. This is a report; membership edits require a separate approved curation step.",
+      "example": {
+        "request": "Review training readiness for saved collection version coll-v2 against its goal.",
+        "result": "Five dimensions read back with evidence and cautions; duplicate-heavy and imbalanced sets are flagged and zero source bytes change."
+      },
+      "recovery": "An unknown, stale or changed version is refused without a write. Use the revise route to curate membership, then review the newly saved version.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.readiness_review"
+    },
+    {
+      "id": "organizer.train.readiness_revise_route",
+      "title": "Route a readiness review to explicit membership revision",
+      "summary": "Return the exact ASSIST-06 curation action and selected version for revising membership after a readiness review. Read-only.",
+      "prerequisites": "An explicitly selected saved version and a live user-selected scope.",
+      "inputs": ["fixture root", "explicit saved version id", "user-selected scope file"],
+      "outputs": ["revise-membership route", "exact selected version identity"],
+      "effects": "Read-only. The route is returned only; no curation write occurs here.",
+      "confirmation": "Revision is a separate user decision on the curation surface; a route is not an approval.",
+      "example": {
+        "request": "Where do I revise the membership that the readiness review flagged?",
+        "result": "The route names the ASSIST-06 curate_restate action for the exact selected version; zero writes."
+      },
+      "recovery": "Re-review the newly saved version after curation; this review never edits membership itself.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.readiness_revise_route"
+    },
+    {
+      "id": "organizer.train.readiness_reopen",
+      "title": "Reopen the readiness review store fresh",
+      "summary": "Read the readiness store and source digests fresh from disk to confirm a review wrote nothing. Read-only.",
+      "prerequisites": "A selected readiness fixture and a live user-selected scope.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["fresh review store", "source digests", "zero-write guarantee"],
+      "effects": "Read-only.",
+      "confirmation": "None.",
+      "example": {
+        "request": "Confirm the readiness review changed nothing.",
+        "result": "The store reads back with no reviews or revisions and the source digests match; zero writes."
+      },
+      "recovery": "Reopen before any later decision so it binds to current bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.readiness_reopen"
+    }
+  ]
+}

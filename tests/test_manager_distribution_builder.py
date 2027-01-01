@@ -42,6 +42,11 @@ def inputs(tmp_path, monkeypatch):
     inventory['files']['tools/assistant_mcp.py'] = {
         'size_bytes': len(adapter), 'sha256': build.digest(adapter),
     }
+    for relative in build.AGENT_SURFACE_FILES:
+        raw = (ROOT / relative).read_bytes()
+        inventory['files'][relative] = {
+            'size_bytes': len(raw), 'sha256': build.digest(raw),
+        }
     save(source / 'public-source.json', inventory)
     manifest = tmp_path / 'subset.json'
     save(manifest, {'schema': 1, 'source_rows': [row(n, r) for n, r in files.items()]})
@@ -166,6 +171,26 @@ def test_two_pass_pin_propagation_layout_and_no_application_launch(inputs, monke
     ))
     assert not (manager / '_internal/mcp').exists()
     assert b'](help/assistant/actions.json)' in (manager / 'README.md').read_bytes()
+    catalog = build.decode((suite / 'tools/assistant_actions.json').read_bytes())
+    catalog_ids = {action['id'] for comp in catalog['components'].values()
+                   for action in comp['actions']}
+    assert len(catalog_ids) == 52
+    assert {'manager.tag-caption.status', 'manager.tag-caption.prepare'} <= catalog_ids
+    assert all(action['support_status'] == 'qualification_pending'
+               for comp in catalog['components'].values() for action in comp['actions'])
+    guide_ids = set()
+    for relative in build.AGENT_SURFACE_FILES:
+        if relative.endswith('guide_actions.json'):
+            guide = build.decode((suite / build.AGENT_GUIDE_PREFIX / relative).read_bytes())
+            for action in guide['actions']:
+                assert action['id'] in catalog_ids
+                guide_ids.add(action['id'])
+        else:
+            assert (suite / relative).read_bytes() == (ROOT / relative).read_bytes()
+    assert len(guide_ids) == 43
+    assert build.decode((manager / 'help/assistant/actions.json').read_bytes())['actions'] == [
+        {**action, 'local_help': 'README.md#' + action['id']}
+        for action in catalog['components']['collectigen.suite-manager']['actions']]
 
 
 @pytest.mark.parametrize('missing', ['suite_core', 'suite_core.manager', 'suite_core.manager.frozen_entry'])

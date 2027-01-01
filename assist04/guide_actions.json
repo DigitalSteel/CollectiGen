@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "component_id": "collectigen.media-organizer",
+  "software_version": "0.4.6-alpha.1",
+  "name": "Media Organizer",
+  "actions": [
+    {
+      "id": "organizer.train.prepare_versions",
+      "title": "List selectable synthetic collection versions for Train",
+      "summary": "List the explicitly selectable source-synthetic collection versions and the synthetic Train availability flag. Read-only.",
+      "prerequisites": "A selected source-synthetic collection fixture and a live user-selected scope. No installed Train, model, adapter, vLLM or signed artefact is needed just to list versions.",
+      "inputs": ["fixture root", "user-selected scope file"],
+      "outputs": ["selectable version ids", "collection identity, source version and plan fingerprint per version", "synthetic Train availability"],
+      "effects": "Read-only. No collection, draft, setting or source record is changed.",
+      "confirmation": "None. This is a listing.",
+      "example": {
+        "request": "Show the collection versions I can hand off to Train.",
+        "result": "Two synthetic versions are listed; coll-v2 is the reviewed current one and coll-v1 is superseded; zero writes."
+      },
+      "recovery": "Select one exact version id for preview. A missing Train is reported as a hold routed to Manager setup, not an error in this listing.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_versions"
+    },
+    {
+      "id": "organizer.train.prepare_preview",
+      "title": "Preview an approved Train collection-draft handoff",
+      "summary": "From one explicitly selected synthetic collection version, preview the exact scope, destination, prerequisites and effects of the Train draft handoff. Propose the handoff and write nothing; no draft is opened before approval.",
+      "prerequisites": "An explicitly selected reviewed current collection version, a live unexpired user-selected scope, and a source whose plan fingerprint still matches. A synthetic Train availability flag is consulted but no install call is made.",
+      "inputs": ["fixture root", "explicit collection version id", "user-selected scope file"],
+      "outputs": ["scope binding", "destination draft/review owner", "prerequisite checks", "effects boundary", "approval token bound to the exact reviewed intent"],
+      "effects": "Read-only. Zero writes and no Train draft before approval. Installation and job start are excluded from the effects and stay separate user decisions.",
+      "confirmation": "Review the scope, destination, prerequisites and effects before approving the exact handoff.",
+      "example": {
+        "request": "Preview the handoff of reviewed collection version coll-v2 to Train.",
+        "result": "The preview shows five members, the Train draft/review owner destination, all prerequisites ok, one future draft and zero writes; an approval token is offered."
+      },
+      "recovery": "If Train is missing, the preview holds with a route to Manager setup and no token. Superseded versions and expired or cancelled sessions are refused without a write; re-preview from a fresh selection.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_preview"
+    },
+    {
+      "id": "organizer.train.prepare_apply_approved",
+      "title": "Open the approved Train review draft once",
+      "summary": "After exact approval of the reviewed handoff, revalidate approval, scope, session, source, collection version and Train availability, then open the reviewable Train draft at most once. A repeated approved request reuses the same draft.",
+      "prerequisites": "A reviewed preview, its exact approval token bound to the reviewed intent, an unexpired and uncancelled scope, unchanged source and version, and available Train. The synthetic approval-gated store provides backup, atomic commit and read-back.",
+      "inputs": ["reviewed preview proposal file", "exact approval token", "user-selected scope file"],
+      "outputs": ["exact saved draft identity and fingerprint", "once-only handoff result", "version recheck", "backup path", "new store digest"],
+      "effects": "Creates one Train draft and one handoff record only. Source records stay byte-identical. No installation, job start, worker launch or pixel inspection occurs.",
+      "confirmation": "Explicit approval of the exact reviewed handoff is mandatory; previewing is never approval.",
+      "example": {
+        "request": "Apply the approved handoff for coll-v2.",
+        "result": "Checks revalidate, one draft opens with the exact source snapshot, and the digest changes once; repeating the same approval reports an idempotent reuse."
+      },
+      "recovery": "Wrong approval, changed scope, expired session, cancelled handoff, stale source or version, or missing Train leaves the store unchanged. Undo restores the exact prior bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_apply_approved"
+    },
+    {
+      "id": "organizer.train.prepare_verify",
+      "title": "Verify the exact Train draft on arrival and its preserved source",
+      "summary": "Recompute the saved draft fingerprint, confirm the handoff was opened exactly once, and verify the source collection version bytes are unchanged. Read-only.",
+      "prerequisites": "An exact saved draft id from an approved handoff and a selected fixture.",
+      "inputs": ["fixture root", "exact saved draft id"],
+      "outputs": ["verification verdict", "recomputed fingerprint", "once-only handoff count", "source-preservation result", "scope preservation"],
+      "effects": "Read-only. No draft, handoff or source record is changed.",
+      "confirmation": "None. This is an exactness check.",
+      "example": {
+        "request": "Verify the draft that just arrived in Train.",
+        "result": "The fingerprint recomputes exactly, one handoff is recorded, and the source digests match the snapshot; zero writes."
+      },
+      "recovery": "A mismatch is reported without a write; reopen and re-verify rather than re-approving a changed handoff.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_verify"
+    },
+    {
+      "id": "organizer.train.prepare_cancel",
+      "title": "Cancel a reviewed Train draft handoff before approval",
+      "summary": "Record a user cancellation against the exact reviewed proposal in the user-owned approval session. No draft, handoff, source record or Train store bytes are written.",
+      "prerequisites": "A reviewed preview proposal and a live user-selected scope.",
+      "inputs": ["reviewed preview proposal file", "user-selected scope file"],
+      "outputs": ["cancellation receipt", "proposal fingerprint", "unchanged draft count and store digest"],
+      "effects": "Updates only the user-selected approval session state. The Organizer export source and the Train draft owner remain byte-identical.",
+      "confirmation": "Cancellation follows an explicit user decision; a later approval with the same token is refused until a new handoff is reviewed.",
+      "example": {
+        "request": "Cancel the pending Train handoff before approving it.",
+        "result": "The session records the cancellation; the store digest and draft count are unchanged and no source was written."
+      },
+      "recovery": "Re-select a fresh scope and re-preview to start a new handoff after a cancellation.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_cancel"
+    },
+    {
+      "id": "organizer.train.prepare_reopen",
+      "title": "Reopen the canonical Train draft/review owner",
+      "summary": "Read the Train draft owner fresh from disk, returning every saved draft and handoff with the current store and source digests. Read-only.",
+      "prerequisites": "A selected fixture.",
+      "inputs": ["fixture root"],
+      "outputs": ["fresh store digest", "saved drafts with exact fingerprints", "handoffs", "source fingerprint"],
+      "effects": "Read-only.",
+      "confirmation": "None.",
+      "example": {
+        "request": "Reopen Train's draft owner after an approved handoff.",
+        "result": "The one draft reads back exactly with its source snapshot and the unchanged source fingerprint; zero writes."
+      },
+      "recovery": "Reopen before any re-approval so the decision always binds to current bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.train.prepare_reopen"
+    }
+  ]
+}

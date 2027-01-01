@@ -17,9 +17,62 @@
           ],
           "effects": "Setup changes installed software only after review.",
           "confirmation": "Approve the exact application, version and install or update in Suite Manager.",
-          "example": {"request": "Set up the example Train application.", "result": "Manager shows the selected component and version for approval."},
+          "example": {
+            "request": "Set up the example Train application.",
+            "result": "Manager shows the selected component and version for approval."
+          },
           "recovery": "Keep the original workflow available. Use Manager retry, repair or rollback as offered.",
           "invocation": "application_ui",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "manager.tag-caption.status",
+          "title": "Check local caption model readiness",
+          "summary": "Read the explicitly configured synthetic caption install and report typed model readiness, license terms and the exact confirmation digest.",
+          "prerequisites": "An explicitly configured synthetic caption root; no network, download or GUI session.",
+          "inputs": [
+            "caption_root?",
+            "model_id?"
+          ],
+          "outputs": [
+            "typed model readiness",
+            "components",
+            "license terms",
+            "confirmation_digest"
+          ],
+          "effects": "Read-only. No model weights, settings or install state are written.",
+          "confirmation": "No write occurs. Review the exact license terms before any prepare acquisition.",
+          "example": {
+            "request": "Check whether the synthetic JoyCaption install is ready for Manager.",
+            "result": "Typed readiness with NVIDIA GPU, caption runtime and model weights status, exact license terms and confirmation_digest."
+          },
+          "recovery": "Configure a synthetic caption root and check readiness again; no partial state is created.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "manager.tag-caption.prepare",
+          "title": "Preview or acquire a reviewed caption model setup",
+          "summary": "Preview the reviewed WD/JoyCaption setup or acquire it into the synthetic caption root only after the exact license confirmation digest is supplied.",
+          "prerequisites": "A current status review_token, a configured synthetic caption root, a supported NVIDIA GPU in the reviewed profile, and the exact license_confirmation digest from status or preview.",
+          "inputs": [
+            "caption_root?",
+            "model_id?",
+            "preview?",
+            "license_confirmation?"
+          ],
+          "outputs": [
+            "typed preview or acquisition receipt",
+            "write_count"
+          ],
+          "effects": "Preview and refusals write nothing. Acquisition writes only the scoped synthetic caption-install.json under the configured caption root; no download, no Program Files write and no image analysis.",
+          "confirmation": "Supply license_confirmation equal to the exact digest of the model's license terms and review_token, matching the confirmation shown in Set Up Local Image Descriptions.",
+          "example": {
+            "request": "Preview the JoyCaption setup, then acquire it after confirming the Llama 3.1 Community License terms.",
+            "result": "Preview reports the exact terms and digest; acquisition with the matching digest writes one synthetic install receipt and status then reports ready."
+          },
+          "recovery": "Re-check status to obtain the current review_token and confirmation_digest, then retry only the failed step.",
+          "invocation": "typed_tool",
           "support_status": "qualification_pending"
         }
       ]
@@ -32,11 +85,18 @@
           "title": "Create a training collection",
           "summary": "In Dataset, choose Manage Collections and create a named collection. Add images separately when ready.",
           "prerequisites": "A writable Organizer library. Creating and filling a collection does not require Train.",
-          "inputs": ["collection name"],
-          "outputs": ["saved collection with no members"],
+          "inputs": [
+            "collection name"
+          ],
+          "outputs": [
+            "saved collection with no members"
+          ],
           "effects": "Saving creates a collection record. It does not add images, export a package or start training.",
           "confirmation": "Save the named collection, then explicitly choose any images to add in Dataset.",
-          "example": {"request": "Create a collection named Example Landscapes.", "result": "Organizer saves Example Landscapes and shows zero images until members are added."},
+          "example": {
+            "request": "Create a collection named Example Landscapes.",
+            "result": "Organizer saves Example Landscapes and shows zero images until members are added."
+          },
           "recovery": "Reopen Manage Collections and select the saved collection before adding members or preparing an export.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
@@ -55,7 +115,10 @@
           ],
           "effects": "Export writes a separate artifact after review. The source collection stays available.",
           "confirmation": "Approve the selected collection version and destination before exporting.",
-          "example": {"request": "Export version 2 of Example Landscapes for training.", "result": "Organizer records an export receipt for version 2 and keeps the source collection."},
+          "example": {
+            "request": "Export version 2 of Example Landscapes for training.",
+            "result": "Organizer records an export receipt for version 2 and keeps the source collection."
+          },
           "recovery": "Review changed collection evidence, destination conflicts or missing files and retry only the failed step.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
@@ -73,10 +136,1118 @@
           ],
           "effects": "Opening a draft carries the source into Generate. Submission is a separate decision.",
           "confirmation": "Review the selected source at handoff and approve any generation separately.",
-          "example": {"request": "Remix the selected sample landscape.", "result": "Generate opens a reviewable draft with the sample landscape as its source."},
+          "example": {
+            "request": "Remix the selected sample landscape.",
+            "result": "Generate opens a reviewable draft with the sample landscape as its source."
+          },
           "recovery": "If Generate is missing, review setup in Manager. Reconnect the exact image after restart or select a changed source explicitly.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.ingest.list_incomplete",
+          "title": "List incomplete Ingest records",
+          "summary": "From a selected synthetic Ingest fixture, list in-scope records with a missing tag, blank description, or a field still awaiting pixel review. Local Only and unclassified libraries are excluded from ordinary agent scope.",
+          "prerequisites": "A selected source-synthetic fixture with decoded image pixels and a user-selected scope binding (library, cohort, destination, approval session). No server, model or signed artefact is needed.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "in-scope record list with static reasons",
+            "scope-excluded list with reasons",
+            "scope binding and stable image IDs"
+          ],
+          "effects": "Read-only. No record, image, setting or library is changed.",
+          "confirmation": "None. This is a listing, not a change.",
+          "example": {
+            "request": "List incomplete Ingest records on the synthetic fixture.",
+            "result": "Six in-scope records are listed with reasons; the Local Only probe is reported as scope-excluded."
+          },
+          "recovery": "If a library is Local Only or unclassified, keep it out of scope; do not change its role merely to include it.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.ingest.propose_correction",
+          "title": "Propose evidence-backed tag and description corrections",
+          "summary": "For each in-scope record, judge tag and description separately against decoded visible pixels and return proposals with pixel evidence. Abstain on ambiguous identity instead of guessing. No writes occur.",
+          "prerequisites": "Decoded pixels from the selected synthetic images, a live user-selected scope with an unexpired approval session, and a provider implementing the provider-independent vision interface. vLLM, LM Studio and other servers are interchangeable; none is required here.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file",
+            "provider name (default source-synthetic)"
+          ],
+          "outputs": [
+            "per-field decisions: change, skip or abstain",
+            "pixel evidence and stable image IDs",
+            "approval token bound to the exact diff and selected scope",
+            "reviewed/changed/skipped/unresolved counts"
+          ],
+          "effects": "Read-only. Proposals are advice, not applied knowledge.",
+          "confirmation": "Review each proposal and its pixel evidence before any approval is granted.",
+          "example": {
+            "request": "Propose tag and description corrections for the six-image synthetic fixture.",
+            "result": "Four field changes are proposed, six fields are skipped as already correct, and the ambiguous image abstains on both fields. Zero writes."
+          },
+          "recovery": "An abstaining or low-confidence record stays unresolved; re-review with clearer evidence rather than inventing an identity. A changed guide or provider is not silently promoted to support.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.ingest.apply_approved",
+          "title": "Apply an approved Ingest correction diff",
+          "summary": "Write only the exact approved field diff after an explicit approval token matching that diff. Use a stale guard, backup, atomic write and read-back; skipped fields stay unchanged.",
+          "prerequisites": "A reviewed proposal, an exact approval token bound to both the diff and the selected scope, the same user-selected library/cohort/destination, and an unexpired approval session. Record fingerprints captured at review must still match.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact applied diff",
+            "backup path",
+            "new store digest",
+            "scope binding verified"
+          ],
+          "effects": "Writes the approved record fields only. A stale record, a changed scope, an expired session, a missing or wrong approval token, or a mid-batch failure leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+          "example": {
+            "request": "Apply four approved field changes to the synthetic fixture.",
+            "result": "The four fields are written, the other fields are unchanged, a backup is kept, and the store digest changes once."
+          },
+          "recovery": "Reload after any stale, scope or expired-session refusal, re-select and re-review. Undo restores the exact prior bytes from backup. No partial batch is ever committed.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.ingest.reopen",
+          "title": "Reopen the Ingest store",
+          "summary": "Read the store fresh from disk rather than from a session cache, returning the current digest and records.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "current records"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved apply.",
+            "result": "The changed fields show the approved values and skipped fields are unchanged."
+          },
+          "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.ingest.undo",
+          "title": "Undo the last applied Ingest batch",
+          "summary": "Restore the exact bytes held before the last approved apply, using the recorded backup, and verify the restored digest.",
+          "prerequisites": "An applied batch with a valid journal entry and backup.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "restored digest",
+            "reverted digest"
+          ],
+          "effects": "Rewrites only the store from its backup and marks the batch undone.",
+          "confirmation": "Undo is a corrective write; use it deliberately.",
+          "example": {
+            "request": "Undo the last approval on the synthetic fixture.",
+            "result": "The store digest returns to its pre-apply value and the prior tags and descriptions are visible again."
+          },
+          "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.setup.list_owners",
+          "title": "List Character and Outfit setup owners",
+          "summary": "From a selected reviewed-evidence scope, list canonical Character and Outfit records in scope with their eligible reviewed-image denominators. Read-only.",
+          "prerequisites": "A selected source-synthetic reviewed-evidence scope with a user-selected library, cohort, destination and unexpired approval session. No server, model or signed artefact is needed.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "in-scope owner list with eligible image counts",
+            "excluded evidence counts",
+            "scope binding"
+          ],
+          "effects": "Read-only. No record, image or setting is changed.",
+          "confirmation": "None. This is a listing, not a change.",
+          "example": {
+            "request": "List setup owners in the reviewed-evidence fixture.",
+            "result": "Two Characters and one Outfit are listed; image-wide context and excluded rows are counted separately."
+          },
+          "recovery": "Re-select an eligible named library; Local Only and unclassified evidence stays outside ordinary scope.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.setup.list_owners"
+        },
+        {
+          "id": "organizer.setup.propose",
+          "title": "Propose a Character or Outfit setup from reviewed evidence",
+          "summary": "Inspect candidate appearance words, Outfit items and description excerpts for one owner. Show distinct supporting-image counts and owner-scoped eligible denominators, gaps, conflicting variants and editable selections. Zero writes.",
+          "prerequisites": "A live user-selected scope, one canonical owner, and reviewed image evidence attributed to that exact owner. Generated pixels, generated prompts, popularity, stale or unreviewed rows and image-wide co-occurrence are excluded.",
+          "inputs": [
+            "fixture root",
+            "owner id",
+            "optional selections",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "identity trait candidates",
+            "outfit item candidates",
+            "description excerpts",
+            "optional scene/pose/style candidates",
+            "gaps and conflicts",
+            "approval token bound to the exact diff and scope"
+          ],
+          "effects": "Read-only. Proposals are advice, not applied knowledge; absent evidence is reported as a gap, never as negative evidence.",
+          "confirmation": "Review each candidate, its support count and the eligible denominator before approving any diff.",
+          "example": {
+            "request": "Propose a setup for the synthetic Character Selene.",
+            "result": "Silver-hair variants are shown with separate support counts and a conflict; pose is a gap; zero writes."
+          },
+          "recovery": "If an owner has no reviewed evidence, the proposal reports gaps only. Re-review with clearer evidence rather than inventing a detail.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.setup.propose"
+        },
+        {
+          "id": "organizer.setup.apply_approved",
+          "title": "Apply an approved Character/Outfit setup diff",
+          "summary": "Write only the exact approved field diff through the ASSIST-05 approval-gated Organizer store, with stale guard, backup, atomic commit and read-back. Skipped fields stay unchanged.",
+          "prerequisites": "A reviewed proposal, an exact approval token bound to both the diff and the selected scope, the same user-selected library/cohort/destination, an unexpired session, and unchanged record fingerprints.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact applied diff",
+            "backup path",
+            "new store digest",
+            "scope binding verified"
+          ],
+          "effects": "Writes the approved Character/Outfit fields only. A stale record, changed scope, expired session, wrong approval token or mid-batch failure leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+          "example": {
+            "request": "Apply the approved setup diff for Selene.",
+            "result": "The selected fields are written, other fields are unchanged, a backup is kept and the digest changes once."
+          },
+          "recovery": "Reload, re-select and re-review after any stale, scope or expired-session refusal. Undo restores the exact prior bytes from backup.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.setup.apply_approved"
+        },
+        {
+          "id": "organizer.setup.reopen",
+          "title": "Reopen the canonical Character/Outfit store",
+          "summary": "Read the canonical store fresh from disk rather than from a session cache, returning the current digest and records.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "current records"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved setup apply.",
+            "result": "The selected fields show the approved values and skipped fields are unchanged."
+          },
+          "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.setup.reopen"
+        },
+        {
+          "id": "organizer.setup.undo",
+          "title": "Undo the last approved setup batch",
+          "summary": "Restore the exact bytes held before the last approved apply from its backup and verify the restored digest.",
+          "prerequisites": "An applied batch with a valid journal entry and backup.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "restored digest",
+            "reverted digest"
+          ],
+          "effects": "Rewrites only the canonical store from its backup and marks the batch undone.",
+          "confirmation": "Undo is a corrective write; use it deliberately.",
+          "example": {
+            "request": "Undo the last approved setup change on the synthetic fixture.",
+            "result": "The store digest returns to its pre-apply value and the prior fields are visible again."
+          },
+          "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.setup.undo"
+        },
+        {
+          "id": "organizer.generation.list_results",
+          "title": "List recorded generation results with saved requests",
+          "summary": "List synthetic recorded results whose exact saved request is available, with model, adapter, sample size and freshness. Local Only and unclassified libraries are excluded. Read-only.",
+          "prerequisites": "A selected source-synthetic generation fixture with a user-selected library, cohort, destination and unexpired approval session. No model server, adapter call or signed artefact is needed.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "in-scope result list with exact request/result digests",
+            "Local Only exclusions",
+            "scope binding"
+          ],
+          "effects": "Read-only. No record, output, setting or confirmed knowledge is changed.",
+          "confirmation": "None. This is a listing, not a change.",
+          "example": {
+            "request": "List recorded generation results in the synthetic fixture.",
+            "result": "Three in-scope results are listed; the Local Only probe is excluded without being read."
+          },
+          "recovery": "Re-select an eligible named library. Local Only and unclassified results stay outside ordinary agent scope.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.list_results"
+        },
+        {
+          "id": "organizer.generation.show_evidence",
+          "title": "Show exact saved request and generated result evidence",
+          "summary": "Print the exact frozen saved request and generated result identity with canonical digests so an agent can show the lineage it reviews. No bytes are re-read and no generator is run.",
+          "prerequisites": "A recorded result id in an eligible named library and a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "recorded result id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact saved request",
+            "exact generated result identity",
+            "request and result digests",
+            "read-only guarantees"
+          ],
+          "effects": "Read-only. No exact-replay claim follows from an identity match.",
+          "confirmation": "None. This is an evidence read.",
+          "example": {
+            "request": "Show the evidence for res-moonlit-0001.",
+            "result": "The saved request and result identities are printed verbatim with matching digests; zero writes."
+          },
+          "recovery": "A Local Only or unknown result id is refused and the store is untouched. Use list-results for exact ids.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.show_evidence"
+        },
+        {
+          "id": "organizer.generation.record_outcome",
+          "title": "Record a reviewed generation outcome learning",
+          "summary": "Record useful, failed or mixed for one exact request/result pair with optional structured reasons. Show sample size, uncertainty, version/freshness and bounded lineage. Propose the diff; write nothing yet.",
+          "prerequisites": "Shown request/result evidence, a chosen outcome in useful/failed/mixed, and reason codes defined for that outcome.",
+          "inputs": [
+            "fixture root",
+            "result id",
+            "outcome",
+            "optional structured reasons",
+            "optional review note",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "outcome learning with exact lineage",
+            "sample size and uncertainty",
+            "version and freshness",
+            "approval token bound to diff and scope"
+          ],
+          "effects": "Read-only proposal. The learning records observed generation utility only; it is not a tag definition, Image Knowledge, training utility or community usage, and writes no universal good-tag score to System Knowledge.",
+          "confirmation": "Review the exact evidence, outcome, reasons and boundaries before approving any diff.",
+          "example": {
+            "request": "Record res-moonlit-0001 as useful with reason matched_intent.",
+            "result": "A learning linked to the exact model, resource, adapter version, prompt, settings and output identity is shown with three samples and low uncertainty; zero writes."
+          },
+          "recovery": "Invalid outcome or undefined reason is refused before a diff is built. Re-review from the shown evidence.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.record_outcome"
+        },
+        {
+          "id": "organizer.generation.apply_approved",
+          "title": "Apply an approved generation outcome learning",
+          "summary": "Write only the exact approved outcome-learning field through the ASSIST-05 approval-gated Organizer store, with stale guard, backup, atomic commit and read-back.",
+          "prerequisites": "A reviewed proposal, an exact approval token bound to diff and selected scope, the same library/cohort/destination, an unexpired session and unchanged record fingerprints.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact applied diff",
+            "backup path",
+            "new store digest",
+            "scope binding verified"
+          ],
+          "effects": "Writes the outcome-learning field only. No confirmed-knowledge field is a valid target. Wrong approval, stale record, changed scope, expired session or mid-batch fault leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+          "example": {
+            "request": "Apply the approved useful outcome for res-moonlit-0001.",
+            "result": "The learning is stored with its lineage; a backup is kept and the digest changes once."
+          },
+          "recovery": "Reload, re-select and re-review after any refusal. Undo restores the exact prior bytes from backup.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.apply_approved"
+        },
+        {
+          "id": "organizer.generation.reopen",
+          "title": "Reopen the canonical outcome-learning store",
+          "summary": "Read the canonical store fresh from disk rather than a session cache, returning the current digest and records with any stored outcome learning and lineage.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "current records with stored learnings"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved outcome apply.",
+            "result": "The stored learning reads back with its request/result lineage and boundaries."
+          },
+          "recovery": "Use reopen before re-approving any diff so approval always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reopen"
+        },
+        {
+          "id": "organizer.generation.undo",
+          "title": "Undo the last approved outcome-learning batch",
+          "summary": "Restore the exact bytes held before the last approved apply from its backup and verify the restored digest.",
+          "prerequisites": "An applied batch with a valid journal entry and backup.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "restored digest",
+            "reverted digest"
+          ],
+          "effects": "Rewrites only the canonical store from its backup and marks the batch undone.",
+          "confirmation": "Undo is a corrective write; use it deliberately.",
+          "example": {
+            "request": "Undo the last approved outcome learning on the synthetic fixture.",
+            "result": "The store digest returns to its pre-apply value and the prior empty learning is visible again."
+          },
+          "recovery": "If the backup is missing or the restored digest does not match, refuse rather than guess; keep the last known good bytes untouched.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.undo"
+        },
+        {
+          "id": "organizer.collection.curate_restate",
+          "title": "Restate collection criteria from a natural-language goal",
+          "summary": "Restate the inclusion, exclusion and optional diversity/balance criteria of a stated goal into bounded, reviewable criteria. Read-only.",
+          "prerequisites": "A selected source-synthetic library, a natural-language goal and a live user-selected scope. No model server, vLLM, adapter call or signed artefact is needed.",
+          "inputs": [
+            "fixture root",
+            "natural-language goal or goal file",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "stable criteria id",
+            "inclusion/exclusion/diversity lists",
+            "goal digest",
+            "scope binding"
+          ],
+          "effects": "Read-only. No library, candidate, collection or confirmed-knowledge record is changed.",
+          "confirmation": "None. This is a criteria restatement.",
+          "example": {
+            "request": "Include moonlit silver-haired portraits and winter scenery; exclude low-resolution duplicate captures; balance across seasons.",
+            "result": "Inclusion, exclusion and diversity criteria are restated with a stable criteria id; zero writes."
+          },
+          "recovery": "A goal with no inclusion clause is refused before any read; restate with an explicit Include clause.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.collection.curate_page",
+          "title": "Page bounded library candidate IDs against restated criteria",
+          "summary": "Read one bounded page of authorized candidate IDs from the synthetic library, screening them by tags, descriptions, provenance and permitted metadata. Local Only and unclassified candidates are excluded without being read.",
+          "prerequisites": "Restated criteria and a selected fixture with a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "restated criteria file",
+            "offset",
+            "limit",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "bounded candidate IDs with tags/description/provenance/permitted metadata",
+            "per-candidate screen",
+            "out-of-scope exclusions",
+            "next offset"
+          ],
+          "effects": "Read-only. Missing evidence is an uncertain match, never a negative match; no pixels are inspected.",
+          "confirmation": "None. This is a bounded listing.",
+          "example": {
+            "request": "Page the first ten authorized candidates against the restated criteria.",
+            "result": "Ten candidate IDs with exact field evidence and an uncertain screen for the candidate with missing tags; zero writes."
+          },
+          "recovery": "Use the returned next_offset for the following page. Out-of-scope probes stay outside ordinary agent scope.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.collection.curate_explain",
+          "title": "Explain one inclusion, exclusion or uncertain match",
+          "summary": "Explain a candidate's screen from exact tags, description, provenance and permitted metadata, including duplicate, conflicting-evidence and coverage flags. Missing evidence yields an uncertain explanation, not an exclusion.",
+          "prerequisites": "A candidate id in an authorized library and restated criteria with a live scope.",
+          "inputs": [
+            "fixture root",
+            "candidate id",
+            "restated criteria file",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "candidate field evidence",
+            "per-criterion alignment",
+            "duplicate/conflict/coverage flags",
+            "zero-write guarantees"
+          ],
+          "effects": "Read-only. No image pixel is inspected and no exact-replay claim is made.",
+          "confirmation": "None. This is an evidence read.",
+          "example": {
+            "request": "Explain cand-0008, which has no tags or description.",
+            "result": "The agent reports an uncertain match from missing evidence, inspects no pixels and writes nothing."
+          },
+          "recovery": "A Local Only or unknown candidate id is refused and the store is untouched; use page for exact ids.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.collection.curate_preview",
+          "title": "Preview a named collection membership diff",
+          "summary": "Preview the membership diff for a new or named collection: inclusions, uncertain matches, exclusions, additions, removals, preserved unrelated and manually retained members, duplicate flags, coverage gaps and imbalance flags. Propose the diff; write nothing yet.",
+          "prerequisites": "Restated criteria, a named or fresh collection and a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "restated criteria file",
+            "collection id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "membership diff",
+            "preserved members",
+            "coverage gaps and imbalance",
+            "approval token bound to diff, scope and versions"
+          ],
+          "effects": "Read-only proposal. Unrelated and manually retained members are never removed; duplicates and conflicting evidence are flagged, not silently applied.",
+          "confirmation": "Review inclusions, uncertain matches, preserved members and flags before approving any diff.",
+          "example": {
+            "request": "Preview the diff for the named winter-portrait-study collection.",
+            "result": "Two duplicates are flagged, the manually retained member is preserved and the diff is shown with zero writes."
+          },
+          "recovery": "Resolve uncertain matches first; re-preview from a fresh page whenever the source or collection version changes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.collection.curate_apply_approved",
+          "title": "Apply an approved collection membership diff",
+          "summary": "Write only the exact approved membership field through the ASSIST-05 approval-gated Organizer store, re-checking the source-library version and named collection version immediately before the commit.",
+          "prerequisites": "A reviewed proposal, an exact approval token bound to the diff/scope/versions, a live scope, unchanged source and collection versions and unchanged record fingerprints.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact applied membership diff",
+            "version recheck result",
+            "backup path",
+            "new store digest"
+          ],
+          "effects": "Writes the membership field only. Wrong approval, stale source or collection version, changed scope, expired session or mid-batch fault leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+          "example": {
+            "request": "Apply the approved membership diff for winter-portrait-study.",
+            "result": "Versions recheck, the membership is stored with a backup, and the digest changes once."
+          },
+          "recovery": "Reopen, re-page, re-preview and re-approve after any refusal. Undo restores the exact prior bytes from backup.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.collection.curate_reopen",
+          "title": "Reopen the canonical collection store",
+          "summary": "Read the canonical collection store fresh from disk rather than a session cache, returning the current digest and every named collection with its exact membership and versions.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "named collections with exact membership and versions"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved membership apply.",
+            "result": "The new membership reads back exactly, with the preserved members and current versions."
+          },
+          "recovery": "Reopen before re-approving any diff so approval always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_versions",
+          "title": "List selectable synthetic collection versions for Train",
+          "summary": "List the explicitly selectable source-synthetic collection versions and the synthetic Train availability flag. Read-only.",
+          "prerequisites": "A selected source-synthetic collection fixture and a live user-selected scope. No installed Train, model, adapter, vLLM or signed artefact is needed just to list versions.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "selectable version ids",
+            "collection identity, source version and plan fingerprint per version",
+            "synthetic Train availability"
+          ],
+          "effects": "Read-only. No collection, draft, setting or source record is changed.",
+          "confirmation": "None. This is a listing.",
+          "example": {
+            "request": "Show the collection versions I can hand off to Train.",
+            "result": "Two synthetic versions are listed; coll-v2 is the reviewed current one and coll-v1 is superseded; zero writes."
+          },
+          "recovery": "Select one exact version id for preview. A missing Train is reported as a hold routed to Manager setup, not an error in this listing.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_preview",
+          "title": "Preview an approved Train collection-draft handoff",
+          "summary": "From one explicitly selected synthetic collection version, preview the exact scope, destination, prerequisites and effects of the Train draft handoff. Propose the handoff and write nothing; no draft is opened before approval.",
+          "prerequisites": "An explicitly selected reviewed current collection version, a live unexpired user-selected scope, and a source whose plan fingerprint still matches. A synthetic Train availability flag is consulted but no install call is made.",
+          "inputs": [
+            "fixture root",
+            "explicit collection version id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "scope binding",
+            "destination draft/review owner",
+            "prerequisite checks",
+            "effects boundary",
+            "approval token bound to the exact reviewed intent"
+          ],
+          "effects": "Read-only. Zero writes and no Train draft before approval. Installation and job start are excluded from the effects and stay separate user decisions.",
+          "confirmation": "Review the scope, destination, prerequisites and effects before approving the exact handoff.",
+          "example": {
+            "request": "Preview the handoff of reviewed collection version coll-v2 to Train.",
+            "result": "The preview shows five members, the Train draft/review owner destination, all prerequisites ok, one future draft and zero writes; an approval token is offered."
+          },
+          "recovery": "If Train is missing, the preview holds with a route to Manager setup and no token. Superseded versions and expired or cancelled sessions are refused without a write; re-preview from a fresh selection.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_apply_approved",
+          "title": "Open the approved Train review draft once",
+          "summary": "After exact approval of the reviewed handoff, revalidate approval, scope, session, source, collection version and Train availability, then open the reviewable Train draft at most once. A repeated approved request reuses the same draft.",
+          "prerequisites": "A reviewed preview, its exact approval token bound to the reviewed intent, an unexpired and uncancelled scope, unchanged source and version, and available Train. The synthetic approval-gated store provides backup, atomic commit and read-back.",
+          "inputs": [
+            "reviewed preview proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact saved draft identity and fingerprint",
+            "once-only handoff result",
+            "version recheck",
+            "backup path",
+            "new store digest"
+          ],
+          "effects": "Creates one Train draft and one handoff record only. Source records stay byte-identical. No installation, job start, worker launch or pixel inspection occurs.",
+          "confirmation": "Explicit approval of the exact reviewed handoff is mandatory; previewing is never approval.",
+          "example": {
+            "request": "Apply the approved handoff for coll-v2.",
+            "result": "Checks revalidate, one draft opens with the exact source snapshot, and the digest changes once; repeating the same approval reports an idempotent reuse."
+          },
+          "recovery": "Wrong approval, changed scope, expired session, cancelled handoff, stale source or version, or missing Train leaves the store unchanged. Undo restores the exact prior bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_verify",
+          "title": "Verify the exact Train draft on arrival and its preserved source",
+          "summary": "Recompute the saved draft fingerprint, confirm the handoff was opened exactly once, and verify the source collection version bytes are unchanged. Read-only.",
+          "prerequisites": "An exact saved draft id from an approved handoff and a selected fixture.",
+          "inputs": [
+            "fixture root",
+            "exact saved draft id"
+          ],
+          "outputs": [
+            "verification verdict",
+            "recomputed fingerprint",
+            "once-only handoff count",
+            "source-preservation result",
+            "scope preservation"
+          ],
+          "effects": "Read-only. No draft, handoff or source record is changed.",
+          "confirmation": "None. This is an exactness check.",
+          "example": {
+            "request": "Verify the draft that just arrived in Train.",
+            "result": "The fingerprint recomputes exactly, one handoff is recorded, and the source digests match the snapshot; zero writes."
+          },
+          "recovery": "A mismatch is reported without a write; reopen and re-verify rather than re-approving a changed handoff.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_cancel",
+          "title": "Cancel a reviewed Train draft handoff before approval",
+          "summary": "Record a user cancellation against the exact reviewed proposal in the user-owned approval session. No draft, handoff, source record or Train store bytes are written.",
+          "prerequisites": "A reviewed preview proposal and a live user-selected scope.",
+          "inputs": [
+            "reviewed preview proposal file",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "cancellation receipt",
+            "proposal fingerprint",
+            "unchanged draft count and store digest"
+          ],
+          "effects": "Updates only the user-selected approval session state. The Organizer export source and the Train draft owner remain byte-identical.",
+          "confirmation": "Cancellation follows an explicit user decision; a later approval with the same token is refused until a new handoff is reviewed.",
+          "example": {
+            "request": "Cancel the pending Train handoff before approving it.",
+            "result": "The session records the cancellation; the store digest and draft count are unchanged and no source was written."
+          },
+          "recovery": "Re-select a fresh scope and re-preview to start a new handoff after a cancellation.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.prepare_reopen",
+          "title": "Reopen the canonical Train draft/review owner",
+          "summary": "Read the Train draft owner fresh from disk, returning every saved draft and handoff with the current store and source digests. Read-only.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "saved drafts with exact fingerprints",
+            "handoffs",
+            "source fingerprint"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen Train's draft owner after an approved handoff.",
+            "result": "The one draft reads back exactly with its source snapshot and the unchanged source fingerprint; zero writes."
+          },
+          "recovery": "Reopen before any re-approval so the decision always binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending"
+        },
+        {
+          "id": "organizer.train.readiness_versions",
+          "title": "List saved collection versions for readiness review",
+          "summary": "List the explicitly saved source-synthetic collection versions and their stated goals for readiness review. Read-only.",
+          "prerequisites": "A selected source-synthetic readiness fixture and a live user-selected scope. No installed Train, model, adapter, vLLM or signed artefact is needed to list versions.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "saved version ids",
+            "exact collection identity, source version, goal and plan fingerprint per version"
+          ],
+          "effects": "Read-only. No collection, review, draft or source record is changed.",
+          "confirmation": "None. This is a listing.",
+          "example": {
+            "request": "Show the saved collection versions I can review for training readiness.",
+            "result": "Three saved synthetic versions are listed with their goals and exact fingerprints; zero writes."
+          },
+          "recovery": "Select one exact version id for review. An expired or cancelled session is refused without a write.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.readiness_versions"
+        },
+        {
+          "id": "organizer.train.readiness_review",
+          "title": "Report training readiness for one saved collection version",
+          "summary": "For one explicitly saved synthetic collection version and its stated goal, report subject, caption, coverage, variation and split-leakage readiness with representative identity-bound evidence, uncertainty and suggested membership edits. Write nothing.",
+          "prerequisites": "An explicitly selected reviewed-current saved version whose plan fingerprint still matches, and a live unexpired user-selected scope. The assessment delegates to the real core training-dataset analysis service on source-synthetic member records; no pixels or model outputs are inspected.",
+          "inputs": [
+            "fixture root",
+            "explicit saved version id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "five readiness dimensions",
+            "findings with representative evidence and uncertainty",
+            "suggested membership edits",
+            "explicit revise-membership route"
+          ],
+          "effects": "Read-only. Zero writes, no membership change, no Train draft and no Generate draft. No quality score or exact-replay claim is made.",
+          "confirmation": "None. This is a report; membership edits require a separate approved curation step.",
+          "example": {
+            "request": "Review training readiness for saved collection version coll-v2 against its goal.",
+            "result": "Five dimensions read back with evidence and cautions; duplicate-heavy and imbalanced sets are flagged and zero source bytes change."
+          },
+          "recovery": "An unknown, stale or changed version is refused without a write. Use the revise route to curate membership, then review the newly saved version.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.readiness_review"
+        },
+        {
+          "id": "organizer.train.readiness_revise_route",
+          "title": "Route a readiness review to explicit membership revision",
+          "summary": "Return the exact ASSIST-06 curation action and selected version for revising membership after a readiness review. Read-only.",
+          "prerequisites": "An explicitly selected saved version and a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "explicit saved version id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "revise-membership route",
+            "exact selected version identity"
+          ],
+          "effects": "Read-only. The route is returned only; no curation write occurs here.",
+          "confirmation": "Revision is a separate user decision on the curation surface; a route is not an approval.",
+          "example": {
+            "request": "Where do I revise the membership that the readiness review flagged?",
+            "result": "The route names the ASSIST-06 curate_restate action for the exact selected version; zero writes."
+          },
+          "recovery": "Re-review the newly saved version after curation; this review never edits membership itself.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.readiness_revise_route"
+        },
+        {
+          "id": "organizer.train.readiness_reopen",
+          "title": "Reopen the readiness review store fresh",
+          "summary": "Read the readiness store and source digests fresh from disk to confirm a review wrote nothing. Read-only.",
+          "prerequisites": "A selected readiness fixture and a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "fresh review store",
+            "source digests",
+            "zero-write guarantee"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Confirm the readiness review changed nothing.",
+            "result": "The store reads back with no reviews or revisions and the source digests match; zero writes."
+          },
+          "recovery": "Reopen before any later decision so it binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.readiness_reopen"
+        },
+        {
+          "id": "organizer.train.compare_checkpoints",
+          "title": "List registered checkpoints and the comparison dependency",
+          "summary": "List exact registered checkpoint identities and the shared held-out prompt/seed/settings grid, and name the qualified local TRN-08 comparison dependency. Read-only.",
+          "prerequisites": "A selected source-synthetic checkpoint fixture and a live user-selected scope. No checkpoint weights, adapter, model, pixels or installed Train are read.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "registered checkpoint ids and identity fingerprints",
+            "held-out grid identity",
+            "exact TRN-08 dependency and missing contract"
+          ],
+          "effects": "Read-only. No draft, registry or source record is changed; no samples are fabricated.",
+          "confirmation": "None. This is a listing; the dependency is reported, not satisfied by this tool.",
+          "example": {
+            "request": "Which registered checkpoints can I compare, and where is the qualified comparison?",
+            "result": "Three identities and one shared held-out grid are listed; the local unsigned TRN-08 candidate and its blocked landing are named; zero writes."
+          },
+          "recovery": "Supply an explicit qualified comparison record from the local candidate. Until then the comparison abstains rather than inventing samples.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.compare_checkpoints"
+        },
+        {
+          "id": "organizer.train.compare_review",
+          "title": "Compare checkpoints against the original goal with abstention",
+          "summary": "Compare explicitly selected registered checkpoints on the same held-out prompts, samples and settings against the original goal; explain identity, flexibility, regressions and conflicting evidence, abstaining on ties, absent samples or missing provenance. Write nothing.",
+          "prerequisites": "One or more exact registered checkpoint ids and an explicit qualified comparison record bound to the local unsigned TRN-08 candidate and this held-out grid. Without that record the tool abstains and names the exact missing contract.",
+          "inputs": [
+            "fixture root",
+            "explicit checkpoint ids",
+            "optional qualified comparison record",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "identity, flexibility and lineage explanations",
+            "conflicting evidence",
+            "tie/absence/provenance abstention reasons",
+            "review fingerprint"
+          ],
+          "effects": "Read-only. Zero writes, no ranking on abstention, no new samples and no model-quality score.",
+          "confirmation": "None. This is a comparison report; a checkpoint is carried forward only after separate exact approval.",
+          "example": {
+            "request": "Compare the fresh and resumed checkpoints against the goal on the shared held-out grid.",
+            "result": "The two lineages read back with identical settings and recorded differences; a tie or absent sample abstains and no winner is offered."
+          },
+          "recovery": "Absent comparison, provenance mismatch, different settings, ties and absent samples all abstain without a write; supply the exact qualified record and re-review.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.compare_review"
+        },
+        {
+          "id": "organizer.train.compare_preview",
+          "title": "Preview the approved checkpoint-to-Generate handoff",
+          "summary": "From a non-abstaining comparison, preview the exact selected checkpoint, destination and effects of carrying it into one reviewable Generate draft. Write nothing.",
+          "prerequisites": "A non-abstaining comparison with one selected checkpoint, a live scope and unchanged checkpoint and result identity.",
+          "inputs": [
+            "comparison review file",
+            "explicit selected checkpoint id",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "scope binding",
+            "exact checkpoint identity",
+            "Generate draft destination",
+            "effects boundary",
+            "approval token"
+          ],
+          "effects": "Read-only. Zero writes and no draft before approval; no job, submission or install is included in the effects.",
+          "confirmation": "Review the exact checkpoint and effects before approving the handoff.",
+          "example": {
+            "request": "Preview carrying the selected checkpoint into a Generate draft.",
+            "result": "The preview shows one draft, the exact checkpoint fingerprint, no job or install, and an approval token; zero writes."
+          },
+          "recovery": "An abstaining review or a non-selected checkpoint is refused without a write; re-review the exact comparison first.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.compare_preview"
+        },
+        {
+          "id": "organizer.train.compare_apply_approved",
+          "title": "Carry one approved checkpoint into one Generate draft",
+          "summary": "After exact approval, revalidate approval, scope, session, result and checkpoint identity, then open one reviewable Generate draft at most once. A repeated approval reuses the same draft; ties, absent samples and changed checkpoints never overwrite a prior result.",
+          "prerequisites": "A reviewed preview, its exact approval token, an unexpired uncancelled scope, an unchanged comparison result and an unchanged registered checkpoint identity.",
+          "inputs": [
+            "reviewed preview proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "exact saved draft identity",
+            "once-only handoff result",
+            "identity recheck",
+            "backup path",
+            "new store digest"
+          ],
+          "effects": "Creates one Generate draft and one application record only. No job, generation submission, install or pixel inspection occurs.",
+          "confirmation": "Explicit approval of the exact reviewed checkpoint handoff is mandatory; previewing is never approval.",
+          "example": {
+            "request": "Apply the approved handoff for the selected checkpoint.",
+            "result": "Checks revalidate, one draft opens with the exact checkpoint fingerprint, and repeating the approval reports idempotent reuse."
+          },
+          "recovery": "Wrong approval, changed scope, expired session, changed result or changed checkpoint leaves the store unchanged; a tie or absent sample cannot open or overwrite a draft.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.compare_apply_approved"
+        },
+        {
+          "id": "organizer.train.compare_reopen",
+          "title": "Reopen the Generate draft owner fresh",
+          "summary": "Read the Generate draft owner fresh from disk with its applications and source digests. Read-only.",
+          "prerequisites": "A selected checkpoint fixture and a live user-selected scope.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "fresh store digest",
+            "saved drafts and applications",
+            "source digests"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen Generate's draft owner after an approved checkpoint handoff.",
+            "result": "The one draft reads back exactly with its checkpoint fingerprint; zero writes."
+          },
+          "recovery": "Reopen before any re-approval so the decision binds to current bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.train.compare_reopen"
+        },
+        {
+          "id": "organizer.generation.reproducibility_list",
+          "title": "List saved generation requests with verdicts",
+          "summary": "List exact saved request IDs and reproducibility verdicts from recorded recipes compared with admitted resources. Read-only.",
+          "prerequisites": "A source-synthetic fixture with admitted resources, requests, receipts and a live scope. No model server or signed artefact.",
+          "inputs": [
+            "fixture root",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "request IDs",
+            "receipt IDs",
+            "verdicts",
+            "non-exact field lists"
+          ],
+          "effects": "Read-only; no request, receipt, resource or draft changes.",
+          "confirmation": "None. Bounded listing.",
+          "example": {
+            "request": "List saved generation requests and verdicts.",
+            "result": "Complete, missing, ambiguous and substitution cases listed; zero writes."
+          },
+          "recovery": "Use explain on one exact request ID; a changed scope is refused.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_list"
+        },
+        {
+          "id": "organizer.generation.reproducibility_explain",
+          "title": "Explain reproducibility for an exact generation request",
+          "summary": "Compare recorded model, companion, LoRA, engine, seed, settings and input reference with admitted resources (GEN-05, GEN-08, MOD-01); distinguish exact matches, missing evidence, ambiguity and substitutions. Read-only.",
+          "prerequisites": "One saved request ID, its receipt, admitted resources and a live scope.",
+          "inputs": [
+            "fixture root",
+            "exact request ID",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "verdict",
+            "field comparisons",
+            "plain-language explanation",
+            "request/receipt digests",
+            "manual next step"
+          ],
+          "effects": "Read-only. Missing evidence is never a negative match; no name or filename heuristic replaces exact resource identity.",
+          "confirmation": "None. Evidence explanation.",
+          "example": {
+            "request": "Explain req-substitution against admitted resources.",
+            "result": "Unadmitted legacy hash, one admitted same-family substitute, verdict substitution_required, zero writes."
+          },
+          "recovery": "Unknown ID, expired session or changed scope is refused before any read.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_explain"
+        },
+        {
+          "id": "organizer.generation.reproducibility_preview",
+          "title": "Preview an accepted substitution as a variation draft",
+          "summary": "Preview one separate variation draft for an explicitly accepted admitted substitution, preserving the original request and receipt. Read-only proposal.",
+          "prerequisites": "A substitution_required explanation, one offered admitted candidate and a live scope. Exact, missing and ambiguous recipes refuse substitution.",
+          "inputs": [
+            "fixture root",
+            "exact request ID",
+            "accepted substitution",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "variation draft with lineage",
+            "approved diff",
+            "exact approval token",
+            "expected fingerprints",
+            "effects"
+          ],
+          "effects": "Read-only proposal. No job, submission, install or original overwrite.",
+          "confirmation": "Review substitution, lineage and effects before approval.",
+          "example": {
+            "request": "Preview the admitted model substitute for req-substitution.",
+            "result": "Separate variation draft with parent lineage and approval token; zero writes."
+          },
+          "recovery": "Re-explain and re-preview if source, scope or admitted resources change.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_preview"
+        },
+        {
+          "id": "organizer.generation.reproducibility_apply_approved",
+          "title": "Apply an approved variation draft",
+          "summary": "Create only the exact approved variation draft, rechecking scope, session, source, original request and receipt identity before commit.",
+          "prerequisites": "A reviewed proposal, exact approval token, unchanged source and original, and a live scope.",
+          "inputs": [
+            "reviewed proposal file",
+            "exact approval token",
+            "user-selected scope file"
+          ],
+          "outputs": [
+            "created variation draft",
+            "identity recheck",
+            "backup",
+            "new store digest"
+          ],
+          "effects": "Writes only the new variation draft. Wrong approval, stale source, changed original, expired session or fault leaves the store unchanged.",
+          "confirmation": "Explicit approval of the exact variation draft is mandatory.",
+          "example": {
+            "request": "Apply the approved variation draft for req-substitution.",
+            "result": "Draft stored with backup; original request digest unchanged."
+          },
+          "recovery": "Reopen, re-explain and re-preview after any refusal; undo restores prior bytes.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_apply_approved"
+        },
+        {
+          "id": "organizer.generation.reproducibility_reopen",
+          "title": "Reopen the variation store and verify lineage",
+          "summary": "Read the canonical variation store fresh from disk, verify draft parent request/receipt lineage and substitutions, and confirm the original is preserved. Read-only.",
+          "prerequisites": "A selected fixture.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "store digest",
+            "variation drafts",
+            "lineage_verified",
+            "original_preserved"
+          ],
+          "effects": "Read-only.",
+          "confirmation": "None.",
+          "example": {
+            "request": "Reopen after an approved variation draft.",
+            "result": "Parent digests read back exactly; lineage_verified true; original preserved."
+          },
+          "recovery": "If lineage_verified is false, preserve the store and inspect the original evidence.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_reopen"
+        },
+        {
+          "id": "organizer.generation.reproducibility_undo",
+          "title": "Undo the last approved variation draft",
+          "summary": "Restore the exact prior variation store bytes from backup without touching the original request or receipt.",
+          "prerequisites": "An applied variation draft with a backup and journal entry.",
+          "inputs": [
+            "fixture root"
+          ],
+          "outputs": [
+            "restored digest",
+            "reverted digest",
+            "original-preserved guarantee"
+          ],
+          "effects": "Writes only the variation store back to its prior bytes.",
+          "confirmation": "Recovery action on the variation store only.",
+          "example": {
+            "request": "Undo the last approved variation draft.",
+            "result": "Prior bytes restored; original request digest unchanged."
+          },
+          "recovery": "Reopen and re-explain before proposing a new variation draft.",
+          "invocation": "typed_tool",
+          "support_status": "qualification_pending",
+          "local_help": "README.md#organizer.generation.reproducibility_undo"
         }
       ]
     },
@@ -96,7 +1267,10 @@
           ],
           "effects": "Lookup is read-only. Corrections to image knowledge are reviewed in Organizer.",
           "confirmation": "Lookup needs no write approval. Approve any proposed image knowledge correction in Organizer.",
-          "example": {"request": "Find the category path for the example landscape tag.", "result": "Encyclopedia displays the matching tag and its category for review."},
+          "example": {
+            "request": "Find the category path for the example landscape tag.",
+            "result": "Encyclopedia displays the matching tag and its category for review."
+          },
           "recovery": "Use Manager for missing content, or return to the previous search or Organizer selection.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
@@ -121,7 +1295,10 @@
           ],
           "effects": "Save the draft separately. Submitting runs a job after user confirmation and result intake is reviewed in Organizer.",
           "confirmation": "Approve the reviewed recipe before submission and review result intake separately.",
-          "example": {"request": "Review a remix of the sample landscape with the example recipe.", "result": "Generate shows the draft, recipe and resource requirements before submission."},
+          "example": {
+            "request": "Review a remix of the sample landscape with the example recipe.",
+            "result": "Generate shows the draft, recipe and resource requirements before submission."
+          },
           "recovery": "Preserve the draft on failure and check the existing job status before retrying an uncertain submission.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"
@@ -144,7 +1321,10 @@
           ],
           "effects": "Package review precedes a separate user decision to prepare or start training.",
           "confirmation": "Review the package first and approve preparation or run start at its explicit decision.",
-          "example": {"request": "Review the Example Landscapes training package.", "result": "Train shows the dataset, intended method and missing resources before preparation."},
+          "example": {
+            "request": "Review the Example Landscapes training package.",
+            "result": "Train shows the dataset, intended method and missing resources before preparation."
+          },
           "recovery": "Review incompatibilities or reopen the exact saved preparation after interruption.",
           "invocation": "application_ui",
           "support_status": "qualification_pending"

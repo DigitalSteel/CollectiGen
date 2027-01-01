@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "assistant-reporting-directions",
+  "title": "Reporting a problem from an assistant workflow",
+  "source_document": "docs/ASSISTANT_REPORTING.md",
+  "default_route": "reviewed_local_report",
+  "network_activity": "none until an explicit user submission",
+  "directions": [
+    "Record the user's goal and the first step that diverged. Classify an unexpected result as a bug, an unclear but working route as a difficult workflow, and a requested new capability as an improvement. A documented missing component is expected. A missing or misleading explanation can itself be a workflow issue.",
+    "Identify the suite and affected module builds, external client, provider/model version if known, action ID, and guide/schema version. Describe installation state and prerequisites using public identifiers. Mark unknown values explicitly.",
+    "Describe the smallest safe reproduction with synthetic inputs, the expected and observed results, and whether the issue repeated. Record the visible error or structured error code, effect on saved work, and available recovery. Separate observations from suspected causes. For a partial or uncertain write, preserve the result and report uncertainty before retrying.",
+    "Show the user the draft and exact attachment/redaction manifest. Use synthetic examples and bounded error excerpts. Omit credentials, private endpoints, local paths, images, captions, prompts, full chat transcripts, and tool payloads by default. Keep Local Only material outside the report. Let the user edit or cancel.",
+    "With the user's approval, save via the existing Feedback workflow. Return the local report ID and save result. For browser filing, copy the reviewed text, choose Open GitHub Feedback, paste the report and submit on GitHub. The reviewed ZIP is optional.",
+    "If the user prefers agent-assisted filing through an already authenticated external client such as Codex or gh, preview the destination repository, its visibility, the title including the stable report ID, the exact body and any attachments. Obtain explicit approval for that submission and use the client's authentication. Return the created issue URL alongside the local report ID. On cancellation or failure keep the offline report available. If submission may have succeeded, check for the stable report ID before retrying. Maintainers match the stable fingerprint against existing reports and record the disposition separately."
+  ],
+  "classification": {
+    "bug": "An unexpected result, error, or saved-work failure in a supported operation.",
+    "workflow": "An unclear or difficult but working route, including a missing or misleading explanation.",
+    "feature": "A requested new capability or improvement beyond the documented contract.",
+    "expected_unavailable": "A documented missing component or unmet prerequisite. Explain setup through Suite Manager instead of filing a bug."
+  },
+  "local_entry_points": [
+    {"id": "help.feedback", "label": "Help → Feedback…", "invocation": "application_ui", "scope": "Shared Feedback form and privacy review for bug, difficult workflow, and improvement reports."},
+    {"id": "setup.feedback", "label": "Setup → Feedback…", "invocation": "application_ui", "scope": "Same shared Feedback form on the Setup page."},
+    {"id": "contextual.report_bug", "label": "Report a Bug…", "invocation": "application_ui", "scope": "Contextual action on relevant error and recovery surfaces; opens the same shared form with the active page context."},
+    {"id": "modal.feedback", "label": "Feedback… in modal dialogs", "invocation": "application_ui", "scope": "Active-dialog context only; the same shared form preserves the underlying workflow state."},
+    {"id": "help.export_collected_feedback", "label": "Help → Export Collected Feedback…", "invocation": "application_ui", "scope": "Feedback Archive dialog for reviewing and exporting previously saved local reports."},
+    {"id": "development_inbox", "label": "Repository-local ignored development inbox", "invocation": "private_development_only", "scope": "Private development builds only; never offered in packaged/public builds and never assumed to exist by an external client."}
+  ],
+  "supported_reuse": {
+    "schema_version": 2,
+    "form_fields": ["summary", "current_context", "desired_result", "steps_or_example", "feedback_type"],
+    "feedback_types": ["bug", "workflow", "feature"],
+    "privacy_manifest": "privacy-manifest.json (exact included/excluded list and optional attachment hashes)",
+    "fingerprint": "content_fingerprint (SHA-256 over canonical report fields, bounded context, attachment manifest, and privacy manifest content fingerprint)",
+    "reviewed_export": "CollectiGen_Report_CBR-*.zip (verified shareable package without maintainer tracking)",
+    "local_destination": "ignored feedback folder beside the running application, with a recoverable folder override",
+    "tracking": "tracking.json records duplicate_of_report_id, disposition, and export history without rewriting immutable evidence"
+  },
+  "structured_draft": {
+    "schema_version": 1,
+    "fields": [
+      {"name": "classification", "type": "enum", "values": ["bug", "workflow", "feature", "expected_unavailable"], "required": true},
+      {"name": "goal", "type": "string", "required": true, "description": "What the user was trying to do, in synthetic terms."},
+      {"name": "first_divergence", "type": "string", "required": false, "description": "The first step where the observed route differed from the guide."},
+      {"name": "environment", "type": "object", "required": true, "fields": ["suite_version", "module_id", "module_version", "external_client", "provider_model_version", "action_id", "guide_schema_version", "installation_state", "prerequisites"]},
+      {"name": "reproduction", "type": "object", "required": false, "fields": ["synthetic_inputs", "steps", "repeated"]},
+      {"name": "expected_result", "type": "string", "required": true},
+      {"name": "observed_result", "type": "string", "required": true},
+      {"name": "impact", "type": "object", "required": false, "fields": ["saved_work_effect", "error_code_or_message", "recovery"]},
+      {"name": "evidence", "type": "object", "required": false, "fields": ["observation_count", "attachments", "redactions", "suspected_cause_separated"]},
+      {"name": "privacy_manifest", "type": "object", "required": true, "description": "Exact included fields, excluded classes, and optional attachments shown for user edit or removal."},
+      {"name": "local_save", "type": "object", "required": false, "fields": ["report_id", "content_fingerprint", "saved_directory", "duplicate_of_report_id", "zip_path", "zip_error"]},
+      {"name": "filing_preview", "type": "object", "required": false, "fields": ["route", "destination_repository", "visibility", "title", "body", "attachments", "approval"]},
+      {"name": "submission_result", "type": "object", "required": false, "fields": ["status", "issue_url", "stable_id_checked_before_retry", "credentials_owner"]}
+    ],
+    "privacy_defaults": {
+      "include": ["user-written report fields", "application/build version", "current page/workflow", "platform version and architecture", "bounded event names and active/failed job state"],
+      "exclude": ["image pixels and thumbnails", "captions, SDXL Tags, and Plain Language Descriptions", "generator payloads and Image/System Knowledge", "library paths, account identity, and machine name", "credentials, private endpoints, local paths, prompts, full chat transcripts, and tool payloads", "settings, logs, and selected-image identity unless explicitly included"],
+      "redaction": "Synthetic examples and bounded error excerpts; exact manifest shown before save; Local Only material stays outside the report."
+    }
+  },
+  "filing_routes": {
+    "reviewed_local_report": {
+      "default": true,
+      "network_activity": "none",
+      "result": "Save stable versioned JSON, human-readable Markdown, privacy manifest, and optional reviewed ZIP locally; return report ID and save result."
+    },
+    "copy_report_open_github_feedback": {
+      "text_alone_supported": true,
+      "optional_reviewed_zip": "CollectiGen_Report_CBR-*.zip",
+      "steps": ["Copy report", "Open GitHub Feedback…", "Paste the reviewed readable report in the public feedback form", "Optionally attach the matching reviewed ZIP"],
+      "submission_authority": "The user submits in the browser; CollectiGen never uploads or transmits automatically."
+    },
+    "agent_assisted_filing": {
+      "authentication": "Reuse an already authenticated external client such as Codex or gh; CollectiGen does not request, store, or transmit GitHub credentials.",
+      "required_preview": ["destination_repository", "visibility", "title", "body", "attachments"],
+      "approval": "Explicit user approval of the exact previewed submission before the external client files it.",
+      "on_cancel_or_failure": "Preserve the offline report and its ID; do not discard evidence.",
+      "uncertain_submission": "Check the destination for the stable report ID before retrying.",
+      "result": "Record the returned issue URL against the local report ID in separate tracking; leave immutable report evidence unchanged."
+    }
+  }
+}

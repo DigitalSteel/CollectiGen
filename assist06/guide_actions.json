@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "component_id": "collectigen.media-organizer",
+  "software_version": "0.4.6-alpha.1",
+  "name": "Media Organizer",
+  "actions": [
+    {
+      "id": "organizer.collection.curate_restate",
+      "title": "Restate collection criteria from a natural-language goal",
+      "summary": "Restate the inclusion, exclusion and optional diversity/balance criteria of a stated goal into bounded, reviewable criteria. Read-only.",
+      "prerequisites": "A selected source-synthetic library, a natural-language goal and a live user-selected scope. No model server, vLLM, adapter call or signed artefact is needed.",
+      "inputs": ["fixture root", "natural-language goal or goal file", "user-selected scope file"],
+      "outputs": ["stable criteria id", "inclusion/exclusion/diversity lists", "goal digest", "scope binding"],
+      "effects": "Read-only. No library, candidate, collection or confirmed-knowledge record is changed.",
+      "confirmation": "None. This is a criteria restatement.",
+      "example": {
+        "request": "Include moonlit silver-haired portraits and winter scenery; exclude low-resolution duplicate captures; balance across seasons.",
+        "result": "Inclusion, exclusion and diversity criteria are restated with a stable criteria id; zero writes."
+      },
+      "recovery": "A goal with no inclusion clause is refused before any read; restate with an explicit Include clause.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_restate"
+    },
+    {
+      "id": "organizer.collection.curate_page",
+      "title": "Page bounded library candidate IDs against restated criteria",
+      "summary": "Read one bounded page of authorized candidate IDs from the synthetic library, screening them by tags, descriptions, provenance and permitted metadata. Local Only and unclassified candidates are excluded without being read.",
+      "prerequisites": "Restated criteria and a selected fixture with a live user-selected scope.",
+      "inputs": ["fixture root", "restated criteria file", "offset", "limit", "user-selected scope file"],
+      "outputs": ["bounded candidate IDs with tags/description/provenance/permitted metadata", "per-candidate screen", "out-of-scope exclusions", "next offset"],
+      "effects": "Read-only. Missing evidence is an uncertain match, never a negative match; no pixels are inspected.",
+      "confirmation": "None. This is a bounded listing.",
+      "example": {
+        "request": "Page the first ten authorized candidates against the restated criteria.",
+        "result": "Ten candidate IDs with exact field evidence and an uncertain screen for the candidate with missing tags; zero writes."
+      },
+      "recovery": "Use the returned next_offset for the following page. Out-of-scope probes stay outside ordinary agent scope.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_page"
+    },
+    {
+      "id": "organizer.collection.curate_explain",
+      "title": "Explain one inclusion, exclusion or uncertain match",
+      "summary": "Explain a candidate's screen from exact tags, description, provenance and permitted metadata, including duplicate, conflicting-evidence and coverage flags. Missing evidence yields an uncertain explanation, not an exclusion.",
+      "prerequisites": "A candidate id in an authorized library and restated criteria with a live scope.",
+      "inputs": ["fixture root", "candidate id", "restated criteria file", "user-selected scope file"],
+      "outputs": ["candidate field evidence", "per-criterion alignment", "duplicate/conflict/coverage flags", "zero-write guarantees"],
+      "effects": "Read-only. No image pixel is inspected and no exact-replay claim is made.",
+      "confirmation": "None. This is an evidence read.",
+      "example": {
+        "request": "Explain cand-0008, which has no tags or description.",
+        "result": "The agent reports an uncertain match from missing evidence, inspects no pixels and writes nothing."
+      },
+      "recovery": "A Local Only or unknown candidate id is refused and the store is untouched; use page for exact ids.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_explain"
+    },
+    {
+      "id": "organizer.collection.curate_preview",
+      "title": "Preview a named collection membership diff",
+      "summary": "Preview the membership diff for a new or named collection: inclusions, uncertain matches, exclusions, additions, removals, preserved unrelated and manually retained members, duplicate flags, coverage gaps and imbalance flags. Propose the diff; write nothing yet.",
+      "prerequisites": "Restated criteria, a named or fresh collection and a live user-selected scope.",
+      "inputs": ["fixture root", "restated criteria file", "collection id", "user-selected scope file"],
+      "outputs": ["membership diff", "preserved members", "coverage gaps and imbalance", "approval token bound to diff, scope and versions"],
+      "effects": "Read-only proposal. Unrelated and manually retained members are never removed; duplicates and conflicting evidence are flagged, not silently applied.",
+      "confirmation": "Review inclusions, uncertain matches, preserved members and flags before approving any diff.",
+      "example": {
+        "request": "Preview the diff for the named winter-portrait-study collection.",
+        "result": "Two duplicates are flagged, the manually retained member is preserved and the diff is shown with zero writes."
+      },
+      "recovery": "Resolve uncertain matches first; re-preview from a fresh page whenever the source or collection version changes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_preview"
+    },
+    {
+      "id": "organizer.collection.curate_apply_approved",
+      "title": "Apply an approved collection membership diff",
+      "summary": "Write only the exact approved membership field through the ASSIST-05 approval-gated Organizer store, re-checking the source-library version and named collection version immediately before the commit.",
+      "prerequisites": "A reviewed proposal, an exact approval token bound to the diff/scope/versions, a live scope, unchanged source and collection versions and unchanged record fingerprints.",
+      "inputs": ["reviewed proposal file", "exact approval token", "user-selected scope file"],
+      "outputs": ["exact applied membership diff", "version recheck result", "backup path", "new store digest"],
+      "effects": "Writes the membership field only. Wrong approval, stale source or collection version, changed scope, expired session or mid-batch fault leaves the store unchanged.",
+      "confirmation": "Explicit approval of the exact diff is mandatory; proposing is never approval.",
+      "example": {
+        "request": "Apply the approved membership diff for winter-portrait-study.",
+        "result": "Versions recheck, the membership is stored with a backup, and the digest changes once."
+      },
+      "recovery": "Reopen, re-page, re-preview and re-approve after any refusal. Undo restores the exact prior bytes from backup.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_apply_approved"
+    },
+    {
+      "id": "organizer.collection.curate_reopen",
+      "title": "Reopen the canonical collection store",
+      "summary": "Read the canonical collection store fresh from disk rather than a session cache, returning the current digest and every named collection with its exact membership and versions.",
+      "prerequisites": "A selected fixture.",
+      "inputs": ["fixture root"],
+      "outputs": ["fresh store digest", "named collections with exact membership and versions"],
+      "effects": "Read-only.",
+      "confirmation": "None.",
+      "example": {
+        "request": "Reopen after an approved membership apply.",
+        "result": "The new membership reads back exactly, with the preserved members and current versions."
+      },
+      "recovery": "Reopen before re-approving any diff so approval always binds to current bytes.",
+      "invocation": "typed_tool",
+      "support_status": "qualification_pending",
+      "local_help": "README.md#organizer.collection.curate_reopen"
+    }
+  ]
+}

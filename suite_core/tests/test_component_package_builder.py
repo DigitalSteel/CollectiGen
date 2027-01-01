@@ -144,6 +144,24 @@ def test_organizer_guide_follows_installed_update_and_rollback(tmp_path):
         assert guide_status == "available"
         assert [action["id"] for action in actions] == [
             "organizer.collection.create", "organizer.collection.export", "organizer.image.remix",
+            "organizer.ingest.list_incomplete", "organizer.ingest.propose_correction",
+            "organizer.ingest.apply_approved", "organizer.ingest.reopen", "organizer.ingest.undo",
+            "organizer.setup.list_owners", "organizer.setup.propose",
+            "organizer.setup.apply_approved", "organizer.setup.reopen", "organizer.setup.undo",
+            "organizer.generation.list_results", "organizer.generation.show_evidence",
+            "organizer.generation.record_outcome", "organizer.generation.apply_approved",
+            "organizer.generation.reopen", "organizer.generation.undo",
+            "organizer.collection.curate_restate", "organizer.collection.curate_page",
+            "organizer.collection.curate_explain", "organizer.collection.curate_preview",
+            "organizer.collection.curate_apply_approved", "organizer.collection.curate_reopen",
+            "organizer.train.prepare_versions", "organizer.train.prepare_preview",
+            "organizer.train.prepare_apply_approved", "organizer.train.prepare_verify",
+            "organizer.train.prepare_cancel", "organizer.train.prepare_reopen",
+            "organizer.train.readiness_versions", "organizer.train.readiness_review",
+            "organizer.train.readiness_revise_route", "organizer.train.readiness_reopen",
+            "organizer.train.compare_checkpoints", "organizer.train.compare_review",
+            "organizer.train.compare_preview", "organizer.train.compare_apply_approved",
+            "organizer.train.compare_reopen",
         ]
         assert actions[0]["local_help"] == "README.md#organizer.collection.create"
         assert b'id="organizer.collection.create"' in before["App/help/assistant/README.md"]
