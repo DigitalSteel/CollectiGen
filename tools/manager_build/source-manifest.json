@@ -952,6 +952,16 @@
       "sha256": "dca7f0f7604182c6bf08d7df5567ad9ec75f9c5a8d02a319cfda2a4f47bfdba4"
     },
     {
+      "path": "core/manager_forward_update.py",
+      "bytes": 5470,
+      "sha256": "98d1b6b3fee903cfde4c7feba72876421de05c87b727de7e1329e57dfeccbe78"
+    },
+    {
+      "path": "core/manager_idle_update.py",
+      "bytes": 5248,
+      "sha256": "8cde52971a2b242f0b071941d7879fb73e85b14a7655adc0d7d4e49316386b56"
+    },
+    {
       "path": "core/manager_launch_owner.py",
       "bytes": 279554,
       "sha256": "71bee44415dedbcf59ef785ca9dd9c3eefda26d14abd599305d40d14d4d47c96"
@@ -985,6 +995,11 @@
       "path": "core/manager_ollama_service.py",
       "bytes": 31133,
       "sha256": "bb0466a13923392633c81da17f7eb6217fa076f8a4a496d99de6a10da254eb6b"
+    },
+    {
+      "path": "core/manager_saved_work_compatibility.py",
+      "bytes": 11557,
+      "sha256": "6b7ccf72bbfa5c9594edb086668b326b65e46c8b7e9c3eb233127d6b989a4433"
     },
     {
       "path": "core/manager_self_update_recovery.py",
@@ -1035,6 +1050,16 @@
       "path": "core/manager_update_service.py",
       "bytes": 22834,
       "sha256": "23c06e464af1a962d6bbe6efbeb16730f6f8e4277b906424a72602db510d7277"
+    },
+    {
+      "path": "core/manager_version_history.py",
+      "bytes": 7505,
+      "sha256": "37d67fb139a986ff8f5823996b211e2a243ad82ab04dbcdf2d2ed3a7178a1a53"
+    },
+    {
+      "path": "core/manager_version_policy.py",
+      "bytes": 4756,
+      "sha256": "e3fe6cbf3a00588738fdfd06fe08afade182d6db7439552b12fc5ea48e31d615"
     },
     {
       "path": "core/manager_worker_evidence.py",
@@ -3242,16 +3267,6 @@
       "sha256": "9de1295a8b73a55896a4ffdb61376c7d8c3f438872c17592558c714829cf9b41"
     },
     {
-      "path": "suite_core/encyclopedia/RELEASE_HISTORY.json",
-      "bytes": 6092,
-      "sha256": "2f874b86bf558c4548df6f804ce514f4e533d58d0fb1cf4320d3eec8bceb6d98"
-    },
-    {
-      "path": "suite_core/encyclopedia/WHATS_NEW.md",
-      "bytes": 7852,
-      "sha256": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec"
-    },
-    {
       "path": "suite_core/encyclopedia/__init__.py",
       "bytes": 150,
       "sha256": "607fb43cb4ec6e99bdf2ba14003355162ac1c4fe37931f538508d97ed212e3a3"
@@ -3317,6 +3332,11 @@
       "sha256": "6b6665f097c42d8d1be747fb8df1ffac3055a9a82c88c304e75cbb57ff238eb8"
     },
     {
+      "path": "suite_core/encyclopedia/RELEASE_HISTORY.json",
+      "bytes": 6092,
+      "sha256": "2f874b86bf558c4548df6f804ce514f4e533d58d0fb1cf4320d3eec8bceb6d98"
+    },
+    {
       "path": "suite_core/encyclopedia/root_holds.py",
       "bytes": 2072,
       "sha256": "8750f0a2a888a00a5483b5dae75677114facb814bb7791279518ff4f19100704"
@@ -3335,6 +3355,11 @@
       "path": "suite_core/encyclopedia/version.py",
       "bytes": 598,
       "sha256": "41f5fc3a8f6d8dc585d3896a2b76c51ba097ae1d3e3d1bac113324eb2f20ce48"
+    },
+    {
+      "path": "suite_core/encyclopedia/WHATS_NEW.md",
+      "bytes": 7852,
+      "sha256": "8b808f8f52a38facb2bceb1559624d2e892a55b07e9eae0988a4e73bb8e977ec"
     },
     {
       "path": "suite_core/examples/fake_consumer.py",
@@ -3405,16 +3430,6 @@
       "path": "suite_core/local_resources.py",
       "bytes": 10856,
       "sha256": "45b0f6e6970456ea07f8d46495e39b898d38aea462474e8c49723220bed010e2"
-    },
-    {
-      "path": "suite_core/manager/MODULE_MANIFEST.json",
-      "bytes": 43910,
-      "sha256": "7805881b260174c090ca52ead6f6f905b9c425393955120a9cf3e7aeca882fc8"
-    },
-    {
-      "path": "suite_core/manager/RELEASE_PRESENTATION.json",
-      "bytes": 249,
-      "sha256": "f30a024dd0708492805e06a30f034e93c123f13e0c23e2a6366fa05870d8007d"
     },
     {
       "path": "suite_core/manager/__init__.py",
@@ -3563,8 +3578,8 @@
     },
     {
       "path": "suite_core/manager/encyclopedia_acquisition_ui.py",
-      "bytes": 32025,
-      "sha256": "4f23f9ff771c7e92d513b0b34dad8cbe66232ee75cb39cfe6d2f93d8cf37d654"
+      "bytes": 35871,
+      "sha256": "fa59833964de495ed8588a18ad27a22fdb1bcbe6185926365a1566754eabdaaf"
     },
     {
       "path": "suite_core/manager/encyclopedia_connection_ui.py",
@@ -3595,6 +3610,11 @@
       "path": "suite_core/manager/lifecycle_controller.py",
       "bytes": 15957,
       "sha256": "94d85571116b3f8a6bf8c529945a1b4311880e80028c6b0869cb46e3c5075924"
+    },
+    {
+      "path": "suite_core/manager/manage_versions_ui.py",
+      "bytes": 9020,
+      "sha256": "61728b1a4bb3c58e0d0ba40efffbd84153da118600e35926d44a1d1548b4ed9c"
     },
     {
       "path": "suite_core/manager/metadata_binding.py",
@@ -3630,6 +3650,11 @@
       "path": "suite_core/manager/module_lifecycle_candidate.py",
       "bytes": 32801,
       "sha256": "6c924d7347fb3f306c8aeb22fca91040116fa9cf5ed7ad2e4d6e2d7c17aa250b"
+    },
+    {
+      "path": "suite_core/manager/MODULE_MANIFEST.json",
+      "bytes": 44162,
+      "sha256": "62b082dc6a0060300c9ad602f3072e1f91c2807cfa84d21f95bab695e44b3b69"
     },
     {
       "path": "suite_core/manager/offline_preview/__init__.py",
@@ -3690,6 +3715,11 @@
       "path": "suite_core/manager/public_release_trust.json",
       "bytes": 724,
       "sha256": "ef58994610d2684cbfbb97ddb29b171d27e4d76aa51339a11a0964367a97b826"
+    },
+    {
+      "path": "suite_core/manager/RELEASE_PRESENTATION.json",
+      "bytes": 249,
+      "sha256": "f30a024dd0708492805e06a30f034e93c123f13e0c23e2a6366fa05870d8007d"
     },
     {
       "path": "suite_core/manager/resource_dashboard.py",
@@ -3768,8 +3798,8 @@
     },
     {
       "path": "suite_core/manager/update_review_ui.py",
-      "bytes": 18110,
-      "sha256": "9fc1f1af21aae512d1a0a03d366d4bdbfe34e3ced14506b94887de78d8e487cf"
+      "bytes": 18607,
+      "sha256": "28c4d4ef4eadf1c64dc1aab5b7d0dec1ffe06a4b0d58f4097d5ab159ffabd166"
     },
     {
       "path": "suite_core/manager/version.py",
@@ -3783,8 +3813,8 @@
     },
     {
       "path": "suite_core/manager/window.py",
-      "bytes": 242982,
-      "sha256": "c7db7f87bb8205d4c6542e3363cb0dfe37c708924b8f8c800370d14bb8352291"
+      "bytes": 253949,
+      "sha256": "ab116497a01ed70a583c2a69754c810afd3ebdc7a6323e268a016545df2dfbcc"
     },
     {
       "path": "suite_core/manager/workflow_acquisition_binding.py",
@@ -3900,11 +3930,6 @@
       "path": "tools/runtime-pins.json",
       "bytes": 1017,
       "sha256": "10134b91d387b32c345f6af0f18941ee2abbad27a3b751a2ce3bbe807d5d9407"
-    },
-    {
-      "path": "tools/trainer-sources/sd-scripts/LICENSE.md",
-      "bytes": 11543,
-      "sha256": "faeb63342ddf1231a3ed1abd8c64c98f5d9c24388ce9b931b081f8bb557d84d7"
     },
     {
       "path": "tools/trainer-sources/sd-scripts/library/__init__.py",
@@ -4295,6 +4320,11 @@
       "path": "tools/trainer-sources/sd-scripts/library/utils.py",
       "bytes": 22193,
       "sha256": "17241b7bdfe50868bddd2c4f75cfdbb7419507afaf24499f8b360aa783531721"
+    },
+    {
+      "path": "tools/trainer-sources/sd-scripts/LICENSE.md",
+      "bytes": 11543,
+      "sha256": "faeb63342ddf1231a3ed1abd8c64c98f5d9c24388ce9b931b081f8bb557d84d7"
     },
     {
       "path": "tools/trainer-sources/sd-scripts/networks/check_lora_weights.py",

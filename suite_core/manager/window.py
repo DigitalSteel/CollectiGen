@@ -331,6 +331,11 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
             )
             applications_intro.setWordWrap(True)
             applications_layout.addWidget(applications_intro)
+            self.manage_versions_dialog = None
+            if normal_entry_session is not None and not view.synthetic:
+                self.manage_versions_button = compact_action(QPushButton('Manage versions…'))
+                self.manage_versions_button.clicked.connect(self.open_manage_versions)
+                applications_layout.addWidget(self.manage_versions_button, alignment=Qt.AlignLeft)
             connections_page = QWidget()
             application_connections_layout = workspace_layout(connections_page)
             connection_intro = QLabel("Configure software, models and connections shared by Suite apps.")
@@ -703,6 +708,23 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
                 updates_layout.addWidget(self.manager_update_panel)
                 updates_layout.addStretch()
                 self.settings_tabs.addTab(self.manager_updates_page, "Updates")
+            if normal_entry_session is not None and not view.synthetic:
+                from core.manager_version_policy import VersionPolicyStore
+                from core.manager_idle_update import IdleUpdateCheck
+                from .manage_versions_ui import ManageVersionsDialog
+                store = VersionPolicyStore(normal_entry_session.admitted.layout.data_root)
+                self.version_policy_store = store
+                for key, (_name, panel) in self.dashboard_update_panels().items():
+                    if panel is not None:
+                        panel.update_hold = lambda key=key: store.read(key).update_hold
+                        panel.follow_opportunity = lambda key=key, panel=panel: self.version_follow_decision(key, panel)
+                        panel.render()
+                self.idle_update_check = IdleUpdateCheck(store)
+                self._idle_check_shown = False
+                self._workflow_was_held = False
+                self.manage_versions_dialog = ManageVersionsDialog(store, self.version_management_row,
+                    self.check_managed_version, self.refresh_version_controls, self,
+                    review=self.review_managed_version, history_for=self.version_history_for)
             settings_outer.addWidget(self.settings_tabs)
             dependencies_page = QWidget(); dependencies_layout = workspace_layout(dependencies_page)
             from .dependency_status_ui import DependencyStatusPanel
@@ -893,6 +915,12 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
                     self.statusBar().showMessage('Workflow saved and closed. Shared ' + target + ' management is available.')
             if self.close_policy.pending and not held:
                 self.reconsider_close()
+            was_held = getattr(self, '_workflow_was_held', False)
+            self._workflow_was_held = held
+            if was_held and not held:
+                # An application just closed: Manager is idle again. The pass is
+                # coalesced and starts at most one stock check per component.
+                self.run_idle_update_check('settled', new_episode=True)
 
         def render_tag_content_summary(self):
             self.tag_database_pane.render()
@@ -1152,14 +1180,14 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
             self.organizer_acquisition_dialog.raise_()
             panel=self.organizer_acquisition_panel
             if not panel.close_held:
-                if panel.installed is None:panel.refresh_releases()
+                if panel.installed is None and self.manage_versions_dialog is None:panel.refresh_releases()
                 else:panel.reconcile_launch()
 
         def open_reader_acquisition(self):
             if self.close_policy.pending or self.acquisition_dialog is None: return
             self.acquisition_dialog.show(); self.acquisition_dialog.raise_(); self.acquisition_dialog.activateWindow()
             if not self.acquisition_panel.close_held:
-                if self.acquisition_panel.installed is None:
+                if self.acquisition_panel.installed is None and self.manage_versions_dialog is None:
                     self.acquisition_panel.refresh_releases()
                 else:
                     self.acquisition_panel.reconcile_launch()
@@ -2297,6 +2325,161 @@ def create_window(view, *, theme="system", color_blind_mode=False, candidate_ins
                 "collectigen.suite-manager": ("Suite Manager", self.manager_update_panel),
             })
             return panels
+
+        def manager_idle(self):
+            """True only when no foreground Manager work or app is running."""
+            if self.close_policy.pending:
+                return False
+            if getattr(self.lifecycle_controller, 'occupied', False):
+                return False
+            if getattr(self.workflow_applications, 'close_held', False):
+                return False
+            for panel in (getattr(self, 'acquisition_panel', None),
+                          getattr(self, 'organizer_acquisition_panel', None)):
+                if panel is not None and panel.close_held:
+                    return False
+            return True
+
+        def run_idle_update_check(self, reason='idle', *, new_episode=False):
+            """One coalesced idle pass over the opted-in supported components.
+
+            Duplicate notifications reuse the current episode and start nothing
+            new. ``new_episode`` is for a genuine foreground change: the first
+            show, or an application that just closed.
+            """
+            check = getattr(self, 'idle_update_check', None)
+            if check is None or not self.manager_idle():
+                return ()
+            if new_episode:
+                check.note_activity()
+            return check.run(self.dashboard_update_panels(), reason=reason)
+
+        def showEvent(self, event):
+            super().showEvent(event)
+            check = getattr(self, 'idle_update_check', None)
+            if check is not None and not getattr(self, '_idle_check_shown', True):
+                self._idle_check_shown = True
+                # Let the first paint settle before the nonblocking check starts.
+                QTimer.singleShot(0, lambda: self.run_idle_update_check('shown', new_episode=True))
+
+        def open_manage_versions(self):
+            if self.manage_versions_dialog is not None and not self.close_policy.pending:
+                self.manage_versions_dialog.show()
+                self.manage_versions_dialog.raise_()
+
+        def saved_work_status(self, key):
+            from core.manager_saved_work_compatibility import load_summaries
+            try:
+                data_root = Path(normal_entry_session.admitted.layout.data_root)
+            except Exception:
+                return 'Saved-data compatibility is not verified for this application.'
+            return load_summaries(data_root, key)
+
+        def version_management_row(self, key):
+            from .manage_versions_ui import VersionRow
+            from core.manager_forward_update import ADAPTER_DISABLED_REASON, panel_supports_follow
+            _, panel = self.dashboard_update_panels().get(key, ('', None))
+            if panel is None:
+                return VersionRow(None, None, None,
+                    'No managed update route in this build. Use a Suite install that supports this app.',
+                    False, '', can_check=False)
+            busy = self.close_policy.pending or panel.close_held or panel.closing
+            available = panel.offer.release.software_version if panel.offer is not None else None
+            if panel is self.manager_update_panel:
+                check = panel.version_check
+                observed = check.installed if check is not None and panel.context_matches() else None
+                installed = observed.raw_version if observed is not None and observed.state == 'observed' else None
+                fresh = bool(observed is not None and installed and not panel.version_attempt_unavailable
+                    and observed.freshness_at(panel.version_clock()).value == 'fresh')
+                status = panel.message
+                if installed and not fresh:
+                    status += '\nInstalled version is from the last check. Check again before pinning.'
+                return VersionRow(installed, panel.service.channel, available, status, busy,
+                    'No verified reverse path for a healthy Manager. Launcher Repair handles failed updates; '
+                    'the launcher itself is not replaced by a Manager update.',
+                    saved_work=self.saved_work_status(key),
+                    can_check=bool(panel.context_matches()), can_pin=fresh,
+                    can_follow=False, follow_reason=ADAPTER_DISABLED_REASON)
+            observed = panel.installed
+            selection = observed.selected if observed is not None and not panel.observation_stale else None
+            pending = panel.publication_pending or (observed is not None and observed.pending)
+            supported = panel_supports_follow(key, panel)
+            return VersionRow(selection.version if selection is not None and observed.phase == 'healthy' else None,
+                panel.release_channel, available, panel.status.text(), busy or panel.confirming,
+                'Historical releases are not rollback offers. A reverse path needs a verified prior and compatible saved data.',
+                saved_work=self.saved_work_status(key),
+                can_check=bool(panel.service.install_available and not pending),
+                can_follow=supported,
+                follow_reason='' if supported else
+                    'This app has no safe forward update path in this build. Updates stay manual.')
+
+        def version_follow_decision(self, key, panel):
+            """One observed safe-forward decision for the stock panel to use."""
+            from core.manager_forward_update import (
+                AdapterState, adapter_state_for_panel, safe_forward_opportunity)
+            store = getattr(self, 'version_policy_store', None)
+            if store is None:
+                return None
+            policy = store.read(key)
+            if panel is self.manager_update_panel:
+                return safe_forward_opportunity(policy, AdapterState(None, None, supported=False))
+            return safe_forward_opportunity(policy, adapter_state_for_panel(panel, key))
+
+        def version_history_for(self, key):
+            from core.manager_version_history import (
+                HistoryUnavailable, VersionHistory, build_history, read_journal_transitions,
+            )
+            row = self.version_management_row(key)
+            installed = row.installed
+            if key == 'collectigen.suite-manager':
+                return VersionHistory(installed, (),
+                    'No verified reverse history is available for a healthy Manager. '
+                    'Launcher Repair handles failed updates and stays separate from version history.')
+            _, panel = self.dashboard_update_panels().get(key, ('', None))
+            if panel is None:
+                return VersionHistory(installed, (), 'No managed update route is available in this build.')
+            service = getattr(panel, 'service', None)
+            acquisition = getattr(service, 'acquisition', None)
+            component = getattr(service, 'component', None)
+            trust = getattr(acquisition, 'trust', None)
+            if component is None or type(trust) is not bytes:
+                return VersionHistory(installed, (), 'Verified version history is unavailable for this application.')
+            try:
+                layout = normal_entry_session.admitted.layout
+                transitions = read_journal_transitions(layout.code_root, layout.data_root, component, trust)
+            except HistoryUnavailable as exc:
+                return VersionHistory(installed, (), exc.reason)
+            except Exception:
+                return VersionHistory(installed, (),
+                    'The local version journal could not be verified for this application.')
+            policy = self.manage_versions_dialog.store.read(key) if self.manage_versions_dialog is not None else None
+            pin = policy.pin if policy is not None and policy.readable else None
+            return build_history(component.value, installed, transitions, pin=pin)
+
+        def check_managed_version(self, key):
+            _, panel = self.dashboard_update_panels()[key]
+            if panel is self.manager_update_panel:
+                panel.request('discover')
+            else:
+                panel.refresh_releases()
+
+        def refresh_version_controls(self, key):
+            _, panel = self.dashboard_update_panels()[key]
+            if panel is not None:
+                panel.render()
+
+        def review_managed_version(self, key):
+            _, panel = self.dashboard_update_panels()[key]
+            if panel is None or self.close_policy.pending:
+                return
+            self.manage_versions_dialog.hide()
+            if panel is self.manager_update_panel:
+                self.open_manager_updates()
+            elif key in self.workflow_applications.panels:
+                self.workflow_applications.manage(key)
+            else:
+                panel.parentWidget().show()
+                panel.parentWidget().raise_()
 
         def open_manager_updates(self, *, check=False):
             panel = self.manager_update_panel
