@@ -30,6 +30,7 @@ AGENT_SURFACE_FILES = (
     'assist05/guide_actions.json',
     'assist06/guide_actions.json',
     'assist07/guide_actions.json',
+    'assist08/guide_actions.json',
     'assist09/guide_actions.json',
     'gen07/guide_actions.json',
     'gen13/guide_actions.json',

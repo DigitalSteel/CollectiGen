@@ -174,7 +174,7 @@ def test_two_pass_pin_propagation_layout_and_no_application_launch(inputs, monke
     catalog = build.decode((suite / 'tools/assistant_actions.json').read_bytes())
     catalog_ids = {action['id'] for comp in catalog['components'].values()
                    for action in comp['actions']}
-    assert len(catalog_ids) == 46
+    assert len(catalog_ids) == 52
     assert {'manager.tag-caption.status', 'manager.tag-caption.prepare'} <= catalog_ids
     assert all(action['support_status'] == 'qualification_pending'
                for comp in catalog['components'].values() for action in comp['actions'])
@@ -187,7 +187,7 @@ def test_two_pass_pin_propagation_layout_and_no_application_launch(inputs, monke
                 guide_ids.add(action['id'])
         else:
             assert (suite / relative).read_bytes() == (ROOT / relative).read_bytes()
-    assert len(guide_ids) == 37
+    assert len(guide_ids) == 43
     assert build.decode((manager / 'help/assistant/actions.json').read_bytes())['actions'] == [
         {**action, 'local_help': 'README.md#' + action['id']}
         for action in catalog['components']['collectigen.suite-manager']['actions']]
