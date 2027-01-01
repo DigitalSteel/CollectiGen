@@ -6,6 +6,7 @@ stays with the original launcher and its retained transaction.
 from queue import Empty, SimpleQueue
 from threading import Event, get_ident
 from time import monotonic
+from collections.abc import Callable
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import QGroupBox, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QPlainTextEdit, QProgressBar
@@ -41,6 +42,7 @@ class ManagerUpdateReviewPanel(QGroupBox):
         self.future = self.offer = self.prepared = None
         self.cancelled = Event()
         self.closing = False
+        self.update_hold: Callable[[], str] = lambda: ''
         self.operation = None
         self.apply_after_stage = False
         self.started_at = None
@@ -120,6 +122,10 @@ class ManagerUpdateReviewPanel(QGroupBox):
             return False
         if self.closing or self.close_held or operation not in ('discover', 'stage', 'apply'):
             return False
+        hold = self.update_hold() if operation != 'discover' else ''
+        if hold:
+            self.render()
+            return False
         if operation == 'apply' and (self.session is None or self.prepared is None):
             return False
         if operation == 'stage' and (self.offer is None or self.prepared is not None):
@@ -143,6 +149,9 @@ class ManagerUpdateReviewPanel(QGroupBox):
             if operation == 'apply':
                 self.service.revalidate(prepared)
                 if cancelled.is_set(): raise InterruptedError('Apply review cancelled before submission.')
+                hold = self.update_hold()
+                if hold:
+                    raise ValueError(hold)
                 return self.session.request_manager_update('apply', reviewed_stage_identity(prepared),
                     profile_sha256=self.session.update_profile['profile_sha256'])
             return (self.service.discover_with_observation(running_version=self.running_version,
@@ -265,6 +274,9 @@ class ManagerUpdateReviewPanel(QGroupBox):
         self.check.setVisible(not busy and self.offer is None)
         self.stage.setVisible(not busy and self.offer is not None and self.prepared is None)
         self.apply.setVisible(not busy and self.prepared is not None and self.session is not None)
+        hold = self.update_hold()
+        for action in (self.stage, self.apply):
+            action.setToolTip(hold)
         self.cancel.setVisible(busy and self.operation != 'apply')
         lines = [f'Running build: {self.running_version}',
             f'Configured update baseline: {self.service.current_version}; {self.service.channel} channel']
@@ -302,6 +314,6 @@ class ManagerUpdateReviewPanel(QGroupBox):
                     self.version_timer.start(min(milliseconds, 2**31 - 1))
         self.scope.setText('\n'.join(lines))
         self.check.setEnabled(not self.closing and not busy and self.context_matches())
-        self.stage.setEnabled(not self.closing and not busy and self.context_matches() and self.offer is not None and self.prepared is None)
-        self.apply.setEnabled(not self.closing and not busy and self.context_matches() and self.prepared is not None and self.session is not None)
+        self.stage.setEnabled(not hold and not self.closing and not busy and self.context_matches() and self.offer is not None and self.prepared is None)
+        self.apply.setEnabled(not hold and not self.closing and not busy and self.context_matches() and self.prepared is not None and self.session is not None)
         self.cancel.setEnabled(not self.closing and self.future is not None and self.operation != 'apply' and not self.cancelled.is_set())
