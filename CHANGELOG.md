@@ -2,6 +2,10 @@
 
 All published releases of [DigitalSteel/CollectiGen](https://github.com/DigitalSteel/CollectiGen), newest first. Each entry links to its release page, where the full notes, source archives and SHA-256 checksums are published. This index is updated with every published release; see the [release-bar check](tools/check_public_docs.py) before publishing.
 
+## 2027-01-02
+
+- **Generate 0.1.3-alpha.1** — [collectigen.generate/v0.1.3-alpha.1](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.3-alpha.1): Opening a verified result now shows the exact saved request that produced it and explains how its model reference resolves (exact SHA-256 match, ambiguous name, absent or not checkable). The saved request adds **Compare a Local PNG…**, which reports match, differ or cannot compare without changing the saved request, receipt or draft.
+
 ## 2027-01-01
 
 - **Media Organizer 0.7.0-alpha.22** — [collectigen.media-organizer/v0.7.0-alpha.22](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.media-organizer/v0.7.0-alpha.22): Adds six ASSIST-08 reproducibility explanation actions (verdicts distinguish exact_reproducible, missing_evidence, ambiguous and substitution_required; an accepted substitution creates a separate variation draft only on exact approval) and ASSIST-10 reviewable reporting directions in the rendered catalog, the Manager suite_index and every module guide. The Organizer catalog now exposes 46 actions (43 typed_tool, 3 application_ui), all qualification_pending.
