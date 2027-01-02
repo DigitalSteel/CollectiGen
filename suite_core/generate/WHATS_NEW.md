@@ -1,9 +1,38 @@
 # CollectiGen Generate 0.1.3-alpha.1
 
-- Retain the offline assistant guide; no Generate workflow changes.
-- Prepare a fresh compatibility profile for the published and successor Suite Manager versions.
+January 2, 2027 · Alpha
 
-Source preview. Installed compatibility and recovery verification are pending.
+- **Review the exact saved request behind an opened result.** Opening a verified
+  result now shows the saved request that produced it: prompt, negative prompt,
+  goal, model and hash, size, seed, steps, CFG, sampler and scheduler, read
+  only from that result's saved record. The Request tab's live draft is left
+  alone, and a missing or unreadable saved record is reported instead of being
+  replaced by the current draft.
+- **Review a saved request's model reference.** The saved request explains how
+  its model reference resolves: a missing identity, one exact registered
+  checkpoint by full SHA-256, a name that matches several checkpoints, a hash
+  that is not registered locally, or a reference that cannot be checked
+  without a registry. A bare file name is never treated as an exact identity,
+  and the review does not replay the request or claim an exact reproduction.
+- **Compare a local image with a saved reference.** The opened result's saved
+  request block now has an explicit **Compare a Local PNG…** action. It reads
+  only the file you choose, under the same 4 MiB, single-frame PNG and
+  16-megapixel limits used for reference inputs, and reports match, differ or
+  cannot compare. A comparison needs the saved reference's recorded identity;
+  without one, or if the file cannot be read, the action says so and changes
+  nothing. Cancelling the picker leaves everything alone; the saved request,
+  receipt and draft are never edited, and the chosen path is not written into
+  the record.
+
+## Known limitations
+
+- The saved-request review and comparison were exercised on packaged archive
+  modules with synthetic data only; installing and updating through Manager,
+  and an authenticated native Generate launch, were not performed in this
+  landing.
+- The comparison is reference evidence only; it never reshuffles a generation
+  or replaces a replay. Real model execution, output quality and video
+  generation remain unqualified.
 
 # CollectiGen Generate 0.1.2-alpha.1
 

@@ -49,6 +49,6 @@ and connection when available; saved drafts, runs and images stay separate.
 ## Help
 
 - [Suite overview and usage](https://github.com/DigitalSteel/CollectiGen#readme)
-- [Release notes](WHATS_NEW.md) · [Previous candidate release](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.1-alpha.1)
+- [Release notes](WHATS_NEW.md) · [Previous release](https://github.com/DigitalSteel/CollectiGen/releases/tag/collectigen.generate/v0.1.0-alpha.1)
 - [Support](https://github.com/DigitalSteel/CollectiGen/blob/manager-a032-source-candidate-20261011/SUPPORT.md)
 - [Privacy](https://github.com/DigitalSteel/CollectiGen/blob/manager-a032-source-candidate-20261011/PRIVACY.md)
